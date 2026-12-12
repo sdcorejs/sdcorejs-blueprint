@@ -1,6 +1,12 @@
 # Handoff — Angular Portal Blueprint
 
-Cập nhật: 06/11/2026, Asia/Saigon. Tài liệu bàn giao để tiếp tục Blueprint.
+Cập nhật: 12/12/2026, Asia/Saigon. Tài liệu bàn giao để tiếp tục Blueprint.
+
+## Cộng tác và phản biện — 12/12/2026
+
+- Bổ sung nguyên tắc áp dụng cho mọi phiên ở đầu [AGENTS.md](AGENTS.md). Đã đối chiếu với HEAD và xác nhận toàn bộ hướng dẫn cũ còn nguyên.
+- `npm run check:sync` trong `site/` đạt (20 trang, 13 file Markdown, 17 block example). `git diff --check` đạt.
+- Không còn điểm mở cho thay đổi này. Không đổi nội dung `angular-portal/` hay code mẫu nên không cần sửa site hoặc chạy lại validation Angular.
 
 ## Site trực quan và quy ước code — 06/11/2026
 
