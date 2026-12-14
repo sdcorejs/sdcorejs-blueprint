@@ -24,7 +24,7 @@ Không đưa tài liệu kiến trúc/developer vào assets/documents. Không t�
 
 Source feature/assets vẫn nằm trong feature. Không copy source sang module/assets chỉ để có URL mong muốn.
 
-Host cấp assetBaseUrl qua configuration. Khi remote origin thay đổi, module không phải hardcode lại đường dẫn Portal. Cách publish và version/cache assets của từng deployment cần đồng bộ với configuration.
+Host cấp assetBaseUrl qua configuration. Khi remote origin thay đổi, module không phải hardcode lại đường dẫn Application. Cách publish và version/cache assets của từng deployment cần đồng bộ với configuration.
 
 ## Build copy — đoạn ghép vào angular.json
 
@@ -54,7 +54,7 @@ Host cấp assetBaseUrl qua configuration. Khi remote origin thay đổi, module
 
 Đây là fragment cho build.options của project Angular có các thư mục tương ứng; không thay toàn bộ angular.json. Chỉ thêm entry cho thư mục có thật.
 
-Nếu module được build/deploy riêng, copy assets trong pipeline của module đó và cấp URL kết quả cho Portal. Configuration provider chỉ cấp URL, không tự chạy build hay copy file.
+Nếu module được build/deploy riêng, copy assets trong pipeline của module đó và cấp URL kết quả cho Application. Configuration provider chỉ cấp URL, không tự chạy build hay copy file.
 
 ## SCSS dùng chung
 
@@ -98,7 +98,7 @@ $content-gap: 12px !default;
 
 Component sử dụng mixin qua @use và @include tại selector của mình. _utilities.scss không được tạo sẵn nếu chưa có utility cần dùng.
 
-Không tự phát sinh reset/theme/global styles từ mỗi lần import _index.scss. Không dùng selector rộng để override toàn Portal. Nếu có CSS global thật sự cần thiết, khai báo entry và scope cụ thể trong integration.
+Không tự phát sinh reset/theme/global styles từ mỗi lần import _index.scss. Không dùng selector rộng để override toàn Application. Nếu có CSS global thật sự cần thiết, khai báo entry và scope cụ thể trong integration.
 
 ## Nguồn
 

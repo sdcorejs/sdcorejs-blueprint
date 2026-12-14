@@ -88,7 +88,7 @@ for (const doc of docs.values()) {
   }
 }
 
-const eslintDoc = docs.get('angular-portal/conventions/eslint.md');
+const eslintDoc = docs.get('angular/conventions/eslint.md');
 const images = pageMap.images ?? {};
 
 for (const [id, page] of Object.entries(pageMap.pages)) {
@@ -179,7 +179,7 @@ for (const [id, page] of Object.entries(pageMap.pages)) {
     if (item.status !== 'external' && !item.rule) fail(id, 'lint', 'mục lint cần tên rule');
   }
   for (const rule of rules) {
-    if (!eslintDoc?.text.includes(rule)) fail(id, `lint ${rule}`, 'rule không có trong angular-portal/conventions/eslint.md (quy tắc 8)');
+    if (!eslintDoc?.text.includes(rule)) fail(id, `lint ${rule}`, 'rule không có trong angular/conventions/eslint.md (quy tắc 8)');
   }
 
   // Quy tắc 10: phiên bản lấy từ validation/, không viết cứng.

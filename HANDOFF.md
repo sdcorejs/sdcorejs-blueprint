@@ -1,6 +1,25 @@
-# Handoff — Angular Portal Blueprint
+# Handoff — Angular Blueprint
 
-Cập nhật: 12/12/2026, Asia/Saigon. Tài liệu bàn giao để tiếp tục Blueprint.
+Cập nhật: 14/12/2026, Asia/Saigon. Tài liệu bàn giao để tiếp tục Blueprint.
+
+## Hướng dẫn AI cho consumer — 14/12/2026
+
+- [Hướng dẫn AI](angular/README.md#ai-review-và-áp-dụng-cho-consumer) tách review chỉ đọc và triển khai theo yêu cầu. README gốc có mẫu dùng trong AGENTS.md của consumer. Đã cập nhật BP-01, page-map và hướng dẫn ở root.
+- Sau khi thêm hướng dẫn, foundation đạt 16 tài liệu và 94 liên kết. Site đạt check:sync, 14 unit tests, build và 2 Playwright BP-01 trên desktop/mobile. Chưa áp dụng vào repo consumer bên ngoài.
+
+## Angular Application và phạm vi sở hữu — 14/12/2026
+
+- Chuyển tài liệu từ `angular-portal/` sang [Angular](angular/README.md). [Cây thư mục và quyền sở hữu](angular/project-structure/README.md#quyền-sở-hữu) và BP-02 giải thích vị trí component, service và model, ngoại lệ `app/shared/` và `app/core/`. Giữ các chủ đề trong tài liệu hiện hữu. Các ghi chú cũ bên dưới có thể dùng tên và đường dẫn lịch sử.
+- Detail dùng `:id`, update dùng `:id/update`. Consumer mẫu không có redirect cũ. Dự án có bookmark cần đánh giá migration. Đã cập nhật alias, quy ước public API, DI, quyền, quản lý state và budget mẫu. Sửa xuống dòng tên hằng trên site ở 390 px.
+- Node 24.22.3, Linux. Foundation đạt 16 tài liệu, 89 liên kết, 14 mẫu TS và 3 SCSS. Consumer đạt type-check E2E, 13 Angular tests, build AOT và kiểm tra bundle (initial 958,91 kB), 43 Playwright. Còn cảnh báo Sass và CommonJS từ dependency. Site đạt đồng bộ 20 trang, 14 unit tests, build và 62 Playwright, 10 trường hợp bỏ qua theo project.
+- Test DI root mô phỏng hai injector con dùng chung host. Consumer production vẫn dùng hai mount độc lập. Trong hai build tạm dùng một cấu hình root thay cho cấu hình theo mount, import provider từ entry chính làm routes MDM vào JS ban đầu (692.093 byte). Entry cấu hình riêng loại routes khỏi đó (691.959 byte), vẫn có provider và AssetService. Chưa thêm entry này vào mẫu nhiều host. Chưa kiểm chứng UI giữa hai module nghiệp vụ thực.
+- Khi triển khai site, liên kết ngoài trỏ tới thư mục Markdown cũ cần chuyển sang `angular/`. Không thay đổi URL trang BP trên site.
+
+## Quy ước đặt tên nhóm hằng — 12/12/2026
+
+- Đồng bộ [Naming](angular/conventions/naming.md) và trang Naming. Enum và object `as const` dùng như enum cùng dùng PascalCase cho tên nhóm và member, ví dụ `ProductPermission.Create`.
+- `site/` đạt `npm run check:sync`, `npm test` (14/14) và `npm run build` (20 trang). Không đổi block code.
+- Kiểm tra nhóm hằng khi review. Cấu hình ESLint mẫu hiện chỉ có selector `enumMember` cho member của enum thật.
 
 ## Cộng tác và phản biện — 12/12/2026
 
@@ -13,7 +32,7 @@ Cập nhật: 12/12/2026, Asia/Saigon. Tài liệu bàn giao để tiếp tục 
 Nhánh `feat/blueprint-site`, PR vào `main`. Làm theo gói thiết kế `blueprint-handoff` (đối chiếu main ngày 05/11/2026).
 
 - [AGENTS.md](AGENTS.md) ở root: nguồn sự thật và 10 quy tắc **Đồng bộ Markdown ↔ UI**, bắt buộc cho mọi PR sau này.
-- `angular-portal/conventions/`: naming, signals, permission, accessibility, eslint — **bản nháp, chờ review**, link từ [Angular Portal](angular-portal/README.md). Marker `example` của `product.model.ts` trong naming.md trùng path với services.md làm foundation FAIL (`Duplicate example`); đã đổi thành `<!-- excerpt: … -->`, không nới validator. `check:sync` kiểm excerpt vẫn là đoạn liên tục của block example gốc.
+- `angular-portal/conventions/`: naming, signals, permission, accessibility, eslint — **bản nháp, chờ review**, link từ [Angular Portal](angular/README.md). Marker `example` của `product.model.ts` trong naming.md trùng path với services.md làm foundation FAIL (`Duplicate example`); đã đổi thành `<!-- excerpt: … -->`, không nới validator. `check:sync` kiểm excerpt vẫn là đoạn liên tục của block example gốc.
 - [site/](site/README.md): Node 24, build tĩnh, font tự host, không gọi CDN. Code trích lúc build từ block Markdown, tô màu bằng Shiki dark-plus/light-plus (màu token chưa đạt 4.5:1 trên nền dòng highlight được chỉnh đậm/sáng nhẹ). Layout Explorer (2a) cho BP-02, 04–10, 17; Doc (1a) cho các trang còn lại. `page-map.json` ghi trang → `file#heading`, file code, file minh họa, ảnh và dấu đồng bộ.
 - `npm run check:sync` kiểm 10 quy tắc: anchor tồn tại, code lấy từ block, excerpt khớp, checklist chỉ từ “Nghiệm thu”/“Kiểm tra trước bàn giao”, quote MUST/Tránh có nguyên văn trong Markdown, rule ESLint có trong eslint.md, ảnh có nguồn/ngày, không viết cứng phiên bản, mọi Markdown đều được map. Markdown đổi mà trang chưa rà thì FAIL, chỉ rõ file, dòng và trang; rà xong chạy `npm run sync:accept`.
 - CI: job `site` trong `.github/workflows/angular-consumer.yml` chạy `npm run check` (check:sync, unit test, build, Playwright desktop + 390px). Deploy bằng `.github/workflows/site-pages.yml` khi push `main`.
@@ -41,7 +60,7 @@ PR #1 đã merge vào `main` tại `50861ed`; các ghi chú “PR đang mở/gi�
 
 ## Cập nhật — detail, create/update và side drawer, 23/10/2026
 
-- Đã ghi các bố cục được review vào [UI patterns](angular-portal/ui-patterns.md), đồng bộ [Angular Portal](angular-portal/README.md) và [Project structure](angular-portal/project-structure/README.md). Đây là convention/mã giả, chưa có implementation Angular Core UI.
+- Đã ghi các bố cục được review vào [UI patterns](angular/ui-patterns.md), đồng bộ [Angular Portal](angular/README.md) và [Project structure](angular/project-structure/README.md). Đây là convention/mã giả, chưa có implementation Angular Core UI.
 - Mỗi nhóm Thông tin chung, Liên hệ và ghi chú… dùng `sd-section`; detail có cả `sd-section` chứa `sd-view` và `sd-section` chứa `sd-section-item`, thêm biến thể 360° nhiều tab và detail có workflow.
 - Header detail: “Chi tiết <entity> #code”, badge cạnh title, tối đa hai dòng identity; page back ở `headerLeft`. Wording Cập nhật/Chỉnh sửa phải đồng nhất, mẫu dùng Cập nhật. Button thường `sm`; Core 22.3.1 đã mặc định `sm` nên không thêm prop lặp lại.
 - Create/update: form gọn, nhiều section dọc, section + `sd-anchor`, chứng từ/table, tabs và steps ngang/dọc. Body có thể giới hạn độ rộng trên màn lớn; mobile vừa khung, ẩn anchor khi chật. Không mặc định chia section chính/phụ thành hai cột; không có nút Hủy thay đổi lặp back. Dùng `sd-inform`/`type="tip"` cho hướng dẫn.
@@ -54,7 +73,7 @@ PR #1 đã merge vào `main` tại `50861ed`; các ghi chú “PR đang mở/gi�
 
 ## Bổ sung — relation trên màn detail, 23/10/2026
 
-- Đã ghi quy tắc tại [UI patterns](angular-portal/ui-patterns.md) và [Project structure](angular-portal/project-structure/README.md): mỗi entity của feature có pipe `<entity>Detail`, class `<Entity>DetailPipe`, file `pipes/<entity>-detail.pipe.ts`. Ví dụ `@let customer = entity().customerId | customerDetail | async;`; trả object detail, dùng service đúng entity và chia sẻ request/cache. ID rỗng không gọi API; tận dụng relation có sẵn trong response/cache. Entity chính vẫn preload qua resolver; không mặc định preload mọi relation hiển thị. Khi tái sử dụng pipe qua route khác phải cấp service/configuration đúng scope DI.
+- Đã ghi quy tắc tại [UI patterns](angular/ui-patterns.md) và [Project structure](angular/project-structure/README.md): mỗi entity của feature có pipe `<entity>Detail`, class `<Entity>DetailPipe`, file `pipes/<entity>-detail.pipe.ts`. Ví dụ `@let customer = entity().customerId | customerDetail | async;`; trả object detail, dùng service đúng entity và chia sẻ request/cache. ID rỗng không gọi API; tận dụng relation có sẵn trong response/cache. Entity chính vẫn preload qua resolver; không mặc định preload mọi relation hiển thị. Khi tái sử dụng pipe qua route khác phải cấp service/configuration đúng scope DI.
 - Field `null`/`undefined` hiển thị `--` qua Core, giữ `0`/`false`; không hardcode placeholder ở từng page. Core 22.3.1 hiện dùng `EMPTY_STR` qua `sdEmpty`/`sdView`; không có import `SD_STR_EMPTY` trong version đã đối chiếu. Lỗi/thiếu quyền không đổi thành dữ liệu rỗng thành công.
 - Service mang tên entity: `<entity>.service.ts`, ví dụ `customer.service.ts`; pipe import `CustomerService` từ file này. Kiểu bất đồng bộ linh động theo consumer: Promise hoặc Observable, không bắt buộc chuyển đổi. Mã giả pipe hiện minh họa Promise; mẫu HTTP nền tảng vẫn minh họa Observable.
 - Entity dùng làm lựa chọn ở feature khác cung cấp `<entity>-select`, ví dụ `CustomerSelectComponent` tại `components/customer-select/`. Component sở hữu API qua service entity, filter mặc định, search, custom item/selected template; consumer chỉ truyền model/form và `[filters]` nếu cần. Edit phải tải được ID đã chọn kể cả inactive; tách filter lựa chọn mới khỏi lookup giá trị đã chọn (`SEARCH`/`VALUE` khi dùng Core), giữ model và không biến lỗi lookup thành dữ liệu rỗng. Chi tiết tại UI patterns.
@@ -69,7 +88,7 @@ PR #1 đã merge vào `main` tại `50861ed`; các ghi chú “PR đang mở/gi�
 - Giữ các quy ước routes/services bên dưới: permission theo consumer, resolve entity bằng service của đúng entity trước detail/update; `detail`, `Req`/`Res`, `<entity>.model.ts`, tác vụ delete/approve/reject nhận một hoặc nhiều phần tử.
 - List đơn giản chỉ có TS/HTML, selector `list`, private field/method dùng `#`, utility Core và wrapper `h-full p-8` theo CRM. Không mặc định tạo SCSS, `host.class`, `list-body`, `overflow-hidden`, hoặc khai báo `paginate`/`rowKey` khi chưa cần.
 - UI permission dùng `*sdPermission`. Header có một wrapper `headerRight`, utility `d-flex align-items-center gap-8 flex-wrap`, action chính bên phải. Menu có permission riêng; từng action có permission nghiệp vụ, không suy quyền menu bằng OR quyền con.
-- [UI patterns](angular-portal/ui-patterns.md) chứa mã giả TS/HTML và contract bố cục list. Mã giả Core paging là biến thể contract, chưa thay thế mẫu HTTP nền tảng chỉ hỗ trợ pageIndex/pageSize/keyword. Chưa có AOT/browser verification cho UI.
+- [UI patterns](angular/ui-patterns.md) chứa mã giả TS/HTML và contract bố cục list. Mã giả Core paging là biến thể contract, chưa thay thế mẫu HTTP nền tảng chỉ hỗ trợ pageIndex/pageSize/keyword. Chưa có AOT/browser verification cho UI.
 - Tham khảo đã đọc: portal-template với @sdcorejs/angular 22.3.1; portal-crm, màn masterdata/product với @sd-angular/core 19.0.0-beta.69. Giữ API/convention của consumer hiện tại, không sao chép import/permission cũ từ CRM.
 
 ### Kiểm chứng lại ngày 22/10/2026
@@ -111,7 +130,7 @@ git pull --ff-only origin docs/angular-foundation-20261019
 
 ## Mục tiêu và phạm vi đã chốt
 
-Repo Blueprint độc lập chứa các quy tắc và mẫu triển khai cho SDCoreJS. Blueprint Angular dành cho Portal/backoffice nằm ở thư mục root `angular-portal/`; sau này có nhóm NestJS/React riêng. [angular-portal/README.md](angular-portal/README.md) là mục lục chung; nhóm [Project structure](angular-portal/project-structure/README.md) chứa cấu trúc và các tài liệu nền tảng liên quan, mỗi chủ đề là một file Markdown. UI patterns nằm riêng ở `angular-portal/ui-patterns.md`.
+Repo Blueprint độc lập chứa các quy tắc và mẫu triển khai cho SDCoreJS. Blueprint Angular dành cho Portal/backoffice nằm ở thư mục root `angular-portal/`; sau này có nhóm NestJS/React riêng. [angular-portal/README.md](angular/README.md) là mục lục chung; nhóm [Project structure](angular/project-structure/README.md) chứa cấu trúc và các tài liệu nền tảng liên quan, mỗi chủ đề là một file Markdown. UI patterns nằm riêng ở `angular-portal/ui-patterns.md`.
 
 Markdown phục vụ AI/developer; HTML diễn giải trực quan sẽ được làm sau. Chưa chốt cách phân phối/kích hoạt Blueprint trong project, `sdcorejs-agent` hay package `sdcorejs-angular`. Không tự coi Blueprint là một skill đã cài hoặc một tính năng tự động của package.
 
@@ -130,19 +149,19 @@ Người dùng yêu cầu tham khảo thêm `portal-template`. Khi triển khai 
 9. **Detail/update chuẩn bị entity trước activation.** Kiểm tra quyền vào route theo cơ chế consumer; resolver inject service của đúng entity (ví dụ ProductService), tải theo ID, kiểm tra quyền theo bản ghi nếu có rồi mới kích hoạt page. Không dùng generic API service trực tiếp trong resolver. Lỗi phải chuyển tới flow/trang lỗi tương ứng của consumer. Nếu dùng Core, gán chuỗi quyền trực tiếp vào `data.permission`, dùng guard đã cấu hình ở route cha; với Core 22.3.1, `SdPermissionGuard.canActivateChild` thực thi quyền, còn `canActivate` tải quyền. Contract nằm trong Routes; các block nền tảng chưa triển khai guard/resolver này.
 10. **List tối giản theo Core/CRM.** Ưu tiên mặc định, utility và hai file TS/HTML. Không thêm CSS để che overflow. Header actions và menu dùng permission theo quy tắc ở checkpoint 22/10/2026; menu có mã quyền riêng. Chiều cao/scroll là contract cần kiểm chứng ở layout chung, chưa phải UI đã chạy.
 
-Chi tiết chính thức nằm ở [Project structure](angular-portal/project-structure/README.md) và các tài liệu được link từ mục lục của nhóm này.
+Chi tiết chính thức nằm ở [Project structure](angular/project-structure/README.md) và các tài liệu được link từ mục lục của nhóm này.
 
 ## Đã hoàn thành
 
 | Tài liệu | Nội dung hiện có |
 | --- | --- |
-| [Project structure](angular-portal/project-structure/README.md) | Cây thư mục, ownership, naming, public API, assets, spec/integration/E2E |
-| [Configuration](angular-portal/project-structure/configuration.md) | Interface/token, `provideMdmConfiguration`, public entry, scope DI |
-| [Routes](angular-portal/project-structure/routes.md) | Module/feature routes, host lazy integration, contract quyền/tải entity/chuyển lỗi trước activation; guard/resolver consumer chưa triển khai |
-| [Services](angular-portal/project-structure/services.md) | Resource URL, base API, asset service, feature API/DTO |
-| [Assets](angular-portal/project-structure/assets.md) | Namespace, static resource/build-copy và SCSS mẫu |
-| [Testing](angular-portal/project-structure/testing.md) | Naming, colocated spec, test support, E2E ownership, discovery/tsconfig và output |
-| [UI patterns](angular-portal/ui-patterns.md) | Convention/mã giả list, detail/360°, create/update, side drawer, section/value, workflow actions, pipe/select và style; điểm mở về save/validation/bulk. Chưa có implementation Angular/Core browser verification |
+| [Project structure](angular/project-structure/README.md) | Cây thư mục, ownership, naming, public API, assets, spec/integration/E2E |
+| [Configuration](angular/project-structure/configuration.md) | Interface/token, `provideMdmConfiguration`, public entry, scope DI |
+| [Routes](angular/project-structure/routes.md) | Module/feature routes, host lazy integration, contract quyền/tải entity/chuyển lỗi trước activation; guard/resolver consumer chưa triển khai |
+| [Services](angular/project-structure/services.md) | Resource URL, base API, asset service, feature API/DTO |
+| [Assets](angular/project-structure/assets.md) | Namespace, static resource/build-copy và SCSS mẫu |
+| [Testing](angular/project-structure/testing.md) | Naming, colocated spec, test support, E2E ownership, discovery/tsconfig và output |
+| [UI patterns](angular/ui-patterns.md) | Convention/mã giả list, detail/360°, create/update, side drawer, section/value, workflow actions, pipe/select và style; điểm mở về save/validation/bulk. Chưa có implementation Angular/Core browser verification |
 
 Các mẫu code nền tảng nằm trực tiếp trong block Markdown có marker `<!-- example: src/... -->`. Bộ kiểm chứng trích từ đây; không duy trì một bản source mẫu thứ hai.
 

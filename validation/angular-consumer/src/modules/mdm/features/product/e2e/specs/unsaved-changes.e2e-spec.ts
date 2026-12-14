@@ -3,7 +3,7 @@ import { test, expect } from '../../../../e2e/fixtures/api.fixture';
 
 const editors = [
   { mode: 'create', url: '/alpha/product/create', backUrl: '/alpha/product', initialName: '' },
-  { mode: 'update', url: '/alpha/product/one/update', backUrl: '/alpha/product/one/detail', initialName: 'alpha product one' },
+  { mode: 'update', url: '/alpha/product/one/update', backUrl: '/alpha/product/one', initialName: 'alpha product one' },
 ] as const;
 
 async function enterEditor(page: Page, mode: 'create' | 'update'): Promise<void> {

@@ -20,7 +20,7 @@
   "steps": [
     {
       "title": "Page và drawer",
-      "ref": "angular-portal/project-structure/README.md#tên-và-trách-nhiệm-ui",
+      "ref": "angular/project-structure/README.md#tên-và-trách-nhiệm-ui",
       "text": "Page tách `list`, `detail`, `create`, `update`; drawer tách `detail-side-drawer`, `create-side-drawer`, `update-side-drawer`. Không bắt buộc tạo đủ page và drawer cho cùng tác vụ.",
       "file": "tree",
       "range": [80, 100],
@@ -31,14 +31,14 @@
         {
           "kind": "warn",
           "text": "Drawer thuộc components; không tự tạo page/route drawer nếu đặc tả chưa yêu cầu URL riêng.",
-          "ref": "angular-portal/project-structure/routes.md#quy-tắc",
+          "ref": "angular/project-structure/routes.md#quy-tắc",
           "quote": "không tự tạo page/route drawer nếu đặc tả chưa yêu cầu URL riêng"
         }
       ]
     },
     {
       "title": "-form và -view",
-      "ref": "angular-portal/project-structure/README.md#tên-và-trách-nhiệm-ui",
+      "ref": "angular/project-structure/README.md#tên-và-trách-nhiệm-ui",
       "text": "Component nhập/sửa có hậu tố `-form`; component chỉ đọc có hậu tố `-view`. Create/update có thể dùng chung component `-form`; không copy toàn bộ form.",
       "file": "tree",
       "range": [91, 104],
@@ -55,7 +55,7 @@
     },
     {
       "title": "Component công bố",
-      "ref": "angular-portal/project-structure/README.md#tên-và-trách-nhiệm-ui",
+      "ref": "angular/project-structure/README.md#tên-và-trách-nhiệm-ui",
       "text": "Component được công bố để consumer khác sử dụng mang tên rõ entity, ví dụ `customer-select`; component chỉ dùng nội bộ không lặp tên feature.",
       "file": "tree",
       "range": [91, 97],
@@ -66,13 +66,13 @@
         {
           "kind": "tip",
           "text": "Khi entity được chọn ở các feature khác, feature sở hữu entity cung cấp `<entity>-select`: selector `customer-select`, class `CustomerSelectComponent`.",
-          "ref": "angular-portal/project-structure/README.md#select-của-entity-và-enumconst"
+          "ref": "angular/project-structure/README.md#select-của-entity-và-enumconst"
         }
       ]
     },
     {
       "title": "Chia trách nhiệm",
-      "ref": "angular-portal/project-structure/README.md#tên-và-trách-nhiệm-ui",
+      "ref": "angular/project-structure/README.md#tên-và-trách-nhiệm-ui",
       "text": "Màn lớn tách component theo nhóm thông tin/tác vụ, kể cả chỉ có một consumer. Component con khai báo input/output mà phần cha thực sự cần; page/drawer điều phối tải/lưu/điều hướng.",
       "focus": [0, 1],
       "must": { "quote": "Drawer detail/update mở bằng method phải kiểm tra quyền và chuẩn bị entity tương đương route trước khi mở" },
@@ -91,11 +91,11 @@
   ],
   "do": {
     "text": "product/pages/list/list.component.ts",
-    "ref": "angular-portal/project-structure/README.md#tên-và-trách-nhiệm-ui"
+    "ref": "angular/project-structure/README.md#tên-và-trách-nhiệm-ui"
   },
   "dont": {
     "text": "product/pages/product-list/product-list.component.ts",
-    "ref": "angular-portal/project-structure/README.md#tên-và-trách-nhiệm-ui",
+    "ref": "angular/project-structure/README.md#tên-và-trách-nhiệm-ui",
     "quote": "không lặp lại trong tên thư mục/file UI chỉ dùng nội bộ"
   },
   "lint": [

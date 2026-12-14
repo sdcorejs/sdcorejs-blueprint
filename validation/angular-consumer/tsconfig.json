@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "paths": { "@modules/*": ["./generated/src/modules/*"], "@app/*": ["./generated/src/app/*"] },
     "target": "ES2022",
     "module": "preserve",
     "moduleResolution": "bundler",

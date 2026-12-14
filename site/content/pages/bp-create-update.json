@@ -20,8 +20,8 @@
   "steps": [
     {
       "title": "Bố cục form",
-      "ref": "angular-portal/ui-patterns.md#các-bố-cục-đã-chốt-1",
-      "text": "Chọn bố cục theo dữ liệu: form gọn một `sd-section`, nhiều section xếp dọc (dùng lại component `-form` khi có trách nhiệm đủ rõ), section kết hợp `sd-anchor`, chứng từ có dòng chi tiết, form có tabs, steps ngang hoặc dọc. Body không bắt buộc chiếm hết chiều rộng màn lớn; form dài cuộn trong vùng body được Portal/Core cấp.",
+      "ref": "angular/ui-patterns.md#các-bố-cục-đã-chốt-1",
+      "text": "Chọn bố cục theo dữ liệu: form gọn một `sd-section`, nhiều section xếp dọc (dùng lại component `-form` khi có trách nhiệm đủ rõ), section kết hợp `sd-anchor`, chứng từ có dòng chi tiết, form có tabs, steps ngang hoặc dọc. Body không bắt buộc chiếm hết chiều rộng màn lớn; form dài cuộn trong vùng body được Application/Core cấp.",
       "focus": [],
       "result": "Section xếp dọc, không trồi sụt giữa hai cột.",
       "callouts": [
@@ -38,7 +38,7 @@
     },
     {
       "title": "Header và section",
-      "ref": "angular-portal/ui-patterns.md#header-section-và-hướng-dẫn",
+      "ref": "angular/ui-patterns.md#header-section-và-hướng-dẫn",
       "text": "Title theo tác vụ: `Tạo mới <entity>` hoặc `Cập nhật <entity>`; page có back ở `headerLeft`. Nhóm Thông tin chung, Liên hệ và ghi chú… dùng `sd-section`. Dropdown entity và enum/const dùng wrapper đã chuẩn bị như `customer-select`; page vẫn sở hữu form, validation và API lưu.",
       "file": "form-sections",
       "lines": [1, 3, 9, 16],
@@ -48,7 +48,7 @@
         {
           "kind": "tip",
           "text": "Create/update có thể dùng chung component `-form`; không copy toàn bộ form.",
-          "ref": "angular-portal/project-structure/README.md#tên-và-trách-nhiệm-ui"
+          "ref": "angular/project-structure/README.md#tên-và-trách-nhiệm-ui"
         },
         {
           "kind": "info",
@@ -63,7 +63,7 @@
     },
     {
       "title": "Draft và dirty",
-      "ref": "angular-portal/ui-patterns.md#draft-và-steps",
+      "ref": "angular/ui-patterns.md#draft-và-steps",
       "text": "Update khởi tạo draft từ entity đã preload. Chuyển tab/bước hoặc quay lại bước trước vẫn giữ dữ liệu đã nhập. Dirty chỉ được xóa sau lưu thành công hoặc khi người dùng thực sự đồng ý bỏ thay đổi; đã sửa rồi hoàn tác thì dirty xác định theo giá trị/contract form.",
       "focus": [],
       "result": "Draft không mất khi chuyển tab/bước hoặc khi lưu lỗi.",
@@ -85,7 +85,7 @@
     },
     {
       "title": "Bảo vệ khi rời trang",
-      "ref": "angular-portal/ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate",
+      "ref": "angular/ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate",
       "text": "Mọi đường rời page có thể làm mất draft đều đi qua cùng trạng thái dirty. Route create/update gắn `canDeactivate: [sdUnsavedChangesGuard]` cho nút Quay lại, menu/link và Back/Forward trong ứng dụng; reload, đóng tab dùng `beforeunload`. Page đăng ký `SdUnsavedChangesService.register({ id, scope, isDirty, ... })` và hủy registration bằng `DestroyRef`.",
       "focus": [0, 1],
       "must": { "quote": "Đây là năng lực chung bắt buộc khi page create/update có draft khác dữ liệu ban đầu hoặc lần lưu thành công gần nhất." },
@@ -108,7 +108,7 @@
     },
     {
       "title": "Hủy và thoát",
-      "ref": "angular-portal/ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate",
+      "ref": "angular/ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate",
       "text": "**Ở lại/Hủy**: không rời page, không reset form, không xóa dirty. **Thoát/Bỏ thay đổi**: cho phép đường thoát, không tự gọi API lưu. Chưa sửa, đã hoàn tác về baseline hoặc đã lưu thành công thì không hỏi lại; form invalid nhưng đã thay đổi vẫn cần bảo vệ.",
       "focus": [2, 3],
       "result": "Prompt chỉ hiện khi thật sự có thay đổi.",
@@ -132,11 +132,11 @@
   ],
   "do": {
     "text": "canDeactivate: [sdUnsavedChangesGuard] + SdUnsavedChangesService.register(…)",
-    "ref": "angular-portal/ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate"
+    "ref": "angular/ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate"
   },
   "dont": {
     "text": "Gắn confirm riêng vào từng button bên cạnh route guard",
-    "ref": "angular-portal/ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate",
+    "ref": "angular/ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate",
     "quote": "Không gắn confirm riêng vào từng button bên cạnh route guard"
   },
   "lint": [

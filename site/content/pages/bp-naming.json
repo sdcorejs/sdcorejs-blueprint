@@ -20,7 +20,7 @@
   "steps": [
     {
       "title": "Hàm và method",
-      "ref": "angular-portal/conventions/naming.md#hàm-và-method",
+      "ref": "angular/conventions/naming.md#hàm-và-method",
       "text": "Hàm đại diện cho một hành động, nên bắt đầu bằng động từ: đọc dữ liệu `get`/`fetch`/`read`, ghi/sửa `create`/`update`/`delete`/`remove`/`set`/`save`, xử lý sự kiện `on` + hành động, biến đổi dữ liệu `to`/`format`/`convert`. Service entity dùng `list`, `detail`, `create`, `update`, `delete`, `approve`, `reject`.",
       "focus": [0],
       "should": { "quote": "Hàm đại diện cho một hành động, nên bắt đầu bằng động từ." },
@@ -38,18 +38,18 @@
         {
           "kind": "info",
           "text": "Private field/method dùng cú pháp `#`.",
-          "ref": "angular-portal/conventions/naming.md#quy-tắc"
+          "ref": "angular/conventions/naming.md#quy-tắc"
         },
         {
           "kind": "tip",
           "text": "Danh sách động từ cho tên hàm là danh sách mở: gặp trường hợp hợp lệ thì bổ sung, không tắt rule.",
-          "ref": "angular-portal/conventions/eslint.md#lưu-ý"
+          "ref": "angular/conventions/eslint.md#lưu-ý"
         }
       ]
     },
     {
       "title": "Boolean",
-      "ref": "angular-portal/conventions/naming.md#boolean",
+      "ref": "angular/conventions/naming.md#boolean",
       "text": "Boolean dùng tiền tố `is` + tính từ/V-ing cho trạng thái hiện tại, `has` + danh từ/V3 cho điều đã có hoặc đã hoàn thành, `should` + động từ cho điều kiện có nên làm, `can` + động từ cho khả năng hoặc quyền. Từ đơn `loading`, `disabled`, `readonly` chỉ dùng cho trạng thái toàn cục, phổ biến. Áp dụng cả cho `signal(false)`, `computed(() => …)` và `input<boolean>()`.",
       "focus": [1],
       "result": "Đọc tên biết đó là trạng thái, điều kiện hay quyền.",
@@ -57,13 +57,13 @@
         {
           "kind": "info",
           "text": "`naming-convention` chỉ thấy kiểu `WritableSignal<boolean>`, không thấy boolean bên trong; custom rule `local/signal-boolean-prefix` bù phần này.",
-          "ref": "angular-portal/conventions/eslint.md#lưu-ý"
+          "ref": "angular/conventions/eslint.md#lưu-ý"
         }
       ]
     },
     {
       "title": "Number và string",
-      "ref": "angular-portal/conventions/naming.md#number-và-string",
+      "ref": "angular/conventions/naming.md#number-và-string",
       "text": "Số lượng tổng dùng tiền tố `total` hoặc hậu tố `Count` (`totalPrice`, `userCount`); chỉ số vị trí dùng hậu tố `Index`; giới hạn dùng tiền tố `min`/`max`. Chuỗi ngày tháng có hậu tố `At`/`Date` (`createdAt`, `birthDate`); định danh, đường dẫn có hậu tố `Id`/`Url`/`Path`.",
       "focus": [1, 2],
       "result": "Nhìn tên biết số đếm, vị trí, giới hạn hay loại chuỗi.",
@@ -71,13 +71,13 @@
         {
           "kind": "info",
           "text": "Ý nghĩa của tên (`Count`, `Index`, `At`, `Url`…) kiểm bằng review.",
-          "ref": "angular-portal/conventions/naming.md#kiểm-tra-tự-động"
+          "ref": "angular/conventions/naming.md#kiểm-tra-tự-động"
         }
       ]
     },
     {
       "title": "Array và object",
-      "ref": "angular-portal/conventions/naming.md#array-và-object",
+      "ref": "angular/conventions/naming.md#array-và-object",
       "text": "Array dùng số nhiều: `users`, `products`. Dùng `List` khi số nhiều bất quy tắc hoặc dễ hiểu lầm (`childList`); mảng kiểu nguyên thủy dùng `Ids`, `Names` (`userIds`). Object là danh từ số ít thể hiện bản thể; object cấu hình có hậu tố `Config` hoặc `Options`. Biến lặp đặt theo phần tử: `for (const product of products)`.",
       "focus": [2],
       "result": "Nhìn tên biết phần tử của mảng và bản thể của object.",
@@ -85,14 +85,14 @@
         {
           "kind": "warn",
           "text": "Không dùng tên chung chung `data`, `info`, `item`, `obj`, kể cả biến lặp.",
-          "ref": "angular-portal/conventions/naming.md#quy-tắc",
+          "ref": "angular/conventions/naming.md#quy-tắc",
           "quote": "Không dùng tên chung chung data, info, item, obj, kể cả biến lặp."
         }
       ]
     },
     {
       "title": "Type và model",
-      "ref": "angular-portal/conventions/naming.md#type-model-và-enum",
+      "ref": "angular/conventions/naming.md#type-model-và-enum",
       "text": "Model đặt trong `<entity>.model.ts`; entity giữ hậu tố `Dto`, request `Req`, response `Res`. Trạng thái ưu tiên union type + const options: `ProductStatus` đi cùng `PRODUCT_STATUS_OPTIONS`.",
       "file": "product-model",
       "lines": [1, 3, 8],
@@ -103,34 +103,34 @@
         {
           "kind": "warn",
           "text": "Type, Interface, Enum dùng PascalCase; không thêm tiền tố `I` hoặc `T`.",
-          "ref": "angular-portal/conventions/naming.md#quy-tắc",
+          "ref": "angular/conventions/naming.md#quy-tắc",
           "quote": "Type, Interface, Enum dùng PascalCase; không thêm tiền tố I hoặc T."
         },
         {
           "kind": "warn",
           "text": "Kiểu khai báo ở API boundary; không dùng `any`.",
-          "ref": "angular-portal/conventions/naming.md#quy-tắc",
+          "ref": "angular/conventions/naming.md#quy-tắc",
           "quote": "Kiểu khai báo ở API boundary; không dùng any."
         }
       ]
     },
     {
-      "title": "Enum khi vẫn cần",
-      "ref": "angular-portal/conventions/naming.md#type-model-và-enum",
-      "text": "Khi vẫn cần enum: tên PascalCase số ít, member PascalCase.",
+      "title": "Enum và nhóm hằng",
+      "ref": "angular/conventions/naming.md#type-model-và-enum",
+      "text": "Với enum và object `as const` dùng như enum, đặt tên nhóm ở số ít và dùng PascalCase cho cả nhóm lẫn member.",
       "file": "user-role",
       "lines": [1, 2, 3],
       "focus": [3],
-      "result": "Enum đọc như danh từ: `UserRole.Admin`."
+      "result": "Dùng `UserRole.Admin` và `ProductPermission.Create`. Giữ nguyên mã `MDM_PRODUCT_C_CREATE`. Hằng độc lập ở cấp file và mảng lựa chọn dùng UPPER_SNAKE_CASE như `DEFAULT_PAGE_SIZE` và `PRODUCT_STATUS_OPTIONS`."
     }
   ],
   "do": {
     "text": "readonly saved = output<ProductDto>()",
-    "ref": "angular-portal/conventions/naming.md#hàm-và-method"
+    "ref": "angular/conventions/naming.md#hàm-và-method"
   },
   "dont": {
     "text": "readonly onSave = output<ProductDto>()",
-    "ref": "angular-portal/conventions/naming.md#hàm-và-method",
+    "ref": "angular/conventions/naming.md#hàm-và-method",
     "quote": "Không đặt tiền tố on cho output và không trùng tên sự kiện native như click, change.",
     "rule": "@angular-eslint/no-output-on-prefix"
   },
@@ -142,7 +142,7 @@
     { "rule": "id-denylist", "status": "config", "note": "không data, info, item, obj" },
     { "rule": "no-restricted-syntax", "status": "config", "note": "private member dùng #" },
     { "rule": "local/signal-boolean-prefix", "status": "custom", "note": "boolean trong signal/computed/input" },
-    { "status": "external", "note": "Ý nghĩa của tên (Count, Index, At, Url…) kiểm bằng review" }
+    { "status": "external", "note": "Review ý nghĩa của tên và cách đặt tên nhóm hằng dùng như enum" }
   ],
   "demo": null
 }

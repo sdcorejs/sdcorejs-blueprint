@@ -20,7 +20,7 @@
   "steps": [
     {
       "title": "Block có nhãn đường dẫn",
-      "ref": "angular-portal/README.md#code-mẫu-và-kiểm-chứng",
+      "ref": "angular/README.md#code-mẫu-và-kiểm-chứng",
       "text": "Code được đặt trong các block có nhãn đường dẫn. Mẫu nền tảng dùng Angular {angular}/TypeScript {typescript} làm baseline kiểm tra.",
       "focus": [0],
       "result": "Bộ kiểm chứng nền tảng trích trực tiếp các block đó.",
@@ -33,7 +33,7 @@
     },
     {
       "title": "Hai bộ kiểm chứng",
-      "ref": "angular-portal/conventions/eslint.md#kiểm-chứng",
+      "ref": "angular/conventions/eslint.md#kiểm-chứng",
       "text": "`validation/angular-foundation` trích block Markdown, type-check, kiểm DI/HTTP. `validation/angular-consumer` chạy Core UI thật, production AOT, router integration và Playwright trên CI.",
       "focus": [1, 2],
       "result": "Biết phần nào đã chạy trên Core thật, phần nào mới type-check.",
@@ -46,19 +46,19 @@
         {
           "kind": "info",
           "text": "Route target trong bộ nền tảng vẫn là fixture tối giản; README của consumer nêu tập con đã chạy và giới hạn.",
-          "ref": "angular-portal/README.md#code-mẫu-và-kiểm-chứng"
+          "ref": "angular/README.md#code-mẫu-và-kiểm-chứng"
         },
         {
           "kind": "warn",
           "text": "Không có mẫu Core UI list/detail/form/drawer được tuyên bố hoàn thành ở phần nền tảng.",
-          "ref": "angular-portal/README.md#code-mẫu-và-kiểm-chứng",
+          "ref": "angular/README.md#code-mẫu-và-kiểm-chứng",
           "quote": "Không có mẫu Core UI list/detail/form/drawer được tuyên bố hoàn thành ở phần nền tảng này."
         }
       ]
     },
     {
       "title": "Rule cho consumer",
-      "ref": "angular-portal/conventions/eslint.md#eslint-cho-quy-ước-blueprint",
+      "ref": "angular/conventions/eslint.md#eslint-cho-quy-ước-blueprint",
       "text": "Blueprint liệt kê rule; consumer ghép vào `eslint.config.js` của mình. Rule mới bật ở mức `warn`, sửa code hiện có cho sạch rồi mới nâng `error`.",
       "file": "eslint-config",
       "lines": [6, 20, 23, 33, 34],
@@ -67,7 +67,7 @@
     },
     {
       "title": "Type-aware và custom rule",
-      "ref": "angular-portal/conventions/eslint.md#lưu-ý",
+      "ref": "angular/conventions/eslint.md#lưu-ý",
       "text": "Rule naming-convention cho boolean/array và `no-floating-promises` cần lint type-aware; đo thời gian `npm run lint` trước và sau khi bật. `naming-convention` chỉ thấy kiểu `WritableSignal<boolean>`, không thấy boolean bên trong; custom rule `local/signal-boolean-prefix` bù phần này.",
       "file": "eslint-config",
       "range": [1, 5],
@@ -88,7 +88,7 @@
     },
     {
       "title": "Message trỏ về Blueprint",
-      "ref": "angular-portal/conventions/eslint.md#lưu-ý",
+      "ref": "angular/conventions/eslint.md#lưu-ý",
       "text": "Chỉ `no-restricted-*` cho đổi message. Custom rule đặt `meta.docs.url` trỏ về trang Blueprint tương ứng.",
       "file": "eslint-config",
       "range": [25, 32],
@@ -99,11 +99,11 @@
   ],
   "do": {
     "text": "Bằng chứng E2E: angular-consumer chạy Core UI thật, AOT và Playwright trên CI",
-    "ref": "angular-portal/conventions/eslint.md#kiểm-chứng"
+    "ref": "angular/conventions/eslint.md#kiểm-chứng"
   },
   "dont": {
     "text": "Coi fixture/typecheck là bằng chứng E2E",
-    "ref": "angular-portal/conventions/eslint.md#kiểm-chứng",
+    "ref": "angular/conventions/eslint.md#kiểm-chứng",
     "quote": "Code fixture/typecheck không thay bằng chứng E2E."
   },
   "lint": [
@@ -114,7 +114,7 @@
     { "rule": "id-denylist", "status": "config", "note": "Không data, info, item, obj" },
     { "rule": "no-restricted-syntax", "status": "config", "note": "Private member dùng #" },
     { "rule": "@typescript-eslint/no-floating-promises", "status": "config", "note": "Promise phải được xử lý · type-aware" },
-    { "rule": "no-restricted-imports", "status": "config", "note": "Host không import features/; module không import environments" },
+    { "rule": "no-restricted-imports", "status": "config", "note": "Host tích hợp qua entry của module. Module tránh environments, @app, app/shared và app/core." },
     { "rule": "@angular-eslint/prefer-inject · no-restricted-syntax", "status": "config", "note": "inject() thay constructor; không new …Service()" },
     { "rule": "@angular-eslint/prefer-signals · prefer-output-readonly", "status": "config", "note": "Signal input/query; output readonly" },
     { "rule": "no-restricted-syntax", "status": "config", "note": "Mã quyền MODULE_ENTITY_[C/A/G]_ACTION" },

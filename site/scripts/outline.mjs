@@ -1,4 +1,4 @@
-// node scripts/outline.mjs angular-portal/project-structure/routes.md
+// node scripts/outline.mjs angular/project-structure/routes.md
 // In ra heading (kèm anchor dùng trong page-map/nội dung) và code block (index trong mục, marker, số dòng).
 import { loadDocs } from './lib/model.mjs';
 

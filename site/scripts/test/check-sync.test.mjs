@@ -13,7 +13,7 @@ const script = path.join(siteDir, 'scripts', 'check-sync.mjs');
 
 function copyRepo() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-sync-'));
-  fs.cpSync(path.join(repoDir, 'angular-portal'), path.join(root, 'angular-portal'), { recursive: true });
+  fs.cpSync(path.join(repoDir, 'angular'), path.join(root, 'angular'), { recursive: true });
   for (const name of ['angular-foundation', 'angular-consumer']) {
     fs.mkdirSync(path.join(root, 'validation', name), { recursive: true });
     fs.copyFileSync(path.join(repoDir, 'validation', name, 'package.json'), path.join(root, 'validation', name, 'package.json'));
@@ -48,26 +48,26 @@ test('repo hiện tại PASS', () => {
 
 test('đổi tên heading → FAIL, chỉ đúng anchor và trang', () => {
   const root = copyRepo();
-  edit(root, 'angular-portal/project-structure/routes.md', '## Contract vào route có ID', '## Contract route có ID');
+  edit(root, 'angular/project-structure/routes.md', '## Contract vào route có ID', '## Contract route có ID');
   const { status, output } = run(root);
   assert.equal(status, 1);
   assert.match(output, /BP-05 bp-routes/u);
-  assert.match(output, /angular-portal\/project-structure\/routes\.md#contract-vào-route-có-id/u);
+  assert.match(output, /angular\/project-structure\/routes\.md#contract-vào-route-có-id/u);
   assert.match(output, /không có heading/u);
 });
 
 test('sửa một dòng trong block example → FAIL, chỉ file Markdown, dòng và trang', () => {
   const root = copyRepo();
-  edit(root, 'angular-portal/project-structure/routes.md', "title: 'Tạo sản phẩm',", "title: 'Tạo mới sản phẩm',");
+  edit(root, 'angular/project-structure/routes.md', "title: 'Tạo sản phẩm',", "title: 'Tạo mới sản phẩm',");
   const { status, output } = run(root);
   assert.equal(status, 1);
   assert.match(output, /BP-05 bp-routes/u);
-  assert.match(output, /angular-portal\/project-structure\/routes\.md:\d+ \(src\/modules\/mdm\/features\/product\/routes\.ts\): code mẫu đã đổi/u);
+  assert.match(output, /angular\/project-structure\/routes\.md:\d+ \(src\/modules\/mdm\/features\/product\/routes\.ts\): code mẫu đã đổi/u);
 });
 
 test('sửa quy tắc trong mục nguồn → FAIL cho trang dùng mục đó', () => {
   const root = copyRepo();
-  edit(root, 'angular-portal/project-structure/routes.md', 'Không hardcode các URL lỗi', 'Tránh hardcode các URL lỗi');
+  edit(root, 'angular/project-structure/routes.md', 'Không hardcode các URL lỗi', 'Tránh hardcode các URL lỗi');
   const { status, output } = run(root);
   assert.equal(status, 1);
   assert.match(output, /routes\.md#lỗi-trước-activation: nội dung Markdown đã đổi/u);
@@ -75,10 +75,10 @@ test('sửa quy tắc trong mục nguồn → FAIL cho trang dùng mục đó', 
 
 test('file Markdown mới chưa map → FAIL', () => {
   const root = copyRepo();
-  fs.writeFileSync(path.join(root, 'angular-portal/conventions/new-topic.md'), '# Chủ đề mới\n');
+  fs.writeFileSync(path.join(root, 'angular/conventions/new-topic.md'), '# Chủ đề mới\n');
   const { status, output } = run(root);
   assert.equal(status, 1);
-  assert.match(output, /angular-portal\/conventions\/new-topic\.md: file Markdown chưa có trang/u);
+  assert.match(output, /angular\/conventions\/new-topic\.md: file Markdown chưa có trang/u);
 });
 
 test('rule ESLint không có trong eslint.md → FAIL', () => {
@@ -86,15 +86,15 @@ test('rule ESLint không có trong eslint.md → FAIL', () => {
   edit(root, 'site/content/pages/bp-routes.json', '"rule": "no-restricted-imports"', '"rule": "no-made-up-rule"');
   const { status, output } = run(root);
   assert.equal(status, 1);
-  assert.match(output, /lint no-made-up-rule: rule không có trong angular-portal\/conventions\/eslint\.md/u);
+  assert.match(output, /lint no-made-up-rule: rule không có trong angular\/conventions\/eslint\.md/u);
 });
 
 test('callout Tránh không có câu cấm trong Markdown → FAIL', () => {
   const root = copyRepo();
-  edit(root, 'site/content/pages/bp-routes.json', '"quote": "Không hardcode các URL lỗi của một Portal vào module tái sử dụng."', '"quote": "Câu không có trong Markdown."');
+  edit(root, 'site/content/pages/bp-routes.json', '"quote": "Không hardcode các URL lỗi của một Application vào module tái sử dụng."', '"quote": "Câu không có trong Markdown."');
   const { status, output } = run(root);
   assert.equal(status, 1);
-  assert.match(output, /quote không có trong angular-portal\/project-structure\/routes\.md#lỗi-trước-activation/u);
+  assert.match(output, /quote không có trong angular\/project-structure\/routes\.md#lỗi-trước-activation/u);
 });
 
 test('phiên bản viết cứng trong nội dung → FAIL', () => {

@@ -4,6 +4,8 @@ Trạng thái: bản nháp, chờ review. Áp dụng cho component standalone d�
 
 ## Quy tắc
 
+Ưu tiên Signals cho trạng thái UI, service cho trạng thái chia sẻ theo vòng đời và RxJS cho luồng bất đồng bộ cần phối hợp hoặc hủy. Đặt service ở page, feature hay root theo phạm vi cần chia sẻ và thời điểm phải xóa state. Chỉ thêm store chuyên dụng khi luồng sự kiện, side effect và nhu cầu truy vết đủ phức tạp.
+
 - Dữ liệu đi xuống bằng `input()`, sự kiện đi lên bằng `output()`.
 - `model()` dùng khi cần two-way binding giữa parent và child.
 - Giá trị dẫn xuất dùng `computed()`; không dùng `effect()` để đồng bộ một giá trị tính được.

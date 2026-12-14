@@ -24,7 +24,14 @@
             ]
           },
           "configurations": {
-            "production": { "optimization": true, "outputHashing": "all" },
+            "production": {
+              "optimization": true, "outputHashing": "all",
+              "budgets": [
+                { "type": "initial", "maximumWarning": "1mb", "maximumError": "1.2mb" },
+                { "type": "anyScript", "maximumWarning": "2mb", "maximumError": "2.5mb" },
+                { "type": "anyComponentStyle", "maximumWarning": "6kb", "maximumError": "10kb" }
+              ]
+            },
             "development": { "optimization": false, "sourceMap": true }
           },
           "defaultConfiguration": "production"

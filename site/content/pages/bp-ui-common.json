@@ -20,7 +20,7 @@
   "steps": [
     {
       "title": "Ưu tiên Core",
-      "ref": "angular-portal/ui-patterns.md#quy-tắc-ui-dùng-chung",
+      "ref": "angular/ui-patterns.md#quy-tắc-ui-dùng-chung",
       "text": "Ưu tiên component, mặc định và utility Core; chỉ tạo `*.component.scss`/`styleUrl` khi có nhu cầu mà Core chưa đáp ứng. Quy tắc áp dụng cho list, detail, create/update, drawer và wrapper. Các vùng như **Thông tin chung**, **Liên hệ và ghi chú** dùng `sd-section`; bên trong chọn `sd-view`, `sd-section-item`, form hoặc table tùy nội dung.",
       "focus": [],
       "result": "Không có SCSS hay khung section tự dựng khi Core đã đáp ứng.",
@@ -43,7 +43,7 @@
     },
     {
       "title": "Giới hạn tác vụ",
-      "ref": "angular-portal/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail",
+      "ref": "angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail",
       "text": "List/detail có tối đa ba mục tác vụ cấp ngoài trong mỗi vùng cùng scope; command một dòng, `selector.actions` và vùng action được đếm riêng. Từ bốn tác vụ: hai tác vụ ưu tiên hiển thị trực tiếp, mục thứ ba là `Thao tác khác` chứa tác vụ thứ ba đến hết. Với table, nhóm bằng `children` của command/action. Back, search/filter và pagination không tính vào số tác vụ.",
       "file": "action-group",
       "lines": [5, 12],
@@ -68,7 +68,7 @@
     },
     {
       "title": "Action Popover trên detail",
-      "ref": "angular-portal/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail",
+      "ref": "angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail",
       "text": "Với detail, dùng **Action Popover của `SdButton`**: đặt `sd-button-item` bên trong `sd-button`, Core tự mở popover. Nhóm có permission riêng theo convention consumer; từng tác vụ con vẫn giữ permission, điều kiện và handler riêng.",
       "file": "detail-header",
       "lines": [2, 3, 4, 5],
@@ -89,7 +89,7 @@
     },
     {
       "title": "Quyền trên action",
-      "ref": "angular-portal/ui-patterns.md#quy-tắc-ui-dùng-chung",
+      "ref": "angular/ui-patterns.md#quy-tắc-ui-dùng-chung",
       "text": "Permission UI dùng `*sdPermission` với chuỗi quyền của consumer. Điều kiện trạng thái nghiệp vụ được chuẩn bị trong TS bằng state/computed; template không gọi `permission.hasPermission(...)` hoặc hàm lookup/format tùy ý.",
       "file": "detail-header",
       "lines": [6, 7],
@@ -104,7 +104,7 @@
     },
     {
       "title": "Back, X và nút",
-      "ref": "angular-portal/ui-patterns.md#header",
+      "ref": "angular/ui-patterns.md#header",
       "text": "Page dùng nút trở lại ở `headerLeft` của `sd-page`; action ở `headerRight`. Drawer dùng slot riêng của `sd-side-drawer`.",
       "file": "detail-header",
       "lines": [1],
@@ -114,30 +114,30 @@
         {
           "kind": "warn",
           "text": "Drawer: X là đường đóng, không thêm nút Đóng/Hủy thường trực lặp lại.",
-          "ref": "angular-portal/ui-patterns.md#phạm-vi-và-bố-cục",
+          "ref": "angular/ui-patterns.md#phạm-vi-và-bố-cục",
           "quote": "X là đường đóng drawer, không thêm nút Đóng/Hủy thường trực lặp lại"
         },
         {
           "kind": "warn",
           "text": "Create/update: không thêm nút “Hủy thay đổi” cạnh action lưu vì đã có đường quay lại.",
-          "ref": "angular-portal/ui-patterns.md#header-section-và-hướng-dẫn",
+          "ref": "angular/ui-patterns.md#header-section-và-hướng-dẫn",
           "quote": "không thêm nút “Hủy thay đổi” cạnh action lưu vì đã có đường quay lại"
         },
         {
           "kind": "tip",
           "text": "Button thông thường dùng size `sm`. `SdButton` ở Core {core} mặc định đã là `sm`, nên bỏ thuộc tính này khi giữ mặc định; chỉ gán khi cần ghi đè.",
-          "ref": "angular-portal/ui-patterns.md#quy-tắc-ui-dùng-chung"
+          "ref": "angular/ui-patterns.md#quy-tắc-ui-dùng-chung"
         }
       ]
     }
   ],
   "do": {
     "text": "*sdPermission=\"'MDM_PRODUCT_C_CREATE'\"",
-    "ref": "angular-portal/ui-patterns.md#quy-tắc-ui-dùng-chung"
+    "ref": "angular/ui-patterns.md#quy-tắc-ui-dùng-chung"
   },
   "dont": {
     "text": "@if (permission.hasPermission('…')) trong template",
-    "ref": "angular-portal/ui-patterns.md#quy-tắc-ui-dùng-chung",
+    "ref": "angular/ui-patterns.md#quy-tắc-ui-dùng-chung",
     "quote": "template không gọi permission.hasPermission(...) hoặc hàm lookup/format tùy ý",
     "rule": "local/no-permission-call-in-template"
   },

@@ -12,11 +12,11 @@ Mẫu dưới đây dùng environment injector ở biên route module. Không đ
 ```ts
 import { InjectionToken } from '@angular/core';
 
-/** Các giá trị triển khai được Portal cấp cho MDM. */
+/** Các giá trị triển khai được Application cấp cho MDM. */
 export interface MdmConfiguration {
   /** API base URL, ví dụ /api/mdm hoặc https://api.example.com/mdm. */
   readonly apiHost: string;
-  /** Static asset base URL của MDM, có thể thuộc origin khác với Portal. */
+  /** Static asset base URL của MDM, có thể thuộc origin khác với Application. */
   readonly assetBaseUrl: string;
 }
 
@@ -82,9 +82,15 @@ Không export token, feature service, page hoặc component nội bộ nếu ch�
 
 ## Provider scope
 
-| Thành phần | Mẫu mặc định |
+Với một API host MDM dùng chung, Application có thể đăng ký `provideMdmConfiguration` một lần tại bootstrap. Ưu tiên `providedIn: 'root'` cho API service không có state riêng nếu tất cả dependency có ở root. Customer dùng lại API host của MDM, không cần thêm provider riêng chỉ để lấy URL. Khi cần tách state, cache hoặc host, đặt cả cấu hình và service phụ thuộc trong nhánh injector phù hợp. Một service khởi tạo tại root không thấy cấu hình của route con.
+
+`permission.configuration.ts` định nghĩa cách lấy quyền và chính sách tích hợp ở Application hoặc module có nguồn quyền riêng. Menu cấp Application không thể dựa vào injector của route con. Dùng nguồn quyền truy cập module ở cấp Application khi cần.
+
+Với cấu hình root, nếu import tĩnh từ cùng entry chứa routes khiến code nghiệp vụ vào initial bundle, tách entry nhẹ như `@modules/mdm/configurations` và đo lại production build. Mẫu dưới đây kiểm chứng hai nhánh MDM độc lập, mỗi nhánh có API host riêng.
+
+| Thành phần | Ví dụ nhiều API host |
 | --- | --- |
-| HttpClient/auth interceptor của Portal | Host bootstrap theo cấu hình project |
+| HttpClient/auth interceptor của Application | Host bootstrap theo cấu hình project |
 | MDM_CONFIGURATION, AssetService | Biên route module qua provideMdmConfiguration |
 | API service của Product | Biên route feature |
 | Draft/interaction state một page hoặc drawer | Scope phù hợp với owner UI |
@@ -95,7 +101,7 @@ Cấu trúc này không mặc định cần mdm.module.ts chỉ để cung cấp
 
 ## Tích hợp
 
-Xem [mẫu host route](routes.md). Portal cấp apiHost/assetBaseUrl; module nhận qua token và không import ngược environment.
+Xem [mẫu host route](routes.md). Application cấp apiHost/assetBaseUrl; module nhận qua token và không import ngược environment.
 
 ## Nguồn API
 

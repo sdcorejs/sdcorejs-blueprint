@@ -1,6 +1,6 @@
 # Blueprint site
 
-Site HTML tĩnh trình bày lại Markdown trong `angular-portal/` bằng hình, từng bước và code explorer. **Markdown là nguồn quy tắc**; site không thêm quy tắc mới. Quy tắc đồng bộ nằm trong [AGENTS.md](../AGENTS.md#đồng-bộ-markdown--ui-bắt-buộc).
+Site HTML tĩnh trình bày lại Markdown trong `angular/` bằng hình, từng bước và code explorer. **Markdown là nguồn quy tắc**; site không thêm quy tắc mới. Quy tắc đồng bộ nằm trong [AGENTS.md](../AGENTS.md#đồng-bộ-markdown--ui-bắt-buộc).
 
 ## Chạy
 
@@ -38,22 +38,22 @@ npm run test:e2e     # Playwright: deep link, bàn phím, 390px, contrast
       "no": "BP-05",
       "title": "Routes & route có ID",
       "layout": "explorer",                       // explorer (2a) | doc (1a)
-      "sources": ["angular-portal/project-structure/routes.md#contract-vào-route-có-id"],
-      "checklist": "angular-portal/project-structure/README.md#kiểm-tra-trước-bàn-giao", // mục Nghiệm thu / Kiểm tra trước bàn giao, hoặc null
+      "sources": ["angular/project-structure/routes.md#contract-vào-route-có-id"],
+      "checklist": "angular/project-structure/README.md#kiểm-tra-trước-bàn-giao", // mục Nghiệm thu / Kiểm tra trước bàn giao, hoặc null
       "files": {
         "p-routes": { "example": "src/modules/mdm/features/product/routes.ts" },          // block <!-- example: … -->
-        "detail-route": { "block": "angular-portal/project-structure/routes.md#permission-theo-consumer", "index": 0,
+        "detail-route": { "block": "angular/project-structure/routes.md#permission-theo-consumer", "index": 0,
                           "name": "detail-route.ts", "note": "Mã giả trong routes.md" },   // block thứ index ngay dưới heading
         "p-detail-ts": { "illustrative": "illustrative/bp-routes/detail.component.ts",
                          "path": "src/modules/mdm/features/product/pages/detail/detail.component.ts" },
-        "app-dir": { "role": "Shell, navigation, auth, cấu hình triển khai", "owner": "Portal",
-                     "path": "src/app/", "ref": "angular-portal/project-structure/README.md#quyền-sở-hữu" } // thẻ mô tả, không có code
+        "app-dir": { "role": "Shell, navigation, auth, cấu hình triển khai", "owner": "Application",
+                     "path": "src/app/", "ref": "angular/project-structure/README.md#quyền-sở-hữu" } // thẻ mô tả, không có code
       },
       "illustrative": ["p-detail-ts"],            // bắt buộc liệt kê mọi file minh họa
       "locks": { "…": "sha256-…" }                // do npm run sync:accept ghi, không sửa tay
     }
   },
-  "hidden": [{ "file": "angular-portal/…md", "reason": "…" }],
+  "hidden": [{ "file": "angular/…md", "reason": "…" }],
   "images": { "assets/img/portal-list.png": { "source": "…", "capturedAt": "2026-11-05", "stale": false } }
 }
 ```
@@ -61,7 +61,7 @@ npm run test:e2e     # Playwright: deep link, bàn phím, 390px, contrast
 Anchor dùng slug của GitHub. In danh sách anchor và block của một file:
 
 ```sh
-node scripts/outline.mjs angular-portal/project-structure/routes.md
+node scripts/outline.mjs angular/project-structure/routes.md
 ```
 
 ## content/pages/&lt;id&gt;.json
@@ -75,7 +75,7 @@ node scripts/outline.mjs angular-portal/project-structure/routes.md
   "hero": { "type": "flow", "label": "…", "items": [{ "t": "Guard", "s": "canActivateChild" }] },
   "steps": [{
     "title": "Resolve entity",
-    "ref": "angular-portal/project-structure/routes.md#contract-vào-route-có-id",  // bắt buộc
+    "ref": "angular/project-structure/routes.md#contract-vào-route-có-id",  // bắt buộc
     "text": "Diễn đạt lại câu trong ref; hỗ trợ `code` và **đậm**.",
     "file": "resolver-call", "lines": [1, 3],     // highlight; Doc có thể thêm "range": [a, b] để chỉ hiện đoạn
     "focus": [2],                                 // index phần tử hero sáng lên

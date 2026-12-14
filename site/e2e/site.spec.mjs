@@ -245,7 +245,7 @@ test('font tự host: Be Vietnam Pro cho chữ, JetBrains Mono cho code, có sub
 
 test('trang chủ và trang không tồn tại', async ({ page }) => {
   await page.goto('#/');
-  await expect(page.locator('h1')).toContainText('Angular Portal');
+  await expect(page.locator('h1')).toContainText('Angular');
   await expect(page.locator('.all-pages a')).toHaveCount(data.order.length);
   expect(await noHorizontalScroll(page)).toBe(true);
   expect(await contrastFailures(page)).toEqual([]);

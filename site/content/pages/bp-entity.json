@@ -20,7 +20,7 @@
   "steps": [
     {
       "title": "Pipe detail",
-      "ref": "angular-portal/project-structure/README.md#pipe-detail-của-entity",
+      "ref": "angular/project-structure/README.md#pipe-detail-của-entity",
       "text": "Mỗi entity có pipe detail: `customerDetail` trong template, `CustomerDetailPipe` cho class, `pipes/customer-detail.pipe.ts` cho file. Pipe nhận ID, trả object detail có kiểu của entity qua `Promise` hoặc `Observable`, dùng cùng `async`.",
       "file": "customer-pipe",
       "lines": [6, 7, 9, 12, 13, 14],
@@ -30,7 +30,7 @@
         {
           "kind": "info",
           "text": "Mẫu minh họa service trả `Promise`. Với service trả Observable, bỏ `async` ở `transform`, trả Observable tương ứng và dùng `of(null)` cho ID rỗng.",
-          "ref": "angular-portal/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core"
+          "ref": "angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core"
         },
         {
           "kind": "tip",
@@ -40,7 +40,7 @@
     },
     {
       "title": "ID rỗng và injector",
-      "ref": "angular-portal/project-structure/README.md#pipe-detail-của-entity",
+      "ref": "angular/project-structure/README.md#pipe-detail-của-entity",
       "text": "ID rỗng không gọi API và cho kết quả `null`. Pipe gọi service của đúng entity; service sở hữu API/cache và chia sẻ request.",
       "file": "customer-pipe",
       "lines": [10, 15, 16, 19],
@@ -56,14 +56,14 @@
         {
           "kind": "warn",
           "text": "Loading, lỗi tải và thiếu quyền là trạng thái của lookup; không bắt mọi lỗi rồi chuyển thành `null` như tải thành công.",
-          "ref": "angular-portal/ui-patterns.md#relation-dùng-pipe-entitydetail",
+          "ref": "angular/ui-patterns.md#relation-dùng-pipe-entitydetail",
           "quote": "không được bắt mọi lỗi rồi chuyển thành null như tải thành công"
         }
       ]
     },
     {
       "title": "Render relation trong view",
-      "ref": "angular-portal/ui-patterns.md#relation-dùng-pipe-entitydetail",
+      "ref": "angular/ui-patterns.md#relation-dùng-pipe-entitydetail",
       "text": "Với trường tham chiếu như `customerId`, dùng `@let customer = entity().customerId | customerDetail | async;` rồi view chọn `customer?.name`, `customer?.code` hoặc field cần hiển thị.",
       "file": "relation-html",
       "lines": [1, 4, 8],
@@ -78,13 +78,13 @@
         {
           "kind": "tip",
           "text": "`sd-view` và `sd-section-item` là hai cách trình bày thay thế nhau; giá trị rỗng hiển thị `--` qua `sdView`/`sdEmpty` của Core.",
-          "ref": "angular-portal/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core"
+          "ref": "angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core"
         }
       ]
     },
     {
       "title": "Select wrapper",
-      "ref": "angular-portal/ui-patterns.md#contract-của-component",
+      "ref": "angular/ui-patterns.md#contract-của-component",
       "text": "`customer-select` bọc select Core hiện hữu và gọi `CustomerService`. Consumer như Order chỉ truyền model/form và `[filters]` khi cần; không tự gọi API, cung cấp `items`, khai báo lại `valueField`/`displayField` hay viết lại template option.",
       "file": "select-usage",
       "lines": [1, 3, 4, 5],
@@ -94,18 +94,18 @@
         {
           "kind": "tip",
           "text": "Mỗi option tối đa hai dòng text: tên/nhãn chính ở dòng đầu, thông tin phụ như role, mã, đơn vị ở dòng thứ hai.",
-          "ref": "angular-portal/ui-patterns.md#option-có-thông-tin-nhận-diện--tối-đa-hai-dòng"
+          "ref": "angular/ui-patterns.md#option-có-thông-tin-nhận-diện--tối-đa-hai-dòng"
         },
         {
           "kind": "info",
           "text": "Model mặc định mang ID (hoặc mảng ID khi hỗ trợ multiple), không bắt consumer quản lý object option.",
-          "ref": "angular-portal/project-structure/README.md#select-của-entity-và-enumconst"
+          "ref": "angular/project-structure/README.md#select-của-entity-và-enumconst"
         }
       ]
     },
     {
       "title": "Dropdown enum/const",
-      "ref": "angular-portal/ui-patterns.md#dropdown-enumconst-và-cách-dùng-trong-createupdate",
+      "ref": "angular/ui-patterns.md#dropdown-enumconst-và-cách-dùng-trong-createupdate",
       "text": "Feature cung cấp wrapper cho dropdown enum/const nó sử dụng, ví dụ `order-status-select`. Enum/const và option metadata vẫn ở `<entity>.model.ts`; wrapper import dữ liệu này. Option tĩnh không cần API.",
       "file": "order-form",
       "lines": [7, 8, 9, 10, 11],
@@ -121,7 +121,7 @@
     },
     {
       "title": "Giữ giá trị khi edit",
-      "ref": "angular-portal/project-structure/README.md#select-của-entity-và-enumconst",
+      "ref": "angular/project-structure/README.md#select-của-entity-và-enumconst",
       "text": "Filter chọn mới và việc tải giá trị đã chọn có mục đích khác nhau: lựa chọn mới theo filter, giá trị đã chọn tải theo đúng ID trong model.",
       "file": "customer-select",
       "focus": [1, 2],
@@ -136,12 +136,12 @@
         {
           "kind": "info",
           "text": "Với API search/phân trang, tải ID đã chọn riêng bằng service detail/batch hoặc query OR; Core {core} có `SdSearchReq.type` gồm `SEARCH`/`VALUE`.",
-          "ref": "angular-portal/ui-patterns.md#giữ-giá-trị-đã-chọn-khi-edit"
+          "ref": "angular/ui-patterns.md#giữ-giá-trị-đã-chọn-khi-edit"
         },
         {
           "kind": "warn",
           "text": "Bản ghi bị xóa, không được phép đọc hoặc tải lỗi thì hiển thị trạng thái tương ứng; không ngụy tạo object hay tự phát `modelChange(null)`.",
-          "ref": "angular-portal/ui-patterns.md#giữ-giá-trị-đã-chọn-khi-edit",
+          "ref": "angular/ui-patterns.md#giữ-giá-trị-đã-chọn-khi-edit",
           "quote": "không ngụy tạo object, không tự phát modelChange(null) hay biến lỗi thành thành công rỗng"
         }
       ]
@@ -149,11 +149,11 @@
   ],
   "do": {
     "text": "<customer-select name=\"customerId\" [(model)]=\"model.customerId\" [form]=\"form\" />",
-    "ref": "angular-portal/project-structure/README.md#select-của-entity-và-enumconst"
+    "ref": "angular/project-structure/README.md#select-của-entity-và-enumconst"
   },
   "dont": {
     "text": "<sd-select> trực tiếp + tự tải danh sách customer trong page Order",
-    "ref": "angular-portal/project-structure/README.md#select-của-entity-và-enumconst",
+    "ref": "angular/project-structure/README.md#select-của-entity-và-enumconst",
     "quote": "không tự tải danh sách customer hoặc copy option template"
   },
   "lint": [

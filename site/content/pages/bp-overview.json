@@ -1,17 +1,17 @@
 {
-  "desc": "Portal → Module nghiệp vụ → Feature; module tích hợp với Portal qua public entry, routes và configuration.",
+  "desc": "Application → Module nghiệp vụ → Feature; module tích hợp với Application qua public entry, routes và configuration.",
   "minutes": 4,
   "movedFrom": null,
   "tldr": [
     "Module sở hữu code nghiệp vụ, tài nguyên và test của mình",
-    "Không import environment, app/shared của Portal",
+    "Module không import environment, app/shared hoặc app/core của Application",
     "MUST là yêu cầu; SHOULD là mặc định, đổi được khi có lý do rõ"
   ],
   "hero": {
     "type": "flow",
-    "label": "Portal → Module → Feature",
+    "label": "Application → Module → Feature",
     "items": [
-      { "t": "Portal", "s": "bố cục · navigation · auth" },
+      { "t": "Application", "s": "bố cục · navigation · auth" },
       { "t": "Public entry", "s": "index.ts · routes · configuration" },
       { "t": "Module", "s": "mdm" },
       { "t": "Feature", "s": "product · pages · services" }
@@ -20,7 +20,7 @@
   "steps": [
     {
       "title": "Đọc theo công việc",
-      "ref": "angular-portal/README.md#đọc-theo-công-việc",
+      "ref": "angular/README.md#đọc-theo-công-việc",
       "text": "Trước khi viết code, đọc **Project structure**; sau đó chọn tài liệu liên quan: configuration, routes, services, assets, testing, UI patterns hoặc quy ước code.",
       "focus": [0, 1, 2, 3],
       "result": "Biết mở tài liệu nào trước khi viết code.",
@@ -34,8 +34,8 @@
     },
     {
       "title": "Ranh giới module",
-      "ref": "angular-portal/README.md#quy-tắc-chung",
-      "text": "Module sở hữu toàn bộ code nghiệp vụ, tài nguyên và test nghiệp vụ của mình. Phần dùng xuyên module nằm trong package/library có public contract.",
+      "ref": "angular/README.md#quy-tắc-chung",
+      "text": "Module sở hữu toàn bộ code nghiệp vụ, tài nguyên và test nghiệp vụ của mình. Dùng public API của chủ sở hữu để tái sử dụng nghiệp vụ.",
       "file": "mdm-index",
       "lines": [1, 2, 3],
       "focus": [1, 2],
@@ -43,13 +43,13 @@
       "callouts": [
         {
           "kind": "warn",
-          "text": "Không import environment, app/shared của Portal hoặc private file của module khác.",
-          "quote": "Không import environment, app/shared của Portal hoặc private file của module khác."
+          "text": "Module không import environment, app/shared hoặc app/core của Application hoặc private file của module khác.",
+          "quote": "Module không import environment, app/shared hoặc app/core của Application hoặc private file của module khác."
         },
         {
           "kind": "info",
-          "text": "Module tích hợp với Portal qua public entry, routes và configuration, không phụ thuộc source riêng của host. MDM/Product chỉ là ví dụ.",
-          "ref": "angular-portal/README.md#phạm-vi"
+          "text": "Module tích hợp với Application qua public entry, routes và configuration, không phụ thuộc source riêng của host. MDM/Product chỉ là ví dụ.",
+          "ref": "angular/README.md#phạm-vi"
         },
         {
           "kind": "tip",
@@ -59,31 +59,49 @@
     },
     {
       "title": "MUST và SHOULD",
-      "ref": "angular-portal/README.md#quy-tắc-chung",
+      "ref": "angular/README.md#quy-tắc-chung",
       "text": "**MUST** là yêu cầu của Blueprint trong phạm vi đã áp dụng; **SHOULD** là mặc định có thể thay đổi với lý do rõ.",
       "result": "Phân biệt quy tắc bắt buộc với mặc định.",
       "callouts": [
         {
           "kind": "info",
           "text": "Code mẫu dùng Angular {angular}/TypeScript {typescript} làm baseline kiểm tra; đây không phải yêu cầu mọi project phải nâng cấp lên đúng phiên bản đó.",
-          "ref": "angular-portal/README.md#code-mẫu-và-kiểm-chứng"
+          "ref": "angular/README.md#code-mẫu-và-kiểm-chứng"
         },
         {
           "kind": "info",
           "text": "Không có mẫu Core UI list/detail/form/drawer được tuyên bố hoàn thành ở phần nền tảng.",
-          "ref": "angular-portal/README.md#code-mẫu-và-kiểm-chứng"
+          "ref": "angular/README.md#code-mẫu-và-kiểm-chứng"
         }
       ]
+    },
+    {
+      "title": "AI review code của consumer",
+      "ref": "angular/README.md#ai-review-và-áp-dụng-cho-consumer",
+      "text": "Đọc hướng dẫn, diff, lockfile và test trong repo consumer. Khi chỉ review, giữ nguyên source. Đối chiếu từng quy tắc với phiên bản và phạm vi dự án đã áp dụng. Phân biệt lỗi đã xác nhận, giả định và đề xuất.",
+      "result": "Xếp phát hiện theo tác động. Dẫn file, dòng, bằng chứng, mục Markdown, cách sửa và kiểm tra lại.",
+      "callouts": [
+        {
+          "kind": "tip",
+          "text": "Nếu Sales dùng bộ chọn Customer, thử mở thẳng trang tạo Order trong phiên mới và kiểm tra injector. Hai nơi sử dụng chưa đủ lý do chuyển component vào `shared/`."
+        }
+      ]
+    },
+    {
+      "title": "Áp dụng trong dự án",
+      "ref": "angular/README.md#áp-dụng",
+      "text": "Khi được giao triển khai, sửa đúng phạm vi, bảo toàn contract và thay đổi đang có. Bổ sung test cho hành vi bị ảnh hưởng rồi chạy các lệnh phù hợp trong scripts hoặc CI của consumer.",
+      "result": "Báo diff, lý do, lệnh đã chạy và phần chưa kiểm chứng. Kết quả validation của Blueprint chỉ áp dụng cho mẫu."
     }
   ],
   "do": {
-    "text": "Tích hợp với Portal qua public entry, routes và configuration",
-    "ref": "angular-portal/README.md#phạm-vi"
+    "text": "Tích hợp với Application qua public entry, routes và configuration",
+    "ref": "angular/README.md#phạm-vi"
   },
   "dont": {
     "text": "import { environment } … bên trong module",
-    "ref": "angular-portal/README.md#quy-tắc-chung",
-    "quote": "Không import environment, app/shared của Portal hoặc private file của module khác.",
+    "ref": "angular/README.md#quy-tắc-chung",
+    "quote": "Module không import environment, app/shared hoặc app/core của Application hoặc private file của module khác.",
     "rule": "no-restricted-imports"
   },
   "lint": [

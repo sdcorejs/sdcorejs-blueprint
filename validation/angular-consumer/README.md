@@ -1,6 +1,6 @@
 # Angular consumer — AOT và browser verification
 
-Consumer tối giản cho [Angular Portal Blueprint](../../angular-portal/README.md), bổ sung bằng chứng runtime cho PR #1. Giữ Portal → public module → feature → lazy page, configuration ở route module và ProductService ở route feature. Đây là host kiểm chứng, không phải portal nghiệp vụ hoặc backend mẫu.
+Consumer tối giản cho [Angular Blueprint](../../angular/README.md), bổ sung bằng chứng runtime cho PR #1. Giữ Application → public module → feature → lazy page, configuration ở route module và ProductService ở route feature. Đây là host kiểm chứng, không phải portal nghiệp vụ hoặc backend mẫu.
 
 ## Chạy lại
 
@@ -25,20 +25,20 @@ npm run test:e2e
 
 Luôn build lại sau khi sửa source/Markdown trước khi chạy riêng `test:e2e`. `npm run serve` chỉ phục vụ output đã build; request `/api/*` trả 501 khi không có fixture. HTTP mock chỉ sống trong Playwright/Angular tests, không có dữ liệu fallback trong bundle. Không cần backend, tài khoản hay secret để chạy suite.
 
-Suite module độc lập: terminal thứ nhất chạy `npm run serve`, terminal thứ hai chạy `npm run test:e2e:module`. Có thể đặt `BASE_URL` để dùng host kiểm chứng tương thích khác. Root config không discover lại module tests trong project Portal.
+Suite module độc lập: terminal thứ nhất chạy `npm run serve`, terminal thứ hai chạy `npm run test:e2e:module`. Có thể đặt `BASE_URL` để dùng host kiểm chứng tương thích khác. Root config không discover lại module tests trong project Application.
 
 ## Nguồn và ownership
 
 | Vị trí | Vai trò |
 | --- | --- |
-| [scripts/prepare.mjs](scripts/prepare.mjs) | Trích 13 TypeScript + 3 SCSS từ marker `example` của Blueprint vào `generated/`, sau đó ghép source consumer |
+| [scripts/prepare.mjs](scripts/prepare.mjs) | Trích 14 TypeScript + 3 SCSS từ marker `example` của Blueprint vào `generated/`, sau đó ghép source consumer |
 | [src/app/app.routes.ts](src/app/app.routes.ts) | Chỉ import động public entry; mount cùng MDM tại `/alpha` và `/beta` với API/assets khác nhau |
 | [src/app/navigation-error.ts](src/app/navigation-error.ts) | Host sở hữu mapping 401/403/404/network/5xx/timeout và URL lỗi; module không import host |
 | [src/modules/mdm/features/product/routes.ts](src/modules/mdm/features/product/routes.ts) | Cấp ProductService, Core `canActivateChild`, resolver và lazy pages |
 | [src/modules/mdm/features/product/entity.resolver.ts](src/modules/mdm/features/product/entity.resolver.ts) | Gọi đúng ProductService; Observable theo cancellation của Router, timeout 10 giây; từ chối entity rỗng/sai ID |
 | `src/**/testing/integration`, `*.spec.ts` | DI hai scope, HTTP, Router thật và component Core; colocated theo owner |
 | `src/modules/mdm/**/e2e` | Flow nghiệp vụ; fixtures có state riêng cho mỗi test |
-| [src/modules/mdm/e2e/index.ts](src/modules/mdm/e2e/index.ts) | Test-only entry cho Portal suite, không export qua runtime module |
+| [src/modules/mdm/e2e/index.ts](src/modules/mdm/e2e/index.ts) | Test-only entry cho Application suite, không export qua runtime module |
 | [e2e/specs/navigation.e2e-spec.ts](e2e/specs/navigation.e2e-spec.ts) | Host chuyển giữa hai mount, API/asset isolation |
 
 Chỉ ba entry được ghi đè có chủ đích: `src/main.ts`, `src/app/app.routes.ts`, `src/modules/mdm/features/product/routes.ts`. Configuration, public entry, module routes, resource URL, AssetService, BaseApiService, ProductService và model được lấy nguyên từ Markdown mỗi lần chạy. Script từ chối override khác và kiểm tra số block để báo khi boundary thay đổi. Không sửa hoặc commit `generated/`.
@@ -47,13 +47,13 @@ Chỉ ba entry được ghi đè có chủ đích: `src/main.ts`, `src/app/app.r
 
 ## Phạm vi đã kiểm chứng
 
-Kết quả local ngày **24/10/2026, Asia/Saigon**, Windows, Chromium headless:
+Kết quả ngày **14/12/2026** trên Linux, Node 24.22.3 và Chromium headless. Route detail dùng `:id`, update dùng `:id/update`.
 
 | Kiểm tra | Bằng chứng |
 | --- | --- |
-| Angular specs | 12 tests: configuration copy/freeze, root/feature boundary, hai service/asset instance; HTTP và base mapping PagingReq (nhóm filter, false/0, metadata, URL encoding, không mutate); router pending/cancellation/ID reuse/deny-before-fetch; Core input/view |
+| Angular specs | 13 tests gồm chia sẻ API host tại root giữa hai injector con qua [test cấu hình root](src/modules/mdm/configurations/root-configuration.spec.ts), configuration copy/freeze, root/feature boundary, hai service/asset instance; HTTP và base mapping PagingReq (nhóm filter, false/0, metadata, URL encoding, không mutate); router pending/cancellation/ID reuse/deny-before-fetch; Core input/view |
 | AOT | Production build + strict template/injection compilation; graph lazy/no-JIT/test exclusion PASS |
-| Playwright | 43 cases gồm Portal + MDM desktop và 2 responsive cases trên Pixel 7 emulation |
+| Playwright | 43 cases gồm Application + MDM desktop và 2 responsive cases trên Pixel 7 emulation |
 | Preload | Pending chưa activate; đúng một GET mỗi navigation; reload; list/history; hủy navigation cũ; timeout; ID sai; 401/403/404/network/503 |
 | Permission | Core guard thật và `*sdPermission`; quyền detail không cấp update, list-only vẫn thấy mã dạng text một lần nhưng không có hyperlink/create |
 | UI | Table quick search OR kết hợp column filter, xóa filter, reset page, sort ASC/DESC giữ qua phân trang, empty/error; mã ở cột đầu là hyperlink mở detail bằng keyboard/click, không có action Edit/Detail trên list; section/view, create/update validation/save failure/retry, code khóa khi update, enum select dùng keyboard, dirty cancel/discard/revert |
@@ -91,14 +91,16 @@ Các lựa chọn riêng của host này: sau lưu đi detail; lỗi API lưu d�
 | `SdPermissionGuard`, `SdPermissionDirective`, `SdPermissionService` | Thực thi quyền route/action; chọn text fallback cho mã khi thiếu quyền detail |
 | `SdUnsavedChangesService`, `sdUnsavedChangesGuard` | Một dirty registry cho route guard và native unload; page sở hữu baseline/dirty, destroy registration khi rời page |
 
+Budget production trong `angular.json` dùng cặp cảnh báo/lỗi cho initial (1 MB / 1,2 MB), từng script (2 MB / 2,5 MB) và style từng component (6 KB / 10 KB). Đây là ngưỡng của consumer mẫu. Script kiểm graph riêng để phát hiện module tải sớm. Test root dùng hai injector mô phỏng, không kiểm chứng UI liên module.
+
 ## Giới hạn
 
 Chưa xác minh remote/micro-frontend nhiều Angular runtime, backend/auth thật, Firefox/WebKit, drawer, relation pipe/cache, select động/inactive lookup, tabs/steps, bulk/workflow hay mọi fragment UI trong Markdown. Browser API được mock ở HTTP boundary; kiểm tra quyền backend nằm ngoài bằng chứng này.
 
 Mapping PagingReq đã kiểm tra tại base/HTTP và browser quick search, string column filter, sort, paging. Chưa bao phủ mọi control external/date/range của Core hoặc parser BE thật. JSON query là transport của consumer kiểm chứng; project tích hợp dùng serializer/endpoint của API đã chốt.
 
-Unload được kiểm chứng trên desktop Chromium, không suy từ Pixel 7 emulation rằng đóng ứng dụng mobile luôn có confirm. Browser quản lý nội dung dialog và có thể không phát `beforeunload` khi kill/crash. Workspace tab/route cache nhiều editor đồng thời và host dùng partial `UrlHandlingStrategy` chưa được kiểm chứng; cần scope/close hook tương ứng theo [UI patterns](../../angular-portal/ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate).
+Unload được kiểm chứng trên desktop Chromium, không suy từ Pixel 7 emulation rằng đóng ứng dụng mobile luôn có confirm. Browser quản lý nội dung dialog và có thể không phát `beforeunload` khi kill/crash. Workspace tab/route cache nhiều editor đồng thời và host dùng partial `UrlHandlingStrategy` chưa được kiểm chứng; cần scope/close hook tương ứng theo [UI patterns](../../angular/ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate).
 
-Quy tắc tối đa ba mục tác vụ và gom từ tác vụ thứ ba khi có hơn ba đã được ghi trong [UI patterns](../../angular-portal/ui-patterns.md). Consumer hiện có ít tác vụ, chưa chạy browser coverage cho `command.children`, `selector.actions.children` hoặc popover detail; các fragment minh họa nhóm không phải bằng chứng AOT/E2E. Bộ quyền được nạp trước activation và giữ ổn định; đổi quyền ngay khi page đang mở chưa nằm trong coverage.
+Quy tắc tối đa ba mục tác vụ và gom từ tác vụ thứ ba khi có hơn ba đã được ghi trong [UI patterns](../../angular/ui-patterns.md). Consumer hiện có ít tác vụ, chưa chạy browser coverage cho `command.children`, `selector.actions.children` hoặc popover detail; các fragment minh họa nhóm không phải bằng chứng AOT/E2E. Bộ quyền được nạp trước activation và giữ ổn định; đổi quyền ngay khi page đang mở chưa nằm trong coverage.
 
 Đã gặp lỗi resolve import Prism của Core khi chạy component specs trong Node/jsdom. Suite dùng browser mode chính thức của Angular/Vitest để chạy Core thật, không mock component hoặc patch `node_modules`. Build còn cảnh báo Sass `if()` deprecated và CommonJS từ dependencies Core; các cảnh báo này không bị tắt. Consumer kiểm chứng correctness và scope, chưa đặt ngân sách performance cho bundle Core.

@@ -1,9 +1,9 @@
 {
-  "desc": "Portal → public entry → feature routes → page; detail/update resolve entity trước khi mở page.",
+  "desc": "Application → public entry → feature routes → page; detail/update resolve entity trước khi mở page.",
   "minutes": 8,
   "movedFrom": "I-03 · I-04",
   "tldr": [
-    "`''` · `create` · `:id/detail` · `:id/update`",
+    "`''` · `create` · `:id` · `:id/update`",
     "Guard quyền → resolver → page nhận entity",
     "Lỗi 404/401/403/mạng đi đúng trang của consumer"
   ],
@@ -11,7 +11,7 @@
     "type": "flow",
     "label": "Contract vào route có ID",
     "items": [
-      { "t": "URL + ID", "s": "/mdm/product/:id/detail" },
+      { "t": "URL + ID", "s": "/mdm/product/:id" },
       { "t": "Guard", "s": "canActivateChild · data.permission" },
       { "t": "Resolver", "s": "ProductService.detail(id)" },
       { "t": "Page", "s": "route data.entity" }
@@ -20,8 +20,8 @@
   "steps": [
     {
       "title": "Feature routes",
-      "ref": "angular-portal/project-structure/routes.md#quy-tắc",
-      "text": "List ở path rỗng, create không có ID, detail/update có `:id`. `ProductService` đăng ký ở route cha; page lazy load.",
+      "ref": "angular/project-structure/routes.md#quy-tắc",
+      "text": "List ở path rỗng, create không có ID, detail/update có `:id`. `ProductService` đăng ký ở route cha; page lazy load. Đặt `create` trước `:id`. Giữ tên `pages/detail/` và cân nhắc redirect URL cũ nếu đã phát hành.",
       "file": "p-routes",
       "lines": [7, 10, 16, 21, 26],
       "focus": [0],
@@ -30,13 +30,13 @@
         {
           "kind": "tip",
           "text": "Đăng ký service ở parent của các route để page và descendants dùng chung provider của feature.",
-          "ref": "angular-portal/project-structure/routes.md#feature-routes"
+          "ref": "angular/project-structure/routes.md#feature-routes"
         }
       ]
     },
     {
       "title": "Quyền vào route",
-      "ref": "angular-portal/project-structure/routes.md#permission-theo-consumer",
+      "ref": "angular/project-structure/routes.md#permission-theo-consumer",
       "text": "Gán chuỗi quyền vào `data.permission`; detail và update kiểm riêng, có quyền xem không suy ra có quyền cập nhật.",
       "file": "detail-route",
       "lines": [3],
@@ -51,7 +51,7 @@
     },
     {
       "title": "Resolve entity",
-      "ref": "angular-portal/project-structure/routes.md#contract-vào-route-có-id",
+      "ref": "angular/project-structure/routes.md#contract-vào-route-có-id",
       "text": "Resolver inject service của đúng entity và gọi `detail(id)` trước khi kích hoạt page.",
       "file": "resolver-call",
       "lines": [1, 3],
@@ -62,7 +62,7 @@
         {
           "kind": "tip",
           "text": "`runGuardsAndResolvers: 'paramsChange'` cho resolver chạy lại khi ID trong path đổi.",
-          "ref": "angular-portal/project-structure/routes.md#bàn-giao-entity-cho-page"
+          "ref": "angular/project-structure/routes.md#bàn-giao-entity-cho-page"
         },
         {
           "kind": "warn",
@@ -73,7 +73,7 @@
     },
     {
       "title": "Page nhận entity",
-      "ref": "angular-portal/project-structure/routes.md#bàn-giao-entity-cho-page",
+      "ref": "angular/project-structure/routes.md#bàn-giao-entity-cho-page",
       "text": "Page lấy entity từ `ActivatedRoute.data` rồi khởi tạo view; không gọi lại `detail(id)`.",
       "file": "p-detail-ts",
       "lines": [11, 12, 13],
@@ -83,25 +83,25 @@
         {
           "kind": "warn",
           "text": "Không resolve thành `null`/`undefined` hoặc nuốt lỗi thành success giả.",
-          "ref": "angular-portal/project-structure/routes.md#contract-vào-route-có-id",
+          "ref": "angular/project-structure/routes.md#contract-vào-route-có-id",
           "quote": "Không resolve thành null/undefined hoặc nuốt lỗi thành success giả."
         },
         {
           "kind": "warn",
-          "text": "Không hardcode URL lỗi của một Portal vào module tái sử dụng.",
-          "ref": "angular-portal/project-structure/routes.md#lỗi-trước-activation",
-          "quote": "Không hardcode các URL lỗi của một Portal vào module tái sử dụng."
+          "text": "Không hardcode URL lỗi của một Application vào module tái sử dụng.",
+          "ref": "angular/project-structure/routes.md#lỗi-trước-activation",
+          "quote": "Không hardcode các URL lỗi của một Application vào module tái sử dụng."
         }
       ]
     }
   ],
   "do": {
     "text": "data: { permission: 'MDM_PRODUCT_C_DETAIL' } + canActivateChild ở route cha",
-    "ref": "angular-portal/project-structure/routes.md#permission-theo-consumer"
+    "ref": "angular/project-structure/routes.md#permission-theo-consumer"
   },
   "dont": {
     "text": "canActivate: [SdPermissionGuard] trên route đích là đủ",
-    "ref": "angular-portal/project-structure/routes.md#permission-theo-consumer",
+    "ref": "angular/project-structure/routes.md#permission-theo-consumer",
     "quote": "không coi canActivate: [SdPermissionGuard] trên route đích là đủ để kiểm tra quyền"
   },
   "lint": [

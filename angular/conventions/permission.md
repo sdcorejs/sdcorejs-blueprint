@@ -21,6 +21,9 @@ Role: Nhân viên kinh doanh
 
 ## Quy tắc
 
+- Mã quyền của feature đặt trong `<entity>.model.ts`, ví dụ `ProductPermission.Create` mang giá trị `MDM_PRODUCT_C_CREATE`. Nếu nhóm quyền lớn, tách `<entity>.permission.ts` trong feature. Không gom danh mục mã vào configuration toàn ứng dụng.
+- Không dùng quyền A để quyết định hiển thị UI hoặc điều hướng. Backend luôn kiểm quyền API và phạm vi dữ liệu độc lập.
+
 - Role editor của end user chỉ hiển thị nhóm G bằng nhãn nghiệp vụ, không hiển thị riêng FE/BE.
 - Tập quyền hiệu lực là hợp các quyền của mọi nhóm còn gán. Bỏ một nhóm không xóa quyền mà nhóm khác còn cấp.
 - Không suy mã C/A bằng cách thay ký tự trong mã G; một nhóm có thể chứa nhiều quyền.

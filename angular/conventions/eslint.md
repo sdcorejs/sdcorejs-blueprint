@@ -66,12 +66,13 @@ Trạng thái: bản nháp, chờ review. Blueprint liệt kê rule; consumer gh
 {
   files: ['src/app/**/*.ts'],
   rules: { 'no-restricted-imports': ['error', { patterns: [
-    { group: ['**/modules/*/features/**'], message: 'Import từ public entry · project-structure/README.md' },
+    { group: ['**/modules/*/features/**', '@modules/*/features/**'], message: 'Import từ public entry · project-structure/README.md' },
   ] }] },
 },
 {
   files: ['src/modules/**/*.ts'],
   rules: { 'no-restricted-imports': ['error', { patterns: [
+    { group: ['@app/**', '**/app/shared/**', '**/app/core/**'], message: 'Module không phụ thuộc source nội bộ của Application' },
     { group: ['**/environments/*'], message: 'Nhận cấu hình qua provide<Module>Configuration · configuration.md' },
   ] }] },
 },

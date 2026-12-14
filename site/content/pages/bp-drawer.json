@@ -20,7 +20,7 @@
   "steps": [
     {
       "title": "Bố cục drawer",
-      "ref": "angular-portal/ui-patterns.md#phạm-vi-và-bố-cục",
+      "ref": "angular/ui-patterns.md#phạm-vi-và-bố-cục",
       "text": "Drawer phục vụ xem/sửa/tạo trong ngữ cảnh của list hoặc page cha; feature tách `detail-side-drawer`, `create-side-drawer`, `update-side-drawer`. Header trái dùng `sdHeaderLeft`; `sdHeaderRight` dành cho tác vụ phụ/menu và giữ nút X mặc định của Core. Body là các `sd-section`; Core quản lý cuộn body, backdrop và focus.",
       "focus": [0, 1],
       "result": "Header/footer giữ khả dụng khi body dài.",
@@ -42,7 +42,7 @@
     },
     {
       "title": "Chuẩn bị trước khi mở",
-      "ref": "angular-portal/ui-patterns.md#chuẩn-bị-dữ-liệu-trước-khi-mở",
+      "ref": "angular/ui-patterns.md#chuẩn-bị-dữ-liệu-trước-khi-mở",
       "text": "Drawer mở bằng method không tự chạy guard/resolver của route. Trước khi mở: kiểm tra permission tác vụ; với detail/update gọi `detail(id)` qua service của đúng entity; kiểm tra điều kiện/quyền theo bản ghi, khởi tạo entity hoặc draft rồi mới mở nội dung đích.",
       "focus": [],
       "must": { "quote": "caller/drawer phải thực hiện luồng chuẩn bị tương đương và có loading trong lúc chờ" },
@@ -66,7 +66,7 @@
     },
     {
       "title": "Footer và quyền",
-      "ref": "angular-portal/ui-patterns.md#detail-có-duyệttừ-chốicập-nhật",
+      "ref": "angular/ui-patterns.md#detail-có-duyệttừ-chốicập-nhật",
       "text": "Mỗi action có `*sdPermission` riêng; trạng thái nghiệp vụ (`canApprove`, `canReject`, `canUpdate`) là điều kiện bổ sung, không thay thế permission. Bộ Từ chối/Duyệt/Cập nhật có thể đặt cùng footer; màn hẹp cho xuống dòng.",
       "file": "drawer-footer",
       "lines": [11, 12, 14, 19, 21, 26, 28],
@@ -76,7 +76,7 @@
         {
           "kind": "tip",
           "text": "Action chính và nghiệp vụ tại `sdFooterRight`, utility `d-flex align-items-center gap-8 flex-wrap`; `sdFooterLeft` chỉ khi có thông tin/tác vụ cần thiết.",
-          "ref": "angular-portal/ui-patterns.md#phạm-vi-và-bố-cục"
+          "ref": "angular/ui-patterns.md#phạm-vi-và-bố-cục"
         },
         {
           "kind": "warn",
@@ -92,7 +92,7 @@
     },
     {
       "title": "Đóng, dirty và kết quả",
-      "ref": "angular-portal/ui-patterns.md#đóng-drawer-dirty-và-kết-quả",
+      "ref": "angular/ui-patterns.md#đóng-drawer-dirty-và-kết-quả",
       "text": "Dùng `beforeClose` để thống nhất bảo vệ dirty cho X, backdrop, Escape và lệnh đóng: từ chối đóng giữ nguyên draft, đồng ý bỏ thay đổi mới đóng. Caller phân biệt lưu/thay đổi thành công với đóng không thay đổi qua output/result có kiểu phù hợp; chỉ refresh dữ liệu cha khi có thay đổi thành công.",
       "focus": [3],
       "result": "Caller biết khi nào cần tải lại; focus trở về control đã mở drawer.",
@@ -116,11 +116,11 @@
   ],
   "do": {
     "text": "<div sdFooterRight class=\"d-flex align-items-center gap-8 flex-wrap\">",
-    "ref": "angular-portal/ui-patterns.md#phạm-vi-và-bố-cục"
+    "ref": "angular/ui-patterns.md#phạm-vi-và-bố-cục"
   },
   "dont": {
     "text": "Bọc drawer bằng container cuộn riêng + overflow-hidden",
-    "ref": "angular-portal/ui-patterns.md#phạm-vi-và-bố-cục",
+    "ref": "angular/ui-patterns.md#phạm-vi-và-bố-cục",
     "quote": "Không bọc toàn bộ drawer bằng container cuộn riêng hoặc thêm overflow-hidden ở feature."
   },
   "lint": [

@@ -22,7 +22,7 @@
   "steps": [
     {
       "title": "Nút và liên kết",
-      "ref": "angular-portal/conventions/accessibility.md#quy-tắc",
+      "ref": "angular/conventions/accessibility.md#quy-tắc",
       "text": "`button` cho hành động, `a` cho điều hướng. `button` luôn có `type`.",
       "file": "a11y-markup",
       "range": [1, 2],
@@ -39,7 +39,7 @@
     },
     {
       "title": "Ảnh và iframe",
-      "ref": "angular-portal/conventions/accessibility.md#quy-tắc",
+      "ref": "angular/conventions/accessibility.md#quy-tắc",
       "text": "Ảnh thông tin có `alt` mô tả nội dung; ảnh trang trí dùng `alt=\"\"`. Quyết định theo ý nghĩa của ảnh, không theo nơi dữ liệu ảnh được trả về. `iframe` có `title`.",
       "file": "a11y-markup",
       "range": [3, 3],
@@ -48,7 +48,7 @@
     },
     {
       "title": "Bảng có tên",
-      "ref": "angular-portal/conventions/accessibility.md#quy-tắc",
+      "ref": "angular/conventions/accessibility.md#quy-tắc",
       "text": "Table có `caption` và `th scope`.",
       "file": "a11y-markup",
       "range": [5, 8],
@@ -59,13 +59,13 @@
         {
           "kind": "info",
           "text": "Caption, aria-live và thứ tự Tab kiểm bằng review.",
-          "ref": "angular-portal/conventions/accessibility.md#kiểm-tra-tự-động"
+          "ref": "angular/conventions/accessibility.md#kiểm-tra-tự-động"
         }
       ]
     },
     {
       "title": "Thông báo và hiển thị",
-      "ref": "angular-portal/conventions/accessibility.md#quy-tắc",
+      "ref": "angular/conventions/accessibility.md#quy-tắc",
       "text": "Kết quả thao tác async được thông báo qua vùng `role=\"status\"`.",
       "file": "a11y-markup",
       "range": [10, 10],
@@ -88,11 +88,11 @@
   ],
   "do": {
     "text": "<button type=\"button\" (click)=\"onSave()\">Lưu</button>",
-    "ref": "angular-portal/conventions/accessibility.md#mẫu"
+    "ref": "angular/conventions/accessibility.md#mẫu"
   },
   "dont": {
     "text": "<div (click)=\"onSave()\">Lưu</div>",
-    "ref": "angular-portal/conventions/accessibility.md#quy-tắc",
+    "ref": "angular/conventions/accessibility.md#quy-tắc",
     "quote": "không dùng div (click) làm nút",
     "rule": "click-events-have-key-events"
   },

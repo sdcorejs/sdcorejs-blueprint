@@ -13,10 +13,10 @@ import type { ProductDto } from '../../services/product.model';
   template: `
     <sd-page [title]="title()">
       <div headerLeft class="d-flex align-items-center gap-8">
-        <sd-button title="Quay lại" [routerLink]="['../..']" queryParamsHandling="preserve" />
+        <sd-button title="Quay lại" [routerLink]="['..']" queryParamsHandling="preserve" />
         <span class="T20M">{{ title() }}</span>
       </div>
-      <div headerRight><sd-button *sdPermission="'MDM_PRODUCT_C_UPDATE'" title="Cập nhật" [routerLink]="['../update']" type="fill" color="primary" /></div>
+      <div headerRight><sd-button *sdPermission="'MDM_PRODUCT_C_UPDATE'" title="Cập nhật" [routerLink]="['update']" type="fill" color="primary" /></div>
       <div class="p-16">
         <sd-section title="Thông tin chung"><div class="d-flex flex-column gap-16 p-16">
           <sd-view label="Tên sản phẩm" [display]="entity().name" />

@@ -10,7 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
 const generated = path.join(here, 'generated');
 const dist = path.join(here, 'dist');
-const angularDocs = path.join(root, 'angular-portal');
+const angularDocs = path.join(root, 'angular');
 const documents = [
   path.join(root, 'README.md'),
   ...walk(angularDocs).filter(name => name.endsWith('.md')),
