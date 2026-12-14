@@ -2,13 +2,13 @@
 
 ## Quy tắc
 
-- Portal → module public entry → feature routes → page.
-- List ở path rỗng; create không có ID; detail/update có :id.
+- Application → module public entry → feature routes → page.
+- List ở path rỗng. Khai báo route tĩnh như `create` trước `:id`. Detail dùng `:id`, update dùng `:id/update`. Giữ tên `pages/detail/`. Nếu ID là slug, dành riêng các từ khóa tĩnh. Dự án đã phát hành URL cũ nên cân nhắc redirect để bảo toàn bookmark.
 - ID là định danh dữ liệu, khác mã hiển thị.
 - Route detail/update có ID phải resolve entity thành công trước khi kích hoạt page. Page nhận entity đã tải qua route data hoặc contract tương đương của consumer.
 - Kiểm tra quyền vào từng route bằng guard/cơ chế consumer đang dùng. Nếu dùng data.permission, phải có guard thực sự đọc và thực thi metadata đó.
 - Lỗi tải entity phải chuyển tới trang lỗi hoặc flow xác thực tương ứng của consumer; không kích hoạt page với entity rỗng.
-- Component đích lazy load, không eager import page từ Portal.
+- Component đích lazy load, không eager import page từ Application.
 - Drawer thuộc components; không tự tạo page/route drawer nếu đặc tả chưa yêu cầu URL riêng.
 - Guard/permission/unsaved changes phải theo contract project. Các block nền tảng bên dưới minh họa path/lazy loading/DI; phần ghép guard và resolver vào consumer là bắt buộc theo contract dưới đây, chưa được các block đó triển khai.
 - Route create/update có draft phải gắn guard rời trang dùng chung với registry dirty của page; cả điều hướng ứng dụng lẫn browser Back/Forward đều cần được bảo vệ. Host sở hữu việc khôi phục history khi hủy navigation; reload/đóng tab cần `beforeunload` ngoài Router. Xem [contract thay đổi chưa lưu](../ui-patterns.md#bảo-vệ-thay-đổi-chưa-lưu-trên-page-createupdate) để ghép Core, scope editor và các giới hạn trình duyệt.
@@ -36,7 +36,7 @@ Entity có thể được lấy từ API hoặc cache hợp lệ thông qua serv
 ### Permission theo consumer
 
 - Consumer dùng data.permission: khai báo quyền riêng của từng tác vụ trên route và gắn guard đọc metadata đó, trực tiếp bằng canActivate hoặc thông qua canActivateChild đã được cấu hình ở route cha.
-- Consumer dùng Core: gán trực tiếp chuỗi mã quyền vào data.permission, ví dụ 'MDM_PRODUCT_C_DETAIL' và 'MDM_PRODUCT_C_UPDATE'; không cần tạo object productPermissions, enum hay wrapper chỉ cho cấu hình routes. Mã phải khớp danh mục quyền của consumer và convention MODULE_ENTITY_TYPE_ACTION; C là quyền frontend trong ví dụ này.
+- Consumer dùng Core truyền chuỗi mã quyền vào data.permission. Ưu tiên hằng của feature khi tái sử dụng. Ví dụ dưới đây viết giá trị chuỗi để minh họa contract. Mã phải khớp danh mục quyền của consumer và convention MODULE_ENTITY_TYPE_ACTION; C là quyền frontend trong ví dụ này.
 - Với Core đang dùng trong portal-template (@sdcorejs/angular 22.3.1), SdPermissionGuard.canActivate tải quyền; canActivateChild mới kiểm tra data.permission. Tái sử dụng canActivateChild: [SdPermissionGuard] ở route cha đã cấu hình; không coi canActivate: [SdPermissionGuard] trên route đích là đủ để kiểm tra quyền.
 - Consumer dùng cơ chế khác: giữ guard, policy hoặc middleware điều hướng hiện hữu; không dựng thêm hệ thống permission song song chỉ để theo ví dụ Blueprint.
 - Quyền detail và update phải được đánh giá riêng. Có quyền xem không tự suy ra có quyền cập nhật. Kiểm tra cả khi nhập URL trực tiếp, không chỉ khi hiển thị menu/nút.
@@ -46,7 +46,7 @@ Hình dạng tích hợp dưới đây là mã giả cho consumer dùng Core và
 
 ```ts
 {
-  path: ':id/detail',
+  path: ':id',
   data: { permission: 'MDM_PRODUCT_C_DETAIL' },
   resolve: { entity: entityResolver },
   runGuardsAndResolvers: 'paramsChange',
@@ -76,11 +76,11 @@ Provider của service entity phải có trong injector của route/module sở 
 | Thiếu quyền vào route hoặc quyền theo bản ghi, API trả 403 | Trang không có quyền theo contract consumer |
 | Lỗi mạng, timeout hoặc lỗi máy chủ | Trang lỗi kết nối/hệ thống tương ứng, có cách thử lại hoặc quay về phù hợp |
 
-Giữ mã lỗi và mapping của consumer nếu API dùng contract khác HTTP status. Không đổi mọi lỗi thành 404; không hiển thị thông tin lỗi nhạy cảm trên URL. Các đích lỗi/đăng nhập phải là route có thật và truy cập được trong trạng thái gây lỗi, tránh vòng lặp guard/resolver. Không hardcode các URL lỗi của một Portal vào module tái sử dụng.
+Giữ mã lỗi và mapping của consumer nếu API dùng contract khác HTTP status. Không đổi mọi lỗi thành 404; không hiển thị thông tin lỗi nhạy cảm trên URL. Các đích lỗi/đăng nhập phải là route có thật và truy cập được trong trạng thái gây lỗi, tránh vòng lặp guard/resolver. Không hardcode các URL lỗi của một Application vào module tái sử dụng.
 
 ### Bàn giao entity cho page
 
-- Chỉ hoàn tất navigation khi entity bắt buộc đã có. Loading chờ resolver thuộc Portal/route navigation; page detail/update không bắt đầu bằng entity chưa tải rồi mới gọi API chính trong lifecycle.
+- Chỉ hoàn tất navigation khi entity bắt buộc đã có. Loading chờ resolver thuộc Application/route navigation; page detail/update không bắt đầu bằng entity chưa tải rồi mới gọi API chính trong lifecycle.
 - Page lấy entity từ ActivatedRoute.data hoặc cơ chế input/state đã chốt của consumer, rồi khởi tạo view/form. Không gọi lại cùng API chỉ để lấy entity đã resolve.
 - Khi đổi ID, resolver phải chạy lại và page nhận dữ liệu mới reactively. paramsChange đáp ứng ID trong path; dependency query params hoặc nhu cầu refresh cùng URL cần chính sách chạy lại phù hợp của consumer.
 - Nếu navigation bị hủy hoặc một navigation mới thay thế, kết quả cũ không được mở page hay ghi đè entity mới. Resolver phải có kết quả kết thúc/timeout theo chính sách tải dữ liệu của consumer.
@@ -135,7 +135,7 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/create/create.component').then(module => module.CreateComponent),
       },
       {
-        path: ':id/detail',
+        path: ':id',
         title: 'Chi tiết sản phẩm',
         loadComponent: () => import('./pages/detail/detail.component').then(module => module.DetailComponent),
       },
@@ -218,13 +218,15 @@ bootstrapApplication(AppComponent, {
 
 AppComponent/router outlet và HTTP interceptors dùng implementation host. Không gọi provideHttpClient lại trong mọi feature nếu không có lý do về scope.
 
+Đo production build khi thay đổi public entry hoặc provider. Kiểm tra cả initial bundle, chi phí mở trực tiếp từng route và các dependency tĩnh của guard. Tải phần nặng như export Excel theo nhu cầu. Đặt budget theo baseline của ứng dụng và kiểm tra trong CI. Consumer mẫu kiểm tra `initial`, `anyScript`, `anyComponentStyle` và xác nhận module không vào initial bundle. Không áp ngưỡng của mẫu cho mọi dự án.
+
 ## URL và hành vi
 
 | URL | Page |
 | --- | --- |
 | /mdm/product | List |
 | /mdm/product/create | Create |
-| /mdm/product/:id/detail | Detail |
+| /mdm/product/:id | Detail |
 | /mdm/product/:id/update | Update |
 
 Routes sở hữu kiểm tra quyền vào route, tải entity bắt buộc và chuyển lỗi trước activation. UI patterns nhận entity đã resolve, phản ứng khi route data đổi, bảo vệ draft, lưu thành công về detail và Back giữ list query.

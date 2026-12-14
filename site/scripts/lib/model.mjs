@@ -8,7 +8,7 @@ import { findHeading, parseMarkdown, sectionText } from './markdown.mjs';
 // BP_SITE_DIR/BP_REPO_DIR chỉ dùng trong test để chạy trên bản sao repo.
 export const siteDir = process.env.BP_SITE_DIR ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const repoDir = process.env.BP_REPO_DIR ?? path.resolve(siteDir, '..');
-export const docsRoot = 'angular-portal';
+export const docsRoot = 'angular';
 export const pageMapFile = path.join(siteDir, 'page-map.json');
 export const contentDir = path.join(siteDir, 'content');
 
@@ -29,7 +29,7 @@ function walk(directory) {
   });
 }
 
-/** All Markdown under angular-portal/, keyed by repo-relative POSIX path. */
+/** All Markdown under angular/, keyed by repo-relative POSIX path. */
 export function loadDocs() {
   const docs = new Map();
   for (const file of walk(path.join(repoDir, docsRoot)).filter(name => name.endsWith('.md')).sort()) {

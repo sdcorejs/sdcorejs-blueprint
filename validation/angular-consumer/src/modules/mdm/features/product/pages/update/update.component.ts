@@ -14,7 +14,7 @@ import { GeneralInformationFormComponent } from '../../components/general-inform
   selector: 'update', changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SdPageComponent, SdButton, RouterLink, GeneralInformationFormComponent],
   template: `<sd-page [title]="title()">
-    <div headerLeft class="d-flex align-items-center gap-8"><sd-button title="Quay lại" [routerLink]="['../detail']" /><span class="T20M">{{ title() }}</span></div>
+    <div headerLeft class="d-flex align-items-center gap-8"><sd-button title="Quay lại" [routerLink]="['..']" /><span class="T20M">{{ title() }}</span></div>
     <sd-button headerRight title="Lưu" type="fill" color="primary" [loading]="saving()" [disabled]="saving()" (click)="save()" />
     <div class="p-16"><general-information-form [form]="form" [seed]="entity()" [editing]="true" />
       @if (error()) { <p role="alert">{{ error() }}</p> }
@@ -57,7 +57,7 @@ export class UpdateComponent {
       if (!value.name || !value.status) return;
       await firstValueFrom(this.#service.update(this.entity().id, { code: this.entity().code, name: value.name, status: value.status }));
       this.form.markAsPristine();
-      await this.#router.navigate(['../detail'], { relativeTo: this.#route });
+      await this.#router.navigate(['..'], { relativeTo: this.#route });
     } catch { this.error.set('Không thể lưu. Dữ liệu đã nhập được giữ lại.'); }
     finally { this.saving.set(false); }
   }

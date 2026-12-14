@@ -16,7 +16,7 @@ function walk(directory) {
 assert.equal(path.dirname(generated), root);
 fs.rmSync(generated, { recursive: true, force: true });
 const examples = new Set();
-for (const doc of walk(path.resolve(root, '../../angular-portal')).filter(file => file.endsWith('.md'))) {
+for (const doc of walk(path.resolve(root, '../../angular')).filter(file => file.endsWith('.md'))) {
   for (const match of fs.readFileSync(doc, 'utf8').matchAll(/<!-- example: ([^\r\n]+) -->\s*```(?:ts|scss)\r?\n([\s\S]*?)^```/gmu)) {
     const [, name, source] = match;
     assert.ok(name.startsWith('src/') && !name.split('/').includes('..'));

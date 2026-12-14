@@ -8,7 +8,7 @@ export const appRoutes: Routes = [
     path: mount,
     canActivate: [SdPermissionGuard],
     loadChildren: async () => {
-      const module = await import('../modules/mdm');
+      const module = await import('@modules/mdm');
       return [{
         path: '',
         providers: [module.provideMdmConfiguration({ apiHost: '/api/' + mount, assetBaseUrl: '/assets/' + mount })],

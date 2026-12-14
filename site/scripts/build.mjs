@@ -37,7 +37,7 @@ function linkResolver(fromFile) {
   };
 }
 const fillVersions = text => String(text ?? '').replace(/\{(angular|typescript|core)\}/gu, (_, key) => baseline[key]);
-const inline = (text, fromFile = 'angular-portal/README.md') => renderInline(fillVersions(text), linkResolver(fromFile));
+const inline = (text, fromFile = 'angular/README.md') => renderInline(fillVersions(text), linkResolver(fromFile));
 
 function sourceInfo(ref) {
   const resolved = resolveAnchor(docs, ref);
@@ -193,7 +193,7 @@ for (const id of order) {
       blocks: Object.values(files).filter(file => file.kind === 'block').length,
       illustrative: Object.values(files).filter(file => file.kind === 'illustrative').length,
     },
-    githubHref: githubUrl(page.sources?.[0] ?? 'angular-portal/README.md'),
+    githubHref: githubUrl(page.sources?.[0] ?? 'angular/README.md'),
   };
 }
 

@@ -20,7 +20,7 @@
   "steps": [
     {
       "title": "Đặt mã quyền",
-      "ref": "angular-portal/conventions/permission.md#mã-quyền",
+      "ref": "angular/conventions/permission.md#mã-quyền",
       "text": "Mẫu `<MODULE>_<ENTITY>_<TYPE>_<ACTION>`, viết `UPPER_SNAKE_CASE`. `C` là quyền frontend, kiểm ở menu, route, action trên UI; `A` là quyền backend, kiểm ở API; `G` là nhóm nghiệp vụ, lựa chọn gán vào Role trên UI của end user.",
       "file": "permission-tree",
       "lines": [2, 3, 4],
@@ -29,7 +29,7 @@
     },
     {
       "title": "Nhóm G cho Role",
-      "ref": "angular-portal/conventions/permission.md#quy-tắc",
+      "ref": "angular/conventions/permission.md#quy-tắc",
       "text": "Role editor của end user chỉ hiển thị nhóm G bằng nhãn nghiệp vụ, không hiển thị riêng FE/BE. Tập quyền hiệu lực là hợp các quyền của mọi nhóm còn gán; bỏ một nhóm không xóa quyền mà nhóm khác còn cấp.",
       "focus": [0, 1],
       "result": "Role editor có “Tạo sản phẩm”, không có lựa chọn FE/BE riêng.",
@@ -43,8 +43,8 @@
     },
     {
       "title": "C ở UI và route",
-      "ref": "angular-portal/conventions/permission.md#quy-tắc",
-      "text": "UI dùng `*sdPermission` với chuỗi quyền C. Route khai báo `data.permission`; kiểm tra bằng `canActivateChild: [SdPermissionGuard]` ở route cha. Detail và update đánh giá riêng.",
+      "ref": "angular/conventions/permission.md#quy-tắc",
+      "text": "UI dùng `*sdPermission` với chuỗi quyền C. Route khai báo `data.permission`; kiểm tra bằng `canActivateChild: [SdPermissionGuard]` ở route cha. Detail và update đánh giá riêng. Đặt mã UI theo feature trong `<entity>.model.ts` như `ProductPermission.Create`. Không dùng quyền A để quyết định hiển thị hoặc điều hướng.",
       "file": "detail-route",
       "lines": [3],
       "focus": [2],
@@ -58,14 +58,14 @@
         {
           "kind": "warn",
           "text": "Không coi `canActivate: [SdPermissionGuard]` trên route đích là đủ để kiểm tra quyền.",
-          "ref": "angular-portal/project-structure/routes.md#permission-theo-consumer",
+          "ref": "angular/project-structure/routes.md#permission-theo-consumer",
           "quote": "không coi canActivate: [SdPermissionGuard] trên route đích là đủ để kiểm tra quyền"
         }
       ]
     },
     {
       "title": "A ở backend",
-      "ref": "angular-portal/conventions/permission.md#quy-tắc",
+      "ref": "angular/conventions/permission.md#quy-tắc",
       "text": "Backend kiểm A với principal đã xác thực, không tin danh sách quyền do browser gửi.",
       "focus": [3],
       "result": "Gọi API ngoài UI vẫn bị kiểm quyền A.",
@@ -73,13 +73,13 @@
         {
           "kind": "info",
           "text": "Kiểm tra A thuộc backend.",
-          "ref": "angular-portal/conventions/permission.md#kiểm-tra-tự-động"
+          "ref": "angular/conventions/permission.md#kiểm-tra-tự-động"
         }
       ]
     },
     {
       "title": "Phạm vi dữ liệu",
-      "ref": "angular-portal/conventions/permission.md#phạm-vi-dữ-liệu",
+      "ref": "angular/conventions/permission.md#phạm-vi-dữ-liệu",
       "text": "Có quyền action không đồng nghĩa xem được mọi bản ghi. Server kiểm cả quyền action và quan hệ giữa user với bản ghi cho list lẫn detail. Assignment gắn với user, bản ghi cụ thể và trạng thái còn hiệu lực.",
       "file": "scope-check",
       "lines": [1, 2],
@@ -105,11 +105,11 @@
   ],
   "do": {
     "text": "Role editor hiển thị nhóm “Tạo sản phẩm”",
-    "ref": "angular-portal/conventions/permission.md#quy-tắc"
+    "ref": "angular/conventions/permission.md#quy-tắc"
   },
   "dont": {
     "text": "Hai checkbox Quyền FE / Quyền BE cho end user",
-    "ref": "angular-portal/conventions/permission.md#quy-tắc",
+    "ref": "angular/conventions/permission.md#quy-tắc",
     "quote": "Role editor của end user chỉ hiển thị nhóm G bằng nhãn nghiệp vụ, không hiển thị riêng FE/BE."
   },
   "lint": [

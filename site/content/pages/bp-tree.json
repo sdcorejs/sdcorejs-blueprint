@@ -5,17 +5,17 @@
   "tldr": [
     "Cây là vị trí được phép, không phải scaffold bắt buộc",
     "Tạo thư mục/file khi có nội dung và consumer thực tế",
-    "Dùng chung nhiều module → package/library có public contract"
+    "Chọn phạm vi nhỏ nhất sở hữu hành vi"
   ],
   "hero": {
     "type": "tree",
     "label": "Cây thư mục",
     "items": [
-      { "t": "src/app/                     ← bố cục · navigation · auth" },
+      { "t": "src/app/                     ← layouts · pages · app.config.ts" },
       { "t": "src/modules/mdm/" },
       { "t": "├─ index.ts · routes.ts" },
       { "t": "├─ configurations/           ← token + provideMdmConfiguration" },
-      { "t": "├─ services/                 ← base-api · asset (dùng chung)" },
+      { "t": "├─ components/ · services/   ← UI, service và model chung" },
       { "t": "├─ testing/ · e2e/           ← test của module" },
       { "t": "└─ features/product/" },
       { "t": "   ├─ routes.ts · pages/list|detail|create|update/" },
@@ -26,17 +26,17 @@
   "steps": [
     {
       "title": "Vị trí được phép",
-      "ref": "angular-portal/project-structure/README.md#cấu-trúc-tổng-thể",
-      "text": "Cây minh họa các vị trí được phép, không phải scaffold bắt buộc. Các component khác cũng có TS/HTML/SCSS và spec cùng thư mục khi cần.",
+      "ref": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
+      "text": "Cây minh họa các vị trí được phép, không phải scaffold bắt buộc. Các component khác cũng có TS/HTML/SCSS và spec cùng thư mục khi cần. Dùng kebab-case, tên entity số ít và nhóm thư mục số nhiều. Mặc định giữ feature ngang cấp. `app.config.ts` ghép provider, `configurations/` tách chính sách. Trang công khai và nghiệp vụ có thể dùng layout riêng. Có thể đặt trang lỗi tại `app/pages/errors/` và ánh xạ tới `/403`, `/404`, `/500`, `/503`.",
       "file": "tree",
-      "lines": [20, 32, 77],
+      "lines": [25, 26, 30, 44, 93],
       "focus": [0, 1, 6],
       "result": "Chỉ thư mục có nội dung thật mới xuất hiện trong project.",
       "callouts": [
         {
           "kind": "tip",
           "text": "Tạo thư mục/file khi có nội dung và consumer thực tế.",
-          "ref": "angular-portal/README.md#quy-tắc-chung"
+          "ref": "angular/README.md#quy-tắc-chung"
         },
         {
           "kind": "warn",
@@ -50,41 +50,45 @@
       ]
     },
     {
-      "title": "Portal và module",
-      "ref": "angular-portal/project-structure/README.md#quyền-sở-hữu",
-      "text": "`app` giữ bố cục chính, navigation, auth integration và cấu hình triển khai; `modules/<module>` giữ nghiệp vụ, tài nguyên, public entry, configuration và routes.",
+      "title": "Khi nào dùng shared/ và core/?",
+      "ref": "angular/project-structure/README.md#quyền-sở-hữu",
+      "text": "Mặc định dùng `app/components/` và `app/services/`. Chỉ gom vào `app/shared/` khi nhiều phần của Application cần một bộ UI hoặc tiện ích độc lập nghiệp vụ, không phụ thuộc session, API nghiệp vụ hay feature. Ví dụ một bộ hiển thị trạng thái rỗng cho nhiều layout.",
       "file": "app-dir",
       "focus": [0, 1, 2, 3],
-      "must": { "quote": "Phần dùng chung cho nhiều module phải là package/library có public contract." },
-      "result": "Biết đặt code mới ở Portal hay module.",
+      "result": "Chỉ dùng `app/core/` cho hạ tầng có vòng đời chung, đăng ký một lần khi khởi động, như khôi phục phiên và interceptor xác thực. Service nghiệp vụ dùng root vẫn thuộc nơi sở hữu nó.",
       "callouts": [
         {
           "kind": "warn",
-          "text": "`src/shared` của Portal, nếu có, chỉ phục vụ Portal; module nghiệp vụ không phụ thuộc vào đó.",
-          "quote": "module nghiệp vụ không phụ thuộc vào đó"
+          "text": "Module nghiệp vụ không được import `shared/` hoặc `core/` của Application.",
+          "quote": "Module nghiệp vụ không được import `shared/` hoặc `core/` của Application."
         }
       ]
     },
     {
       "title": "Module và feature",
-      "ref": "angular-portal/project-structure/README.md#quyền-sở-hữu",
-      "text": "`services`/`assets` cấp module dùng chung cho các feature của module; cấp feature dùng riêng trong feature. Feature là một entity hoặc nhóm tác vụ nghiệp vụ, không bắt buộc tương ứng một bảng database.",
-      "file": "p-service",
-      "lines": [3, 12],
+      "ref": "angular/project-structure/README.md#quyền-sở-hữu",
+      "text": "Bộ lọc bản ghi chung của Product và Customer thuộc MDM. Đặt UI tại `mdm/components/record-filter/`, service và model tại `mdm/services/`. Không tạo `mdm/shared/` hay `mdm/core/`.",
+      "file": "tree",
+      "lines": [54, 56, 57, 60, 61],
       "focus": [4, 6, 8],
-      "result": "Code dùng chung nằm ở module, code của entity nằm trong feature.",
+      "result": "Sales dùng `CustomerSelectComponent` qua public entry của Customer. Chỉ tách phần độc lập nghiệp vụ dùng xuyên module thành library có public contract.",
       "callouts": [
         {
           "kind": "tip",
+          "text": "Trong feature dùng relative import. Bên ngoài chỉ dùng public entry như `@modules/mdm/features/customer`. Chỉ export tên có consumer, dùng `import type` cho kiểu. Alias không ngăn deep import.",
+          "ref": "angular/project-structure/README.md#public-api-và-configuration"
+        },
+        {
+          "kind": "tip",
           "text": "Model chung đặt cạnh service liên quan; entity model vẫn do feature sở hữu.",
-          "ref": "angular-portal/project-structure/README.md#service-và-model"
+          "ref": "angular/project-structure/README.md#service-và-model"
         }
       ]
     },
     {
       "title": "Page và component",
-      "ref": "angular-portal/project-structure/README.md#quyền-sở-hữu",
-      "text": "`pages` là container có route, điều phối ID, tải/lưu và navigation; `components` trong feature chứa drawer và các phần form/view.",
+      "ref": "angular/project-structure/README.md#quyền-sở-hữu",
+      "text": "`pages` là container có route, điều phối ID, tải/lưu và navigation; `components` trong feature chứa drawer và các phần form/view. Lịch sử giá chỉ dùng trong Detail nằm ở `pages/detail/components/`. Khi các page Product cùng dùng, chuyển lên `product/components/`.",
       "file": "p-routes",
       "lines": [13, 18, 23, 28],
       "focus": [7, 8],
@@ -93,15 +97,15 @@
         {
           "kind": "warn",
           "text": "Drawer thuộc components; không tự tạo page/route drawer nếu đặc tả chưa yêu cầu URL riêng.",
-          "ref": "angular-portal/project-structure/routes.md#quy-tắc",
+          "ref": "angular/project-structure/routes.md#quy-tắc",
           "quote": "không tự tạo page/route drawer nếu đặc tả chưa yêu cầu URL riêng"
         }
       ]
     },
     {
       "title": "Test theo owner",
-      "ref": "angular-portal/project-structure/README.md#test-và-test-support",
-      "text": "Unit/component/service spec nằm cạnh source. Kịch bản phối hợp nhiều phần đặt trong `testing/integration` của owner gần nhất; E2E dùng hậu tố `.e2e-spec.ts`, nằm trong `e2e/specs` của feature/module/Portal sở hữu flow.",
+      "ref": "angular/project-structure/README.md#test-và-test-support",
+      "text": "Unit/component/service spec nằm cạnh source. Kịch bản phối hợp nhiều phần đặt trong `testing/integration` của owner gần nhất; E2E dùng hậu tố `.e2e-spec.ts`, nằm trong `e2e/specs` của feature/module/Application sở hữu flow.",
       "file": "e2e-owner",
       "lines": [3, 11, 19],
       "focus": [5, 9],
@@ -115,19 +119,19 @@
         },
         {
           "kind": "warn",
-          "text": "Module không import fixture/page object riêng của Portal hoặc module khác.",
-          "quote": "không import fixture/page object riêng của Portal hoặc module khác"
+          "text": "Module không import fixture/page object riêng của Application hoặc module khác.",
+          "quote": "không import fixture/page object riêng của Application hoặc module khác"
         }
       ]
     }
   ],
   "do": {
     "text": "Tạo thư mục/file khi có nội dung và consumer thực tế",
-    "ref": "angular-portal/README.md#quy-tắc-chung"
+    "ref": "angular/README.md#quy-tắc-chung"
   },
   "dont": {
     "text": "Sinh sẵn đủ cây thư mục rỗng cho mọi feature",
-    "ref": "angular-portal/project-structure/README.md#cấu-trúc-tổng-thể",
+    "ref": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
     "quote": "Cây minh họa các vị trí được phép, không phải scaffold bắt buộc."
   },
   "lint": [

@@ -19,7 +19,7 @@ test('create validates, preserves draft on failed save, then saves only SaveReq 
   api.failSave = false;
   await page.clock.runFor(301);
   await page.getByRole('button', { name: 'Lưu', exact: true }).click();
-  await expect(page).toHaveURL(/\/alpha\/product\/created\/detail$/);
+  await expect(page).toHaveURL(/\/alpha\/product\/created$/);
   await expect(page.locator('detail')).toContainText('New product');
   expect(api.requests.filter(request => request.method === 'POST').at(-1)?.body).toEqual({ code: 'NEW-001', name: 'New product', status: 'active' });
   const closed = page.waitForEvent('close');
@@ -37,7 +37,7 @@ test('update receives preload, locks business identifier and saves edited data',
   expect(api.requests.filter(request => request.url.pathname.endsWith('/products/one'))).toHaveLength(1);
   await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Updated product');
   await page.getByRole('button', { name: 'Lưu', exact: true }).click();
-  await expect(page).toHaveURL(/\/one\/detail$/);
+  await expect(page).toHaveURL(/\/one$/);
   await expect(page.locator('detail')).toContainText('Updated product');
   expect(api.requests.find(request => request.method === 'PUT')?.body).toEqual({ code: 'ALPHA-one', name: 'Updated product', status: 'active' });
   const closed = page.waitForEvent('close');
@@ -53,7 +53,7 @@ test('status wrapper opens by keyboard and changes the submitted enum', async ({
   await page.keyboard.press('Enter');
   await page.getByRole('option', { name: 'Ngừng hoạt động' }).click();
   await page.getByRole('button', { name: 'Lưu', exact: true }).click();
-  await expect(page).toHaveURL(/\/one\/detail$/);
+  await expect(page).toHaveURL(/\/one$/);
   expect(api.requests.find(request => request.method === 'PUT')?.body).toMatchObject({ status: 'inactive' });
 });
 
@@ -65,6 +65,6 @@ test('reverting an edit to the loaded value does not prompt for an unchanged dra
   await name.fill('temporary change');
   await name.fill('alpha product one');
   await page.getByRole('button', { name: 'Quay lại', exact: true }).click();
-  await expect(page).toHaveURL(/\/one\/detail$/);
+  await expect(page).toHaveURL(/\/one$/);
   expect(dialogs).toEqual([]);
 });

@@ -116,6 +116,7 @@ export async function verifyRuntime(dist) {
     const lazy = backend.requests.at(-1);
     assert.equal(lazy.request.url, '/api/mdm/products/via-lazy-boundary');
     lazy.respond(product);
+    assert.deepEqual(productRoutes[0].children.map(route => route.path), ['', 'create', ':id', ':id/update']);
     for (const route of productRoutes[0].children) {
       assert.equal(typeof await route.loadComponent(), 'function');
     }

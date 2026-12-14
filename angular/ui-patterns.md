@@ -103,7 +103,7 @@ Thứ tự các vùng: page header → tabs nếu có → score card nếu có �
 Bố cục logic dưới đây không đòi hỏi mỗi vùng là một component/file riêng. External filter, quick search, inline filter và pagination ưu tiên dùng ngay trong sd-table:
 
 ```text
-Page — chiều cao vùng nội dung Portal cấp
+Page — chiều cao vùng nội dung Application cấp
 ├─ Page header                           chiều cao theo nội dung
 ├─ Thanh tabs (optional)                 nền trắng, không padding ngoài
 └─ Body / active tab body                chiếm phần chiều cao còn lại, có padding
@@ -118,13 +118,13 @@ Page — chiều cao vùng nội dung Portal cấp
 
 ### Chiều cao và quyền sở hữu scroll
 
-Các yêu cầu dưới đây thuộc layout chung của Portal/Core và là tiêu chí kiểm chứng khi tích hợp. Không biến chúng thành một bộ CSS phải sao chép vào từng feature. List đơn giản dùng cấu trúc `sd-page` → `div.h-full.p-8` → `sd-table` như CRM; không thêm `overflow-hidden`, `host.class`, `flex-1` hay SCSS riêng theo mặc định.
+Các yêu cầu dưới đây thuộc layout chung của Application/Core và là tiêu chí kiểm chứng khi tích hợp. Không biến chúng thành một bộ CSS phải sao chép vào từng feature. List đơn giản dùng cấu trúc `sd-page` → `div.h-full.p-8` → `sd-table` như CRM; không thêm `overflow-hidden`, `host.class`, `flex-1` hay SCSS riêng theo mặc định.
 
-- Portal phải cấp chiều cao khả dụng xác định cho vùng route. Page chiếm 100% vùng đó; không đặt thêm 100vh cho page bên dưới shell/header của Portal.
+- Application phải cấp chiều cao khả dụng xác định cho vùng route. Page chiếm 100% vùng đó; không đặt thêm 100vh cho page bên dưới shell/header của Application.
 - Layout theo cột: header/thanh tab/score card/filter chiếm chiều cao nội dung; body, active tab body và table dùng phần còn lại bằng flex hoặc grid tương đương. Không đặt body cao 100% rồi cộng thêm header/thanh tab bên ngoài.
 - Truyền ràng buộc qua toàn bộ chuỗi wrapper: route host → sd-page content → tab group/active panel nếu có → list body → sd-table. Vùng co giãn cần min-height: 0, min-width: 0; padding nằm trong box-sizing: border-box.
 - Các vùng co giãn dùng flex: 1 1 0 hoặc grid minmax(0, 1fr); header, toolbar, score card và pagination không bị ép co để nhường chỗ cho toàn bộ các dòng dữ liệu.
-- Trong pattern list, document/Portal content/page body/tab body không phát sinh scrollbar do danh sách. Các wrapper giữ overflow phù hợp; chỉ viewport dữ liệu của table cuộn. Scroll ngang do nhiều cột cũng thuộc table, không kéo rộng toàn page.
+- Trong pattern list, document/Application content/page body/tab body không phát sinh scrollbar do danh sách. Các wrapper giữ overflow phù hợp; chỉ viewport dữ liệu của table cuộn. Scroll ngang do nhiều cột cũng thuộc table, không kéo rộng toàn page.
 - Không bọc sd-table trong một div overflow: auto tạo thêm scrollbar. Không ấn định chiều cao table bằng số pixel hoặc phép trừ chiều cao header/filter giả định.
 - Không dùng overflow-hidden ở feature để che lỗi tràn nội dung. Khi có scrollbar ngoài table, xác định wrapper gây ra và xử lý đúng owner layout; không cắt mất control hoặc pagination.
 - Loading, empty, error và khi ít dòng vẫn giữ table lấp đầy vùng còn lại; thay đổi số dòng/page size không đẩy pagination ra ngoài màn hình.
@@ -253,7 +253,7 @@ export class ListComponent {
       <ng-template sdTableCellDef="code" let-product="item">
         <a
           *sdPermission="'MDM_PRODUCT_C_DETAIL'"
-          [routerLink]="[product.id, 'detail']"
+          [routerLink]="[product.id]"
         >{{ product.code }}</a>
         @if (!canOpenDetail) {
           <span>{{ product.code }}</span>
@@ -355,7 +355,7 @@ Ví dụ detail có bốn tác vụ đã được phép: Cập nhật, Xuất, I
     <sd-button-item *sdPermission="'MDM_PRODUCT_C_ARCHIVE'" (click)="onArchive()">Lưu trữ</sd-button-item>
   </sd-button>
   <sd-button *sdPermission="'MDM_PRODUCT_C_EXPORT'" title="Xuất dữ liệu" (click)="onExport()" />
-  <sd-button *sdPermission="'MDM_PRODUCT_C_UPDATE'" title="Cập nhật" [routerLink]="['../update']" type="fill" color="primary" />
+  <sd-button *sdPermission="'MDM_PRODUCT_C_UPDATE'" title="Cập nhật" [routerLink]="['update']" type="fill" color="primary" />
 </div>
 ```
 
@@ -575,7 +575,7 @@ Các case cần kiểm chứng khi triển khai: mở create không có ID; edit
 
 Không dùng bố cục section chính/phụ ở hai cột làm mặc định: chiều cao phụ thuộc dữ liệu dễ tạo khoảng trống và trồi sụt. Field ngắn trong cùng section vẫn có thể chia cột khi phù hợp; không đồng nhất việc chia cột field với đặt các section lệch chiều cao cạnh nhau.
 
-Body không bắt buộc chiếm hết chiều rộng màn lớn. Chọn độ rộng/max-width theo lượng dữ liệu, trên màn nhỏ co về khung khả dụng; không chốt một số px/breakpoint cho mọi feature. Dùng layout/utility Core và scope style có sẵn trước khi tạo SCSS. Form dài cuộn trong vùng body được Portal/Core cấp; không áp quy tắc chỉ-table-cuộn của list cho mọi form.
+Body không bắt buộc chiếm hết chiều rộng màn lớn. Chọn độ rộng/max-width theo lượng dữ liệu, trên màn nhỏ co về khung khả dụng; không chốt một số px/breakpoint cho mọi feature. Dùng layout/utility Core và scope style có sẵn trước khi tạo SCSS. Form dài cuộn trong vùng body được Application/Core cấp; không áp quy tắc chỉ-table-cuộn của list cho mọi form.
 
 ### Header, section và hướng dẫn
 
@@ -631,7 +631,7 @@ Fragment mã giả dùng cho create/update, `form`/`model` theo contract consume
 | Nút Quay lại, menu/link điều hướng, chuyển module trong ứng dụng | Route `canDeactivate` kiểm tra dirty và confirm trước khi rời page |
 | Back/Forward của trình duyệt trong cùng ứng dụng | Đi qua guard; hủy phải giữ page/draft và khôi phục đúng vị trí history để lần Back/Forward tiếp theo không bỏ qua trang |
 | Reload, đóng tab/cửa sổ trình duyệt, điều hướng tải document khác | `beforeunload` yêu cầu hộp thoại gốc của trình duyệt khi còn dirty |
-| Đóng tab workspace bên trong Portal, nếu có | Tab owner nối close hook với cùng registry và scope của page; không chỉ destroy page rồi mới kiểm tra |
+| Đóng tab workspace bên trong Application, nếu có | Tab owner nối close hook với cùng registry và scope của page; không chỉ destroy page rồi mới kiểm tra |
 | Đổi tab/bước nội bộ mà draft vẫn được giữ | Không coi là thoát page, không hỏi confirm chỉ vì chuyển bước |
 
 - **Ở lại/Hủy**: không rời page, không reset form, không xóa dirty; giữ nguyên dữ liệu và lỗi validation/lưu để tiếp tục chỉnh sửa.
@@ -644,7 +644,7 @@ Fragment mã giả dùng cho create/update, `form`/`model` theo contract consume
 
 - Page sở hữu draft và cách so sánh baseline; đăng ký `SdUnsavedChangesService.register({ id, scope, isDirty, ... })` từ `@sdcorejs/angular/services/unsaved-changes`, hủy registration bằng `DestroyRef` khi page thực sự bị destroy.
 - Route create/update gắn `canDeactivate: [sdUnsavedChangesGuard]`. Core 22.3.1 dùng registry chung và tự bật/tắt listener `beforeunload` theo dirty; không tạo thêm listener/service song song trong mỗi feature.
-- `sdUnsavedChangesGuard` mặc định kiểm tra **toàn registry**. Consumer một page hoạt động dùng được trực tiếp. Portal có nhiều editor/tab đồng thời phải dùng scope ổn định theo **instance editor**, rồi gọi `confirmLeave({ scope, reason: 'navigation' })` từ guard phù hợp; không dùng cùng `id`/`scope` cho hai draft độc lập.
+- `sdUnsavedChangesGuard` mặc định kiểm tra **toàn registry**. Consumer một page hoạt động dùng được trực tiếp. Application có nhiều editor/tab đồng thời phải dùng scope ổn định theo **instance editor**, rồi gọi `confirmLeave({ scope, reason: 'navigation' })` từ guard phù hợp; không dùng cùng `id`/`scope` cho hai draft độc lập.
 - Đóng tab workspace dùng `createSdUnsavedChangesCloseGuard(service, { scope })`; với Core tab-router, gắn vào `SD_TAB.beforeClose`. Tab bị ẩn nhưng còn giữ draft vẫn phải duy trì registration. Consumer hiện chưa có workspace tab nên chưa kiểm chứng browser flow này.
 - Confirmation adapter có thể tùy biến hộp thoại **trong ứng dụng**. Core mặc định dùng `window.confirm`: đồng ý tương ứng discard, hủy tương ứng cancel. Không suy rằng adapter này thay được hộp thoại unload của trình duyệt.
 

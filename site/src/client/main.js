@@ -16,12 +16,12 @@ function shell() {
       <button type="button" class="menu-button" aria-label="Mở danh sách trang" aria-expanded="false" aria-controls="sidebar">☰</button>
       <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">BP</span><span class="brand-name">SDCoreJS Blueprint</span></a>
       <ul class="stack-tabs" aria-label="Nhóm Blueprint">
-        <li><a class="stack-tab" aria-current="page" href="#/">Angular Portal</a></li>
+        <li><a class="stack-tab" aria-current="page" href="#/">Angular</a></li>
         <li><span class="stack-tab" aria-disabled="true">NestJS · sắp có</span></li>
         <li><span class="stack-tab" aria-disabled="true">React · sắp có</span></li>
       </ul>
       <span class="topbar-spacer"></span>
-      <a class="gh-link" href="${esc(data.githubBlob)}angular-portal/README.md">Markdown trên GitHub ↗</a>
+      <a class="gh-link" href="${esc(data.githubBlob)}angular/README.md">Markdown trên GitHub ↗</a>
     </header>
     <div class="shell">
       <nav class="sidebar" id="sidebar" aria-label="Danh sách trang">
@@ -106,7 +106,7 @@ function setActiveNav(id) {
   if (!id) home.setAttribute('aria-current', 'page');
   else home.removeAttribute('aria-current');
   const page = id ? data.pages[id] : null;
-  app.querySelector('.gh-link').href = page ? page.githubHref : `${data.githubBlob}angular-portal/README.md`;
+  app.querySelector('.gh-link').href = page ? page.githubHref : `${data.githubBlob}angular/README.md`;
 }
 
 function route() {
@@ -126,7 +126,7 @@ function route() {
     document.title = 'Không tìm thấy · SDCoreJS Blueprint';
     main.innerHTML = `<div class="notfound"><h1 id="page-title" tabindex="-1">Không tìm thấy trang</h1><p style="margin-top:8px">Đường dẫn <code>${esc(location.hash)}</code> không khớp trang nào. <a href="#/">Về trang chủ</a>.</p></div>`;
   } else if (!id) {
-    document.title = 'SDCoreJS Blueprint · Angular Portal';
+    document.title = 'SDCoreJS Blueprint · Angular';
     main.innerHTML = renderHome(data);
   } else {
     const page = data.pages[id];

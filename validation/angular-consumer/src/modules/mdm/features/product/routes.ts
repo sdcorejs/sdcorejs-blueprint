@@ -8,7 +8,7 @@ export const routes: Routes = [{
   path: '', providers: [ProductService], canActivateChild: [SdPermissionGuard], children: [
     { path: '', pathMatch: 'full', data: { permission: 'MDM_PRODUCT_C_LIST' }, loadComponent: () => import('./pages/list/list.component').then(module => module.ListComponent) },
     { path: 'create', data: { permission: 'MDM_PRODUCT_C_CREATE' }, canDeactivate: [sdUnsavedChangesGuard], loadComponent: () => import('./pages/create/create.component').then(module => module.CreateComponent) },
-    { path: ':id/detail', data: { permission: 'MDM_PRODUCT_C_DETAIL' }, resolve: { entity: entityResolver }, runGuardsAndResolvers: 'paramsChange', loadComponent: () => import('./pages/detail/detail.component').then(module => module.DetailComponent) },
+    { path: ':id', data: { permission: 'MDM_PRODUCT_C_DETAIL' }, resolve: { entity: entityResolver }, runGuardsAndResolvers: 'paramsChange', loadComponent: () => import('./pages/detail/detail.component').then(module => module.DetailComponent) },
     { path: ':id/update', data: { permission: 'MDM_PRODUCT_C_UPDATE' }, resolve: { entity: entityResolver }, runGuardsAndResolvers: 'paramsChange', canDeactivate: [sdUnsavedChangesGuard], loadComponent: () => import('./pages/update/update.component').then(module => module.UpdateComponent) },
   ],
 }];

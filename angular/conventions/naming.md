@@ -82,9 +82,12 @@ enum UserRole {
 }
 ```
 
+- Với object `as const` dùng như enum, đặt tên nhóm ở số ít và dùng PascalCase cho cả nhóm lẫn member, ví dụ `ProductPermission.Create`. Giữ nguyên giá trị mã quyền theo contract, ví dụ `MDM_PRODUCT_C_CREATE`.
+- Hằng độc lập ở cấp file và mảng lựa chọn dùng UPPER_SNAKE_CASE, ví dụ `DEFAULT_PAGE_SIZE` và `PRODUCT_STATUS_OPTIONS`. Việc thêm `as const` vào object cấu hình thông thường không khiến nó trở thành enum.
+
 ## Kiểm tra tự động
 
-Các quy tắc máy kiểm được nằm ở [ESLint](eslint.md): `@typescript-eslint/naming-convention`, `id-denylist`, `no-restricted-syntax` (private → `#`), `@angular-eslint/no-output-on-prefix`, `@typescript-eslint/no-explicit-any` và custom rule `local/signal-boolean-prefix`. Ý nghĩa của tên (Count, Index, At, Url…) kiểm bằng review.
+Các quy tắc máy kiểm được nằm ở [ESLint](eslint.md): `@typescript-eslint/naming-convention`, `id-denylist`, `no-restricted-syntax` (private → `#`), `@angular-eslint/no-output-on-prefix`, `@typescript-eslint/no-explicit-any` và custom rule `local/signal-boolean-prefix`. Khi review, kiểm tra ý nghĩa của tên (Count, Index, At, Url…) và cách đặt tên nhóm hằng dùng như enum.
 
 ## Nghiệm thu
 

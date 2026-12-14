@@ -20,8 +20,8 @@
   "steps": [
     {
       "title": "input và model",
-      "ref": "angular-portal/conventions/signals.md#quy-tắc",
-      "text": "Dữ liệu đi xuống bằng `input()`: `unitPrice` là input bắt buộc. `model()` dùng khi cần two-way binding giữa parent và child: `quantity` bắt đầu bằng 1.",
+      "ref": "angular/conventions/signals.md#quy-tắc",
+      "text": "Dữ liệu đi xuống bằng `input()`: `unitPrice` là input bắt buộc. `model()` dùng khi cần two-way binding giữa parent và child: `quantity` bắt đầu bằng 1. Quản lý state UI bằng Signals, chia sẻ bằng service theo vòng đời và dùng RxJS cho luồng bất đồng bộ cần phối hợp hoặc hủy.",
       "file": "order-line-ts",
       "lines": [8, 9],
       "focus": [0, 1],
@@ -36,7 +36,7 @@
     },
     {
       "title": "computed",
-      "ref": "angular-portal/conventions/signals.md#quy-tắc",
+      "ref": "angular/conventions/signals.md#quy-tắc",
       "text": "Giá trị dẫn xuất dùng `computed()`: `total` tính từ `unitPrice()` và `quantity()`.",
       "file": "order-line-ts",
       "lines": [10],
@@ -52,7 +52,7 @@
     },
     {
       "title": "output phát sự kiện",
-      "ref": "angular-portal/conventions/signals.md#quy-tắc",
+      "ref": "angular/conventions/signals.md#quy-tắc",
       "text": "Sự kiện đi lên bằng `output()`. `output()` là emitter, không phải Signal: `onAdd()` gọi `added.emit(this.total())`.",
       "file": "order-line-ts",
       "lines": [11, 14, 15, 16],
@@ -61,7 +61,7 @@
     },
     {
       "title": "Parent dùng component",
-      "ref": "angular-portal/conventions/signals.md#mẫu",
+      "ref": "angular/conventions/signals.md#mẫu",
       "text": "Parent truyền đơn giá, giữ số lượng qua two-way binding và nhận sự kiện: `[unitPrice]`, `[(quantity)]`, `(added)`.",
       "file": "parent-html",
       "lines": [1],
@@ -70,7 +70,7 @@
     },
     {
       "title": "viewChild có guard",
-      "ref": "angular-portal/conventions/signals.md#quy-tắc",
+      "ref": "angular/conventions/signals.md#quy-tắc",
       "text": "`viewChild()`/`viewChildren()` là signal query nhưng vẫn có thể chưa có phần tử: `focusQuantity()` dùng `?.` trước khi gọi `nativeElement`.",
       "file": "order-line-ts",
       "lines": [12, 18, 19, 20],
@@ -80,13 +80,13 @@
         {
           "kind": "info",
           "text": "Query là private member nên dùng cú pháp `#`: `#quantityInput`.",
-          "ref": "angular-portal/conventions/naming.md#quy-tắc"
+          "ref": "angular/conventions/naming.md#quy-tắc"
         }
       ]
     },
     {
       "title": "Kiểm tra tự động",
-      "ref": "angular-portal/conventions/signals.md#kiểm-tra-tự-động",
+      "ref": "angular/conventions/signals.md#kiểm-tra-tự-động",
       "text": "`@angular-eslint/prefer-signals`, `@angular-eslint/prefer-output-readonly` và custom rule `local/no-set-in-effect` (warn).",
       "file": "eslint-config",
       "lines": [23, 24, 34],
@@ -95,18 +95,18 @@
         {
           "kind": "info",
           "text": "Blueprint liệt kê rule; consumer ghép vào `eslint.config.js` của mình. Rule mới bật ở mức `warn`, sửa code hiện có cho sạch rồi mới nâng `error`.",
-          "ref": "angular-portal/conventions/eslint.md#eslint-cho-quy-ước-blueprint"
+          "ref": "angular/conventions/eslint.md#eslint-cho-quy-ước-blueprint"
         }
       ]
     }
   ],
   "do": {
     "text": "total = computed(() => price() * quantity())",
-    "ref": "angular-portal/conventions/signals.md#đúng--sai"
+    "ref": "angular/conventions/signals.md#đúng--sai"
   },
   "dont": {
     "text": "effect(() => total.set(price() * quantity()))",
-    "ref": "angular-portal/conventions/signals.md#quy-tắc",
+    "ref": "angular/conventions/signals.md#quy-tắc",
     "quote": "không dùng effect() để đồng bộ một giá trị tính được",
     "rule": "local/no-set-in-effect"
   },

@@ -20,8 +20,8 @@
   "steps": [
     {
       "title": "Import public entry",
-      "ref": "angular-portal/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary",
-      "text": "Host chỉ import public entry của module: `await import('../modules/mdm')` trả về `mdmRoutes` và `provideMdmConfiguration`.",
+      "ref": "angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary",
+      "text": "Host chỉ import public entry của module: `await import('../modules/mdm')` trả về `mdmRoutes` và `provideMdmConfiguration`. Đo production build khi đổi provider hoặc entry. Theo dõi initial bundle, chi phí mở từng route và dependency của guard. Đặt budget theo baseline trong CI.",
       "file": "app-routes",
       "lines": [9],
       "focus": [0],
@@ -40,7 +40,7 @@
     },
     {
       "title": "Provider trong loadChildren",
-      "ref": "angular-portal/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary",
+      "ref": "angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary",
       "text": "Factory `provideMdmConfiguration(environment.mdm)` được gọi trong callback lazy loading, đặt ở `providers` của route biên module; `mdmRoutes` là `children` của route đó.",
       "file": "app-routes",
       "lines": [8, 13, 14],
@@ -54,14 +54,14 @@
         },
         {
           "kind": "info",
-          "text": "Portal cấp `apiHost`/`assetBaseUrl`; module nhận qua token và không import ngược environment.",
-          "ref": "angular-portal/project-structure/configuration.md#tích-hợp"
+          "text": "Application cấp `apiHost`/`assetBaseUrl`; module nhận qua token và không import ngược environment.",
+          "ref": "angular/project-structure/configuration.md#tích-hợp"
         }
       ]
     },
     {
       "title": "Ghép vào host hiện có",
-      "ref": "angular-portal/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary",
+      "ref": "angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary",
       "text": "Mẫu bỏ qua shell/auth/not-found của host để tập trung vào boundary. AppComponent/router outlet và HTTP interceptors dùng implementation host.",
       "file": "main",
       "lines": [9, 10],
@@ -78,8 +78,8 @@
     },
     {
       "title": "URL sau tích hợp",
-      "ref": "angular-portal/project-structure/routes.md#url-và-hành-vi",
-      "text": "`/mdm/product` mở List, `/mdm/product/create` mở Create, `/mdm/product/:id/detail` mở Detail, `/mdm/product/:id/update` mở Update.",
+      "ref": "angular/project-structure/routes.md#url-và-hành-vi",
+      "text": "`/mdm/product` mở List, `/mdm/product/create` mở Create, `/mdm/product/:id` mở Detail, `/mdm/product/:id/update` mở Update.",
       "file": "mdm-routes",
       "lines": [7, 10, 11],
       "focus": [3],
@@ -88,7 +88,7 @@
         {
           "kind": "warn",
           "text": "Không đặt prefix mdm lặp lại trong module routes.",
-          "ref": "angular-portal/project-structure/routes.md#module-routes",
+          "ref": "angular/project-structure/routes.md#module-routes",
           "quote": "Không đặt prefix mdm lặp lại trong module routes."
         },
         {
@@ -100,11 +100,11 @@
   ],
   "do": {
     "text": "Ghép route mdm vào app.routes hiện có",
-    "ref": "angular-portal/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary"
+    "ref": "angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary"
   },
   "dont": {
     "text": "Thay toàn bộ host routes bằng đoạn mẫu",
-    "ref": "angular-portal/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary",
+    "ref": "angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary",
     "quote": "không thay toàn bộ host routes bằng đoạn này"
   },
   "lint": [

@@ -20,7 +20,7 @@
   "steps": [
     {
       "title": "Header",
-      "ref": "angular-portal/ui-patterns.md#header",
+      "ref": "angular/ui-patterns.md#header",
       "text": "Tiêu đề có chữ **Chi tiết**, tên entity và mã khi có, ví dụ `Chi tiết đơn hàng #DH-1024`. Badge trạng thái nằm cạnh title/mã, cùng dòng; dòng thứ hai chỉ chứa mô tả/ngữ cảnh ngắn nếu cần. Page dùng nút trở lại ở `headerLeft`; khi project Back phải ghép cả Back và identity vào slot.",
       "focus": [0],
       "must": { "quote": "Khi project Back, phải ghép cả Back và identity vào slot" },
@@ -44,7 +44,7 @@
     },
     {
       "title": "Action trên header",
-      "ref": "angular-portal/ui-patterns.md#header",
+      "ref": "angular/ui-patterns.md#header",
       "text": "Ngoài `Cập nhật <entity>`, detail có thể có Gửi duyệt, Duyệt, Từ chối, Xóa hoặc tác vụ khác, hiển thị theo permission và trạng thái nghiệp vụ. Tối đa ba mục cấp ngoài; khi có hơn ba, giữ hai tác vụ ưu tiên, từ tác vụ thứ ba nằm trong Action Popover của `SdButton`.",
       "file": "detail-header",
       "lines": [2, 3, 4, 7],
@@ -68,7 +68,7 @@
     },
     {
       "title": "Section và value",
-      "ref": "angular-portal/ui-patterns.md#các-bố-cục-đã-chốt",
+      "ref": "angular/ui-patterns.md#các-bố-cục-đã-chốt",
       "text": "Các `sd-section` xếp dọc. Bên trong là nhóm `sd-view` cho hồ sơ nhiều trường ngắn, hoặc các hàng `sd-section-item` (nhãn trái, value phải) cho dữ liệu dạng thuộc tính, nội dung dài hoặc value cần template riêng. Hai cách có thể phối hợp ở những nhóm khác nhau.",
       "file": "detail-body",
       "lines": [4, 6, 12, 13],
@@ -89,7 +89,7 @@
     },
     {
       "title": "Relation qua pipe",
-      "ref": "angular-portal/ui-patterns.md#relation-dùng-pipe-entitydetail",
+      "ref": "angular/ui-patterns.md#relation-dùng-pipe-entitydetail",
       "text": "Mỗi entity có pipe detail chuẩn: `<entity>Detail` trong template, class `<Entity>DetailPipe`, file `pipes/<entity>-detail.pipe.ts`. Với `customerId`, dùng `@let customer = entity().customerId | customerDetail | async;` rồi chọn `customer?.name`. Pipe phụ thuộc service đúng entity, ví dụ `CustomerService.detail(id)`; dùng ngoài route của entity thì consumer phải cấp service/configuration trong chuỗi injector nơi pipe chạy.",
       "file": "customer-pipe",
       "lines": [7, 10, 15, 16, 19],
@@ -115,7 +115,7 @@
     },
     {
       "title": "Giá trị rỗng",
-      "ref": "angular-portal/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core",
+      "ref": "angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core",
       "text": "Giá trị `null`/`undefined` hiển thị `--` qua API/constant rỗng của Core. Với `sd-section-item`, cell hoặc text tự render, dùng `sdEmpty` ở điểm hiển thị. Với `sd-view`, truyền giá trị vào `display`; template mặc định của Core đã dùng `sdView`.",
       "file": "empty-value",
       "lines": [4, 8],
@@ -141,11 +141,11 @@
   ],
   "do": {
     "text": "{{ customer?.name | sdEmpty }}",
-    "ref": "angular-portal/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core"
+    "ref": "angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core"
   },
   "dont": {
     "text": "{{ value || '--' }} tự viết trong template",
-    "ref": "angular-portal/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core",
+    "ref": "angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core",
     "quote": "không dùng value || fallback"
   },
   "lint": [

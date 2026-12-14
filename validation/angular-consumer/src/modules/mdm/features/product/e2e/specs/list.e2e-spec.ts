@@ -14,7 +14,7 @@ test('quick search preserves the code hyperlink without list detail or edit acti
   await search.press('Enter');
   await expect.poll(() => JSON.parse(latestListQuery(api)?.get('filters') ?? 'null')).toEqual([quickSearchFilter('one')]);
   const code = page.locator('sd-table').getByRole('link', { name: 'ALPHA-one', exact: true });
-  await expect(code).toHaveAttribute('href', '/alpha/product/one/detail');
+  await expect(code).toHaveAttribute('href', '/alpha/product/one');
   await expect(page.locator('sd-table').getByRole('link')).toHaveCount(1);
   await expect(page.getByRole('link', { name: /Chi tiết|Cập nhật|Chỉnh sửa/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Chi tiết|Cập nhật|Chỉnh sửa/ })).toHaveCount(0);

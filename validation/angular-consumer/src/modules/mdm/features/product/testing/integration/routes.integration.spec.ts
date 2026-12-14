@@ -39,7 +39,7 @@ describe('real lazy feature routes', () => {
   }
 
   it('does not activate while pending and consumes preloaded data exactly once', async () => {
-    const navigation = harness.navigateByUrl('/product/one/detail', DetailComponent);
+    const navigation = harness.navigateByUrl('/product/one', DetailComponent);
     const pending = await request('one');
     expect(harness.routeNativeElement?.textContent).toBe('idle');
     pending.flush(entity('one'));
@@ -50,10 +50,10 @@ describe('real lazy feature routes', () => {
   });
 
   it('reuses the component but replaces entity when only the path ID changes', async () => {
-    const first = harness.navigateByUrl('/product/one/detail', DetailComponent);
+    const first = harness.navigateByUrl('/product/one', DetailComponent);
     (await request('one')).flush(entity('one'));
     const original = await first;
-    const next = harness.navigateByUrl('/product/two/detail', DetailComponent);
+    const next = harness.navigateByUrl('/product/two', DetailComponent);
     (await request('two')).flush(entity('two'));
     const reused = await next;
     expect(reused).toBe(original);
@@ -63,9 +63,9 @@ describe('real lazy feature routes', () => {
   });
 
   it('cancels HTTP subscription of the superseded navigation', async () => {
-    const first = harness.navigateByUrl('/product/slow/detail');
+    const first = harness.navigateByUrl('/product/slow');
     const slow = await request('slow');
-    const second = harness.navigateByUrl('/product/fast/detail', DetailComponent);
+    const second = harness.navigateByUrl('/product/fast', DetailComponent);
     (await request('fast')).flush(entity('fast'));
     expect((await second).entity().id).toBe('fast');
     await first;

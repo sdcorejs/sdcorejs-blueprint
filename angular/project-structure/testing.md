@@ -101,7 +101,7 @@ Có thể có testing ở cả module và feature:
 
 Support chỉ dùng một spec có thể nằm ngay cạnh spec đó; không bắt buộc tạo cả cây testing.
 
-Feature dùng test support của chính nó hoặc module. Nếu nhiều feature thật sự dùng chung thì nâng lên module/testing. Module không import test helper/source riêng của Portal hoặc module khác.
+Feature dùng test support của chính nó hoặc module. Nếu nhiều feature thật sự dùng chung thì nâng lên module/testing. Module không import test helper/source riêng của Application hoặc module khác.
 
 Không export test support qua index.ts runtime. Nếu một external test consumer thực sự cần helper module, công bố test-only entry riêng và giữ dependency một chiều; không mở toàn bộ private fixture/page object.
 
@@ -143,9 +143,9 @@ project/
         support/
 ```
 
-Chỉ tạo những thư mục có consumer thực. Một flow thuộc Product không được chép thêm vào root/e2e chỉ vì suite Portal cũng cần chạy nó.
+Chỉ tạo những thư mục có consumer thực. Một flow thuộc Product không được chép thêm vào root/e2e chỉ vì suite Application cũng cần chạy nó.
 
-E2E của module nhận baseURL/auth/test data setup qua cấu hình test hoặc fixture của module. Có thể chạy với một host kiểm thử phù hợp; không import private component, environment hay fixture của Portal để làm module chạy được.
+E2E của module nhận baseURL/auth/test data setup qua cấu hình test hoặc fixture của module. Có thể chạy với một host kiểm thử phù hợp; không import private component, environment hay fixture của Application để làm module chạy được.
 
 ## Fixture và page object của E2E
 
@@ -164,14 +164,14 @@ Consumer hiện có dirty guard, save failure, direct URL và keyboard select c�
 | --- | --- |
 | project/tsconfig.app.json | Source ứng dụng, tránh tự gom spec/E2E/test support |
 | project/tsconfig.spec.json | Unit/component/integration spec và type của runner hiện hữu |
-| project/playwright.config.ts | Điều phối projects/suite Portal và các module được đăng ký |
+| project/playwright.config.ts | Điều phối projects/suite Application và các module được đăng ký |
 | module/e2e/playwright.config.ts | Cho phép chạy suite module độc lập với root config |
 
 Mặc định:
 
 - Angular spec discovery dùng `**/*.spec.ts`; cần loại E2E và các output khỏi target này.
 - Playwright dùng `**/e2e/specs/**/*.e2e-spec.ts`, không dùng một testMatch bao trùm mọi `.spec.ts`.
-- Root config có thể dùng project Portal trỏ tới root/e2e/specs và project MDM trỏ tới src/modules/mdm; project MDM thu cả E2E module lẫn feature bên trong.
+- Root config có thể dùng project Application trỏ tới root/e2e/specs và project MDM trỏ tới src/modules/mdm; project MDM thu cả E2E module lẫn feature bên trong.
 - Module config tại mdm/e2e có thể đặt testDir tới thư mục module và cùng testMatch E2E. Mọi đường dẫn phải tính từ config thực tế đang chạy.
 - Không chạy một suite hai lần ngoài chủ đích, ví dụ vừa có project all-modules vừa có project MDM thu đúng cùng test trên cùng browser.
 - Giữ runner unit hiện có của project; không cài runner khác chỉ để giống tên thư mục trong Blueprint.
@@ -212,7 +212,7 @@ coverage/, test-results/, playwright-report/, blob-report/ và e2e/.auth/ (nếu
 
 - [ ] Spec nằm cạnh source hoặc integration owner rõ ràng.
 - [ ] Test nghiệp vụ và support nằm trong module/feature, không phụ thuộc host private.
-- [ ] E2E root chỉ giữ flow Portal/xuyên module.
+- [ ] E2E root chỉ giữ flow Application/xuyên module.
 - [ ] Runner không discover nhầm spec/E2E hoặc chạy trùng ngoài chủ đích.
 - [ ] Fixture/mock không đi vào public entry hoặc production assets.
 - [ ] Report/coverage/auth output được ignore.

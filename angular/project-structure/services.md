@@ -12,17 +12,17 @@ Resolver phụ thuộc service của đúng entity, ví dụ ProductService/Cust
 
 - `modules/<module>/services` chứa service và model/contract dùng chung giữa các feature trong module: base API service, asset service và các contract nghiệp vụ chung thực sự có consumer. Model chung đặt cạnh service liên quan với tên theo trách nhiệm, không gom mọi kiểu vào một `models.ts` lớn.
 - `features/<feature>/services` giữ service, DTO, Req/Res, const và enum thuộc entity của feature. Việc feature khác tham chiếu Product không tự chuyển toàn bộ ProductService/model lên module; công bố contract/provider cần thiết qua public entry của owner.
-- Code dùng xuyên nhiều module thuộc package/library có public contract; module không import private service của module khác hoặc `shared` của Portal.
-- Vị trí thư mục không quyết định DI scope. Service chung phụ thuộc configuration module được cấp ở route biên module; service entity ở route biên feature như hiện tại. Không dùng `providedIn: 'root'` cho service phụ thuộc configuration nằm ở injector con.
+- Dùng public entry của feature cho hợp đồng nghiệp vụ xuyên module. Phần độc lập nghiệp vụ dùng chung xuyên module thuộc library/package. Xem [quyền sở hữu](README.md#quyền-sở-hữu).
+- Vị trí thư mục không quyết định DI scope. Ưu tiên `providedIn: 'root'` cho API service không giữ state riêng nếu mọi dependency có ở root. Với nhiều cấu hình, đặt service trong nhánh injector tương ứng. Không dùng `providedIn: 'root'` cho service phụ thuộc configuration nằm ở injector con.
 
 ## Convention tên file, class và hàm
 
-- File thuộc entity nằm trong feature/services. Model và service đặt tên theo entity: `<entity>.model.ts`, `<entity>.service.ts`, ví dụ `product.model.ts` / `product.service.ts`, `customer.model.ts` / `customer.service.ts`. Class/type mang tên entity: ProductService, ProductDto.
+- Mặc định đặt file của entity trong `features/<feature>/services/`. Feature nhỏ có thể đặt cặp model và service ngay ở gốc feature. Model và service đặt tên theo entity: `<entity>.model.ts`, `<entity>.service.ts`, ví dụ `product.model.ts` / `product.service.ts`, `customer.model.ts` / `customer.service.ts`. Class/type mang tên entity: ProductService, ProductDto.
 - Kiểu bất đồng bộ theo contract service của consumer: `Promise` hoặc `Observable` đều được. Không bắt buộc chuyển đổi chỉ để khớp Blueprint; mẫu HTTP bên dưới dùng `Observable` vì đang minh họa Angular HttpClient. Pipe detail giữ kiểu phù hợp với service và dùng cùng `async` trong template.
 - Model request dùng hậu tố Req, response dùng Res: ProductListReq, ProductListRes, ProductSaveReq. DTO entity vẫn là ProductDto; không bắt buộc tạo thêm kiểu Res nếu response chính là DTO hoặc không có body.
 - Mặc định gom const, enum, type/interface, DTO và Req/Res liên quan của entity vào cùng file `<entity>.model.ts`. Với feature có ít model, một file là đủ; có thể nhóm các khai báo liên quan trong file để dễ đọc.
 - Có thể tách file khi nội dung lớn hoặc một nhóm có trách nhiệm/phạm vi sử dụng riêng rõ ràng. Tách theo nhóm liên quan, không mặc định tạo một file cho mỗi model/const/enum hay thêm các thư mục constants/enums/models riêng.
-- Hàm CRUD: list(req), detail(id), create(req), update(id, req), delete(idOrIds). Tên detail thống nhất với route :id/detail; HTTP GET bên trong implementation vẫn là get của HTTP client.
+- Hàm CRUD: list(req), detail(id), create(req), update(id, req), delete(idOrIds). Trang detail dùng URL `:id`. HTTP client vẫn gửi GET.
 - Hàm tác vụ đặt lowerCamelCase theo nghiệp vụ: approve(reqOrReqs), reject(reqOrReqs). Chỉ thêm tác vụ mà consumer thực sự có.
 - delete nhận một ID hoặc mảng ID; approve/reject nhận một Req hoặc mảng Req. Dữ liệu riêng của từng bản ghi nằm trong Req tương ứng, không buộc cả lô dùng chung một payload.
 
@@ -121,7 +121,7 @@ export class AssetService {
 }
 ```
 
-AssetService được đăng ký bởi provideMdmConfiguration, không phải root singleton toàn Portal. Ví dụ gọi trong module: assets.url('templates', 'import.xlsx') hoặc assets.url('features', 'product', 'templates', 'import.xlsx').
+AssetService được đăng ký bởi provideMdmConfiguration, không phải root singleton toàn Application. Ví dụ gọi trong module: assets.url('templates', 'import.xlsx') hoặc assets.url('features', 'product', 'templates', 'import.xlsx').
 
 Đây là static resource URL, không thay API ký URL tải file private.
 
@@ -202,7 +202,7 @@ export class ProductService extends BaseApiService {
 
 ProductService không đặt providedIn root; đăng ký ở route feature theo [Routes](routes.md). Service import model từ product.model.ts; class và các type giữ tên nghiệp vụ để dễ nhận diện.
 
-Service trả lỗi HTTP cho consumer/interceptor xử lý, không đổi lỗi thành mảng rỗng hoặc success giả. Với detail/update có ID, resolver hoặc cơ chế tương đương gọi service của entity để tải dữ liệu trước activation và chuyển lỗi theo [Routes](routes.md). Page nhận entity đã tải, không gọi lại cùng API khi khởi tạo. Loading điều hướng thuộc Portal/route; loading tác vụ, dirty state, notification và điều hướng sau lưu thuộc page/drawer theo UI patterns.
+Service trả lỗi HTTP cho consumer/interceptor xử lý, không đổi lỗi thành mảng rỗng hoặc success giả. Với detail/update có ID, resolver hoặc cơ chế tương đương gọi service của entity để tải dữ liệu trước activation và chuyển lỗi theo [Routes](routes.md). Page nhận entity đã tải, không gọi lại cùng API khi khởi tạo. Loading điều hướng thuộc Application/route; loading tác vụ, dirty state, notification và điều hướng sau lưu thuộc page/drawer theo UI patterns.
 
 ProductService nhận nguyên `PagingReq<ProductDto>` từ Core hoặc caller khác; không phụ thuộc component table và không làm mất điều kiện filter/sort khi gửi request.
 

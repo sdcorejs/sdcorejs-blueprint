@@ -23,7 +23,7 @@
   "steps": [
     {
       "title": "Thứ tự các vùng",
-      "ref": "angular-portal/ui-patterns.md#list--bố-cục-chuẩn",
+      "ref": "angular/ui-patterns.md#list--bố-cục-chuẩn",
       "text": "Page header → tabs nếu có → score card nếu có → external filter khi cần → quick search → table với inline filter theo column. Bố cục logic không đòi hỏi mỗi vùng là một component/file riêng; external filter, quick search, inline filter và pagination ưu tiên dùng ngay trong `sd-table`.",
       "file": "list-layout",
       "lines": [2, 3, 4, 6],
@@ -48,12 +48,12 @@
     },
     {
       "title": "Chiều cao và scroll",
-      "ref": "angular-portal/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll",
+      "ref": "angular/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll",
       "text": "List đơn giản dùng cấu trúc `sd-page` → `div.h-full.p-8` → `sd-table` như CRM. Truyền ràng buộc qua chuỗi route host → sd-page content → tab group/active panel nếu có → list body → sd-table; vùng co giãn cần `min-height: 0`, `min-width: 0`. Chỉ viewport dữ liệu của table cuộn.",
       "file": "list-html",
       "lines": [1, 13, 14, 24, 25, 26],
       "focus": [],
-      "must": { "quote": "Portal phải cấp chiều cao khả dụng xác định cho vùng route." },
+      "must": { "quote": "Application phải cấp chiều cao khả dụng xác định cho vùng route." },
       "result": "Header, filter và pagination đứng yên; dữ liệu dài cuộn trong table.",
       "callouts": [
         {
@@ -69,13 +69,13 @@
         {
           "kind": "info",
           "text": "`sd-page` hiện có wrapper `overflow-y: auto`, nên chỉ nhìn utility trong HTML chưa chứng minh được chỉ table cuộn; khi tích hợp cần đo hành vi trên browser.",
-          "ref": "angular-portal/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo"
+          "ref": "angular/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo"
         }
       ]
     },
     {
       "title": "Header và action",
-      "ref": "angular-portal/ui-patterns.md#header-có-nhiều-action-và-menu",
+      "ref": "angular/ui-patterns.md#header-có-nhiều-action-và-menu",
       "text": "Dùng một wrapper `headerRight` với utility `d-flex align-items-center gap-8 flex-wrap`. Action chính dùng `type=\"fill\"`, đặt ngoài cùng bên phải; action phụ dùng kiểu nhẹ hơn. Fragment minh họa gom sớm Nhập/Xuất vào `SdButtonItem` khi màn hẹp.",
       "file": "header-menu",
       "lines": [1, 2, 7, 12, 19, 23],
@@ -97,7 +97,7 @@
     },
     {
       "title": "Search và filter",
-      "ref": "angular-portal/ui-patterns.md#search-và-filter",
+      "ref": "angular/ui-patterns.md#search-và-filter",
       "text": "Dùng quick search để tìm theo các trường đã chọn, ví dụ mã/tên; dùng inline filter để lọc chính xác theo từng column. Chỉ thêm `externalFilters` theo nhu cầu nghiệp vụ; giữ mặc định inline filter của Core/consumer.",
       "file": "list-ts",
       "lines": [31, 32, 33, 34, 35],
@@ -107,7 +107,7 @@
         {
           "kind": "tip",
           "text": "Truyền nguyên tham số thứ hai của callback `items` vào `ProductService.list(req)`; base API service map sang request BE, không chỉ lấy keyword hoặc bỏ filter/sort của Core.",
-          "ref": "angular-portal/ui-patterns.md#list-đơn-giản--ts-và-html"
+          "ref": "angular/ui-patterns.md#list-đơn-giản--ts-và-html"
         },
         {
           "kind": "warn",
@@ -117,13 +117,13 @@
         {
           "kind": "info",
           "text": "`PagingReq.pageNumber` của Core {core} bắt đầu từ 0. Nút sort cần cả `sort: { enable: true }` trong table option và `sortable: true` trên từng cột.",
-          "ref": "angular-portal/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo"
+          "ref": "angular/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo"
         }
       ]
     },
     {
       "title": "Cột mã và quyền",
-      "ref": "angular-portal/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail",
+      "ref": "angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail",
       "text": "List không có tác vụ Edit/Cập nhật hoặc Detail/Chi tiết. Mở detail bằng hyperlink ngay trên giá trị mã/tên ở cột dữ liệu đầu tiên (không tính checkbox/STT). Khi thiếu quyền detail, mã/tên vẫn hiển thị dạng text.",
       "file": "list-html",
       "lines": [15, 16, 17, 18, 19, 20, 21, 22],
@@ -143,18 +143,18 @@
         {
           "kind": "info",
           "text": "Core {core} chưa có `sdPermissionElse`, nên `canOpenDetail` được chuẩn bị trong TS sau khi guard nạp quyền để chọn text fallback.",
-          "ref": "angular-portal/ui-patterns.md#list-đơn-giản--ts-và-html"
+          "ref": "angular/ui-patterns.md#list-đơn-giản--ts-và-html"
         }
       ]
     }
   ],
   "do": {
     "text": "<div class=\"h-full p-8\"><sd-table … /></div>",
-    "ref": "angular-portal/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll"
+    "ref": "angular/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll"
   },
   "dont": {
     "text": "overflow-hidden, host.class + SCSS riêng cho list đơn giản",
-    "ref": "angular-portal/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll",
+    "ref": "angular/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll",
     "quote": "không thêm overflow-hidden, host.class, flex-1 hay SCSS riêng theo mặc định"
   },
   "lint": [

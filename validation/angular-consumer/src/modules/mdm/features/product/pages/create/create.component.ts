@@ -50,7 +50,7 @@ export class CreateComponent {
       if (!value.code || !value.name || !value.status) return;
       const entity = await firstValueFrom(this.#service.create({ code: value.code, name: value.name, status: value.status }));
       this.form.markAsPristine();
-      await this.#router.navigate(['..', entity.id, 'detail'], { relativeTo: this.#route });
+      await this.#router.navigate(['..', entity.id], { relativeTo: this.#route });
     } catch { this.error.set('Không thể lưu. Dữ liệu đã nhập được giữ lại.'); }
     finally { this.saving.set(false); }
   }

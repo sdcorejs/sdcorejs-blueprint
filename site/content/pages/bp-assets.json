@@ -22,7 +22,7 @@
   "steps": [
     {
       "title": "Nhóm tài nguyên",
-      "ref": "angular-portal/project-structure/assets.md#cấu-trúc",
+      "ref": "angular/project-structure/assets.md#cấu-trúc",
       "text": "Module và feature dùng cùng một quy ước nhóm: `images`, `icons`, `fonts`, `styles`, `templates`, `documents`. Icon ưu tiên icon sẵn có của Core; fonts chỉ chứa font đặc thù thực sự cần đóng gói.",
       "file": "product-assets",
       "focus": [1, 3, 4],
@@ -37,8 +37,8 @@
     },
     {
       "title": "Namespace URL",
-      "ref": "angular-portal/project-structure/assets.md#namespace-url",
-      "text": "Tài nguyên xuất bản theo namespace: module MDM ở `/assets/mdm/...`, feature Product ở `/assets/mdm/features/product/...`. Host cấp `assetBaseUrl` qua configuration; khi remote origin thay đổi, module không phải hardcode lại đường dẫn Portal.",
+      "ref": "angular/project-structure/assets.md#namespace-url",
+      "text": "Tài nguyên xuất bản theo namespace: module MDM ở `/assets/mdm/...`, feature Product ở `/assets/mdm/features/product/...`. Host cấp `assetBaseUrl` qua configuration; khi remote origin thay đổi, module không phải hardcode lại đường dẫn Application.",
       "file": "asset-service",
       "lines": [9, 10],
       "focus": [0, 4, 5],
@@ -47,7 +47,7 @@
         {
           "kind": "tip",
           "text": "Gọi trong module: `assets.url('templates', 'import.xlsx')` hoặc `assets.url('features', 'product', 'templates', 'import.xlsx')`. AssetService được đăng ký bởi `provideMdmConfiguration`, không phải root singleton.",
-          "ref": "angular-portal/project-structure/services.md#asset-service-của-module"
+          "ref": "angular/project-structure/services.md#asset-service-của-module"
         },
         {
           "kind": "warn",
@@ -57,13 +57,13 @@
         {
           "kind": "info",
           "text": "Đây là static resource URL, không thay API ký URL tải file private.",
-          "ref": "angular-portal/project-structure/services.md#asset-service-của-module"
+          "ref": "angular/project-structure/services.md#asset-service-của-module"
         }
       ]
     },
     {
       "title": "Build copy",
-      "ref": "angular-portal/project-structure/assets.md#build-copy--đoạn-ghép-vào-angularjson",
+      "ref": "angular/project-structure/assets.md#build-copy--đoạn-ghép-vào-angularjson",
       "text": "Ghép fragment vào `build.options` của project Angular, không thay toàn bộ `angular.json`; chỉ thêm entry cho thư mục có thật. Mỗi entry copy assets của module/feature ra đúng namespace và bỏ qua `styles/**`, file SCSS.",
       "file": "angular-json",
       "lines": [10, 11, 12, 16, 17, 18],
@@ -73,18 +73,18 @@
         {
           "kind": "warn",
           "text": "File tĩnh được copy theo build config; SCSS được compile/import, không copy mù `assets/**`.",
-          "ref": "angular-portal/project-structure/README.md#assets-và-style",
+          "ref": "angular/project-structure/README.md#assets-và-style",
           "quote": "SCSS được compile/import, không copy mù assets/**"
         },
         {
           "kind": "info",
-          "text": "Module build/deploy riêng thì copy assets trong pipeline của module đó và cấp URL kết quả cho Portal; configuration provider chỉ cấp URL."
+          "text": "Module build/deploy riêng thì copy assets trong pipeline của module đó và cấp URL kết quả cho Application; configuration provider chỉ cấp URL."
         }
       ]
     },
     {
       "title": "SCSS dùng chung",
-      "ref": "angular-portal/project-structure/assets.md#scss-dùng-chung",
+      "ref": "angular/project-structure/assets.md#scss-dùng-chung",
       "text": "`_variables.scss` giữ biến dùng chung, `_mixins.scss` giữ mixin layout/behavior, `_index.scss` là public Sass entry. Component dùng mixin qua `@use` và `@include` tại selector của mình.",
       "file": "scss-mixins",
       "lines": [1, 3, 8],
@@ -104,7 +104,7 @@
     },
     {
       "title": "Style có scope",
-      "ref": "angular-portal/project-structure/README.md#assets-và-style",
+      "ref": "angular/project-structure/README.md#assets-và-style",
       "text": "Ưu tiên utility Core. Chỉ tạo `*.component.scss` khi cần style riêng mà utility chưa đáp ứng; detail, create/update, drawer và wrapper cũng không mặc định có SCSS hoặc `styleUrl`. Biến/mixin không tự phát sinh CSS; utility có namespace/scope rõ.",
       "file": "scss-index",
       "lines": [1, 2],
@@ -113,20 +113,20 @@
       "callouts": [
         {
           "kind": "warn",
-          "text": "Không tự phát sinh reset/theme/global styles từ mỗi lần import `_index.scss`; không dùng selector rộng để override toàn Portal.",
-          "ref": "angular-portal/project-structure/assets.md#scss-dùng-chung",
-          "quote": "Không dùng selector rộng để override toàn Portal."
+          "text": "Không tự phát sinh reset/theme/global styles từ mỗi lần import `_index.scss`; không dùng selector rộng để override toàn Application.",
+          "ref": "angular/project-structure/assets.md#scss-dùng-chung",
+          "quote": "Không dùng selector rộng để override toàn Application."
         }
       ]
     }
   ],
   "do": {
     "text": "class=\"p-16 d-grid gap-16\" — utility Core, không thêm SCSS",
-    "ref": "angular-portal/project-structure/README.md#assets-và-style"
+    "ref": "angular/project-structure/README.md#assets-và-style"
   },
   "dont": {
     "text": "::ng-deep .sd-input { … } trong SCSS của feature",
-    "ref": "angular-portal/conventions/eslint.md#trạng-thái-rule",
+    "ref": "angular/conventions/eslint.md#trạng-thái-rule",
     "quote": "Không ::ng-deep, không mã màu hex trong scss feature"
   },
   "lint": [

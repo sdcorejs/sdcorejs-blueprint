@@ -2,14 +2,20 @@
 
 Bộ quy ước, kiến trúc và mẫu triển khai cho các project trong hệ sinh thái SDCoreJS.
 
-- [Angular Portal](angular-portal/README.md): kiến trúc Portal/backoffice với module/feature tự chứa, public configuration, routes, services, assets và tổ chức test.
+- [Angular](angular/README.md): kiến trúc ứng dụng Angular với module/feature tự chứa, public configuration, routes, services, assets và tổ chức test.
 - NestJS và React sẽ có nhóm Blueprint riêng khi được xây dựng.
 
 Markdown là tài liệu tham khảo cho AI và developer và là nguồn quy tắc. [Site trực quan](https://sdcorejs.github.io/sdcorejs-blueprint/) trình bày lại cùng các quy tắc bằng hình, từng bước và code explorer; mã nguồn site ở [site/](site/README.md). Quy tắc đồng bộ Markdown ↔ UI nằm trong [AGENTS.md](AGENTS.md).
 
+## Dùng AI trong dự án Angular
+
+Đọc [hướng dẫn review và áp dụng cho consumer](angular/README.md#ai-review-và-áp-dụng-cho-consumer). Có thể thêm đoạn sau vào `AGENTS.md` của consumer sau khi thay `<blueprint>` bằng đường dẫn tới bản Blueprint mà dự án sử dụng.
+
+> Trước khi review hoặc sửa Angular, đọc `<blueprint>/angular/README.md`, mục “AI review và áp dụng cho consumer”, rồi mở các tài liệu liên quan. Khi review, giữ nguyên source và dẫn chứng bằng vị trí code, tác động và mục Blueprint tương ứng. Khi được yêu cầu sửa, giới hạn thay đổi theo phạm vi được giao, chạy kiểm tra của dự án này và báo rõ phần chưa kiểm chứng.
+
 ## Phạm vi hiện tại
 
-Đã có [cấu trúc project Angular Portal/backoffice](angular-portal/project-structure/README.md) và các mẫu code nền tảng. Giao diện nghiệp vụ dùng Core UI thuộc [UI patterns](angular-portal/ui-patterns.md), được phát triển riêng.
+Đã có [cấu trúc project Angular](angular/project-structure/README.md) và các mẫu code nền tảng. Giao diện nghiệp vụ dùng Core UI thuộc [UI patterns](angular/ui-patterns.md), được phát triển riêng.
 
 Các ví dụ MDM/Product là tên minh họa, không phải module bắt buộc hoặc API backend đã tồn tại.
 
