@@ -1,0 +1,70 @@
+{
+  "desc": "Đặt file theo trách nhiệm và hướng phụ thuộc.",
+  "tldr": [
+    "Host ghép URL và cấu hình",
+    "Feature giữ code nghiệp vụ",
+    "Tách public entry và entry tương tác"
+  ],
+  "hero": {
+    "type": "tree",
+    "label": "Từ URL đến Product",
+    "items": [
+      {
+        "t": "src/app/mdm/product/"
+      },
+      {
+        "t": "src/modules/mdm/features/product/"
+      },
+      {
+        "t": "src/server/"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Application, module và feature",
+      "ref": "react/project-structure/README.md#application-module-và-feature",
+      "text": "Route đơn giản có thể ghép trực tiếp trong `app/`. Với màn lớn, tách phần nghiệp vụ về feature. SPA dùng router của host.",
+      "focus": [
+        0
+      ],
+      "file": "source-1"
+    },
+    {
+      "title": "Public API",
+      "ref": "react/project-structure/README.md#public-api",
+      "text": "Import entry công khai khi dùng feature khác. Giữ import nội bộ trực tiếp, tách entry UI khỏi transport server.",
+      "focus": [
+        1
+      ],
+      "file": "source-2",
+      "lines": [
+        1,
+        2
+      ]
+    },
+    {
+      "title": "Cấu hình và tài nguyên",
+      "ref": "react/project-structure/README.md#cấu-hình-và-tài-nguyên",
+      "text": "Truyền hàm gửi HTTP từ host, dùng Context khi nhiều tầng cần. Đặt CSS gần component. Tài liệu riêng cần đường dẫn được kiểm quyền.",
+      "focus": [
+        2
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/project-structure/README.md#application-module-và-feature",
+    "text": "Giữ bộ chọn Customer ở Customer dù Sales cũng dùng."
+  },
+  "dont": {
+    "ref": "react/project-structure/README.md#application-module-và-feature",
+    "text": "Đưa mọi component dùng hai lần vào shared.",
+    "quote": "Không đưa nghiệp vụ vào shared chỉ vì có hai nơi dùng."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Thử truy cập thẳng feature ở phiên mới."
+    }
+  ]
+}

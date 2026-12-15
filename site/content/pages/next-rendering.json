@@ -1,0 +1,110 @@
+{
+  "desc": "Theo dõi lần mở trang đầu tiên và lần chuyển trang sau hydration.",
+  "tldr": [
+    "Server Component có thể dựng trước hoặc theo request",
+    "Client Component vẫn có thể có HTML đầu",
+    "Chỉ gửi props tuần tự hóa được"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "SSR và hydration",
+    "items": [
+      {
+        "t": "URL",
+        "s": "request"
+      },
+      {
+        "t": "Danh sách",
+        "s": "HTML"
+      },
+      {
+        "t": "Chi tiết",
+        "s": "DTO"
+      },
+      {
+        "t": "Hydration",
+        "s": "tương tác"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Chọn vị trí render",
+      "ref": "react/nextjs/rendering.md#chọn-vị-trí-render",
+      "text": "Tách nơi chạy component khỏi lúc dữ liệu sẵn sàng. List cá nhân hóa đọc theo request. Tồn kho chỉ cần sau thao tác.",
+      "focus": [
+        0
+      ],
+      "file": "source-1",
+      "lines": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "title": "Danh sách theo URL",
+      "ref": "react/nextjs/rendering.md#danh-sách-theo-url",
+      "text": "Đọc searchParams, đổi query qua model và gọi service trực tiếp. Giữ sort khi đổi trang, về trang đầu khi đổi sort.",
+      "focus": [
+        1
+      ],
+      "file": "source-1",
+      "lines": [
+        12,
+        14,
+        15,
+        16,
+        26,
+        30,
+        32
+      ]
+    },
+    {
+      "title": "Chi tiết theo ID",
+      "ref": "react/nextjs/rendering.md#chi-tiết-theo-id",
+      "text": "Kiểm quyền và tải đúng ID trước khi render. Chỉ đưa endpoint tương đối vào StockCheck.",
+      "focus": [
+        2
+      ],
+      "file": "source-2",
+      "lines": [
+        7,
+        8,
+        9,
+        10,
+        17
+      ]
+    },
+    {
+      "title": "Hydration và điều hướng",
+      "ref": "react/nextjs/rendering.md#hydration-và-điều-hướng",
+      "text": "Lần đầu React nối event handler vào HTML đã có. Link có thể dùng RSC payload đã prefetch. Tránh localStorage hoặc thời gian ngẫu nhiên trong render đầu.",
+      "focus": [
+        3
+      ],
+      "file": "source-2",
+      "lines": [
+        15,
+        16,
+        17
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/nextjs/rendering.md#danh-sách-theo-url",
+    "text": "Dùng liên kết thật để đọc danh sách khi tắt JavaScript."
+  },
+  "dont": {
+    "ref": "react/nextjs/rendering.md#danh-sách-theo-url",
+    "text": "Gọi lại cùng API danh sách ngay khi component mount.",
+    "quote": "Không tải lại danh sách trong Effect sau hydration."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm tra HTML khi tắt JavaScript và tương tác sau hydration."
+    }
+  ]
+}

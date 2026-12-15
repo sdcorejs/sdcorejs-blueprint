@@ -5,7 +5,7 @@ import path from 'node:path';
 import { normaliseProse, sectionListItems } from './lib/markdown.mjs';
 import {
   CALLOUT_KINDS, CHECKLIST_HEADINGS, HERO_TYPES, LAYOUTS, LINT_STATUS,
-  anchorText, contentDir, exampleIndex, loadDocs, loadSite, pageDependencies, pageMapFile,
+  anchorText, contentDir, docsRoots, exampleKey, exampleIndex, versions, loadDocs, loadSite, pageDependencies, pageMapFile,
   resolveAnchor, resolveFile, siteDir, splitRef,
 } from './lib/model.mjs';
 
@@ -14,7 +14,8 @@ const skipLocks = process.argv.includes('--no-locks');
 const onlyPage = process.argv.find(arg => arg.startsWith('--page='))?.slice('--page='.length) ?? null;
 const docs = loadDocs();
 const examples = exampleIndex(docs);
-const { pageMap, contents, home } = loadSite();
+const { pageMap, contents, homes } = loadSite();
+versions();
 const errors = [];
 const label = id => {
   const page = pageMap.pages[id];
@@ -26,10 +27,12 @@ const word = list => new RegExp(`(?<!\\p{L})(${list.join('|')})(?!\\p{L})`, 'iu'
 const MUST_WORDS = word(['must', 'phải', 'bắt buộc']);
 const SHOULD_WORDS = word(['should', 'nên', 'ưu tiên', 'mặc định']);
 const FORBID_WORDS = word(['không', 'tránh', 'cấm', 'chặn']);
-const VERSION_LITERAL = /\b(angular|typescript|core|@sdcorejs\/angular)\s*v?\d+\.\d+/iu;
+const VERSION_LITERAL = /\b(angular|typescript|react|next(?:\.js)?|core|@sdcorejs\/angular)\s*v?\d+\.\d+/iu;
 
 function checkRef(id, where, ref) {
   if (!ref) return fail(id, where, 'thiếu `ref` tới file#heading trong Markdown (quy tắc 3)');
+  const page = pageMap.pages[id];
+  if (page && !ref.startsWith((page.stack ?? 'angular') + '/')) fail(id, where, 'nguồn sai framework: ' + ref);
   const resolved = resolveAnchor(docs, ref);
   if (resolved.error) fail(id, where, `${ref}: ${resolved.error} (quy tắc 4)`);
 }
@@ -80,7 +83,7 @@ for (const file of docs.keys()) {
 // Quy tắc 5: excerpt phải là đoạn liên tục của block example cùng path.
 for (const doc of docs.values()) {
   for (const block of doc.blocks.filter(item => item.marker?.kind === 'excerpt')) {
-    const canonical = examples.get(block.marker.path)?.[0];
+    const canonical = examples.get(exampleKey(doc.file.split('/')[0], block.marker.path))?.[0];
     if (!canonical) fail('markdown', `${doc.file}:${block.line}`, `excerpt ${block.marker.path} không có block example gốc`);
     else if (!canonical.block.code.includes(block.code.trim())) {
       fail('markdown', `${doc.file}:${block.line}`, `excerpt ${block.marker.path} không còn khớp block example ở ${canonical.doc.file}:${canonical.block.line}`);
@@ -88,10 +91,21 @@ for (const doc of docs.values()) {
   }
 }
 
-const eslintDoc = docs.get('angular/conventions/eslint.md');
+for (const group of pageMap.groups) {
+  for (const id of group.pages) {
+    if ((group.stack ?? 'angular') !== (pageMap.pages[id]?.stack ?? 'angular')) fail(id, group.id, 'nhóm sai framework');
+  }
+}
+for (const [key, entries] of examples) {
+  if (entries.length !== 1) fail('markdown', key, 'trùng block example trong một framework');
+}
 const images = pageMap.images ?? {};
 
 for (const [id, page] of Object.entries(pageMap.pages)) {
+  const stack = page.stack ?? 'angular';
+  const lintFile = stack + '/conventions/eslint.md';
+  const eslintDoc = docs.get(lintFile);
+  if (!docsRoots.includes(stack)) fail(id, 'stack', 'framework không hợp lệ');
   const content = contents.get(id);
   if (!content) { fail(id, `site/content/pages/${id}.json`, 'thiếu file nội dung'); continue; }
   if (!LAYOUTS.includes(page.layout)) fail(id, 'layout', `layout phải là ${LAYOUTS.join('/')}`);
@@ -101,7 +115,7 @@ for (const [id, page] of Object.entries(pageMap.pages)) {
   // Quy tắc 5: code lấy từ Markdown; file minh họa phải khai báo illustrative.
   const files = {};
   for (const [key, entry] of Object.entries(page.files ?? {})) {
-    const resolved = resolveFile(docs, examples, entry);
+    const resolved = resolveFile(docs, examples, entry, stack);
     if (resolved.error) { fail(id, `files.${key}`, resolved.error + ' (quy tắc 5)'); continue; }
     files[key] = resolved;
     const listed = (page.illustrative ?? []).includes(key);
@@ -179,12 +193,12 @@ for (const [id, page] of Object.entries(pageMap.pages)) {
     if (item.status !== 'external' && !item.rule) fail(id, 'lint', 'mục lint cần tên rule');
   }
   for (const rule of rules) {
-    if (!eslintDoc?.text.includes(rule)) fail(id, `lint ${rule}`, 'rule không có trong angular/conventions/eslint.md (quy tắc 8)');
+    if (!eslintDoc?.text.includes(rule)) fail(id, `lint ${rule}`, 'rule không có trong ' + lintFile + ' (quy tắc 8)');
   }
 
   // Quy tắc 10: phiên bản lấy từ validation/, không viết cứng.
   walkStrings(content, (text, trail) => {
-    if (VERSION_LITERAL.test(text)) fail(id, trail, `phiên bản viết cứng “${text.match(VERSION_LITERAL)[0]}”; dùng {angular}/{typescript}/{core} (quy tắc 10)`);
+    if (VERSION_LITERAL.test(text)) fail(id, trail, `phiên bản viết cứng “${text.match(VERSION_LITERAL)[0]}”; dùng biến phiên bản của framework (quy tắc 10)`);
   });
 
   // Quy tắc 1: Markdown đổi thì trang phải được rà lại trong cùng PR.
@@ -205,10 +219,19 @@ for (const [id, page] of Object.entries(pageMap.pages)) {
   }
 }
 
-walkStrings(home, (text, trail) => {
-  if (VERSION_LITERAL.test(text)) fail('home', trail, 'phiên bản viết cứng; dùng {angular}/{typescript}/{core} (quy tắc 10)');
-});
-for (const card of home.jobs ?? []) for (const id of card.pages) if (!pageMap.pages[id]) fail('home', card.title, `trang ${id} không tồn tại`);
+for (const [stack, home] of Object.entries(homes)) {
+  walkStrings(home, (text, trail) => {
+    if (VERSION_LITERAL.test(text)) fail(stack, trail, 'phiên bản viết cứng trên trang chủ');
+  });
+  for (const ref of [home.rules, home.verification]) {
+    checkRef(stack, 'home', ref);
+    if (!ref?.startsWith(stack + '/')) fail(stack, 'home', 'nguồn sai framework');
+  }
+  const links = [home.tree, home.checks, ...home.jobs.flatMap(card => card.pages)];
+  for (const id of links) {
+    if (!pageMap.pages[id] || (pageMap.pages[id].stack ?? 'angular') !== stack) fail(stack, 'home', 'trang không hợp lệ: ' + id);
+  }
+}
 
 if (accept) {
   const lockErrors = errors.filter(error => !/quy tắc 1\)$/u.test(error.message));

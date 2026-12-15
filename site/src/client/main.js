@@ -10,15 +10,16 @@ const data = window.BP_DATA;
 const app = document.getElementById('app');
 let controller = null;
 let currentId = null;
+let currentStack = null;
 
 function shell() {
   app.innerHTML = `<header class="topbar">
       <button type="button" class="menu-button" aria-label="Mở danh sách trang" aria-expanded="false" aria-controls="sidebar">☰</button>
       <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">BP</span><span class="brand-name">SDCoreJS Blueprint</span></a>
       <ul class="stack-tabs" aria-label="Nhóm Blueprint">
-        <li><a class="stack-tab" aria-current="page" href="#/">Angular</a></li>
+        <li><a class="stack-tab" data-stack="angular" href="#/">Angular</a></li>
         <li><span class="stack-tab" aria-disabled="true">NestJS · sắp có</span></li>
-        <li><span class="stack-tab" aria-disabled="true">React · sắp có</span></li>
+        <li><a class="stack-tab" data-stack="react" href="#/react">React / Next.js</a></li>
       </ul>
       <span class="topbar-spacer"></span>
       <a class="gh-link" href="${esc(data.githubBlob)}angular/README.md">Markdown trên GitHub ↗</a>
@@ -27,10 +28,7 @@ function shell() {
       <nav class="sidebar" id="sidebar" aria-label="Danh sách trang">
         <div class="search"><label class="visually-hidden" for="page-search">Tìm trang</label><input id="page-search" type="search" placeholder="Tìm trang…" autocomplete="off"></div>
         <a class="nav-home" href="#/">Trang chủ</a>
-        <div class="nav-groups">${data.groups.map(group => `<div class="nav-group" data-group="${esc(group.id)}">
-          <p class="nav-group-title">${esc(group.no)} ${esc(group.name)}</p>
-          <ul class="nav-list">${group.pages.map(page => `<li data-search="${esc(fold([page.no, page.title, data.pages[page.id].desc, ...data.pages[page.id].tldrText].join(' ')))}"><a class="nav-link" href="#/${page.id}" data-nav="${page.id}"><span class="no">${esc(page.no)}</span><span>${esc(page.title)}</span></a></li>`).join('')}</ul>
-        </div>`).join('')}</div>
+        <div class="nav-groups"></div>
         <p class="nav-empty" hidden>Không có trang phù hợp.</p>
       </nav>
       <div class="backdrop"></div>
@@ -97,6 +95,27 @@ function parseHash() {
   return { id: match[1] ?? null, step: match[2] ? Number(match[2]) : null };
 }
 
+function selectStack(stack) {
+  if (stack === currentStack) return;
+  currentStack = stack;
+  setDrawer(false);
+  for (const link of app.querySelectorAll('[data-stack]')) {
+    if (link.dataset.stack === stack) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  const homeHash = stack === 'react' ? '#/react' : '#/';
+  app.querySelector('.nav-home').href = homeHash;
+  app.querySelector('.brand').href = homeHash;
+  document.getElementById('page-search').value = '';
+  app.querySelector('.nav-empty').hidden = true;
+  const groups = data.groups.filter(group => (group.stack ?? 'angular') === stack);
+  app.querySelector('.nav-groups').innerHTML = groups.map(group => `<div class="nav-group" data-group="${esc(group.id)}">
+          <p class="nav-group-title">${esc(group.no)} ${esc(group.name)}</p>
+          <ul class="nav-list">${group.pages.map(page => `<li data-search="${esc(fold([page.no, page.title, data.pages[page.id].desc, ...data.pages[page.id].tldrText].join(' ')))}"><a class="nav-link" href="#/${page.id}" data-nav="${page.id}"><span class="no">${esc(page.no)}</span><span>${esc(page.title)}</span></a></li>`).join('')}</ul>
+        </div>`).join('');
+  document.getElementById('sidebar').scrollTop = 0;
+}
+
 function setActiveNav(id) {
   for (const link of app.querySelectorAll('[data-nav]')) {
     if (link.dataset.nav === id) link.setAttribute('aria-current', 'page');
@@ -106,11 +125,14 @@ function setActiveNav(id) {
   if (!id) home.setAttribute('aria-current', 'page');
   else home.removeAttribute('aria-current');
   const page = id ? data.pages[id] : null;
-  app.querySelector('.gh-link').href = page ? page.githubHref : `${data.githubBlob}angular/README.md`;
+  app.querySelector('.gh-link').href = page ? page.githubHref : data.githubBlob + currentStack + '/README.md';
 }
 
 function route() {
-  const { id, step, invalid } = parseHash();
+  const { id: targetId, step, invalid } = parseHash();
+  const id = targetId === 'react' ? null : targetId;
+  const stack = targetId === 'react' ? 'react' : data.pages[id]?.stack ?? 'angular';
+  selectStack(stack);
   const main = document.getElementById('main');
   if (id && id === currentId && controller) {
     if (step && step !== controller.step) controller.goStep(Math.min(step, controller.count));
@@ -126,8 +148,8 @@ function route() {
     document.title = 'Không tìm thấy · SDCoreJS Blueprint';
     main.innerHTML = `<div class="notfound"><h1 id="page-title" tabindex="-1">Không tìm thấy trang</h1><p style="margin-top:8px">Đường dẫn <code>${esc(location.hash)}</code> không khớp trang nào. <a href="#/">Về trang chủ</a>.</p></div>`;
   } else if (!id) {
-    document.title = 'SDCoreJS Blueprint · Angular';
-    main.innerHTML = renderHome(data);
+    document.title = 'SDCoreJS Blueprint · ' + (stack === 'react' ? 'React / Next.js' : 'Angular');
+    main.innerHTML = renderHome(data, stack);
   } else {
     const page = data.pages[id];
     document.title = `${page.no} ${page.title} · SDCoreJS Blueprint`;

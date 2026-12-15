@@ -1,0 +1,76 @@
+{
+  "desc": "Lựa chọn cache theo mức độ riêng tư và yêu cầu cập nhật.",
+  "tldr": [
+    "Phân biệt cache fetch với HTTP",
+    "Dữ liệu riêng đi theo phiên",
+    "Làm mới đúng URL sau ghi"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Cache và dữ liệu mới",
+    "items": [
+      {
+        "t": "Dữ liệu theo phiên"
+      },
+      {
+        "t": "Dữ liệu công khai"
+      },
+      {
+        "t": "Làm mới sau ghi"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Dữ liệu theo phiên",
+      "ref": "react/nextjs/caching.md#dữ-liệu-theo-phiên",
+      "text": "Mẫu tắt Cache Components. Server fetch dùng no-store, handler trả private, no-store. Đổi user cần xử lý cả state và bộ nhớ router.",
+      "focus": [
+        0
+      ]
+    },
+    {
+      "title": "Dữ liệu công khai",
+      "ref": "react/nextjs/caching.md#dữ-liệu-công-khai",
+      "text": "Catalog giống nhau cho mọi người có thể dùng force-cache và thời hạn phù hợp. Không ghép no-store với thời hạn revalidate dương.",
+      "focus": [
+        1
+      ]
+    },
+    {
+      "title": "Làm mới sau ghi",
+      "ref": "react/nextjs/caching.md#làm-mới-sau-ghi",
+      "text": "Làm mới list, detail và update có liên quan. router.refresh yêu cầu lại cây hiện tại nhưng không tự xóa Data Cache. Với dữ liệu dùng chung, xem xét tag theo nhu cầu.",
+      "focus": [
+        2
+      ],
+      "file": "invalidate",
+      "lines": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "range": [
+        26,
+        30
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/nextjs/caching.md#làm-mới-sau-ghi",
+    "text": "Đọc cùng ID bằng hai phiên và kiểm tra lại sau khi sửa."
+  },
+  "dont": {
+    "ref": "react/nextjs/caching.md#dữ-liệu-theo-phiên",
+    "text": "Dùng một khóa chung theo ID cho dữ liệu phụ thuộc phiên.",
+    "quote": "Không dùng cache dùng chung cho dữ liệu phụ thuộc phiên, quyền hoặc tenant chỉ theo ID sản phẩm."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Đo hành vi trên production build và kiểm tra quyền theo phiên."
+    }
+  ]
+}

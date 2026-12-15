@@ -37,7 +37,7 @@ export function pageHeader(page, { compact = false } = {}) {
     page.movedFrom ? `<span class="chip warn">Từ portal-template ${esc(page.movedFrom)}</span>` : '',
   ].join('');
   return `<header class="doc-header">
-    <p class="eyebrow"><a href="#/">Blueprint</a> / ${esc(page.group.name)} / ${esc(page.no)}</p>
+    <p class="eyebrow"><a href="${page.stack === 'react' ? '#/react' : '#/'}">Blueprint</a> / ${esc(page.group.name)} / ${esc(page.no)}</p>
     <h1 class="page-title" id="page-title" tabindex="-1">${esc(page.title)}</h1>
     <p class="page-desc">${page.descHtml}</p>
     <div class="chips">${chips}</div>
@@ -121,6 +121,10 @@ export function lintList(page) {
 }
 
 function lintSection(page) {
+  if (page.stack === 'react') {
+    return `<section aria-labelledby="lint-${page.id}"><h2 id="lint-${page.id}">Tự động kiểm tra</h2>${lintList(page)}
+      <p class="source-link"><a href="#/react-testing">Phạm vi kiểm thử của React và Next.js</a></p></section>`;
+  }
   return `<section aria-labelledby="lint-${page.id}"><h2 id="lint-${page.id}">Tự động kiểm tra</h2>${lintList(page)}
     <p class="source-link">Tên rule theo <a href="#/bp-lint">conventions/eslint.md</a>.</p></section>`;
 }
@@ -157,14 +161,21 @@ export function bindChecklist(root) {
 function verification(data, page) {
   const { examples, blocks, illustrative } = page.verification;
   const lines = [];
-  if (examples) lines.push(`${examples} block <code>example</code> được <a href="${esc(data.githubBlob)}validation/angular-foundation/README.md">validation/angular-foundation</a> trích từ Markdown và type-check với Angular ${esc(data.versions.angular)} / TypeScript ${esc(data.versions.typescript)}.`);
-  if (blocks) lines.push(`${blocks} đoạn code/mã giả trích từ Markdown không có marker <code>example</code>: không được type-check.`);
+  const react = page.stack === 'react';
+  if (react && examples) {
+    const runner = page.sources[0].file.startsWith('react/nextjs/') ? 'nextjs-consumer' : 'react-foundation';
+    lines.push(`${examples} mẫu TS/TSX trích từ Markdown trong <a href="${esc(data.githubBlob)}validation/${runner}/README.md">validation/${runner}</a>.`);
+  } else if (examples) lines.push(`${examples} block <code>example</code> được <a href="${esc(data.githubBlob)}validation/angular-foundation/README.md">validation/angular-foundation</a> trích từ Markdown và type-check với Angular ${esc(data.versions.angular)} / TypeScript ${esc(data.versions.typescript)}.`);
+  if (react && blocks) lines.push(`${blocks} khối văn bản hoặc lệnh trích từ Markdown ngoài tập mẫu TS/TSX.`);
+  else if (blocks) lines.push(`${blocks} đoạn code/mã giả trích từ Markdown không có marker <code>example</code>: không được type-check.`);
   if (illustrative) lines.push(`${illustrative} file <span class="badge illustrative">Minh họa</span> chưa có block trong Markdown, không thuộc bộ kiểm chứng.`);
   if (!lines.length) lines.push('Trang không có code mẫu.');
   const demo = page.demo ? `<p style="margin-top:10px">Demo: <a href="${esc(page.demo.url)}">${page.demo.labelHtml}</a></p>${page.demo.img ? `<figure class="demo-figure"><img src="${esc(page.demo.img)}" alt="" loading="lazy">${imageCaption(data, page.demo.img)}</figure>` : ''}` : '';
   return `<section aria-labelledby="verify-${page.id}"><h2 id="verify-${page.id}">Kiểm chứng</h2>
     <ul class="verify-list">${lines.map(line => `<li>${line}</li>`).join('')}</ul>${demo}
-    <p class="source-link" style="margin-top:8px">Core UI thật, AOT và Playwright: <a href="${esc(data.githubBlob)}validation/angular-consumer/README.md">validation/angular-consumer</a> (Core ${esc(data.versions.core)}).</p>
+    <p class="source-link" style="margin-top:8px">${react
+      ? `React ${esc(data.versions.react)} · Next.js ${esc(data.versions.next)} · TypeScript ${esc(data.versions.reactTypescript)}. <a href="${esc(data.githubBlob)}validation/nextjs-consumer/README.md">Build production và Playwright với API giả lập</a>.`
+      : `Core UI thật, AOT và Playwright: <a href="${esc(data.githubBlob)}validation/angular-consumer/README.md">validation/angular-consumer</a> (Core ${esc(data.versions.core)}).`}</p>
   </section>`;
 }
 
@@ -176,9 +187,10 @@ function sources(page) {
 }
 
 function pager(data, page) {
-  const index = data.order.indexOf(page.id);
-  const previous = data.pages[data.order[index - 1]];
-  const next = data.pages[data.order[index + 1]];
+  const order = data.order.filter(id => data.pages[id].stack === page.stack);
+  const index = order.indexOf(page.id);
+  const previous = data.pages[order[index - 1]];
+  const next = data.pages[order[index + 1]];
   return `<nav class="pager" aria-label="Trang trước và sau">
     ${previous ? `<a href="#/${previous.id}"><span class="dir">← Trước · ${esc(previous.no)}</span>${esc(previous.title)}</a>` : '<span></span>'}
     ${next ? `<a class="next" href="#/${next.id}"><span class="dir">Sau · ${esc(next.no)} →</span>${esc(next.title)}</a>` : ''}

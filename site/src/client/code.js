@@ -3,6 +3,7 @@ import { announce, copyText, esc, storage } from './util.js';
 
 const THEME_KEY = 'bp-code-theme';
 const ICONS = {
+  tsx: ['TSX', '#087ea4'],
   ts: ['TS', '#3178c6'],
   html: ['<>', '#e44d26'],
   scss: ['#', '#cd6799'],

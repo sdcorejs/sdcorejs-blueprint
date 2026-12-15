@@ -1,0 +1,120 @@
+{
+  "desc": "Giữ bản nháp và trạng thái chờ ở đúng nơi sử dụng.",
+  "tldr": [
+    "URL giữ truy vấn",
+    "Form giữ tên đang nhập",
+    "Tồn kho chỉ tải khi bấm"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "State và component",
+    "items": [
+      {
+        "t": "Chọn chủ sở hữu"
+      },
+      {
+        "t": "Form dùng chung"
+      },
+      {
+        "t": "Entry tương tác"
+      },
+      {
+        "t": "Dữ liệu tải khi bấm"
+      },
+      {
+        "t": "Bảo vệ bản nháp"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Chọn chủ sở hữu",
+      "ref": "react/project-structure/state-management.md#chọn-chủ-sở-hữu",
+      "text": "Dữ liệu gốc thuộc API. Giữ draft trong form. Giá trị suy ra được tính ngay lúc render.",
+      "focus": [
+        0
+      ],
+      "file": "source-1",
+      "lines": [
+        10,
+        11
+      ]
+    },
+    {
+      "title": "Form dùng chung",
+      "ref": "react/project-structure/state-management.md#form-dùng-chung",
+      "text": "ProductForm dùng cùng action contract cho tạo và sửa. Khi submit lỗi, giữ tên người dùng đã nhập và thông báo lỗi.",
+      "focus": [
+        1
+      ],
+      "file": "source-1",
+      "lines": [
+        13,
+        16,
+        17,
+        19,
+        20
+      ]
+    },
+    {
+      "title": "Entry tương tác",
+      "ref": "react/project-structure/state-management.md#entry-tương-tác",
+      "text": "Chỉ thị `use client` đặt ở entry tương tác. Giữ dependency server ngoài đồ thị import này.",
+      "focus": [
+        2
+      ],
+      "file": "source-2",
+      "lines": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "title": "Dữ liệu tải khi bấm",
+      "ref": "react/project-structure/state-management.md#dữ-liệu-tải-khi-bấm",
+      "text": "Khóa nút khi chờ. Hiển thị số 0 và cho thử lại nếu thất bại. Khi đổi ID, dùng key để bỏ kết quả cũ.",
+      "focus": [
+        3
+      ],
+      "file": "source-3",
+      "lines": [
+        8,
+        10,
+        16,
+        18,
+        24,
+        28
+      ]
+    },
+    {
+      "title": "Bảo vệ bản nháp",
+      "ref": "react/project-structure/state-management.md#bảo-vệ-bản-nháp",
+      "text": "Nếu cần bảo vệ draft, kiểm tra Link, điều hướng bằng code, Back/Forward và unload riêng. Mẫu chỉ giữ draft khi submit lỗi.",
+      "focus": [
+        4
+      ],
+      "file": "source-1",
+      "lines": [
+        10,
+        16,
+        17
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/project-structure/state-management.md#form-dùng-chung",
+    "text": "Truyền tên ban đầu và action từ cha vào form."
+  },
+  "dont": {
+    "ref": "react/project-structure/state-management.md#form-dùng-chung",
+    "text": "Ghi trực tiếp bản nháp lên DTO đã nhận.",
+    "quote": "Không mutate DTO hoặc xóa bản nháp khi API từ chối."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Thử submit lỗi, đổi ID và thao tác bằng bàn phím."
+    }
+  ]
+}

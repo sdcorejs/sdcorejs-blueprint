@@ -1,0 +1,88 @@
+{
+  "desc": "Từ query trên URL đến DTO hiển thị.",
+  "tldr": [
+    "Trang 1 trên URL ứng với `pageNumber: 0`",
+    "Giữ sort và filter trong request",
+    "Kiểm tra payload trước khi render"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Service và model",
+    "items": [
+      {
+        "t": "Hợp đồng danh sách"
+      },
+      {
+        "t": "Service theo entity"
+      },
+      {
+        "t": "Transport"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Hợp đồng danh sách",
+      "ref": "react/project-structure/services.md#hợp-đồng-danh-sách",
+      "text": "Đổi chỉ số một lần. Giới hạn sort theo tên và kiểm tra đầu vào. Đối chiếu kiểu paging nếu ghép Core của consumer.",
+      "focus": [
+        0
+      ],
+      "file": "source-1",
+      "lines": [
+        7,
+        8,
+        10,
+        12
+      ]
+    },
+    {
+      "title": "Service theo entity",
+      "ref": "react/project-structure/services.md#service-theo-entity",
+      "text": "Nhận hàm HTTP từ host. Kiểm tra status và ID, chỉ lấy id và name từ payload. Phân biệt lỗi với danh sách rỗng.",
+      "focus": [
+        1
+      ],
+      "file": "source-2",
+      "lines": [
+        12,
+        14,
+        17,
+        19,
+        24,
+        25
+      ]
+    },
+    {
+      "title": "Transport",
+      "ref": "react/project-structure/services.md#transport",
+      "text": "POST search giữ cấu trúc query, kể cả 0 và false. Chọn serializer theo API thật. Retry và timeout thuộc transport.",
+      "focus": [
+        2
+      ],
+      "file": "source-2",
+      "lines": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/project-structure/services.md#service-theo-entity",
+    "text": "Trả đúng DTO công khai của Product."
+  },
+  "dont": {
+    "ref": "react/project-structure/services.md#service-theo-entity",
+    "text": "Khẳng định toàn bộ JSON có kiểu Product mà chưa kiểm tra.",
+    "quote": "Không ép kiểu toàn bộ payload thành DTO."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "So khớp trang đầu, chiều sort, nhóm filter và định dạng API."
+    }
+  ]
+}

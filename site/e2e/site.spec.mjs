@@ -1,4 +1,4 @@
-// Nghiệm thu site: 20 trang mở bằng deep link, bàn phím cho stepper/cây/tab, 390px không cuộn ngang, contrast ≥ 4.5:1.
+// Nghiệm thu site: mọi trang mở bằng deep link, bàn phím cho stepper/cây/tab, 390px không cuộn ngang, contrast ≥ 4.5:1.
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -246,7 +246,7 @@ test('font tự host: Be Vietnam Pro cho chữ, JetBrains Mono cho code, có sub
 test('trang chủ và trang không tồn tại', async ({ page }) => {
   await page.goto('#/');
   await expect(page.locator('h1')).toContainText('Angular');
-  await expect(page.locator('.all-pages a')).toHaveCount(data.order.length);
+  await expect(page.locator('.all-pages a')).toHaveCount(data.order.filter(id => data.pages[id].stack === 'angular').length);
   expect(await noHorizontalScroll(page)).toBe(true);
   expect(await contrastFailures(page)).toEqual([]);
   await page.goto('#/khong-co');
@@ -322,4 +322,33 @@ test('tìm trang không cần gõ dấu', async ({ page }, testInfo) => {
   expect(await visible.count()).toBeLessThan(data.order.length);
   await page.locator('#page-search').fill('khong co trang nay');
   await expect(page.locator('.nav-empty')).toBeVisible();
+});
+
+test('React / Next.js has its own home, search, TSX and Markdown links', async ({ page }, testInfo) => {
+  await page.goto('#/');
+  const reactTab = page.getByRole('link', { name: 'React / Next.js' });
+  await reactTab.click();
+  await expect(page).toHaveURL(/#\/react$/);
+  await expect(page.locator('h1')).toContainText('React và Next.js');
+  await expect(reactTab).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.version-chips')).toContainText('Next.js ' + data.versions.next);
+  await expect(page.locator('.all-pages a')).toHaveCount(data.order.filter(id => data.pages[id].stack === 'react').length);
+  await expect(page.locator('.all-pages a[href*="bp-"]')).toHaveCount(0);
+  expect(await noHorizontalScroll(page)).toBe(true);
+  expect(await contrastFailures(page)).toEqual([]);
+  if (testInfo.project.name === 'mobile') await page.locator('.menu-button').click();
+  await page.locator('#page-search').fill('hydration');
+  await page.locator('[data-nav="next-rendering"]').click();
+  await expect(page.locator('.gh-link')).toHaveAttribute('href', /react\/nextjs\/rendering\.md$/);
+  await expect(page.locator('.ex-code')).toContainText('productQuery');
+  await expect(page.locator('section[aria-labelledby="verify-next-rendering"]')).toContainText('validation/nextjs-consumer');
+  await expect(page.locator('main')).not.toContainText('angular-foundation');
+  await page.getByRole('link', { name: 'Angular', exact: true }).click();
+  await expect(page.locator('h1')).toContainText('Angular');
+  await expect(page.locator('#page-search')).toHaveValue('');
+  await expect(page.locator('.nav-link')).toHaveCount(data.order.filter(id => data.pages[id].stack === 'angular').length);
+  await page.goto('#/next-actions/buoc-2');
+  await expect(reactTab).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('.ex-code')).toContainText('initialName');
+  await expect(page.locator('.doc-header a')).toHaveAttribute('href', '#/react');
 });

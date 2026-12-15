@@ -8,7 +8,7 @@ import { findHeading, parseMarkdown, sectionText } from './markdown.mjs';
 // BP_SITE_DIR/BP_REPO_DIR chỉ dùng trong test để chạy trên bản sao repo.
 export const siteDir = process.env.BP_SITE_DIR ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const repoDir = process.env.BP_REPO_DIR ?? path.resolve(siteDir, '..');
-export const docsRoot = 'angular';
+export const docsRoots = ['angular', 'react'];
 export const pageMapFile = path.join(siteDir, 'page-map.json');
 export const contentDir = path.join(siteDir, 'content');
 
@@ -29,24 +29,30 @@ function walk(directory) {
   });
 }
 
-/** All Markdown under angular/, keyed by repo-relative POSIX path. */
+/** All Markdown under the stack roots, keyed by repo-relative POSIX path. */
 export function loadDocs() {
   const docs = new Map();
-  for (const file of walk(path.join(repoDir, docsRoot)).filter(name => name.endsWith('.md')).sort()) {
+  const files = docsRoots.flatMap(root => walk(path.join(repoDir, root)));
+  for (const file of files.filter(name => name.endsWith('.md')).sort()) {
     const relative = toPosix(path.relative(repoDir, file));
     docs.set(relative, parseMarkdown(fs.readFileSync(file, 'utf8'), relative));
   }
   return docs;
 }
 
-/** Code samples marked `<!-- example: path -->`, keyed by sample path. */
+/** Code samples marked `<!-- example: path -->`, keyed by stack and sample path. */
+export function exampleKey(stack, name) {
+  return stack + '/' + name;
+}
+
 export function exampleIndex(docs) {
   const examples = new Map();
   for (const doc of docs.values()) {
     for (const block of doc.blocks) {
       if (block.marker?.kind !== 'example') continue;
-      if (!examples.has(block.marker.path)) examples.set(block.marker.path, []);
-      examples.get(block.marker.path).push({ doc, block });
+      const key = exampleKey(doc.file.split('/')[0], block.marker.path);
+      if (!examples.has(key)) examples.set(key, []);
+      examples.get(key).push({ doc, block });
     }
   }
   return examples;
@@ -75,17 +81,17 @@ export function anchorText(docs, ref) {
 }
 
 /** Resolve one entry of page-map `files` to its code, display name and note. */
-export function resolveFile(docs, examples, entry) {
-  const resolved = resolveFileSource(docs, examples, entry);
+export function resolveFile(docs, examples, entry, stack) {
+  const resolved = resolveFileSource(docs, examples, entry, stack);
   if (resolved.error) return resolved;
   const name = entry.name ?? (resolved.path ? resolved.path.replace(/\/$/u, '').split('/').pop() : null);
   if (!name) return { error: 'file không có path: khai báo name' };
   return { ...resolved, name, note: entry.note ?? null };
 }
 
-function resolveFileSource(docs, examples, entry) {
+function resolveFileSource(docs, examples, entry, stack) {
   if (entry.example) {
-    const matches = examples.get(entry.example) ?? [];
+    const matches = examples.get(exampleKey(stack, entry.example)) ?? [];
     if (matches.length !== 1) return { error: matches.length ? `block example ${entry.example} bị trùng` : `không có block <!-- example: ${entry.example} -->` };
     const { doc, block } = matches[0];
     return { kind: 'example', code: block.code, lang: block.lang, path: entry.example, source: `${doc.file}#${block.heading}`, sourceLine: block.line, lockKey: `example:${entry.example}` };
@@ -119,7 +125,7 @@ function resolveFileSource(docs, examples, entry) {
 
 export function langOf(file) {
   const extension = path.extname(String(file)).slice(1);
-  return { ts: 'ts', html: 'html', scss: 'scss', json: 'json', js: 'js', mjs: 'js', md: 'md' }[extension] ?? 'text';
+  return { ts: 'ts', tsx: 'tsx', html: 'html', scss: 'scss', json: 'json', js: 'js', mjs: 'js', md: 'md' }[extension] ?? 'text';
 }
 
 export function loadSite() {
@@ -138,7 +144,8 @@ export function loadSite() {
     contents.set(id, fs.existsSync(file) ? readJson(file) : null);
   }
   const home = readJson(path.join(contentDir, 'home.json'));
-  return { pageMap, contents, home };
+  const reactHome = readJson(path.join(contentDir, 'react-home.json'));
+  return { pageMap, contents, homes: { angular: home, react: reactHome } };
 }
 
 /** Every Markdown reference a page depends on, with the text that is locked. */
@@ -159,7 +166,7 @@ export function pageDependencies(docs, examples, id, page, content) {
   const origins = {};
   for (const ref of refs) origins['section:' + ref] = ref;
   for (const entry of Object.values(page.files ?? {})) {
-    const resolved = resolveFile(docs, examples, entry);
+    const resolved = resolveFile(docs, examples, entry, page.stack ?? 'angular');
     if (!resolved.lockKey) continue;
     locks[resolved.lockKey] = hash(resolved.code);
     origins[resolved.lockKey] = `${resolved.source.split('#')[0]}:${resolved.sourceLine} (${resolved.lockKey.replace(/^\w+:/u, '')})`;
@@ -170,8 +177,17 @@ export function pageDependencies(docs, examples, id, page, content) {
 export function versions() {
   const foundation = readJson(path.join(repoDir, 'validation/angular-foundation/package.json'));
   const consumer = readJson(path.join(repoDir, 'validation/angular-consumer/package.json'));
+  const react = readJson(path.join(repoDir, 'validation/react-foundation/package.json'));
+  const next = readJson(path.join(repoDir, 'validation/nextjs-consumer/package.json'));
+  for (const name of ['react', 'react-dom', '@sdcorejs/utils']) {
+    if (next.dependencies[name] !== react.dependencies[name]) throw new Error('React / Next.js version mismatch: ' + name);
+  }
+  if (next.devDependencies.typescript !== react.devDependencies.typescript) throw new Error('React / Next.js TypeScript mismatch');
   const all = { ...consumer.dependencies, ...consumer.devDependencies };
   return {
+    react: react.dependencies.react,
+    next: next.dependencies.next,
+    reactTypescript: react.devDependencies.typescript,
     angular: foundation.devDependencies['@angular/core'],
     typescript: foundation.devDependencies.typescript,
     core: all['@sdcorejs/angular'],

@@ -14,7 +14,8 @@ const script = path.join(siteDir, 'scripts', 'check-sync.mjs');
 function copyRepo() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-sync-'));
   fs.cpSync(path.join(repoDir, 'angular'), path.join(root, 'angular'), { recursive: true });
-  for (const name of ['angular-foundation', 'angular-consumer']) {
+  fs.cpSync(path.join(repoDir, 'react'), path.join(root, 'react'), { recursive: true });
+  for (const name of ['angular-foundation', 'angular-consumer', 'react-foundation', 'nextjs-consumer']) {
     fs.mkdirSync(path.join(root, 'validation', name), { recursive: true });
     fs.copyFileSync(path.join(repoDir, 'validation', name, 'package.json'), path.join(root, 'validation', name, 'package.json'));
   }
@@ -102,5 +103,34 @@ test('phiên bản viết cứng trong nội dung → FAIL', () => {
   edit(root, 'site/content/pages/bp-routes.json', 'Với Core {core},', 'Với Core 22.3.1,');
   const { status, output } = run(root);
   assert.equal(status, 1);
+  assert.match(output, /phiên bản viết cứng/u);
+});
+
+test('React and Angular can use the same model path independently', () => {
+  const root = copyRepo();
+  edit(root, 'react/project-structure/services.md', 'pageSize: 2,', 'pageSize: 10,');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /react-services/u);
+  assert.match(output, /product\.model\.ts\): code mẫu đã đổi/u);
+  assert.doesNotMatch(output, /bp-services/u);
+});
+
+test('TSX change in App Router must be reviewed on its site page', () => {
+  const root = copyRepo();
+  edit(root, 'react/nextjs/rendering.md', 'Danh sách sản phẩm', 'Tất cả sản phẩm');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /next-rendering/u);
+  assert.match(output, /page\.tsx\): code mẫu đã đổi/u);
+});
+
+test('React docs and Next.js versions are covered by sync checks', () => {
+  const root = copyRepo();
+  fs.writeFileSync(path.join(root, 'react/nextjs/new.md'), '# Chưa đồng bộ\n');
+  edit(root, 'site/content/react-home.json', 'Next.js App Router', 'Next.js 16.0.0');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /react\/nextjs\/new\.md: file Markdown chưa có trang/u);
   assert.match(output, /phiên bản viết cứng/u);
 });

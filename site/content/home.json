@@ -2,6 +2,8 @@
   "eyebrow": "Angular Blueprint",
   "title": "Bộ quy ước, kiến trúc và mẫu triển khai cho Angular",
   "lead": "Application → Module nghiệp vụ → Feature. Markdown trong repo là nguồn quy tắc cho AI và developer; các trang ở đây trình bày lại bằng hình và từng bước. MDM/Product là tên minh họa, không phải module bắt buộc.",
+  "tree": "bp-tree",
+  "checks": "bp-lint",
   "jobs": [
     { "title": "Tạo feature mới", "text": "Đặt thư mục, đặt tên page, drawer, form.", "pages": ["bp-tree", "bp-ui-naming"] },
     { "title": "Thêm route detail/update", "text": "Quyền vào route, resolver, trang lỗi.", "pages": ["bp-routes"] },

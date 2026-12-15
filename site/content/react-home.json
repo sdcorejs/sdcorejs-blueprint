@@ -1,0 +1,17 @@
+{
+  "eyebrow": "React Foundation · Next.js App Router",
+  "title": "Xây dựng ứng dụng React và Next.js",
+  "lead": "Theo chân một sản phẩm từ URL đến HTML đầu tiên, thao tác trên trình duyệt và lần lưu về server. Mỗi bước có liên kết tới quy ước và mẫu code trong Markdown.",
+  "tree": "react-tree",
+  "checks": "react-testing",
+  "jobs": [
+    { "title": "Tổ chức feature", "text": "Chọn nơi đặt code và giới hạn public API.", "pages": ["react-tree", "react-services"] },
+    { "title": "Dựng trang từ URL", "text": "Ghép layout, phân trang, xử lý ID sai và lỗi tải.", "pages": ["next-router", "next-rendering"] },
+    { "title": "Thêm tương tác", "text": "Phân biệt hydration với dữ liệu chỉ tải khi bấm.", "pages": ["react-state", "next-client"] },
+    { "title": "Kiểm tra quyền", "text": "Bảo vệ page, handler và lần ghi theo phiên.", "pages": ["next-auth"] },
+    { "title": "Lưu và làm mới", "text": "Giữ bản nháp khi lỗi và cập nhật danh sách sau khi lưu.", "pages": ["next-actions", "next-cache"] },
+    { "title": "Kiểm chứng", "text": "Đọc HTML khi tắt JavaScript và thử luồng sau hydration.", "pages": ["react-testing"] }
+  ],
+  "rules": "react/README.md#quy-tắc-chung",
+  "verification": "react/README.md#kiểm-chứng"
+}

@@ -1,6 +1,16 @@
-# Handoff — Angular Blueprint
+# Handoff — SDCoreJS Blueprint
 
-Cập nhật: 14/12/2026, Asia/Saigon. Tài liệu bàn giao để tiếp tục Blueprint.
+Cập nhật ngày 15/12/2026, Asia/Saigon.
+
+## React Foundation và Next.js App Router — 15/12/2026
+
+- Nền là `origin/main` tại `b28e8ee` (PR #7). Đã fast-forward nhánh `work`. Chưa push, chưa triển khai GitHub Pages.
+- [React](react/README.md) hướng dẫn quyền sở hữu feature, entry phía client, model, service, form và state. [Next.js](react/nextjs/app-router.md) mở rộng với App Router, SSR, hydration, CSR theo tương tác, Route Handler, phiên, Server Actions và cache. Mẫu MDM/Product dùng HTML chuẩn, dữ liệu riêng theo request và DTO thu gọn. Điểm vào là `/mdm/product`.
+- [Bộ trích](validation/extract-react.mjs) lấy trực tiếp TS/TSX từ Markdown cho [React Foundation](validation/react-foundation/README.md) và [Next.js consumer](validation/nextjs-consumer/README.md). Đã bổ sung [CI](.github/workflows/react-nextjs.yml). Môi trường kiểm tra dùng React 19.3.1, Next.js 16.5.1, TypeScript 6.0.3 và Node 24.22.3. Các phiên bản khóa trong manifest và lockfile.
+- Khi đặt `loading.tsx` trên toàn bộ Product, Chromium tắt JavaScript chỉ hiện fallback dù nội dung có trong stream. Mẫu giới hạn loading vào update. Test list và detail kiểm tra phần nhìn thấy khi tắt JavaScript. Tồn kho chỉ gọi API khi bấm. Playwright dùng backend fixture riêng để kiểm cả fetch phía server.
+- [Site](site/README.md) có tab React / Next.js ở `#/react` và 11 trang R-01 đến R-11. Xem `#/next-rendering` và `#/next-actions`. Mỗi nhóm có sidebar, tìm kiếm, phiên bản và kiểm chứng riêng. Tên file mẫu được phân biệt theo framework để `product.model.ts` có thể trùng đường dẫn ở hai nhóm. Đã đối chiếu 19 mẫu hiển thị với source trích cho Next.js và 20 trang Angular với bản build trước thay đổi.
+- Kiểm tra cục bộ đạt sau `npm ci` gồm 6 test React Foundation và Next.js production build cùng 10 Playwright. Angular Foundation đạt 16 tài liệu, 100 liên kết, 14 TS và 3 SCSS. Site đạt check:sync (31 trang, 24 Markdown, 36 block), 17 unit test, build và 86 Playwright. Có 10 trường hợp bỏ qua theo cấu hình viewport. Đã kiểm tra `git diff --check`. Chưa chạy lại toàn bộ Angular consumer trong lượt này.
+- Chưa kiểm chứng SPA độc lập, Core React, đăng nhập và API thật, cache CDN hoặc bảo vệ bản nháp mọi cách rời form. Khi ghép Core React, kiểm tra lại hợp đồng trang đầu và chiều sort theo đúng version. Fixture chỉ dùng kiểm thử. Workflow Pages hiện có sẽ xuất bản site khi thay đổi được đưa vào `main`.
 
 ## Hướng dẫn AI cho consumer — 14/12/2026
 

@@ -1,0 +1,85 @@
+{
+  "desc": "Kiểm tra quyền sát dữ liệu ở từng điểm vào.",
+  "tldr": [
+    "Cookie chứa mã phiên",
+    "API quyết định quyền trên bản ghi",
+    "Chỉ truyền DTO công khai"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Phiên và phân quyền",
+    "items": [
+      {
+        "t": "Tích hợp phía server"
+      },
+      {
+        "t": "Quyền theo điểm vào"
+      },
+      {
+        "t": "Trang truy cập"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Tích hợp phía server",
+      "ref": "react/nextjs/authentication.md#tích-hợp-phía-server",
+      "text": "Đọc cookie phía server và xác thực qua API tin cậy. Cấp một transport cho mỗi request. Mẫu có quyền đọc và ghi.",
+      "focus": [
+        0
+      ],
+      "file": "source-1",
+      "lines": [
+        1,
+        6,
+        13,
+        15,
+        20,
+        27
+      ]
+    },
+    {
+      "title": "Quyền theo điểm vào",
+      "ref": "react/nextjs/authentication.md#quyền-theo-điểm-vào",
+      "text": "Kiểm lại phiên cho page, handler và action. Page chuyển tới hướng dẫn khi 401 hoặc 403. Với bản ghi thiếu, dùng notFound.",
+      "focus": [
+        1
+      ],
+      "file": "source-2",
+      "lines": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "title": "Trang truy cập",
+      "ref": "react/nextjs/authentication.md#trang-truy-cập",
+      "text": "Trang truy cập dùng layout công khai và không lặp lại yêu cầu quyền. Mẫu chỉ hiển thị trạng thái, chưa cấp phiên.",
+      "focus": [
+        2
+      ],
+      "file": "source-3",
+      "lines": [
+        4,
+        5
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/nextjs/authentication.md#quyền-theo-điểm-vào",
+    "text": "Kiểm tra lại quyền ngay lúc ghi."
+  },
+  "dont": {
+    "ref": "react/nextjs/authentication.md#tích-hợp-phía-server",
+    "text": "Tin cờ quyền hoặc tenant do client tự gửi.",
+    "quote": "Không tin role, tenant hoặc quyền do browser khai báo."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Thử mất quyền sau khi mở form và kiểm tra cả JSON."
+    }
+  ]
+}

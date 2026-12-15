@@ -1,0 +1,72 @@
+{
+  "desc": "Tải số lượng tồn khi người dùng cần tra cứu.",
+  "tldr": [
+    "Giữ tên trong HTML đầu",
+    "Tải bổ sung sau thao tác",
+    "Kiểm quyền trực tiếp ở handler"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "CSR và Route Handler",
+    "items": [
+      {
+        "t": "Bấm kiểm tra"
+      },
+      {
+        "t": "GET /stock"
+      },
+      {
+        "t": "Số lượng hoặc thử lại"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Tải sau tương tác",
+      "ref": "react/nextjs/client-data.md#tải-sau-tương-tác",
+      "text": "Nút có sẵn trong HTML. Sau hydration, StockCheck gửi request cùng origin khi bấm. Đây là CSR cho một vùng của trang.",
+      "focus": [
+        0
+      ]
+    },
+    {
+      "title": "Biên HTTP",
+      "ref": "react/nextjs/client-data.md#biên-http",
+      "text": "Handler đọc ID, xác thực theo phiên và chỉ trả quantity. Giữ 401, 403 và 404. Response thành công và lỗi đều hạn chế cache.",
+      "focus": [
+        1
+      ],
+      "file": "source-1",
+      "lines": [
+        4,
+        9,
+        10,
+        12,
+        14
+      ]
+    },
+    {
+      "title": "Chờ và lỗi",
+      "ref": "react/nextjs/client-data.md#chờ-và-lỗi",
+      "text": "Khóa nút trong lúc chờ. Hiển thị rõ số 0 và cho thử lại nếu API không trả kết quả.",
+      "focus": [
+        2
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/nextjs/client-data.md#biên-http",
+    "text": "Tách contract JSON khỏi dữ liệu thô của upstream."
+  },
+  "dont": {
+    "ref": "react/nextjs/client-data.md#chờ-và-lỗi",
+    "text": "Hiển thị số 0 khi request thất bại.",
+    "quote": "Không đổi lỗi thành tồn kho bằng 0."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm tra network trước và sau khi bấm."
+    }
+  ]
+}
