@@ -1,0 +1,95 @@
+{
+  "desc": "Ghép URL, layout, trạng thái chờ và cách phục hồi.",
+  "tldr": [
+    "Page sở hữu giao diện",
+    "Handler có URL riêng",
+    "Đặt loading đúng phạm vi"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "App Router và trang lỗi",
+    "items": [
+      {
+        "t": "Cây route"
+      },
+      {
+        "t": "Chờ dữ liệu"
+      },
+      {
+        "t": "Không tìm thấy"
+      },
+      {
+        "t": "Lỗi bất ngờ"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Cây route",
+      "ref": "react/nextjs/app-router.md#cây-route",
+      "text": "Layout chứa khung chung, page đọc tham số theo segment. API tồn kho tách khỏi URL của trang chi tiết.",
+      "focus": [
+        0
+      ],
+      "file": "source-1",
+      "lines": [
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "title": "Chờ dữ liệu",
+      "ref": "react/nextjs/app-router.md#chờ-dữ-liệu",
+      "text": "Chỉ đặt loading ở trang sửa. Khi bao cả list và detail, trình duyệt tắt JavaScript có thể giữ fallback dù dữ liệu đã đến.",
+      "focus": [
+        1
+      ],
+      "file": "source-2",
+      "lines": [
+        2
+      ]
+    },
+    {
+      "title": "Không tìm thấy",
+      "ref": "react/nextjs/app-router.md#không-tìm-thấy",
+      "text": "ID sai hoặc bản ghi thiếu đi qua notFound. Khi header đã stream, cần kiểm cả nội dung hiển thị thay vì chỉ dựa vào HTTP status.",
+      "focus": [
+        2
+      ],
+      "file": "source-3",
+      "lines": [
+        2
+      ]
+    },
+    {
+      "title": "Lỗi bất ngờ",
+      "ref": "react/nextjs/app-router.md#lỗi-bất-ngờ",
+      "text": "Boundary của segment là Client Component. Hiển thị thông báo an toàn và nút tải lại khi lỗi server.",
+      "focus": [
+        3
+      ],
+      "file": "source-4",
+      "lines": [
+        1,
+        6,
+        7
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/nextjs/app-router.md#chờ-dữ-liệu",
+    "text": "Giữ dữ liệu đọc chính bên ngoài boundary cần JavaScript để bỏ trạng thái chờ."
+  },
+  "dont": {
+    "ref": "react/nextjs/app-router.md#không-tìm-thấy",
+    "text": "Biến thiếu quyền hoặc lỗi mạng thành trang không tìm thấy.",
+    "quote": "Không đổi lỗi quyền hay mất mạng thành 404."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Mở trực tiếp, reload và thử phục hồi sau lỗi."
+    }
+  ]
+}

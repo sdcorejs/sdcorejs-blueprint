@@ -3,7 +3,8 @@
 Bộ quy ước, kiến trúc và mẫu triển khai cho các project trong hệ sinh thái SDCoreJS.
 
 - [Angular](angular/README.md): kiến trúc ứng dụng Angular với module/feature tự chứa, public configuration, routes, services, assets và tổ chức test.
-- NestJS và React sẽ có nhóm Blueprint riêng khi được xây dựng.
+- [React Foundation và Next.js App Router](react/README.md) gồm cấu trúc feature, service, form, SSR, hydration, CSR theo tương tác, phân quyền, Server Actions và cache. [Mở nhóm React / Next.js trên site](https://sdcorejs.github.io/sdcorejs-blueprint/#/react).
+- NestJS sẽ có nhóm Blueprint riêng khi được xây dựng.
 
 Markdown là tài liệu tham khảo cho AI và developer và là nguồn quy tắc. [Site trực quan](https://sdcorejs.github.io/sdcorejs-blueprint/) trình bày lại cùng các quy tắc bằng hình, từng bước và code explorer; mã nguồn site ở [site/](site/README.md). Quy tắc đồng bộ Markdown ↔ UI nằm trong [AGENTS.md](AGENTS.md).
 
@@ -13,14 +14,22 @@ Markdown là tài liệu tham khảo cho AI và developer và là nguồn quy t�
 
 > Trước khi review hoặc sửa Angular, đọc `<blueprint>/angular/README.md`, mục “AI review và áp dụng cho consumer”, rồi mở các tài liệu liên quan. Khi review, giữ nguyên source và dẫn chứng bằng vị trí code, tác động và mục Blueprint tương ứng. Khi được yêu cầu sửa, giới hạn thay đổi theo phạm vi được giao, chạy kiểm tra của dự án này và báo rõ phần chưa kiểm chứng.
 
+## Dùng AI trong dự án React hoặc Next.js
+
+Đọc [hướng dẫn cho consumer](react/README.md#ai-review-và-áp-dụng). Xác định router, phiên bản, nơi lấy dữ liệu và runtime trước khi áp dụng. Với Next.js, đọc [App Router](react/nextjs/app-router.md) và [SSR, Server Components và hydration](react/nextjs/rendering.md). Giữ module dùng chung độc lập với Next.js.
+
 ## Phạm vi hiện tại
 
 Đã có [cấu trúc project Angular](angular/project-structure/README.md) và các mẫu code nền tảng. Giao diện nghiệp vụ dùng Core UI thuộc [UI patterns](angular/ui-patterns.md), được phát triển riêng.
+
+Mẫu React dùng HTML chuẩn. Next.js consumer chạy list, detail, create, update và tra cứu tồn kho với API kiểm thử riêng. Chưa có ứng dụng React SPA độc lập hay kiểm chứng Core React.
 
 Các ví dụ MDM/Product là tên minh họa, không phải module bắt buộc hoặc API backend đã tồn tại.
 
 ## Kiểm tra
 
-- [Foundation](validation/angular-foundation/README.md): trích block Markdown, TypeScript/Sass, DI và HTTP.
+- [Angular Foundation](validation/angular-foundation/README.md): trích block Markdown, TypeScript/Sass, DI và HTTP.
 - [Angular consumer](validation/angular-consumer/README.md): Core UI thật, production AOT, router integration và Playwright desktop/mobile; có CI chạy lại.
+- [React Foundation](validation/react-foundation/README.md) kiểm tra strict TypeScript, hợp đồng dữ liệu và HTML ban đầu.
+- [Next.js consumer](validation/nextjs-consumer/README.md) build production từ Markdown và chạy Playwright trên ứng dụng thật với API giả lập.
 - [Site](site/README.md): `npm run check:sync` kiểm site khớp Markdown; build tĩnh và Playwright cho deep link, bàn phím, 390px, contrast.

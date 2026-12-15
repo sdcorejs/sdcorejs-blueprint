@@ -1,0 +1,19 @@
+{
+  "name": "@sdcorejs-blueprint/react-foundation",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": ">=22.15.0" },
+  "scripts": {
+    "check": "node ../extract-react.mjs foundation && tsc -p tsconfig.json && node --test foundation.test.mjs"
+  },
+  "dependencies": {
+    "@sdcorejs/utils": "1.2.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3"
+  }
+}

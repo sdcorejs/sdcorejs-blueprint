@@ -1,0 +1,81 @@
+{
+  "desc": "Chọn quy ước theo router và phạm vi feature của dự án.",
+  "tldr": [
+    "Dùng React Foundation cho phần nghiệp vụ chung",
+    "Đọc App Router khi dự án dùng cây `app/`",
+    "Đối chiếu code, phiên bản và test của consumer"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "React và Next.js",
+    "items": [
+      {
+        "t": "Phạm vi"
+      },
+      {
+        "t": "Quy tắc chung"
+      },
+      {
+        "t": "AI review và áp dụng"
+      },
+      {
+        "t": "Kiểm chứng"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Phạm vi",
+      "ref": "react/README.md#phạm-vi",
+      "text": "Bắt đầu với MDM/Product để theo dõi một luồng từ danh sách tới tạo và sửa. Với website công khai, có thể chỉ áp dụng phần đọc.",
+      "focus": [
+        0
+      ]
+    },
+    {
+      "title": "Quy tắc chung",
+      "ref": "react/README.md#quy-tắc-chung",
+      "text": "Application ghép route và phiên. Module sở hữu nghiệp vụ. Feature chỉ công bố những gì nơi khác cần.",
+      "focus": [
+        1
+      ],
+      "file": "public-api",
+      "lines": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "title": "AI review và áp dụng",
+      "ref": "react/README.md#ai-review-và-áp-dụng",
+      "text": "Khi review, lần theo URL, HTML ban đầu, tương tác sau hydration và điểm ghi. Dẫn vị trí code, tác động và cách kiểm tra lại.",
+      "focus": [
+        2
+      ]
+    },
+    {
+      "title": "Kiểm chứng",
+      "ref": "react/README.md#kiểm-chứng",
+      "text": "Foundation kiểm tra model, service và HTML ban đầu. Consumer build Next.js production và chạy Playwright với API giả lập.",
+      "focus": [
+        3
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/README.md#quy-tắc-chung",
+    "text": "Để form giữ bản nháp và API giữ giá trị đã lưu."
+  },
+  "dont": {
+    "ref": "react/README.md#ai-review-và-áp-dụng",
+    "text": "Chuyển router khi chỉ nhận yêu cầu review.",
+    "quote": "Không tự chuyển Pages Router sang App Router."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm tra phiên bản trước khi áp dụng ví dụ."
+    }
+  ]
+}

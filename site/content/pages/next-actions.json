@@ -1,0 +1,103 @@
+{
+  "desc": "Tạo mới và cập nhật Product bằng một form dùng chung.",
+  "tldr": [
+    "Kiểm lại phiên và dữ liệu",
+    "Giữ draft khi ghi lỗi",
+    "Làm mới trước chuyển hướng"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Server Actions và form",
+    "items": [
+      {
+        "t": "Kiểm tra lại khi ghi"
+      },
+      {
+        "t": "Tạo mới"
+      },
+      {
+        "t": "Cập nhật"
+      },
+      {
+        "t": "Sau khi lưu"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Kiểm tra lại khi ghi",
+      "ref": "react/nextjs/actions.md#kiểm-tra-lại-khi-ghi",
+      "text": "Xác thực quyền ghi ở server. Kiểm ID, chuẩn hóa tên và trả lỗi an toàn khi API không xác nhận kết quả.",
+      "focus": [
+        0
+      ],
+      "file": "source-1",
+      "lines": [
+        13,
+        14,
+        15,
+        16,
+        17
+      ]
+    },
+    {
+      "title": "Tạo mới",
+      "ref": "react/nextjs/actions.md#tạo-mới",
+      "text": "Kiểm quyền trước khi mở form. Gắn ID null cho tạo mới. Server trả về ID sau khi ghi.",
+      "focus": [
+        1
+      ],
+      "file": "source-2",
+      "lines": [
+        7,
+        11
+      ]
+    },
+    {
+      "title": "Cập nhật",
+      "ref": "react/nextjs/actions.md#cập-nhật",
+      "text": "Tải DTO theo ID. Dùng key theo bản ghi, truyền tên ban đầu và action đã gắn ID.",
+      "focus": [
+        2
+      ],
+      "file": "source-3",
+      "lines": [
+        7,
+        9,
+        10,
+        15
+      ]
+    },
+    {
+      "title": "Sau khi lưu",
+      "ref": "react/nextjs/actions.md#sau-khi-lưu",
+      "text": "Cập nhật các đường dẫn bị ảnh hưởng. Đặt redirect ngoài catch. Khi timeout cần kiểm tra kết quả trước khi gửi lại.",
+      "focus": [
+        3
+      ],
+      "file": "source-1",
+      "lines": [
+        26,
+        27,
+        28,
+        29,
+        30
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/nextjs/actions.md#cập-nhật",
+    "text": "Chỉ gửi trường name được phép ghi."
+  },
+  "dont": {
+    "ref": "react/nextjs/actions.md#kiểm-tra-lại-khi-ghi",
+    "text": "Tin ID bind hoặc dữ liệu form mà bỏ kiểm tra server.",
+    "quote": "Không tin dữ liệu bind, state trước đó hay FormData."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm tra create, update, lỗi API và tình huống thu hồi quyền."
+    }
+  ]
+}

@@ -57,6 +57,41 @@
       "pages": [
         "bp-lint"
       ]
+    },
+    {
+      "id": "react-foundation",
+      "stack": "react",
+      "no": "01",
+      "name": "React Foundation",
+      "pages": [
+        "react-overview",
+        "react-tree",
+        "react-services",
+        "react-state"
+      ]
+    },
+    {
+      "id": "next-app",
+      "stack": "react",
+      "no": "02",
+      "name": "Next.js App Router",
+      "pages": [
+        "next-router",
+        "next-rendering",
+        "next-client",
+        "next-auth",
+        "next-actions",
+        "next-cache"
+      ]
+    },
+    {
+      "id": "react-validation",
+      "stack": "react",
+      "no": "03",
+      "name": "Kiểm chứng",
+      "pages": [
+        "react-testing"
+      ]
     }
   ],
   "pages": {
@@ -1064,6 +1099,325 @@
         "section:angular/conventions/eslint.md#kiểm-chứng": "sha256-219a6de44a1a82ce",
         "section:angular/conventions/eslint.md#lưu-ý": "sha256-e2f746d5f5c4b7bb",
         "section:angular/README.md#code-mẫu-và-kiểm-chứng": "sha256-25b856e9295aa152"
+      }
+    },
+    "react-overview": {
+      "stack": "react",
+      "no": "R-01",
+      "title": "React và Next.js",
+      "layout": "doc",
+      "sources": [
+        "react/README.md",
+        "react/project-structure/README.md#public-api"
+      ],
+      "checklist": "react/README.md#nghiệm-thu",
+      "files": {
+        "public-api": {
+          "example": "src/modules/mdm/features/product/index.ts"
+        }
+      },
+      "locks": {
+        "example:src/modules/mdm/features/product/index.ts": "sha256-4ccd53d874c369a2",
+        "section:react/project-structure/README.md#public-api": "sha256-84297629678916cb",
+        "section:react/README.md": "sha256-9d6874424b38e3e0",
+        "section:react/README.md#ai-review-và-áp-dụng": "sha256-a090a378b74d9c0d",
+        "section:react/README.md#kiểm-chứng": "sha256-48e6b6848639da15",
+        "section:react/README.md#nghiệm-thu": "sha256-90f8ba076fd49440",
+        "section:react/README.md#phạm-vi": "sha256-0203928a1d27634a",
+        "section:react/README.md#quy-tắc-chung": "sha256-c13af0869846874e"
+      }
+    },
+    "react-tree": {
+      "stack": "react",
+      "no": "R-02",
+      "title": "Cấu trúc ứng dụng",
+      "layout": "doc",
+      "sources": [
+        "react/project-structure/README.md"
+      ],
+      "checklist": "react/project-structure/README.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "block": "react/project-structure/README.md#application-module-và-feature",
+          "name": "Cây thư mục",
+          "lang": "text"
+        },
+        "source-2": {
+          "example": "src/modules/mdm/features/product/index.ts"
+        }
+      },
+      "locks": {
+        "block:react/project-structure/README.md#application-module-và-feature[0]": "sha256-9ded5272ad03d760",
+        "example:src/modules/mdm/features/product/index.ts": "sha256-4ccd53d874c369a2",
+        "section:react/project-structure/README.md": "sha256-a4c053311bc15365",
+        "section:react/project-structure/README.md#application-module-và-feature": "sha256-d388b2c72d7c3e8b",
+        "section:react/project-structure/README.md#cấu-hình-và-tài-nguyên": "sha256-7a8bb580449d2ee2",
+        "section:react/project-structure/README.md#nghiệm-thu": "sha256-4acad04b7d2f5534",
+        "section:react/project-structure/README.md#public-api": "sha256-84297629678916cb"
+      }
+    },
+    "react-services": {
+      "stack": "react",
+      "no": "R-03",
+      "title": "Service và model",
+      "layout": "explorer",
+      "sources": [
+        "react/project-structure/services.md"
+      ],
+      "checklist": "react/project-structure/services.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/modules/mdm/features/product/services/product.model.ts"
+        },
+        "source-2": {
+          "example": "src/modules/mdm/features/product/services/product.service.ts"
+        }
+      },
+      "locks": {
+        "example:src/modules/mdm/features/product/services/product.model.ts": "sha256-4fab0cc1138fc57a",
+        "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-bc0ee1865f4b672c",
+        "section:react/project-structure/services.md": "sha256-3ed54938b2430e39",
+        "section:react/project-structure/services.md#hợp-đồng-danh-sách": "sha256-504326ad9c14ec68",
+        "section:react/project-structure/services.md#nghiệm-thu": "sha256-eedf27203cb142a6",
+        "section:react/project-structure/services.md#service-theo-entity": "sha256-2f3e4bb9a804bd87",
+        "section:react/project-structure/services.md#transport": "sha256-f7aee88ac93b0fa0"
+      }
+    },
+    "react-state": {
+      "stack": "react",
+      "no": "R-04",
+      "title": "State và component",
+      "layout": "explorer",
+      "sources": [
+        "react/project-structure/state-management.md"
+      ],
+      "checklist": "react/project-structure/state-management.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/modules/mdm/features/product/components/product-form.tsx"
+        },
+        "source-2": {
+          "example": "src/modules/mdm/features/product/client.ts"
+        },
+        "source-3": {
+          "example": "src/modules/mdm/features/product/components/stock-check.tsx"
+        }
+      },
+      "locks": {
+        "example:src/modules/mdm/features/product/client.ts": "sha256-481852a37672bff7",
+        "example:src/modules/mdm/features/product/components/product-form.tsx": "sha256-4af0818fd5d3b217",
+        "example:src/modules/mdm/features/product/components/stock-check.tsx": "sha256-664da8931c18b40e",
+        "section:react/project-structure/state-management.md": "sha256-6f3b2674229ef9ad",
+        "section:react/project-structure/state-management.md#bảo-vệ-bản-nháp": "sha256-ec711f2f04eac53b",
+        "section:react/project-structure/state-management.md#chọn-chủ-sở-hữu": "sha256-d615f0c48f53562a",
+        "section:react/project-structure/state-management.md#dữ-liệu-tải-khi-bấm": "sha256-150c033db284dac9",
+        "section:react/project-structure/state-management.md#entry-tương-tác": "sha256-d9c095db20989271",
+        "section:react/project-structure/state-management.md#form-dùng-chung": "sha256-6176698f18a04b7d",
+        "section:react/project-structure/state-management.md#nghiệm-thu": "sha256-5ff29d89868f4ac5"
+      }
+    },
+    "next-router": {
+      "stack": "react",
+      "no": "R-05",
+      "title": "App Router và trang lỗi",
+      "layout": "explorer",
+      "sources": [
+        "react/nextjs/app-router.md"
+      ],
+      "checklist": "react/nextjs/app-router.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/app/layout.tsx"
+        },
+        "source-2": {
+          "example": "src/app/mdm/product/[id]/update/loading.tsx"
+        },
+        "source-3": {
+          "example": "src/app/mdm/product/not-found.tsx"
+        },
+        "source-4": {
+          "example": "src/app/mdm/product/error.tsx"
+        }
+      },
+      "locks": {
+        "example:src/app/layout.tsx": "sha256-e93ec661261946ea",
+        "example:src/app/mdm/product/[id]/update/loading.tsx": "sha256-642b713ad3425e85",
+        "example:src/app/mdm/product/error.tsx": "sha256-f42e6e8015069b34",
+        "example:src/app/mdm/product/not-found.tsx": "sha256-c67abacc740112fb",
+        "section:react/nextjs/app-router.md": "sha256-54f6a8966589990b",
+        "section:react/nextjs/app-router.md#cây-route": "sha256-477fa3e3a3d26c5c",
+        "section:react/nextjs/app-router.md#chờ-dữ-liệu": "sha256-35de63469d25231e",
+        "section:react/nextjs/app-router.md#không-tìm-thấy": "sha256-18e7ae928be004a1",
+        "section:react/nextjs/app-router.md#lỗi-bất-ngờ": "sha256-4fefea7d1d295b19",
+        "section:react/nextjs/app-router.md#nghiệm-thu": "sha256-6c550b07c8894bca"
+      }
+    },
+    "next-rendering": {
+      "stack": "react",
+      "no": "R-06",
+      "title": "SSR và hydration",
+      "layout": "explorer",
+      "sources": [
+        "react/nextjs/rendering.md"
+      ],
+      "checklist": "react/nextjs/rendering.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/app/mdm/product/page.tsx",
+          "name": "product/page.tsx"
+        },
+        "source-2": {
+          "example": "src/app/mdm/product/[id]/page.tsx",
+          "name": "[id]/page.tsx"
+        }
+      },
+      "locks": {
+        "example:src/app/mdm/product/[id]/page.tsx": "sha256-50b1defcc7404bc3",
+        "example:src/app/mdm/product/page.tsx": "sha256-de0d9ad409a6ec5e",
+        "section:react/nextjs/rendering.md": "sha256-75b6b94d03a31f7c",
+        "section:react/nextjs/rendering.md#chi-tiết-theo-id": "sha256-e7f2be514894838d",
+        "section:react/nextjs/rendering.md#chọn-vị-trí-render": "sha256-0081d1baa75016dc",
+        "section:react/nextjs/rendering.md#danh-sách-theo-url": "sha256-9884901b05e38a98",
+        "section:react/nextjs/rendering.md#hydration-và-điều-hướng": "sha256-dbdf46d63f32a00d",
+        "section:react/nextjs/rendering.md#nghiệm-thu": "sha256-85f64d101b0e2f6b"
+      }
+    },
+    "next-client": {
+      "stack": "react",
+      "no": "R-07",
+      "title": "CSR và Route Handler",
+      "layout": "doc",
+      "sources": [
+        "react/nextjs/client-data.md"
+      ],
+      "checklist": "react/nextjs/client-data.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/app/api/product/[id]/stock/route.ts"
+        }
+      },
+      "locks": {
+        "example:src/app/api/product/[id]/stock/route.ts": "sha256-1abe3f53bf09e4fb",
+        "section:react/nextjs/client-data.md": "sha256-1489ca566cd9b8a0",
+        "section:react/nextjs/client-data.md#biên-http": "sha256-f7a6da76a62990dc",
+        "section:react/nextjs/client-data.md#chờ-và-lỗi": "sha256-4a2e3850cc2a3238",
+        "section:react/nextjs/client-data.md#nghiệm-thu": "sha256-6e36cd116a271edb",
+        "section:react/nextjs/client-data.md#tải-sau-tương-tác": "sha256-f04acea1a400cd36"
+      }
+    },
+    "next-auth": {
+      "stack": "react",
+      "no": "R-08",
+      "title": "Phiên và phân quyền",
+      "layout": "explorer",
+      "sources": [
+        "react/nextjs/authentication.md"
+      ],
+      "checklist": "react/nextjs/authentication.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/server/products.ts"
+        },
+        "source-2": {
+          "example": "src/server/product-page.ts"
+        },
+        "source-3": {
+          "example": "src/app/access/page.tsx"
+        }
+      },
+      "locks": {
+        "example:src/app/access/page.tsx": "sha256-a4f66e90fb278e17",
+        "example:src/server/product-page.ts": "sha256-2d9f01f046538d3f",
+        "example:src/server/products.ts": "sha256-5900e7e042c78bb0",
+        "section:react/nextjs/authentication.md": "sha256-9d273fcada6781fd",
+        "section:react/nextjs/authentication.md#nghiệm-thu": "sha256-c7bacb19f185d5b5",
+        "section:react/nextjs/authentication.md#quyền-theo-điểm-vào": "sha256-95d6006673991849",
+        "section:react/nextjs/authentication.md#tích-hợp-phía-server": "sha256-673aad5fd91c6cc7",
+        "section:react/nextjs/authentication.md#trang-truy-cập": "sha256-14858cd749be347c"
+      }
+    },
+    "next-actions": {
+      "stack": "react",
+      "no": "R-09",
+      "title": "Server Actions và form",
+      "layout": "explorer",
+      "sources": [
+        "react/nextjs/actions.md"
+      ],
+      "checklist": "react/nextjs/actions.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/app/mdm/product/actions.ts"
+        },
+        "source-2": {
+          "example": "src/app/mdm/product/create/page.tsx",
+          "name": "create/page.tsx"
+        },
+        "source-3": {
+          "example": "src/app/mdm/product/[id]/update/page.tsx",
+          "name": "update/page.tsx"
+        }
+      },
+      "locks": {
+        "example:src/app/mdm/product/[id]/update/page.tsx": "sha256-7068f1c8bcecd64a",
+        "example:src/app/mdm/product/actions.ts": "sha256-0ab8d97cc2d4112a",
+        "example:src/app/mdm/product/create/page.tsx": "sha256-ce97169ee6fac012",
+        "section:react/nextjs/actions.md": "sha256-685673c32eafafe0",
+        "section:react/nextjs/actions.md#cập-nhật": "sha256-d792aaa6f1a163bd",
+        "section:react/nextjs/actions.md#kiểm-tra-lại-khi-ghi": "sha256-b9c6059161113d6f",
+        "section:react/nextjs/actions.md#nghiệm-thu": "sha256-f4a291d19e072c6f",
+        "section:react/nextjs/actions.md#sau-khi-lưu": "sha256-0033b9b05de0ea97",
+        "section:react/nextjs/actions.md#tạo-mới": "sha256-f404c781883c9a96"
+      }
+    },
+    "next-cache": {
+      "stack": "react",
+      "no": "R-10",
+      "title": "Cache và dữ liệu mới",
+      "layout": "doc",
+      "sources": [
+        "react/nextjs/caching.md",
+        "react/nextjs/actions.md#kiểm-tra-lại-khi-ghi"
+      ],
+      "checklist": "react/nextjs/caching.md#nghiệm-thu",
+      "files": {
+        "invalidate": {
+          "example": "src/app/mdm/product/actions.ts"
+        }
+      },
+      "locks": {
+        "example:src/app/mdm/product/actions.ts": "sha256-0ab8d97cc2d4112a",
+        "section:react/nextjs/actions.md#kiểm-tra-lại-khi-ghi": "sha256-b9c6059161113d6f",
+        "section:react/nextjs/caching.md": "sha256-6d9405b5f38c7bf0",
+        "section:react/nextjs/caching.md#dữ-liệu-công-khai": "sha256-cdd6eaebd924efe5",
+        "section:react/nextjs/caching.md#dữ-liệu-theo-phiên": "sha256-f0c4bd5b2f54e88b",
+        "section:react/nextjs/caching.md#làm-mới-sau-ghi": "sha256-278c1db648839e78",
+        "section:react/nextjs/caching.md#nghiệm-thu": "sha256-0a0d5c25bba30475"
+      }
+    },
+    "react-testing": {
+      "stack": "react",
+      "no": "R-11",
+      "title": "Kiểm thử và bàn giao",
+      "layout": "doc",
+      "sources": [
+        "react/project-structure/testing.md"
+      ],
+      "checklist": "react/project-structure/testing.md#nghiệm-thu",
+      "files": {
+        "run": {
+          "block": "react/project-structure/testing.md#nextjs-production",
+          "name": "Terminal",
+          "lang": "sh"
+        }
+      },
+      "locks": {
+        "block:react/project-structure/testing.md#nextjs-production[0]": "sha256-b3e5a6efc4a74096",
+        "section:react/project-structure/testing.md": "sha256-9f7ca00e3cc2c134",
+        "section:react/project-structure/testing.md#foundation": "sha256-8d72772881341f6e",
+        "section:react/project-structure/testing.md#nextjs-production": "sha256-93eb3832389f3a80",
+        "section:react/project-structure/testing.md#nghiệm-thu": "sha256-698a60e02fd51a3b",
+        "section:react/project-structure/testing.md#site-và-consumer-thực-tế": "sha256-2290609d5a1514c9"
       }
     }
   },

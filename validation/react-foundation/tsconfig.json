@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "strict": true,
+    "jsx": "react-jsx",
+    "rootDir": "generated/src",
+    "outDir": "dist",
+    "noEmitOnError": true
+  },
+  "include": ["generated/src/**/*.ts", "generated/src/**/*.tsx"]
+}

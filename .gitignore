@@ -16,3 +16,9 @@ validation/angular-consumer/*.log
 # Blueprint site
 site/dist/
 site/.work/
+
+# Markdown examples compiled locally
+validation/react-foundation/generated/
+validation/react-foundation/dist/
+validation/nextjs-consumer/generated/
+validation/nextjs-consumer/.next/

@@ -1,0 +1,65 @@
+{
+  "desc": "Xác định từng lớp kiểm tra chứng minh được điều gì.",
+  "tldr": [
+    "Trích code trực tiếp từ Markdown",
+    "Chạy production build",
+    "Tách backend giả lập khỏi source mẫu"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Kiểm thử và bàn giao",
+    "items": [
+      {
+        "t": "Foundation"
+      },
+      {
+        "t": "Next.js production"
+      },
+      {
+        "t": "Site và consumer thực tế"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Foundation",
+      "ref": "react/project-structure/testing.md#foundation",
+      "text": "Chạy `npm ci` và `npm run check` trong `validation/react-foundation`. Kiểm TypeScript, paging, HTTP và HTML ban đầu.",
+      "focus": [
+        0
+      ]
+    },
+    {
+      "title": "Next.js production",
+      "ref": "react/project-structure/testing.md#nextjs-production",
+      "text": "Trong `validation/nextjs-consumer` chạy `npm ci`, `npx playwright install chromium` rồi `npm run check`. So sánh trước và sau hydration.",
+      "focus": [
+        1
+      ],
+      "file": "run"
+    },
+    {
+      "title": "Site và consumer thực tế",
+      "ref": "react/project-structure/testing.md#site-và-consumer-thực-tế",
+      "text": "Trong site, kiểm tra đồng bộ, build và Playwright. Trong ứng dụng, đặt test theo chủ sở hữu và kiểm tra lại khi tích hợp backend thật.",
+      "focus": [
+        2
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/project-structure/testing.md#nextjs-production",
+    "text": "Dùng API giả lập riêng để server và browser đều đi qua HTTP."
+  },
+  "dont": {
+    "ref": "react/project-structure/testing.md#site-và-consumer-thực-tế",
+    "text": "Suy từ fixture rằng mọi hệ thống tích hợp đã đạt.",
+    "quote": "Không dùng kết quả fixture để xác nhận API thật, nhà cung cấp phiên, Core UI hay triển khai CDN."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Ghi riêng kết quả mỗi runner và phần chưa kiểm chứng."
+    }
+  ]
+}

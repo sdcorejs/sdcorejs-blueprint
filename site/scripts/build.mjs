@@ -11,10 +11,10 @@ import {
 const dist = path.join(siteDir, 'dist');
 const docs = loadDocs();
 const examples = exampleIndex(docs);
-const { pageMap, contents, home } = loadSite();
+const { pageMap, contents, homes } = loadSite();
 const baseline = versions();
 const githubBlob = `https://github.com/${pageMap.repo}/blob/${pageMap.branch}/`;
-const LANG_LABEL = { ts: 'TypeScript', html: 'HTML', scss: 'SCSS', json: 'JSON', js: 'JavaScript', text: 'Plain Text' };
+const LANG_LABEL = { ts: 'TypeScript', tsx: 'TSX', sh: 'Shell', html: 'HTML', scss: 'SCSS', json: 'JSON', js: 'JavaScript', text: 'Plain Text' };
 
 // ---- Liên kết: anchor Markdown → trang site nếu có, ngược lại → GitHub --------------------------------
 const anchorToPage = new Map();
@@ -36,7 +36,7 @@ function linkResolver(fromFile) {
     return page ? `#/${page}` : githubUrl(ref);
   };
 }
-const fillVersions = text => String(text ?? '').replace(/\{(angular|typescript|core)\}/gu, (_, key) => baseline[key]);
+const fillVersions = text => String(text ?? '').replace(/\{(angular|typescript|core|react|next|reactTypescript)\}/gu, (_, key) => baseline[key]);
 const inline = (text, fromFile = 'angular/README.md') => renderInline(fillVersions(text), linkResolver(fromFile));
 
 function sourceInfo(ref) {
@@ -52,7 +52,7 @@ function sourceInfo(ref) {
 // ---- Shiki ------------------------------------------------------------------------------------
 const highlighter = await createHighlighter({
   themes: ['dark-plus', 'light-plus'],
-  langs: ['ts', 'html', 'scss', 'json', 'js'],
+  langs: ['ts', 'tsx', 'shellscript', 'html', 'scss', 'json', 'js'],
 });
 // Bảo đảm contrast ≥ 4.5:1 của màu token trên nền editor và nền dòng highlight (khớp --c-bg/--c-hl trong styles.css).
 // Màu dark-plus/light-plus giữ nguyên khi đã đạt; màu chưa đạt được làm đậm (Light+) hoặc sáng (Dark+) từng bước nhỏ.
@@ -84,6 +84,7 @@ function readable(hex, mode) {
 }
 
 function highlight(code, lang) {
+  if (lang === 'sh') lang = 'shellscript';
   const known = highlighter.getLoadedLanguages().includes(lang);
   if (!known) return code.split('\n').map(escapeHtml);
   const { tokens } = highlighter.codeToTokens(code, {
@@ -113,11 +114,12 @@ const pages = {};
 
 for (const id of order) {
   const page = pageMap.pages[id];
+  const stack = page.stack ?? 'angular';
   const content = contents.get(id);
   if (!content) throw new Error(`Thiếu site/content/pages/${id}.json — chạy npm run check:sync`);
   const files = {};
   for (const [key, entry] of Object.entries(page.files ?? {})) {
-    const resolved = resolveFile(docs, examples, entry);
+    const resolved = resolveFile(docs, examples, entry, stack);
     if (resolved.error) throw new Error(`${page.no} ${id} files.${key}: ${resolved.error} — chạy npm run check:sync`);
     files[key] = {
       key,
@@ -147,7 +149,7 @@ for (const id of order) {
     n: index + 1,
     title: fillVersions(step.title),
     titleHtml: inline(step.title),
-    textHtml: inline(step.text),
+    textHtml: inline(step.text, splitRef(step.ref).file),
     resultHtml: step.result ? inline(step.result) : null,
     file: step.file ?? null,
     lines: step.lines ?? [],
@@ -163,6 +165,7 @@ for (const id of order) {
   const usedExamples = Object.values(files).filter(file => file.kind === 'example').length;
   pages[id] = {
     id,
+    stack,
     no: page.no,
     title: page.title,
     layout: page.layout,
@@ -193,7 +196,7 @@ for (const id of order) {
       blocks: Object.values(files).filter(file => file.kind === 'block').length,
       illustrative: Object.values(files).filter(file => file.kind === 'illustrative').length,
     },
-    githubHref: githubUrl(page.sources?.[0] ?? 'angular/README.md'),
+    githubHref: githubUrl(page.sources[0]),
   };
 }
 
@@ -212,18 +215,22 @@ function paragraphs(ref) {
   if (current.length) result.push(current.join(' '));
   return result.map(text => inline(text, doc.file));
 }
-const rulesDoc = resolveAnchor(docs, home.rules);
-const homeData = {
-  eyebrow: home.eyebrow,
-  title: home.title,
-  leadHtml: inline(home.lead),
-  jobs: home.jobs.map(job => ({ title: job.title, textHtml: inline(job.text), pages: job.pages.filter(id => pages[id]) })),
-  rules: {
-    source: sourceInfo(home.rules),
-    items: sectionListItems(rulesDoc.doc, rulesDoc.heading.slug).map(item => inline(item, rulesDoc.doc.file)),
-  },
-  verification: { source: sourceInfo(home.verification), paragraphs: paragraphs(home.verification) },
-};
+function buildHome(home) {
+  const rulesDoc = resolveAnchor(docs, home.rules);
+  return {
+    eyebrow: home.eyebrow,
+    title: home.title,
+    tree: home.tree,
+    checks: home.checks,
+    leadHtml: inline(home.lead, rulesDoc.doc.file),
+    jobs: home.jobs.map(job => ({ title: job.title, textHtml: inline(job.text, rulesDoc.doc.file), pages: job.pages.filter(id => pages[id]) })),
+    rules: {
+      source: sourceInfo(home.rules),
+      items: sectionListItems(rulesDoc.doc, rulesDoc.heading.slug).map(item => inline(item, rulesDoc.doc.file)),
+    },
+    verification: { source: sourceInfo(home.verification), paragraphs: paragraphs(home.verification) },
+  };
+}
 
 const images = Object.fromEntries(Object.entries(pageMap.images ?? {}).map(([src, meta]) => [src, meta]));
 const data = {
@@ -232,7 +239,7 @@ const data = {
   githubBlob,
   groups: pageMap.groups.map(group => ({ ...group, pages: group.pages.map(id => ({ id, no: pages[id].no, title: pages[id].title })) })),
   order,
-  home: homeData,
+  homes: Object.fromEntries(Object.entries(homes).map(([key, home]) => [key, buildHome(home)])),
   pages,
   images,
 };
