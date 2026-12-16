@@ -14,30 +14,94 @@ Tính giá trị suy ra ngay khi render. Không chép props sang state để đ�
 
 ## Form dùng chung
 
-Form nhận action từ cha. Với React độc lập, truyền hàm async gọi API của SPA. Với Next.js, truyền tham chiếu [Server Action](../nextjs/actions.md). Ô nhập có label, trạng thái gửi và lỗi được thông báo. Dùng `key` theo ID khi chuyển bản ghi để React khởi tạo lại bản nháp. Không mutate DTO hoặc xóa bản nháp khi API từ chối.
+Form nhận action từ cha. Gắn lỗi trường với ô nhập qua aria-describedby. Khi xung đột, hiển thị dữ liệu mới và khóa thao tác ghi đến khi người dùng đối chiếu. Nếu lấy tên mới thất bại, giữ khóa ghi và cho phép mở detail trong tab khác để kiểm tra. Với React độc lập, truyền hàm async gọi API của SPA. Với Next.js, truyền tham chiếu [Server Action](../nextjs/actions.md). Ô nhập có label, trạng thái gửi và lỗi được thông báo. Dùng `key` theo ID khi chuyển bản ghi để React khởi tạo lại bản nháp. Không mutate DTO hoặc xóa bản nháp khi API từ chối.
 
 <!-- example: src/modules/mdm/features/product/components/product-form.tsx -->
 ```tsx
-import { useActionState, useState } from 'react';
+import { useActionState, useEffect, useId, useState } from 'react';
 import type { SaveState } from '../services/product.model';
 
 type Props = {
   initialName: string;
+  draftKey: string;
+  createKey?: string;
+  detailPath: string;
   saveAction: (previous: SaveState, data: FormData) => Promise<SaveState>;
 };
 
-export function ProductForm({ initialName, saveAction }: Props) {
-  const [name, setName] = useState(initialName);
+export function ProductForm(props: Props) {
+  // Keep the original version, action and draft together until this editor unmounts.
+  const [{ initialName, draftKey, createKey, detailPath, saveAction }] = useState(props);
   const [state, submit, pending] = useActionState(saveAction, { error: '' });
+  const [name, setName] = useState(state.submitted ?? initialName);
+  const [intent, setIntent] = useState(createKey);
+  const [storageError, setStorageError] = useState(false);
+  const message = useId();
+  const [discarding, setDiscarding] = useState(false);
+  const dirty = name !== initialName && !state.savedId;
+
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem(draftKey);
+      if (!saved) return;
+      const draft = JSON.parse(saved);
+      if (typeof draft.name !== 'string' || draft.name.length > 80) return;
+      if (createKey && typeof draft.intent === 'string') setIntent(draft.intent);
+      setName(draft.name);
+    } catch { setStorageError(true); }
+  }, [draftKey, createKey]);
+
+  useEffect(() => {
+    if (!dirty) return;
+    function confirmExit(event: BeforeUnloadEvent) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+    window.addEventListener('beforeunload', confirmExit);
+    return () => window.removeEventListener('beforeunload', confirmExit);
+  }, [dirty]);
+
+  useEffect(() => {
+    if (discarding) window.location.reload();
+  }, [discarding]);
+
+  useEffect(() => {
+    if (!state.savedId) return;
+    try { sessionStorage.removeItem(draftKey); } catch { /* storage unavailable */ }
+    window.location.replace(detailPath + encodeURIComponent(state.savedId));
+  }, [state.savedId, detailPath, draftKey]);
+
+  function edit(value: string) {
+    setName(value);
+    try {
+      if (value === initialName) sessionStorage.removeItem(draftKey);
+      else sessionStorage.setItem(draftKey, JSON.stringify({ name: value, intent }));
+    } catch { setStorageError(true); }
+  }
+
+  if (state.savedId) return <a href={detailPath + state.savedId}>Xem sản phẩm đã lưu</a>;
   return (
-    <form action={submit} aria-busy={pending}>
+    <form action={submit} aria-busy={pending} data-unsaved={dirty}>
+      {intent && <input type="hidden" name="intent" value={intent} />}
       <label>
         Tên sản phẩm
         <input name="name" required maxLength={80} value={name}
-          readOnly={pending} onChange={event => setName(event.target.value)} />
+          aria-invalid={state.invalidName || undefined} aria-describedby={state.error ? message : undefined}
+          readOnly={pending} onChange={event => edit(event.target.value)} />
       </label>
-      <button type="submit" disabled={pending}>{pending ? 'Đang lưu…' : 'Lưu'}</button>
-      {state.error && <p role="alert">{state.error}</p>}
+      <button type="submit" disabled={pending || !!state.conflict}>{pending ? 'Đang lưu…' : 'Lưu'}</button>
+      {dirty && !state.conflict && <button type="button" disabled={pending} onClick={() => edit(initialName)}>Bỏ bản nháp</button>}
+      {storageError && <p role="status">Không thể khôi phục bản nháp sau khi rời trang.</p>}
+      {state.error && <p id={message} role="alert">{state.error}</p>}
+      {state.conflict && <section>
+        {state.conflict.name ? <p>Phiên bản mới nhất: {state.conflict.name}</p> :
+          <p>Chưa đọc được phiên bản mới. <a href={detailPath + state.conflict.id}
+            target="_blank" rel="noopener noreferrer">Đối chiếu ở tab mới</a></p>}
+        <button type="button" onClick={() => {
+          edit(initialName);
+          setDiscarding(true);
+        }}>Bỏ bản nháp và tải phiên bản mới</button>
+      </section>}
     </form>
   );
 }
@@ -65,12 +129,15 @@ import { useState } from 'react';
 
 type State = 'idle' | 'loading' | 'error' | number;
 
-export function StockCheck({ endpoint }: { endpoint: string }) {
+export function StockCheck({ endpoint, scope }: { endpoint: string; scope: string }) {
   const [stock, setStock] = useState<State>('idle');
   async function check() {
     setStock('loading');
     try {
-      const response = await fetch(endpoint, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+      const response = await fetch(endpoint, {
+        cache: 'no-store', signal: AbortSignal.timeout(8000), headers: { 'X-View-Scope': scope },
+      });
+      if (response.status === 409) { window.location.reload(); return; }
       if (!response.ok) throw new Error();
       const data: unknown = await response.json();
       if (!data || typeof data !== 'object' || !('quantity' in data)
@@ -99,10 +166,11 @@ export function StockCheck({ endpoint }: { endpoint: string }) {
 
 ## Bảo vệ bản nháp
 
-Xác định dirty so với bản đã lưu, kể cả trường hợp đổi rồi hoàn tác. Nếu cần bảo vệ, kiểm tra riêng Link nội bộ, điều hướng bằng code, Back/Forward và unload. `onNavigate` chỉ xử lý điều hướng qua Link phù hợp. `beforeunload` do browser quản lý. Không coi hai API này là bảo đảm cho mọi đường rời trang. Cân nhắc khôi phục draft theo user và ID khi chính sách dữ liệu cho phép. Mẫu chỉ giữ draft khi submit lỗi.
+Xác định dirty so với bản đã lưu, kể cả trường hợp đổi rồi hoàn tác. Nếu cần bảo vệ, kiểm tra riêng Link nội bộ, điều hướng bằng code, Back/Forward và unload. `onNavigate` chỉ xử lý điều hướng qua Link phù hợp. `beforeunload` do browser quản lý. Không coi hai API này là bảo đảm cho mọi đường rời trang. Cân nhắc khôi phục draft theo user và ID khi chính sách dữ liệu cho phép. Mẫu lưu tên và khóa tạo trong `sessionStorage` theo phạm vi phiên, ID và phiên bản cho dữ liệu được phép lưu cục bộ. Khôi phục sau điều hướng cùng tab. Khi lưu thành công, hoàn tác hoặc bỏ bản nháp, xóa khóa đó. Khi đổi phiên, xóa toàn bộ khóa của feature. Dùng `data-unsaved` để host hỏi trước khi đăng xuất chủ động. Khi kết thúc phiên, gỡ form trước khi điều hướng để không hiện hộp thoại unload sau khi phiên đã bị thu hồi. Không lưu secret hoặc nội dung nhạy cảm vào storage. Với dữ liệu nhạy cảm, dùng kho bản nháp có xác thực phía server. Khi phiên bản đã thay đổi, không gắn bản nháp cũ vào phiên bản mới.
 
 ## Nghiệm thu
 
+- [ ] Rời form và mở lại cùng bản ghi, cùng phiên bản vẫn thấy bản nháp.
 - [ ] Tên nhập còn nguyên sau khi lưu lỗi và có thể gửi lại.
 - [ ] Đổi sản phẩm không giữ giá trị tồn kho trước đó.
 - [ ] Điều khiển dùng được bằng bàn phím và có tên truy cập.

@@ -43,3 +43,24 @@ jobs:
           name: nextjs-consumer-results
           path: validation/nextjs-consumer/test-results/
           retention-days: 7
+  react-spa:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: validation/react-spa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: validation/react-spa/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: react-spa-results
+          path: validation/react-spa/test-results/
+          retention-days: 7

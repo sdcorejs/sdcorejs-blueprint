@@ -24,18 +24,18 @@
     {
       "title": "Tích hợp phía server",
       "ref": "react/nextjs/authentication.md#tích-hợp-phía-server",
-      "text": "Đọc cookie phía server và xác thực qua API tin cậy. Cấp một transport cho mỗi request. Mẫu có quyền đọc và ghi.",
+      "text": "Phiên do API xác thực theo request. Chỉ gửi phạm vi công khai thay đổi khi đổi tài khoản, tenant hoặc quyền.",
       "focus": [
         0
       ],
       "file": "source-1",
       "lines": [
-        1,
         6,
-        13,
-        15,
+        16,
         20,
-        27
+        26,
+        29,
+        30
       ]
     },
     {

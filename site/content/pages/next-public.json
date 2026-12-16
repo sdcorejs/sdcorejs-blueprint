@@ -1,0 +1,105 @@
+{
+  "desc": "Tách website công khai khỏi portal cần phiên. Theo dõi nội dung từ build tới lúc CMS xuất bản.",
+  "tldr": [
+    "Dựng sẵn hai ngôn ngữ",
+    "Dùng chung dữ liệu cho HTML và metadata",
+    "Làm mới đúng locale và slug"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Catalog công khai, SEO và ISR",
+    "items": [
+      {
+        "t": "Trang tĩnh"
+      },
+      {
+        "t": "Nguồn công khai"
+      },
+      {
+        "t": "ISR"
+      },
+      {
+        "t": "Webhook"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Trang tĩnh",
+      "ref": "react/nextjs/public-catalog.md#trang-tĩnh-theo-ngôn-ngữ",
+      "text": "Dựng cả vi và en khi build. Mỗi URL có canonical và liên kết tới bản dịch.",
+      "file": "source-1",
+      "focus": [
+        0
+      ],
+      "lines": [
+        6,
+        7,
+        9,
+        19
+      ]
+    },
+    {
+      "title": "Nguồn công khai",
+      "ref": "react/nextjs/public-catalog.md#dữ-liệu-công-khai",
+      "text": "Dùng origin công khai, kiểm tra slug và locale trước khi tạo metadata.",
+      "file": "source-2",
+      "focus": [
+        1
+      ],
+      "lines": [
+        14,
+        21,
+        24,
+        30
+      ]
+    },
+    {
+      "title": "ISR",
+      "ref": "react/nextjs/public-catalog.md#chi-tiết-dựng-theo-nhu-cầu",
+      "text": "Tạo trang chi tiết ở lần đọc đầu. Sau 15 phút có thể phục vụ dữ liệu cũ khi làm mới nền.",
+      "file": "source-3",
+      "focus": [
+        2
+      ],
+      "lines": [
+        5,
+        6,
+        8,
+        13,
+        19
+      ]
+    },
+    {
+      "title": "Webhook",
+      "ref": "react/nextjs/public-catalog.md#làm-mới-sau-xuất-bản",
+      "text": "Xác thực CMS và giới hạn tag cần làm mới theo nội dung đã ghi.",
+      "file": "source-4",
+      "focus": [
+        3
+      ],
+      "lines": [
+        5,
+        6,
+        10,
+        13,
+        14
+      ]
+    }
+  ],
+  "lint": [
+    {
+      "status": "external",
+      "note": "Chạy bộ kiểm chứng và đối chiếu hợp đồng với hệ thống đích."
+    }
+  ],
+  "do": {
+    "ref": "react/nextjs/public-catalog.md#trang-tĩnh-theo-ngôn-ngữ",
+    "text": "Dùng canonical riêng cho từng ngôn ngữ."
+  },
+  "dont": {
+    "ref": "react/nextjs/public-catalog.md#làm-mới-sau-xuất-bản",
+    "text": "Nhận tag trực tiếp từ caller.",
+    "quote": "Không cho caller truyền đường dẫn hay tag tùy ý."
+  }
+}

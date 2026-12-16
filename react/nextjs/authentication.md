@@ -10,7 +10,7 @@ Mẫu dùng chính sách đơn giản gồm quyền đọc Product và quyền g
 ```ts
 import 'server-only';
 import { cookies } from 'next/headers';
-import { createProductService, ProductError } from '@/modules/mdm/features/product';
+import { createProductService, productId, ProductError } from '@/modules/mdm/features/product';
 
 export async function products(access: 'read' | 'write') {
   const token = (await cookies()).get('session')?.value;
@@ -35,7 +35,16 @@ export async function products(access: 'read' | 'write') {
   }
   const canWrite = 'write' in user && user.write === true;
   if (access === 'write' && !canWrite) throw new ProductError(403);
-  return { service: createProductService(send), canWrite };
+  if (!('scope' in user) || typeof user.scope !== 'string'
+      || !/^[\w-]{1,100}$/.test(user.scope)) throw new ProductError(502);
+  async function events(id: string, signal: AbortSignal) {
+    if (!productId(id)) throw new ProductError(404);
+    return fetch(new URL('/products/' + id + '/events', origin), {
+      headers: { Authorization: 'Bearer ' + token }, redirect: 'error',
+      cache: 'no-store', signal,
+    });
+  }
+  return { service: createProductService(send), canWrite, scope: user.scope, events };
 }
 ```
 

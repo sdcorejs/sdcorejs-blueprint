@@ -8,7 +8,7 @@
 
 ## Biên HTTP
 
-Mỗi request kiểm tra cookie và quyền đọc rồi tải đúng ID qua service. Handler có thể được gọi độc lập với UI. Không nhận URL upstream từ query. Chỉ trả số lượng được phép, bao gồm 0. Hạn chế cache ở cả response lỗi và thành công.
+Mỗi request kiểm tra cookie và quyền đọc rồi tải đúng ID qua service. Handler có thể được gọi độc lập với UI. Không nhận URL upstream từ query. Chỉ trả số lượng được phép, bao gồm 0. Hạn chế cache ở cả response lỗi và thành công. Khi UI gửi scope cũ, trả 409 để tải lại đúng phiên thay vì ghép dữ liệu của hai người.
 
 <!-- example: src/app/api/product/[id]/stock/route.ts -->
 ```ts
@@ -17,10 +17,12 @@ import { products } from '@/server/products';
 
 const headers = { 'Cache-Control': 'private, no-store' };
 
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
   try {
-    const { service } = await products('read');
+    const { service, scope } = await products('read');
+    const expected = request.headers.get('X-View-Scope');
+    if (expected !== null && expected !== scope) return new Response(null, { status: 409, headers });
     return Response.json(await service.stock(id), { headers });
   } catch (error) {
     const status = error instanceof ProductError && [401, 403, 404].includes(error.status)

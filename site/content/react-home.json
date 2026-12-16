@@ -5,12 +5,74 @@
   "tree": "react-tree",
   "checks": "react-testing",
   "jobs": [
-    { "title": "Tổ chức feature", "text": "Chọn nơi đặt code và giới hạn public API.", "pages": ["react-tree", "react-services"] },
-    { "title": "Dựng trang từ URL", "text": "Ghép layout, phân trang, xử lý ID sai và lỗi tải.", "pages": ["next-router", "next-rendering"] },
-    { "title": "Thêm tương tác", "text": "Phân biệt hydration với dữ liệu chỉ tải khi bấm.", "pages": ["react-state", "next-client"] },
-    { "title": "Kiểm tra quyền", "text": "Bảo vệ page, handler và lần ghi theo phiên.", "pages": ["next-auth"] },
-    { "title": "Lưu và làm mới", "text": "Giữ bản nháp khi lỗi và cập nhật danh sách sau khi lưu.", "pages": ["next-actions", "next-cache"] },
-    { "title": "Kiểm chứng", "text": "Đọc HTML khi tắt JavaScript và thử luồng sau hydration.", "pages": ["react-testing"] }
+    {
+      "title": "Tổ chức feature",
+      "text": "Chọn nơi đặt code và giới hạn public API.",
+      "pages": [
+        "react-tree",
+        "react-services"
+      ]
+    },
+    {
+      "title": "Dựng trang từ URL",
+      "text": "Ghép layout, phân trang, xử lý ID sai và lỗi tải.",
+      "pages": [
+        "next-router",
+        "next-rendering"
+      ]
+    },
+    {
+      "title": "Thêm tương tác",
+      "text": "Phân biệt hydration với dữ liệu chỉ tải khi bấm.",
+      "pages": [
+        "react-state",
+        "next-client",
+        "next-interactions"
+      ]
+    },
+    {
+      "title": "Kiểm tra quyền",
+      "text": "Bảo vệ page, handler và lần ghi theo phiên.",
+      "pages": [
+        "next-auth"
+      ]
+    },
+    {
+      "title": "Lưu và làm mới",
+      "text": "Giữ bản nháp khi lỗi và cập nhật danh sách sau khi lưu.",
+      "pages": [
+        "next-actions",
+        "next-cache"
+      ]
+    },
+    {
+      "title": "Xuất bản catalog",
+      "text": "Dựng trang tĩnh, SEO và làm mới từ CMS.",
+      "pages": [
+        "next-public"
+      ]
+    },
+    {
+      "title": "Theo dõi tồn kho",
+      "text": "Tách tenant, nghe sự kiện và đối chiếu lỗi bằng request ID.",
+      "pages": [
+        "next-operations"
+      ]
+    },
+    {
+      "title": "Chạy React SPA",
+      "text": "Dùng lại feature với Vite và React Router.",
+      "pages": [
+        "react-spa"
+      ]
+    },
+    {
+      "title": "Kiểm chứng",
+      "text": "Đọc HTML khi tắt JavaScript và thử luồng sau hydration.",
+      "pages": [
+        "react-testing"
+      ]
+    }
   ],
   "rules": "react/README.md#quy-tắc-chung",
   "verification": "react/README.md#kiểm-chứng"

@@ -9,16 +9,26 @@ Mẫu dùng `PagingReq` và `PagingRes` từ dependency trực tiếp `@sdcorejs
 import type { PagingReq } from '@sdcorejs/utils/models';
 
 export type ProductDto = Readonly<{ id: string; name: string }>;
-export type SaveState = { error: string };
+export type SaveState = { error: string; savedId?: string; submitted?: string; conflict?: { id: string; name?: string }; invalidName?: boolean };
+export type EditProduct = ProductDto & { readonly version: number };
+export type WriteIntent = { id: null; key: string } | { id: string; version: number };
 type Search = Record<string, string | string[] | undefined>;
 
-export function productQuery({ page, sort }: Search): PagingReq<ProductDto> {
-  const current = typeof page === 'string' && /^[1-9]\d{0,4}$/.test(page) ? Number(page) : 1;
-  return {
+export function productFilter(input: unknown) {
+  return typeof input === 'string' ? input.trim().slice(0, 80).replace(/[\uD800-\uDBFF]$/, '') : '';
+}
+
+export function productQuery({ page, sort, q }: Search): PagingReq<ProductDto> {
+  const n = typeof page === 'string' && /^[1-9]\d*$/.test(page) ? Number(page) : 0;
+  const current = Number.isSafeInteger(n) && n > 0 && n <= Math.floor(Number.MAX_SAFE_INTEGER / 2) ? n : 1;
+  const term = productFilter(q);
+  const query: PagingReq<ProductDto> = {
     pageNumber: current - 1,
     pageSize: 2,
     orders: [{ field: 'name', direction: sort === 'desc' ? 'DESC' : 'ASC' }],
   };
+  if (term) query.filters = [{ field: 'name', operator: 'CONTAIN', data: term }];
+  return query;
 }
 
 export function productId(value: unknown): value is string {
@@ -32,7 +42,7 @@ export function productName(value: unknown): string | null {
 }
 ```
 
-Cỡ trang 2, ID số dương và giới hạn 80 ký tự là lựa chọn của ví dụ. Khi ghép table của consumer, đối chiếu page đầu, chiều sort, filter nhóm, `fields` và kiểu response. Nếu UI gửi `asc/desc`, chuyển sang contract thật đúng một lần. Không giả định API của Core React giống Angular.
+Khi bảng yêu cầu `fields`, bổ sung `id` và `name` mà không sửa request gốc. Dùng DTO riêng cho dữ liệu rút gọn. Hỗ trợ chỉ số trang còn nhân được với cỡ trang trong khoảng số nguyên an toàn. Cỡ trang 2, ID số dương và giới hạn 80 đơn vị UTF-16 là lựa chọn của ví dụ. Khi cắt từ khóa, bỏ nửa đầu của cặp surrogate bị tách để URL vẫn mã hóa được. Khi ghép table của consumer, đối chiếu page đầu, chiều sort, filter nhóm, `fields` và kiểu response. Nếu UI gửi `asc/desc`, chuyển sang contract thật đúng một lần. Không giả định API của Core React giống Angular.
 
 ## Service theo entity
 
@@ -41,7 +51,7 @@ Feature nhận hàm gửi request từ host. Service giữ endpoint, kiểm tra 
 <!-- example: src/modules/mdm/features/product/services/product.service.ts -->
 ```ts
 import type { PagingReq, PagingRes } from '@sdcorejs/utils/models';
-import { productId, productName, type ProductDto } from './product.model';
+import { productId, productName, type ProductDto, type EditProduct, type WriteIntent } from './product.model';
 
 type Send = (path: string, init?: RequestInit) => Promise<Response>;
 
@@ -72,7 +82,8 @@ export function createProductService(send: Send) {
     async list(req: PagingReq<ProductDto>): Promise<PagingRes<ProductDto>> {
       const raw = await read('/products/search', {
         method: 'POST',
-        body: JSON.stringify(req),
+        body: JSON.stringify(req.fields
+          ? { ...req, fields: [...new Set([...req.fields, 'id', 'name'])] } : req),
         headers: { 'Content-Type': 'application/json' },
       });
       if (!raw || typeof raw !== 'object' || !('items' in raw) || !Array.isArray(raw.items)
@@ -84,7 +95,32 @@ export function createProductService(send: Send) {
     },
     async detail(id: string) {
       if (!productId(id)) throw new ProductError(404);
-      return product(await read('/products/' + id), id);
+      const raw = await read('/products/' + id);
+      const dto = product(raw, id);
+      if (raw && typeof raw === 'object' && 'starred' in raw) {
+        if (typeof raw.starred !== 'boolean') throw new ProductError(502);
+        return { ...dto, starred: raw.starred };
+      }
+      return { ...dto, starred: false };
+    },
+    async star(id: string, starred: boolean) {
+      if (!productId(id) || typeof starred !== 'boolean') throw new ProductError(400);
+      const raw = await read('/products/' + id + '/star', {
+        method: 'PUT', body: JSON.stringify({ starred }),
+        headers: { 'Content-Type': 'application/json' },
+      });
+      if (!raw || typeof raw !== 'object' || !('starred' in raw) || raw.starred !== starred) {
+        throw new ProductError(502);
+      }
+      return raw.starred;
+    },
+    async edit(id: string): Promise<EditProduct> {
+      if (!productId(id)) throw new ProductError(404);
+      const raw = await read('/products/' + id);
+      const dto = product(raw, id);
+      if (!raw || typeof raw !== 'object' || !('version' in raw) || typeof raw.version !== 'number'
+          || !Number.isSafeInteger(raw.version) || raw.version < 1) throw new ProductError(502);
+      return { ...dto, version: raw.version };
     },
     async stock(id: string) {
       if (!productId(id)) throw new ProductError(404);
@@ -94,13 +130,21 @@ export function createProductService(send: Send) {
           || raw.quantity < 0) throw new ProductError(502);
       return { quantity: raw.quantity };
     },
-    async save(id: string | null, value: string) {
+    async save(intent: WriteIntent, value: string) {
+      const { id } = intent;
+      const headers = new Headers({ 'Content-Type': 'application/json' });
+      if (intent.id === null) {
+        if (!/^[a-f0-9-]{36}$/i.test(intent.key)) throw new ProductError(400);
+        headers.set('Idempotency-Key', intent.key);
+      } else {
+        if (!Number.isSafeInteger(intent.version) || intent.version < 1) throw new ProductError(400);
+        headers.set('If-Match', '"' + intent.version + '"');
+      }
       const name = productName(value);
       if (!name || (id !== null && !productId(id))) throw new ProductError(400);
       const raw = await read(id === null ? '/products' : '/products/' + id, {
         method: id === null ? 'POST' : 'PUT',
-        body: JSON.stringify({ name }),
-        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name }), headers,
       });
       return product(raw, id ?? undefined);
     },
@@ -110,7 +154,7 @@ export function createProductService(send: Send) {
 
 ## Transport
 
-Mẫu gửi POST search có JSON để giữ cấu trúc filter, thứ tự sort, `0` và `false`. Với API GET dùng serializer của consumer. Quyết định retry và timeout thuộc transport của host. Không tự retry mutation khi chưa có cơ chế chống ghi trùng. Không đặt state modal, loading hoặc lựa chọn dòng vào service.
+Mẫu gửi POST search có JSON để giữ cấu trúc filter, thứ tự sort, `0` và `false`. Với API GET dùng serializer của consumer. Bản ghi để sửa cần phiên bản nguyên dương. PUT dùng `If-Match`, POST tạo dùng `Idempotency-Key`. Quyết định retry và timeout thuộc transport của host. Không tự retry mutation khi chưa có cơ chế chống ghi trùng. Không đặt state modal, loading hoặc lựa chọn dòng vào service.
 
 ## Nghiệm thu
 

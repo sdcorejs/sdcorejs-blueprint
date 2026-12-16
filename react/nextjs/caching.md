@@ -6,13 +6,140 @@ Mẫu dùng App Router với Cache Components tắt. Mọi fetch tới API riên
 
 Khi đổi tài khoản, xóa state riêng và làm mới cây route theo cơ chế auth của consumer. `no-store` của fetch server không tự xóa state React hay dữ liệu đã có trong bộ nhớ router. Với cache phía client, khóa cache phải bao gồm phạm vi người dùng và điều kiện truy vấn. Kiểm tra chuyển tài khoản trong cùng browser khi tích hợp đăng nhập thật.
 
+## Vòng đời phiên
+
+API cấp `scope` công khai, ngẫu nhiên, đổi theo lần đăng nhập, tenant và quyền. Giá trị này chỉ để nhận biết thay đổi. Không dùng scope để cấp quyền. Host thông báo đổi phiên qua `BroadcastChannel` sau khi thay cookie. Khi quay lại bằng history, khôi phục trang hoặc chuyển tab, ẩn vùng riêng trong lúc đối chiếu phiên. Nếu thay đổi, bỏ draft và tải lại tài liệu. Với API không phản hồi, giữ vùng riêng ở trạng thái ẩn và cho phép thử lại. Trình duyệt không có BroadcastChannel vẫn kiểm tra lúc trở lại tab. Xác thực và phân quyền luôn thuộc server.
+
+<!-- example: src/app/api/session/route.ts -->
+```ts
+import { cookies } from 'next/headers';
+import { products } from '@/server/products';
+import { ProductError } from '@/modules/mdm/features/product';
+
+const headers = { 'Cache-Control': 'private, no-store' };
+
+export async function GET() {
+  try {
+    const { scope } = await products('read');
+    return Response.json({ scope }, { headers });
+  } catch (error) {
+    const status = error instanceof ProductError && [401, 403].includes(error.status) ? error.status : 503;
+    return Response.json({}, { status, headers });
+  }
+}
+
+export async function DELETE(request: Request) {
+  if (request.headers.get('sec-fetch-site') !== 'same-origin' ||
+      request.headers.get('X-Logout') !== '1') return new Response(null, { status: 403, headers });
+  const jar = await cookies();
+  const token = jar.get('session')?.value;
+  if (token) {
+    const res = await fetch(new URL('/session', process.env.PRODUCT_API_ORIGIN), {
+      method: 'DELETE', headers: { Authorization: 'Bearer ' + token },
+      cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok && res.status !== 401) return new Response(null, { status: 503, headers });
+  }
+  jar.delete('session');
+  return new Response(null, { status: 204, headers });
+}
+```
+
+Handler đăng xuất chỉ nhận same-origin từ browser có Fetch Metadata. Host giữ nguyên header này sau proxy và cookie gốc tại `/`. Khi đăng xuất, thu hồi phiên ở API trước khi xóa cookie. Nếu người dùng chủ động đăng xuất khi còn draft, xác nhận trước khi gọi API. Gỡ form trước khi chuyển trang để không hỏi lại sau khi thu hồi phiên. Đổi phiên từ tab khác phải bỏ dữ liệu riêng ở tab cũ.
+
+<!-- example: src/app/mdm/product/private-view.tsx -->
+```tsx
+'use client';
+import { useEffect, useState, type ReactNode } from 'react';
+
+function clearDrafts(keepScope?: string) {
+  try {
+    for (const key of Object.keys(sessionStorage)) {
+      if (key.startsWith('product:') && (!keepScope || !key.startsWith('product:' + keepScope + ':'))) {
+        sessionStorage.removeItem(key);
+      }
+    }
+  } catch { /* browser policy disabled storage */ }
+}
+
+export function PrivateView({ scope, children }: { scope: string; children: ReactNode }) {
+  const [exit, setExit] = useState<'changed' | 'logout'>();
+  useEffect(() => {
+    if (!exit) return;
+    clearDrafts();
+    if (exit === 'logout') window.location.replace('/access');
+    else window.location.reload();
+  }, [exit]);
+  const [status, setStatus] = useState<'ready' | 'checking' | 'failed'>('ready');
+  useEffect(() => {
+    clearDrafts(scope);
+    let latest = 0;
+    const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('auth-change') : null;
+    async function verify() {
+      const current = ++latest;
+      setStatus('checking');
+      try {
+        const res = await fetch('/api/session', { cache: 'no-store', signal: AbortSignal.timeout(6000) });
+        if (!res.ok && res.status !== 401 && res.status !== 403) throw new Error();
+        const next = res.ok ? (await res.json()).scope : null;
+        if (current !== latest) return;
+        if (next !== scope) {
+          setExit('changed');
+        } else setStatus('ready');
+      } catch { if (current === latest) setStatus('failed'); }
+    }
+    function show(e: PageTransitionEvent) { if (e.persisted) void verify(); }
+    function visibility() { if (document.visibilityState === 'visible') void verify(); }
+    window.addEventListener('pageshow', show);
+    window.addEventListener('popstate', verify);
+    document.addEventListener('visibilitychange', visibility);
+    channel?.addEventListener('message', verify);
+    // A restored route can mount after popstate has already fired.
+    void verify();
+    return () => {
+      ++latest;
+      window.removeEventListener('pageshow', show);
+      window.removeEventListener('popstate', verify);
+      document.removeEventListener('visibilitychange', visibility);
+      channel?.close();
+    };
+  }, [scope]);
+
+  async function logout() {
+    if (document.querySelector('form[data-unsaved="true"]') &&
+        !window.confirm('Bỏ bản nháp và đăng xuất?')) return;
+    setStatus('checking');
+    try {
+      const res = await fetch('/api/session', { method: 'DELETE', headers: { 'X-Logout': '1' } });
+      if (!res.ok) throw new Error();
+      if (typeof BroadcastChannel === 'function') {
+        const channel = new BroadcastChannel('auth-change');
+        channel.postMessage('logout');
+        channel.close();
+      }
+      setExit('logout');
+    } catch { setStatus('failed'); }
+  }
+
+  if (exit) return <p role="status">Đang chuyển phiên…</p>;
+  return <>
+    <div hidden={status !== 'ready'}>
+      {children}
+      <button type="button" onClick={logout}>Đăng xuất</button>
+    </div>
+    {status === 'checking' && <p role="status">Đang kiểm tra phiên…</p>}
+    {status === 'failed' && <button onClick={() => location.reload()}>Kiểm tra lại phiên</button>}
+  </>;
+}
+```
+
 ## Dữ liệu công khai
 
 Với catalog công khai giống nhau cho mọi người, có thể chủ động cache bằng `force-cache` và thời hạn `next.revalidate` phù hợp hoặc dùng tag để làm mới theo nhóm. Đặt thời hạn theo mức chấp nhận dữ liệu cũ. Không ghép `no-store` với thời gian revalidate dương trong cùng fetch. Nếu bật Cache Components, đối chiếu hướng dẫn theo đúng phiên bản và xem xét lại biên dữ liệu động.
 
 ## Làm mới sau ghi
 
-[Action lưu](actions.md) gọi `revalidatePath` cho list, detail và trang sửa có liên quan, sau đó chuyển hướng. Dữ liệu gốc của mẫu vẫn đọc mới ở upstream. `router.refresh()` yêu cầu lại cây server hiện tại nhưng không tự xóa Data Cache. Nếu nhiều URL chia sẻ dữ liệu gắn tag, xem xét `updateTag` trong Server Action khi cần đọc ngay giá trị mới hoặc `revalidateTag` với profile phù hợp khi chấp nhận kết quả cũ trong lúc cập nhật.
+[Action lưu](actions.md) gọi `revalidatePath` cho list, detail và trang sửa có liên quan, sau đó form chuyển hướng. Dữ liệu gốc của mẫu vẫn đọc mới ở upstream. `router.refresh()` yêu cầu lại cây server hiện tại nhưng không tự xóa Data Cache. Nếu nhiều URL chia sẻ dữ liệu gắn tag, xem xét `updateTag` trong Server Action khi cần đọc ngay giá trị mới hoặc `revalidateTag` với profile phù hợp khi chấp nhận kết quả cũ trong lúc cập nhật.
 
 Kiểm tra production build, mở hai phiên có cùng ID nhưng tên khác nhau, sửa một phiên và đọc lại cả hai. Không suy chính sách cache từ HMR lúc chạy dev. Xem [fetch](https://nextjs.org/docs/app/api-reference/functions/fetch) và [revalidatePath](https://nextjs.org/docs/app/api-reference/functions/revalidatePath).
 

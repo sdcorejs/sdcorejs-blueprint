@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom, map } from 'rxjs';
@@ -21,6 +22,7 @@ import { GeneralInformationFormComponent } from '../../components/general-inform
     </div></sd-page>`,
 })
 export class CreateComponent {
+  readonly #intent = crypto.randomUUID();
   readonly #service = inject(ProductService);
   readonly #router = inject(Router);
   readonly #route = inject(ActivatedRoute);
@@ -48,10 +50,14 @@ export class CreateComponent {
     try {
       const value = this.form.getRawValue();
       if (!value.code || !value.name || !value.status) return;
-      const entity = await firstValueFrom(this.#service.create({ code: value.code, name: value.name, status: value.status }));
+      const entity = await firstValueFrom(this.#service.create({ code: value.code, name: value.name, status: value.status }, this.#intent));
       this.form.markAsPristine();
       await this.#router.navigate(['..', entity.id], { relativeTo: this.#route });
-    } catch { this.error.set('Không thể lưu. Dữ liệu đã nhập được giữ lại.'); }
+    } catch (error) {
+      this.error.set(error instanceof HttpErrorResponse && error.status === 409
+        ? 'Lần tạo trước đã ghi dữ liệu khác. Kiểm tra danh sách trước khi tạo mới.'
+        : 'Không thể lưu. Dữ liệu đã nhập được giữ lại.');
+    }
     finally { this.saving.set(false); }
   }
 }

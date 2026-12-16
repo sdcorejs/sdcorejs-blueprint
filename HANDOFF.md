@@ -1,6 +1,31 @@
 # Handoff — SDCoreJS Blueprint
 
-Cập nhật ngày 15/12/2026, Asia/Saigon.
+Cập nhật ngày 16/12/2026, Asia/Saigon.
+
+## Năm giai đoạn sau review React và Next.js — 15/12/2026
+
+[PR #8](https://github.com/sdcorejs/sdcorejs-blueprint/pull/8) đã vào `main` tại `b43accf`. Năm giai đoạn dưới đây được phát triển từ commit đó trên nhánh `feat/blueprint-production-patterns`. Khi merge vào `main`, [workflow GitHub Pages](.github/workflows/site-pages.yml) build và xuất bản site.
+
+1. [Phiên](react/nextjs/caching.md), [ghi dữ liệu](react/nextjs/actions.md) và [form](react/project-structure/state-management.md) xử lý đổi tài khoản, đăng xuất liên tab, bản nháp theo phiên, retry sau mất phản hồi và xung đột phiên bản. Giữ HTML của list, detail và update khi tắt JavaScript. Có [hàm cho gateway](react/nextjs/app-router.md#html-404-tại-gateway) để thay tài liệu HTML 404 động, giữ nguyên status và các phản hồi RSC, API. Host phải ghép hàm này nếu cần hỗ trợ 404 khi tắt JavaScript.
+2. [Catalog](react/nextjs/public-catalog.md) có SSG cho tiếng Việt và Anh, metadata, canonical, alternate và ISR chi tiết theo ngôn ngữ. Webhook có xác thực làm mới nội dung lẫn metadata.
+3. [Bảng và tương tác](react/nextjs/interactions.md) dùng URL cho trang, thứ tự và từ khóa. Hủy truy vấn xem trước khi gõ tiếp. Đánh dấu yêu thích có hoàn tác. Kiểm tra trang 100.000 của 199.999 sản phẩm trong SQLite.
+4. [Vận hành](react/nextjs/operations.md) có [API HTTP SQLite](validation/product-api/README.md) dùng chung, phạm vi tenant theo phiên, ghi nguyên tử, SSE và log theo request ID. Kiểm tra hai lệnh cập nhật đồng thời và khởi động lại từ file. Phiên và các tình huống lỗi giả lập nằm trong bộ kiểm thử.
+5. [React SPA](react/spa/README.md) dùng Vite và React Router, dùng lại Foundation và có [job CI riêng](.github/workflows/react-nextjs.yml). Site thêm `#/next-public`, `#/next-interactions`, `#/next-operations` và `#/react-spa`. Các trang liên quan, lệnh kiểm chứng và liên kết mã nguồn được cập nhật cùng Markdown.
+
+[Angular](angular/project-structure/services.md#feature-api-service) và consumer kiểm đủ trường cho DTO bảng, ID và phiên bản khi sửa. Khóa tạo dùng lại trong cùng form. Khi xung đột, giữ draft và khóa lưu, chỉ thử lại GET nếu đọc lỗi, sau đó cho người dùng chủ động chọn bản mới. Host bỏ cây route và quyền cũ khi nhận tín hiệu đổi tài khoản hoặc khôi phục từ bfcache. Đã đồng bộ BP-07 và BP-18 theo nội dung Angular.
+
+### Kiểm tra cục bộ
+
+- Node 24.22.3. `npm --prefix validation/angular-foundation run check` đạt 16 tài liệu, 107 liên kết, 14 TS, 3 SCSS, DI, hợp đồng HTTP và lazy routes. `npm --prefix validation/angular-consumer run check` đạt type-check E2E, 13 test Angular, AOT, bundle và 47 Playwright, gồm khôi phục sau lỗi đọc khi xung đột. Còn cảnh báo Sass và CommonJS từ dependency.
+- `npm --prefix validation/react-foundation run check` biên dịch 6 mẫu và đạt 8 bài kiểm tra. `npm --prefix validation/nextjs-consumer run check` đạt 2 bài HTTP SQLite, build production với 31 mẫu và 26 Playwright. Lỗi 503 trong log là kịch bản phục hồi. `npm --prefix validation/react-spa run check` build 9 mẫu trên Vite và đạt 6 Playwright. Vite cảnh báo chỉ thị `use client` khi tạo bundle thuần trình duyệt.
+- `npm --prefix site run sync:accept` sau khi đối chiếu nội dung, rồi `npm --prefix site run check:sync` đạt 35 trang, 28 file Markdown và 51 block example. `npm --prefix site run check` đạt 17 unit test, build và 96 Playwright. Có 10 trường hợp bỏ qua theo cấu hình viewport. Đã so khớp 34 file TS/TSX duy nhất giữa 15 trang React trên site và source trích cho cả ba consumer.
+- `git diff --check` đạt. Đã dựng lại thay đổi trên một bản sạch từ `b43accf` bằng `git apply --whitespace=error`, so khớp file và trích lại mã nguồn cho cả ba consumer.
+
+### Giới hạn khi áp dụng
+
+- API tham chiếu chạy một tiến trình trên loopback. Bộ trình duyệt dùng SQLite trong bộ nhớ, hai bài HTTP kiểm tra lưu bền và phân trang riêng. DB dùng `NOCASE` cho thứ tự ASCII, lọc chuỗi con theo chữ thường tiếng Việt. Cần đo lại offset sâu, chọn collation phù hợp và thiết kế bus, cache cùng vòng đời khóa tạo cho nhiều instance.
+- Chưa tích hợp IdP hay backend của dự án bên ngoài, Core React hoặc CDN. Angular vẫn dùng hợp đồng GET và fixture riêng. Host phải phát tín hiệu đổi phiên, dùng API có kiểm quyền cho từng thao tác và xác định dữ liệu nào được phép lưu ở trình duyệt. Đọc SSR riêng còn một lượt xác thực phiên trước khi gọi API dữ liệu.
+- Trình duyệt có thể không phát `beforeunload`. Mẫu React phục hồi draft trong cùng tab khi được phép dùng `sessionStorage`. `next start` trực tiếp không chạy hàm gateway. Không dựa vào status 404 sau khi đã stream header.
 
 ## React Foundation và Next.js App Router — 15/12/2026
 

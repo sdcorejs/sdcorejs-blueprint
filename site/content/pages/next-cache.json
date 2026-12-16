@@ -17,6 +17,12 @@
       },
       {
         "t": "Làm mới sau ghi"
+      },
+      {
+        "t": "Vòng đời phiên"
+      },
+      {
+        "t": "Đăng xuất"
       }
     ]
   },
@@ -40,21 +46,49 @@
     {
       "title": "Làm mới sau ghi",
       "ref": "react/nextjs/caching.md#làm-mới-sau-ghi",
-      "text": "Làm mới list, detail và update có liên quan. router.refresh yêu cầu lại cây hiện tại nhưng không tự xóa Data Cache. Với dữ liệu dùng chung, xem xét tag theo nhu cầu.",
+      "text": "Làm mới list, detail và update khi ghi thành công. Khi xung đột, giữ bản nháp để đối chiếu. router.refresh yêu cầu lại cây hiện tại và không tự xóa Data Cache.",
       "focus": [
         2
       ],
       "file": "invalidate",
       "lines": [
+        38,
+        39,
+        40,
+        41,
+        42
+      ]
+    },
+    {
+      "title": "Vòng đời phiên",
+      "ref": "react/nextjs/caching.md#vòng-đời-phiên",
+      "text": "Đối chiếu phiên khi khôi phục history hoặc quay lại tab. Ẩn dữ liệu khi kiểm tra. Bỏ draft và tải lại khi đổi tài khoản.",
+      "file": "private",
+      "focus": [
+        3
+      ],
+      "lines": [
         26,
         27,
-        28,
-        29,
-        30
+        31,
+        35,
+        43,
+        57
+      ]
+    },
+    {
+      "title": "Đăng xuất",
+      "ref": "react/nextjs/caching.md#vòng-đời-phiên",
+      "text": "Xác nhận khi còn bản nháp trước khi thu hồi phiên, gỡ form và báo các tab cùng origin. Xóa cookie sau khi API xác nhận.",
+      "file": "session",
+      "focus": [
+        4
       ],
-      "range": [
-        26,
-        30
+      "lines": [
+        17,
+        19,
+        23,
+        29
       ]
     }
   ],

@@ -27,7 +27,7 @@
     {
       "title": "Phạm vi",
       "ref": "react/README.md#phạm-vi",
-      "text": "Bắt đầu với MDM/Product để theo dõi một luồng từ danh sách tới tạo và sửa. Với website công khai, có thể chỉ áp dụng phần đọc.",
+      "text": "Đọc Foundation trước. Chọn App Router cho ứng dụng Next.js hoặc React Router cho SPA độc lập.",
       "focus": [
         0
       ]
@@ -57,7 +57,7 @@
     {
       "title": "Kiểm chứng",
       "ref": "react/README.md#kiểm-chứng",
-      "text": "Foundation kiểm tra model, service và HTML ban đầu. Consumer build Next.js production và chạy Playwright với API giả lập.",
+      "text": "Foundation kiểm tra model, service và HTML ban đầu. Next.js và Vite chạy Playwright riêng với API HTTP SQLite.",
       "focus": [
         3
       ]

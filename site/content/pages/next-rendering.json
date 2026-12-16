@@ -37,44 +37,46 @@
       ],
       "file": "source-1",
       "lines": [
-        8,
-        9,
-        10,
-        11
+        11,
+        16,
+        17,
+        18
       ]
     },
     {
       "title": "Danh sách theo URL",
       "ref": "react/nextjs/rendering.md#danh-sách-theo-url",
-      "text": "Đọc searchParams, đổi query qua model và gọi service trực tiếp. Giữ sort khi đổi trang, về trang đầu khi đổi sort.",
+      "text": "Bảng hiển thị tổng và chiều sort. Lọc từ URL, bỏ trang cũ khi đổi sort và trả về trang cuối khi vượt tổng.",
       "focus": [
         1
       ],
       "file": "source-1",
       "lines": [
-        12,
-        14,
+        13,
         15,
-        16,
-        26,
+        22,
+        25,
         30,
-        32
+        36,
+        38
       ]
     },
     {
       "title": "Chi tiết theo ID",
       "ref": "react/nextjs/rendering.md#chi-tiết-theo-id",
-      "text": "Kiểm quyền và tải đúng ID trước khi render. Chỉ đưa endpoint tương đối vào StockCheck.",
+      "text": "Kiểm quyền và tải đúng ID. Truyền URL tương đối và scope công khai cho tra cứu hoặc theo dõi trực tiếp.",
       "focus": [
         2
       ],
       "file": "source-2",
       "lines": [
-        7,
-        8,
-        9,
         10,
-        17
+        11,
+        12,
+        14,
+        21,
+        22,
+        24
       ]
     },
     {
@@ -86,9 +88,11 @@
       ],
       "file": "source-2",
       "lines": [
-        15,
-        16,
-        17
+        2,
+        3,
+        21,
+        23,
+        24
       ]
     }
   ],

@@ -162,8 +162,9 @@ function verification(data, page) {
   const { examples, blocks, illustrative } = page.verification;
   const lines = [];
   const react = page.stack === 'react';
+  const spa = react && page.sources[0].file.startsWith('react/spa/');
   if (react && examples) {
-    const runner = page.sources[0].file.startsWith('react/nextjs/') ? 'nextjs-consumer' : 'react-foundation';
+    const runner = spa ? 'react-spa' : page.sources[0].file.startsWith('react/nextjs/') ? 'nextjs-consumer' : 'react-foundation';
     lines.push(`${examples} mẫu TS/TSX trích từ Markdown trong <a href="${esc(data.githubBlob)}validation/${runner}/README.md">validation/${runner}</a>.`);
   } else if (examples) lines.push(`${examples} block <code>example</code> được <a href="${esc(data.githubBlob)}validation/angular-foundation/README.md">validation/angular-foundation</a> trích từ Markdown và type-check với Angular ${esc(data.versions.angular)} / TypeScript ${esc(data.versions.typescript)}.`);
   if (react && blocks) lines.push(`${blocks} khối văn bản hoặc lệnh trích từ Markdown ngoài tập mẫu TS/TSX.`);
@@ -173,8 +174,10 @@ function verification(data, page) {
   const demo = page.demo ? `<p style="margin-top:10px">Demo: <a href="${esc(page.demo.url)}">${page.demo.labelHtml}</a></p>${page.demo.img ? `<figure class="demo-figure"><img src="${esc(page.demo.img)}" alt="" loading="lazy">${imageCaption(data, page.demo.img)}</figure>` : ''}` : '';
   return `<section aria-labelledby="verify-${page.id}"><h2 id="verify-${page.id}">Kiểm chứng</h2>
     <ul class="verify-list">${lines.map(line => `<li>${line}</li>`).join('')}</ul>${demo}
-    <p class="source-link" style="margin-top:8px">${react
-      ? `React ${esc(data.versions.react)} · Next.js ${esc(data.versions.next)} · TypeScript ${esc(data.versions.reactTypescript)}. <a href="${esc(data.githubBlob)}validation/nextjs-consumer/README.md">Build production và Playwright với API giả lập</a>.`
+    <p class="source-link" style="margin-top:8px">${spa
+      ? `React ${esc(data.versions.react)} · React Router ${esc(data.versions.router)} · Vite ${esc(data.versions.vite)}. Build SPA và Playwright với API SQLite cục bộ.`
+      : react
+      ? `React ${esc(data.versions.react)} · Next.js ${esc(data.versions.next)} · TypeScript ${esc(data.versions.reactTypescript)}. <a href="${esc(data.githubBlob)}validation/nextjs-consumer/README.md">Build production và Playwright với API SQLite cục bộ</a>.`
       : `Core UI thật, AOT và Playwright: <a href="${esc(data.githubBlob)}validation/angular-consumer/README.md">validation/angular-consumer</a> (Core ${esc(data.versions.core)}).`}</p>
   </section>`;
 }

@@ -179,13 +179,18 @@ export function versions() {
   const consumer = readJson(path.join(repoDir, 'validation/angular-consumer/package.json'));
   const react = readJson(path.join(repoDir, 'validation/react-foundation/package.json'));
   const next = readJson(path.join(repoDir, 'validation/nextjs-consumer/package.json'));
+  const spa = readJson(path.join(repoDir, 'validation/react-spa/package.json'));
   for (const name of ['react', 'react-dom', '@sdcorejs/utils']) {
+    if (spa.dependencies[name] !== react.dependencies[name]) throw new Error('React / SPA version mismatch: ' + name);
     if (next.dependencies[name] !== react.dependencies[name]) throw new Error('React / Next.js version mismatch: ' + name);
   }
+  if (spa.devDependencies.typescript !== react.devDependencies.typescript) throw new Error('React / SPA TypeScript mismatch');
   if (next.devDependencies.typescript !== react.devDependencies.typescript) throw new Error('React / Next.js TypeScript mismatch');
   const all = { ...consumer.dependencies, ...consumer.devDependencies };
   return {
     react: react.dependencies.react,
+    vite: spa.devDependencies.vite,
+    router: spa.dependencies['react-router'],
     next: next.dependencies.next,
     reactTypescript: react.devDependencies.typescript,
     angular: foundation.devDependencies['@angular/core'],

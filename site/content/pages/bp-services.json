@@ -41,11 +41,11 @@
     {
       "title": "Service entity",
       "ref": "angular/project-structure/services.md#convention-tên-file-class-và-hàm",
-      "text": "`ProductService` nằm trong `features/product/services`, hàm CRUD là `list(req)`, `detail(id)`, `create(req)`, `update(id, req)`, `delete(idOrIds)`. Tác vụ nghiệp vụ như `approve`/`reject` chỉ thêm khi consumer thực sự có.",
+      "text": "`ProductService` nằm trong `features/product/services`, hàm CRUD là `list(req)`, `detail(id)`, `create(req, intent)`, `update(id, req, version)`, `delete(idOrIds)`. Tác vụ nghiệp vụ như `approve`/`reject` chỉ thêm khi consumer thực sự có.",
       "file": "p-service",
-      "lines": [11, 12, 13, 19, 23, 27],
+      "lines": [14, 16, 21, 25, 27, 31, 33],
       "focus": [1],
-      "result": "Trang `:id` gọi `detail(id)` qua resolver.",
+      "result": "Bảng bổ sung trường cần cho DTO. Resolver lấy phiên bản để gửi If-Match. Khi tạo, giữ Idempotency-Key nếu thử lại cùng thao tác. Khi xung đột, giữ bản nháp và khóa lưu đến khi người sửa đối chiếu, chọn dùng phiên bản mới.",
       "callouts": [
         {
           "kind": "info",

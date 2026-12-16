@@ -17,6 +17,9 @@
       },
       {
         "t": "Site và consumer thực tế"
+      },
+      {
+        "t": "SPA độc lập"
       }
     ]
   },
@@ -32,7 +35,7 @@
     {
       "title": "Next.js production",
       "ref": "react/project-structure/testing.md#nextjs-production",
-      "text": "Trong `validation/nextjs-consumer` chạy `npm ci`, `npx playwright install chromium` rồi `npm run check`. So sánh trước và sau hydration.",
+      "text": "Build production rồi kiểm tra cả catalog công khai, form, phiên, SSE và lỗi ghi với API HTTP SQLite. Bộ test riêng khởi động lại backend từ file.",
       "focus": [
         1
       ],
@@ -45,11 +48,19 @@
       "focus": [
         2
       ]
+    },
+    {
+      "title": "SPA độc lập",
+      "ref": "react/project-structure/testing.md#spa-độc-lập",
+      "text": "Build Vite và kiểm tra điều hướng, hủy loader và lưu form. Không cài Next.js cho SPA.",
+      "focus": [
+        3
+      ]
     }
   ],
   "do": {
     "ref": "react/project-structure/testing.md#nextjs-production",
-    "text": "Dùng API giả lập riêng để server và browser đều đi qua HTTP."
+    "text": "Chạy API SQLite ở tiến trình riêng để server và browser đều đi qua HTTP."
   },
   "dont": {
     "ref": "react/project-structure/testing.md#site-và-consumer-thực-tế",

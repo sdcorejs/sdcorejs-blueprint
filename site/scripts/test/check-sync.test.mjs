@@ -15,7 +15,7 @@ function copyRepo() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-sync-'));
   fs.cpSync(path.join(repoDir, 'angular'), path.join(root, 'angular'), { recursive: true });
   fs.cpSync(path.join(repoDir, 'react'), path.join(root, 'react'), { recursive: true });
-  for (const name of ['angular-foundation', 'angular-consumer', 'react-foundation', 'nextjs-consumer']) {
+  for (const name of ['angular-foundation', 'angular-consumer', 'react-foundation', 'nextjs-consumer', 'react-spa']) {
     fs.mkdirSync(path.join(root, 'validation', name), { recursive: true });
     fs.copyFileSync(path.join(repoDir, 'validation', name, 'package.json'), path.join(root, 'validation', name, 'package.json'));
   }

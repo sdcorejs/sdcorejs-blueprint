@@ -27,7 +27,7 @@
     {
       "title": "Kiểm tra lại khi ghi",
       "ref": "react/nextjs/actions.md#kiểm-tra-lại-khi-ghi",
-      "text": "Xác thực quyền ghi ở server. Kiểm ID, chuẩn hóa tên và trả lỗi an toàn khi API không xác nhận kết quả.",
+      "text": "Kiểm quyền, phạm vi phiên và dữ liệu. Sau 412, tải tên mới để so sánh. Nếu đọc lỗi, vẫn khóa ghi và cho đối chiếu ở tab mới.",
       "focus": [
         0
       ],
@@ -35,53 +35,58 @@
       "lines": [
         13,
         14,
-        15,
-        16,
-        17
+        18,
+        20,
+        22,
+        23
       ]
     },
     {
       "title": "Tạo mới",
       "ref": "react/nextjs/actions.md#tạo-mới",
-      "text": "Kiểm quyền trước khi mở form. Gắn ID null cho tạo mới. Server trả về ID sau khi ghi.",
+      "text": "Tạo một khóa cho mỗi ý định ghi. Khi thử lại cùng dữ liệu, dùng lại khóa đó.",
       "focus": [
         1
       ],
       "file": "source-2",
       "lines": [
-        7,
-        11
+        8,
+        12,
+        13,
+        14
       ]
     },
     {
       "title": "Cập nhật",
       "ref": "react/nextjs/actions.md#cập-nhật",
-      "text": "Tải DTO theo ID. Dùng key theo bản ghi, truyền tên ban đầu và action đã gắn ID.",
+      "text": "Đọc phiên bản lúc mở form. Khóa bản nháp gắn với phiên, ID và phiên bản.",
       "focus": [
         2
       ],
       "file": "source-3",
       "lines": [
-        7,
         9,
         10,
-        15
+        11,
+        13,
+        17,
+        18
       ]
     },
     {
       "title": "Sau khi lưu",
       "ref": "react/nextjs/actions.md#sau-khi-lưu",
-      "text": "Cập nhật các đường dẫn bị ảnh hưởng. Đặt redirect ngoài catch. Khi timeout cần kiểm tra kết quả trước khi gửi lại.",
+      "text": "Làm mới đường dẫn rồi trả ID để form xóa draft và mở detail. API ràng buộc khóa tạo với tenant, người dùng và thao tác. Sau timeout, kiểm tra kết quả trước khi thử lại.",
       "focus": [
         3
       ],
       "file": "source-1",
       "lines": [
-        26,
-        27,
-        28,
-        29,
-        30
+        38,
+        39,
+        40,
+        41,
+        42
       ]
     }
   ],

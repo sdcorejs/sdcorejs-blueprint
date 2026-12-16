@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Bắt đầu bằng **React Foundation** khi tổ chức một feature. Đọc thêm **Next.js App Router** khi ứng dụng có cây `app/`. Mẫu MDM/Product minh họa danh sách, chi tiết, tạo và cập nhật sản phẩm. Với website công khai có thể chỉ dùng phần đọc. Không bắt buộc cài Next.js cho SPA hay áp đặt i18n, SEO và bộ UI của một portal cho mọi dự án.
+Bắt đầu bằng **React Foundation** khi tổ chức một feature. Đọc thêm **Next.js App Router** khi ứng dụng có cây `app/`. Với ứng dụng chạy ở trình duyệt, xem [React SPA](spa/README.md). Mẫu MDM/Product minh họa danh sách, chi tiết, tạo và cập nhật sản phẩm. Với website công khai có thể chỉ dùng phần đọc. Không bắt buộc cài Next.js cho SPA hay áp đặt i18n, SEO và bộ UI của một portal cho mọi dự án.
 
 | Công việc | Điểm vào |
 | --- | --- |
@@ -11,9 +11,13 @@ Bắt đầu bằng **React Foundation** khi tổ chức một feature. Đọc t
 | Form, state, component và quyền sở hữu | [State và UI](project-structure/state-management.md) |
 | Nối URL với feature và xử lý lỗi | [App Router](nextjs/app-router.md) |
 | Chọn vị trí render | [SSR, RSC và hydration](nextjs/rendering.md) |
+| Dựng trước website công khai | [Catalog, SEO, SSG và ISR](nextjs/public-catalog.md) |
+| Lọc và cập nhật lạc quan | [Bảng và tương tác](nextjs/interactions.md) |
 | Tải bổ sung sau tương tác | [CSR và Route Handler](nextjs/client-data.md) |
 | Bảo vệ dữ liệu | [Phiên và phân quyền](nextjs/authentication.md) |
 | Lưu và làm mới | [Server Actions](nextjs/actions.md) và [cache](nextjs/caching.md) |
+| Vận hành nhiều tenant | [Phiên, realtime và log](nextjs/operations.md) |
+| Chạy React không dùng Next.js | [SPA và React Router](spa/README.md) |
 | Kiểm chứng | [Testing](project-structure/testing.md) |
 
 ## Quy tắc chung
@@ -30,9 +34,9 @@ Xác định phiên bản từ manifest và lockfile của consumer, router đan
 
 ## Kiểm chứng
 
-[React Foundation](../validation/react-foundation/README.md) biên dịch các mẫu dùng chung và kiểm tra model, HTTP cùng HTML React. [Next.js consumer](../validation/nextjs-consumer/README.md) ghép thêm mẫu App Router, build production và chạy Playwright với API giả lập.
+[React Foundation](../validation/react-foundation/README.md) biên dịch các mẫu dùng chung và kiểm tra model, HTTP cùng HTML React. [Next.js consumer](../validation/nextjs-consumer/README.md) ghép thêm mẫu App Router, build production và chạy Playwright với API SQLite cục bộ và các tình huống giả lập.
 
-Phiên bản kiểm tra lấy từ hai manifest. Mẫu dùng HTML chuẩn, chưa chứng minh tương thích của Core React, một SPA độc lập hay backend sản xuất.
+[React SPA](../validation/react-spa/README.md) build bằng Vite và chạy Playwright với React Router. Phiên bản kiểm tra lấy từ manifest của từng consumer. Mẫu dùng HTML chuẩn, chưa chứng minh tương thích của Core React hay backend sản xuất.
 
 ## Nghiệm thu
 
