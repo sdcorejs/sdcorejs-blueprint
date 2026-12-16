@@ -68,14 +68,26 @@
       ],
       "file": "service",
       "lines": [
-        42,
-        43,
-        44,
-        45,
-        46,
-        48,
-        49,
-        50
+        27,
+        31,
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "title": "Tách policy",
+      "ref": "nestjs/sales.md#policy-và-truy-vấn",
+      "text": "Policy kiểm tra vai trò, người lập, version rồi trạng thái trước khi ghi. Kiểm tra riêng bằng unit test.",
+      "file": "policy",
+      "focus": [
+        2
+      ],
+      "lines": [
+        10,
+        14,
+        18,
+        19
       ]
     },
     {
@@ -87,31 +99,43 @@
       ],
       "file": "service",
       "lines": [
-        54,
-        56,
-        59,
-        60,
-        61,
-        63,
-        65
+        36,
+        38,
+        43,
+        45,
+        47,
+        48
       ]
     },
     {
       "title": "Ghi lịch sử",
       "ref": "nestjs/sales.md#sau-commit",
-      "text": "Ghi đơn và audit trong transaction. Khi retry, log HTTP mới không tạo thêm audit. Với thông báo tin cậy, cân nhắc outbox và worker.",
+      "text": "Ghi lịch sử trong cùng giao dịch và thêm sự kiện duyệt vào outbox. Gửi lại lệnh đã ghi không tạo thêm sự kiện.",
       "focus": [
         4
       ],
       "file": "store",
       "lines": [
         44,
-        46,
         48,
-        51,
         52,
-        53,
-        54
+        53
+      ]
+    },
+    {
+      "title": "Đọc nhất quán",
+      "ref": "nestjs/sales.md#policy-và-truy-vấn",
+      "text": "Query service lấy danh mục và tồn từ cùng snapshot. Dùng chung quy tắc truy cập bản ghi cho chi tiết và lịch sử.",
+      "file": "queries",
+      "focus": [
+        0
+      ],
+      "lines": [
+        17,
+        18,
+        19,
+        25,
+        30
       ]
     }
   ],

@@ -39,9 +39,17 @@
       "file": "agents"
     },
     {
+      "title": "Chọn cấu trúc",
+      "ref": "nestjs/AGENTS.template.md#chọn-cấu-trúc",
+      "text": "Chọn mức tách theo nghiệp vụ và kiểm API công khai trước khi thêm provider.",
+      "focus": [
+        1
+      ]
+    },
+    {
       "title": "Kiểm tra",
       "ref": "nestjs/AGENTS.template.md#kiểm-tra-trước-bàn-giao",
-      "text": "Dùng lệnh có thật của dự án, nêu kết quả và phần chưa kiểm chứng.",
+      "text": "Chạy lệnh thật của dự án. Kiểm tra lint, migration từ schema cũ và E2E trên từng consumer liên quan.",
       "focus": [
         2
       ]

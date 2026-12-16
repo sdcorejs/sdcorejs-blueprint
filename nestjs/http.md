@@ -6,7 +6,7 @@ Dùng một schema runtime cho từng loại lệnh. Zod phù hợp khi muốn s
 
 Một đơn có 1–500 mã khác nhau, giá nguyên VND, chiết khấu nguyên từ 0 đến 30 phần trăm. Mẫu nhận văn bản .txt tối đa 4 KiB UTF-8 trong JSON giới hạn 96 KiB. Với tệp lớn, dùng kho tệp riêng, phân quyền theo tenant và chỉ tham chiếu mã tệp đã xác minh.
 
-<!-- example: src/sales/command.ts -->
+<!-- example: src/modules/sales/features/order/order.command.ts -->
 ```ts
 import { z } from 'zod';
 
@@ -37,37 +37,34 @@ export type Snapshot = Draft & { total: number };
 
 ## Controller và phản hồi
 
-Hợp đồng tương thích với [Next.js](../react/nextjs/sales.md) và [Angular](../angular/order-editor.md). GET `/sales/directory` trả danh mục giới hạn cho form. GET `/sales/:id` đọc đơn, GET `/sales/:id/history` đọc các lần chuyển trạng thái. PUT `/sales/:id` nhận version, command và order khi lập. Với approve, chỉ gửi version và command. Bắt buộc có X-View-Scope khi PUT. Bảo vệ origin và CSRF tại biên nhận cookie.
+Hợp đồng tương thích với [Next.js](../react/nextjs/sales.md) và [Angular](../angular/order-editor.md). GET `/sales/directory` trả danh mục giới hạn cho form. GET `/sales/:id` đọc đơn, GET `/sales/:id/history` đọc các lần chuyển trạng thái. PUT `/sales/:id` nhận version, command và order khi lập. Với approve, chỉ gửi version và command. Bắt buộc có X-View-Scope khi PUT. SalesModule ghép controller, policy, repository và use case. Controller chỉ chuyển dữ liệu đã kiểm tra đến query hoặc lệnh ghi. Bảo vệ origin và CSRF tại biên nhận cookie.
 
-<!-- example: src/sales/index.ts -->
+<!-- example: src/modules/sales/features/order/order.controller.ts -->
 ```ts
 import {
-  Body, Controller, Get, Module, Param, ParseUUIDPipe, Put, Res,
+  Body, Controller, Get, Param, ParseUUIDPipe, Put, Res,
   UnprocessableEntityException, UnsupportedMediaTypeException, Headers,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import { IdentityModule } from '../identity';
-import { InventoryModule } from '../inventory';
-import { MdmModule } from '../mdm';
-import { command } from './command';
-import { Orders } from './orders';
-import { Sales } from './service';
+import { command } from './order.command';
+import { OrderQueryService } from './order-query.service';
+import { ChangeOrder } from './change-order.use-case';
 
 @Controller('sales')
-class SalesController {
-  constructor(private readonly sales: Sales) {}
+export class SalesController {
+  constructor(private readonly queries: OrderQueryService, private readonly changeOrder: ChangeOrder) {}
 
   @Get('directory')
-  directory() { return this.sales.directory(); }
+  directory() { return this.queries.directory(); }
 
   @Get(':id')
   read(@Param('id', ParseUUIDPipe) id: string) {
-    return this.sales.read(id.toLowerCase());
+    return this.queries.read(id.toLowerCase());
   }
 
   @Get(':id/history')
   history(@Param('id', ParseUUIDPipe) id: string) {
-    return this.sales.history(id.toLowerCase());
+    return this.queries.history(id.toLowerCase());
   }
 
   @Put(':id')
@@ -78,13 +75,28 @@ class SalesController {
     }
     const parsed = command.safeParse(body);
     if (!parsed.success) throw new UnprocessableEntityException('INVALID_COMMAND');
-    return this.sales.change(id.toLowerCase(), parsed.data, String(res.getHeader('X-Request-ID')));
+    return this.changeOrder.execute(id.toLowerCase(), parsed.data, String(res.getHeader('X-Request-ID')));
   }
 }
+```
+
+<!-- example: src/modules/sales/features/order/order.module.ts -->
+```ts
+import { Module } from '@nestjs/common';
+import { IdentityModule } from '../../../identity';
+import { InventoryModule } from '../../../inventory';
+import { MdmModule } from '../../../mdm';
+import { OutboxModule } from '../../../../infrastructure/outbox/outbox.module';
+import { SalesController } from './order.controller';
+import { OrderRepository } from './order.repository';
+import { OrderPolicy } from './order.policy';
+import { OrderQueryService } from './order-query.service';
+import { ChangeOrder } from './change-order.use-case';
 
 @Module({
-  imports: [IdentityModule, MdmModule, InventoryModule],
-  controllers: [SalesController], providers: [Sales, Orders],
+  imports: [IdentityModule, MdmModule, InventoryModule, OutboxModule],
+  controllers: [SalesController],
+  providers: [OrderQueryService, ChangeOrder, OrderRepository, OrderPolicy],
 })
 export class SalesModule {}
 ```
@@ -104,7 +116,7 @@ Giữ HTTP status qua gateway. Log kỹ thuật dùng X-Request-ID do host tạo
 
 Bộ lọc dưới đây chỉ xuất mã đã chọn và request ID. Lỗi không có trong hợp đồng nhận mã chung. Khi bổ sung giám sát lỗi, lọc tham số truy vấn, header và nội dung request trước khi gửi thông tin chẩn đoán.
 
-<!-- example: src/errors.ts -->
+<!-- example: src/shared/filters/api-errors.filter.ts -->
 ```ts
 import { Catch, HttpException, type ArgumentsHost, type ExceptionFilter } from '@nestjs/common';
 import type { Response } from 'express';
@@ -116,7 +128,7 @@ export class ApiErrors implements ExceptionFilter {
     if (response.headersSent) return response.end();
     const status = error instanceof HttpException ? error.getStatus()
       : (error as { type?: string } | null)?.type === 'entity.too.large' ? 413 : 500;
-    const known = ['PRICE', 'CUSTOMER', 'STATE', 'INSUFFICIENT_STOCK', 'STALE_VIEW', 'INVALID_COMMAND'];
+    const known = ['PRICE', 'CUSTOMER', 'STATE', 'INSUFFICIENT_STOCK', 'STALE_VIEW', 'INVALID_COMMAND', 'CODE', 'INTENT', 'IN_STOCK', 'IF_MATCH_REQUIRED'];
     const code = error instanceof HttpException && known.includes(error.message)
       ? error.message : status >= 500 ? 'INTERNAL' : 'REQUEST_REJECTED';
     response.status(status).json({ code, requestId: response.getHeader('X-Request-ID') });

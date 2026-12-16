@@ -1,0 +1,142 @@
+{
+  "desc": "Theo một sự kiện duyệt đơn từ commit đến lúc bên nhận xác nhận.",
+  "tldr": [
+    "Migration chạy riêng",
+    "Gửi sau commit",
+    "Dùng lại ID khi thử lại"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Cấu hình, outbox và worker",
+    "items": [
+      {
+        "t": "Kiểm cấu hình"
+      },
+      {
+        "t": "Tách tiến trình"
+      },
+      {
+        "t": "Một giao dịch"
+      },
+      {
+        "t": "Nhận việc"
+      },
+      {
+        "t": "Gọi bên nhận"
+      },
+      {
+        "t": "Xác nhận"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Kiểm cấu hình",
+      "ref": "nestjs/operations.md#khởi-động-an-toàn",
+      "text": "Kiểm URL PostgreSQL, cổng và host trước khi listen. Chỉ báo tên trường sai.",
+      "file": "config",
+      "focus": [
+        0
+      ],
+      "lines": [
+        4,
+        5,
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "title": "Tách tiến trình",
+      "ref": "nestjs/operations.md#khởi-động-an-toàn",
+      "text": "Chạy migrate bằng tài khoản triển khai, serve cho HTTP, notify cho job định kỳ.",
+      "file": "main",
+      "focus": [
+        1
+      ],
+      "lines": [
+        12,
+        15,
+        24,
+        27,
+        31
+      ]
+    },
+    {
+      "title": "Một giao dịch",
+      "ref": "nestjs/operations.md#outbox-và-chủ-giao-dịch",
+      "text": "Sự kiện duyệt gắn với đúng tenant, đơn và phiên bản audit. Lỗi ghi làm rollback cả đơn và kho.",
+      "file": "schema",
+      "focus": [
+        2
+      ],
+      "lines": [
+        7,
+        8,
+        9,
+        11,
+        12
+      ]
+    },
+    {
+      "title": "Nhận việc",
+      "ref": "nestjs/operations.md#worker-định-kỳ",
+      "text": "Worker nhận sự kiện bằng một câu SQL, chốt kết quả theo lease. Job cũ không được xác nhận thay job mới.",
+      "file": "queue",
+      "focus": [
+        3
+      ],
+      "lines": [
+        21,
+        23,
+        35
+      ]
+    },
+    {
+      "title": "Gọi bên nhận",
+      "ref": "nestjs/operations.md#tích-hợp-và-thử-lại",
+      "text": "Giới hạn thời gian gọi, kiểm đích và truyền Idempotency-Key cho bên nhận xử lý chống lặp.",
+      "file": "client",
+      "focus": [
+        4
+      ],
+      "lines": [
+        5,
+        6,
+        13,
+        15,
+        19
+      ]
+    },
+    {
+      "title": "Xác nhận",
+      "ref": "nestjs/operations.md#worker-định-kỳ",
+      "text": "Mỗi lần chạy tối đa 20 lượt. Tách gửi HTTP khỏi claim. Dừng tự động sau 5 lần thử trên mỗi sự kiện.",
+      "file": "worker",
+      "focus": [
+        5
+      ],
+      "lines": [
+        6,
+        7,
+        12,
+        17
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/operations.md#tích-hợp-và-thử-lại",
+    "text": "Giữ nguyên ID sự kiện khi thử lại."
+  },
+  "dont": {
+    "ref": "nestjs/operations.md#tích-hợp-và-thử-lại",
+    "text": "Dùng URL đích do người lập đơn cung cấp.",
+    "quote": "Không nhận URL từ dữ liệu đơn."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Chạy bộ kiểm chứng trong validation/nestjs-consumer."
+    }
+  ]
+}

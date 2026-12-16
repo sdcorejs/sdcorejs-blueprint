@@ -4,7 +4,7 @@
 
 Mỗi bảng nghiệp vụ có tenant trong khóa chính. Khóa ngoại gồm tenant và ID liên quan để tránh ghép chéo dữ liệu. Scope là UUID ngẫu nhiên gắn với một phiên, token được lưu dưới dạng hash. Tách bảng phiên khỏi bảng đơn để thu hồi phiên vẫn giữ lịch sử. Không chạy synchronize trên dữ liệu nghiệp vụ.
 
-<!-- example: src/database/initial.ts -->
+<!-- example: src/database/migrations/initial.ts -->
 ```ts
 import type { MigrationInterface, QueryRunner } from 'typeorm';
 
@@ -52,11 +52,11 @@ Migration khởi tạo dành cho schema mới. Với hệ thống đang chạy, 
 
 ## Tra cứu MDM
 
-Đọc danh mục theo tenant, giới hạn 500 khách hàng và 500 mặt hàng cho ví dụ. Khi danh mục lớn, dùng tìm kiếm theo trang và đọc lại các mã đã chọn khi mở đơn. Giữ giá trong snapshot của đơn. Ví dụ yêu cầu giá còn hiệu lực lúc duyệt. Dự án cam kết giá lúc gửi cần thêm chính sách báo giá và thời hạn riêng.
+Sau [migration Product](product-data.md), chỉ trả mặt hàng còn hoạt động, chưa xóa và có giá niêm yết. Cùng điều kiện áp dụng khi gửi và duyệt. Đọc danh mục theo tenant, giới hạn 500 khách hàng và 500 mặt hàng cho ví dụ. Khi danh mục lớn, dùng tìm kiếm theo trang và đọc lại các mã đã chọn khi mở đơn. Giữ giá trong snapshot của đơn. Ví dụ yêu cầu giá còn hiệu lực lúc duyệt. Dự án cam kết giá lúc gửi cần thêm chính sách báo giá và thời hạn riêng.
 
-<!-- example: src/mdm/index.ts -->
+<!-- example: src/modules/mdm/features/directory/directory.service.ts -->
 ```ts
-import { Injectable, Module, UnprocessableEntityException } from '@nestjs/common';
+import { Injectable, UnprocessableEntityException } from '@nestjs/common';
 import type { EntityManager } from 'typeorm';
 
 type Customer = { id: string; name: string };
@@ -68,7 +68,8 @@ export class Directory {
     const customers = await tx.query<Customer[]>(`SELECT id::text AS id, name
       FROM mdm_customers WHERE tenant=$1 ORDER BY mdm_customers.id LIMIT 500`, [tenant]);
     const items = await tx.query<Product[]>(`SELECT id::text AS id, name, price
-      FROM mdm_products WHERE tenant=$1 ORDER BY mdm_products.id LIMIT 500`, [tenant]);
+      FROM mdm_products WHERE tenant=$1 AND archived_at IS NULL
+        AND status='active' AND price IS NOT NULL ORDER BY mdm_products.id LIMIT 500`, [tenant]);
     return { customers, items };
   }
 
@@ -78,20 +79,18 @@ export class Directory {
     if (!customers.length) throw new UnprocessableEntityException('CUSTOMER');
     const rows = await tx.query<Pick<Product, 'id' | 'price'>[]>(`
       SELECT id::text AS id, price FROM mdm_products
-      WHERE tenant=$1 AND id=ANY($2::int[]) ORDER BY mdm_products.id FOR SHARE`, [tenant, ids]);
+      WHERE tenant=$1 AND archived_at IS NULL AND status='active' AND price IS NOT NULL
+        AND id=ANY($2::int[]) ORDER BY mdm_products.id FOR SHARE`, [tenant, ids]);
     return new Map(rows.map(row => [row.id, row.price]));
   }
 }
-
-@Module({ providers: [Directory], exports: [Directory] })
-export class MdmModule {}
 ```
 
 ## Giữ kho theo lô
 
 Khi một SKU mới chưa có dòng tồn kho, trả số khả dụng bằng 0 để form vẫn hiển thị được các mặt hàng khác. Lúc gửi, kiểm tra tồn hiện tại để phát hiện sớm sai lệch. Tới lúc duyệt, khóa các SKU theo thứ tự mã cố định trước khi cập nhật theo lô. Câu ghi chỉ trừ nếu đủ. Nếu thiếu một mã, ném lỗi để giao dịch rollback cả những dòng vừa cập nhật. Không ghi số tồn tuyệt đối do trình duyệt tính.
 
-<!-- example: src/inventory/index.ts -->
+<!-- example: src/modules/inventory/features/stock/stock.module.ts -->
 ```ts
 import { ConflictException, Injectable, Module } from '@nestjs/common';
 import type { EntityManager } from 'typeorm';
@@ -112,6 +111,12 @@ export class Stock {
     if (lines.some(line => (stock[line.id] ?? 0) < line.quantity)) {
       throw new ConflictException('INSUFFICIENT_STOCK');
     }
+  }
+
+  async hasAvailable(tx: EntityManager, tenant: string, id: number) {
+    const [row] = await tx.query<{ quantity: number }[]>(`SELECT quantity FROM inventory_stock
+      WHERE tenant=$1 AND id=$2 FOR UPDATE`, [tenant, id]);
+    return (row?.quantity ?? 0) > 0;
   }
 
   async reserve(tx: EntityManager, tenant: string, lines: Demand[]) {

@@ -67,6 +67,20 @@
         4,
         5
       ]
+    },
+    {
+      "title": "Gắn phạm vi phiên",
+      "ref": "react/nextjs/authentication.md#tích-hợp-phía-server",
+      "text": "Gắn X-View-Scope từ phiên đã xác minh lên các request Product tiếp theo để từ chối tab cũ.",
+      "file": "source-1",
+      "focus": [
+        0
+      ],
+      "lines": [
+        61,
+        62,
+        64
+      ]
     }
   ],
   "do": {

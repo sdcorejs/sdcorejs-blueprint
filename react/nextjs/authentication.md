@@ -2,6 +2,8 @@
 
 ## Tích hợp phía server
 
+Sau khi xác minh phiên, gắn X-View-Scope vào request Product kế tiếp để backend từ chối tab cũ. Bản đọc SSR đầu tiên nhận scope và quyền qua X-Include-View.
+
 Khi backend trả phạm vi phiên và quyền kèm phản hồi đã xác thực, dùng productView cho một lượt đọc danh sách hoặc chi tiết. API kiểm quyền trước khi đọc và trả X-View-Scope, X-Can-Write. Nếu API thiếu hợp đồng này, giữ bước đọc phiên riêng qua products. Kiểm tra lại sau hydration và ở từng đường ghi.
 
 Application giữ địa chỉ API và cách xác thực. Module nhận transport có scope theo request. `PRODUCT_API_ORIGIN` phải là origin tin cậy do môi trường server đặt, HTTPS ở production. Cookie `session` là mã phiên opaque do hệ thống đăng nhập cấp. API xác thực mã, trả quyền đọc và ghi. Không tin role, tenant hoặc quyền do browser khai báo.
@@ -70,7 +72,13 @@ export async function products(access: 'read' | 'write', signal?: AbortSignal) {
       cache: 'no-store', signal,
     });
   }
-  return { service: createProductService(send), canWrite, scope: user.scope, events };
+  const scope = user.scope;
+  const service = createProductService((path, init) => {
+    const headers = new Headers(init?.headers);
+    headers.set('X-View-Scope', scope);
+    return send(path, { ...init, headers });
+  });
+  return { service, canWrite, scope, events };
 }
 ```
 

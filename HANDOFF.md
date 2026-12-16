@@ -2,6 +2,30 @@
 
 Cập nhật ngày 16/12/2026, Asia/Saigon.
 
+## Chuẩn hóa sáu nhóm NestJS — 16/12/2026
+
+Nhánh cục bộ `feat/nestjs-blueprint` tiếp nối `4d0badd` và `63cfff5` trên `53527e7` của main. Khi tích hợp cần mang theo cả ba commit. Chưa push, chạy GitHub Actions hay xuất bản site.
+
+1. [Cấu trúc](nestjs/architecture.md) dùng `src/modules/<module>/features/<feature>`. Chọn Simple, Standard hoặc Complex theo từng nghiệp vụ. Đối chiếu tên file, `index.ts` và provider công khai qua Nest exports.
+2. [Dữ liệu Product](nestjs/product-data.md) tách entity, DTO, mapper, repository và migration. Nâng được schema Sales có sẵn giá và tồn. Giữ tenant theo danh tính đã xác thực trong SDCore và kiểm tra phạm vi ở từng truy vấn.
+3. [CRUD Product](nestjs/product.md) hỗ trợ phân trang của cả Angular và Next.js. Sửa tên giữ nguyên mã và trạng thái. Tạo thiếu mã sinh `AUTO-<id>`. Xóa mềm cần quyền, xác nhận trên giao diện và `If-Match`. Trả 412 khi phiên bản cũ, 409 khi còn tồn khả dụng. Chỉ hiện nút xóa khi backend công bố khả năng này.
+4. [Sales](nestjs/sales.md) tách truy vấn, policy, repository và use case. Đơn, tồn kho, audit và sự kiện duyệt cùng giao dịch. Phân quyền Product độc lập với Sales.
+5. [Vận hành](nestjs/operations.md) tách cấu hình, migration, outbox, HTTP client và worker. `node dist/main.js notify` xử lý tối đa 20 lượt mỗi lần gọi. Dùng lease 30 giây, giới hạn 5 lần thử và giữ nguyên ID sự kiện khi gửi lại.
+6. [ESLint](nestjs/conventions/eslint.md) kiểm tra hướng phụ thuộc, import sâu, alias, re-export và cách đọc cấu hình. Cập nhật [mẫu hướng dẫn](nestjs/AGENTS.template.md), [kiểm thử](nestjs/testing.md), [workflow](.github/workflows/nestjs.yml) và site. NestJS có 12 trang với bốn trang mới `#/nest-product-data`, `#/nest-product`, `#/nest-operations` và `#/nest-lint`.
+
+### Kết quả trên Node 24.22.3
+
+- `npm ci --prefix validation/nestjs-consumer` và `npm --prefix validation/nestjs-consumer run check` đạt 21 test. Trích 34 file TypeScript và một cấu hình ESLint từ Markdown. Đã kiểm tra cây thư mục, build strict, lint, migration, quyền, ghi đồng thời, rollback và retry với PostgreSQL tạm. Đã thử riêng `migrate`, khởi động API, gửi và duyệt một đơn, gọi `notify` hai lần. Bên nhận HTTP cục bộ nhận đúng một sự kiện trong lần thử này.
+- `npm --prefix validation/nestjs-consumer run test:e2e` đạt 5 ca Playwright với NestJS và PostgreSQL. Hai chiều lập và duyệt Sales, hai chiều tạo và chỉnh sửa Product gồm cả xóa từ tab cũ, và tài khoản chỉ đọc ở cả hai giao diện.
+- `run check` của Angular Foundation đạt 18 tài liệu, 129 liên kết, 19 TypeScript, 3 SCSS, DI, HTTP và lazy route. Angular consumer đạt 14 test, AOT, kiểm tra bundle và 56 Playwright. React Foundation đạt 10 test. Next.js consumer đạt 4 test HTTP SQLite, build production và 33 Playwright. SPA cũ đạt build và 6 Playwright.
+- `npm --prefix site run check:sync` đạt 52 trang, 45 Markdown và 99 block example. So khớp toàn bộ 99 mẫu trên site với các file được trích cho consumer và cả ba bản tải xuống `AGENTS.md` với Markdown nguồn.
+- Dựng lại từ `53527e7` với thay đổi của nhánh, cài sạch bằng `npm ci` và chạy lại `run check` cho NestJS và site. Đã sửa nút tải mẫu NestJS bị lặp. Site đạt 21 unit test, build và 136 Playwright. Bỏ qua 10 ca theo cấu hình kích thước màn hình. Đối chiếu `site/dist` và code NestJS được trích giữa hai bản dựng, kết quả giống nhau.
+- Tổng các bộ đạt 306 test, trong đó 236 Playwright. Mỗi bộ chỉ tính một lần.
+
+### Giới hạn áp dụng
+
+Phiên do fixture tạo, gửi thông báo tới loopback. Host thực cần cấp danh tính và quyền, đặt lịch worker và xử lý trùng sự kiện tại bên nhận. Chưa thử với IdP, dịch vụ thông báo ngoài, tải nhiều máy hoặc quy trình niêm yết giá. SKU mới chưa có giá sẽ không được bán. Bộ kiểm chứng SQLite vẫn chạy độc lập. Playwright có cảnh báo exit hook của embedded-postgres, fixture đã chờ shutdown và kiểm tra sau chạy không thấy tiến trình hay cluster tạm còn lại.
+
 ## NestJS và luồng Sales giữa hai ứng dụng — 16/12/2026
 
 Nhánh cục bộ `feat/nestjs-blueprint` tiếp nối `63cfff5` của giai đoạn 6–10. `origin/main` ở `53527e7` khi kiểm tra. Cần mang theo cả hai commit khi tích hợp. Chưa push hoặc xuất bản site.

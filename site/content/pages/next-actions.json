@@ -33,13 +33,12 @@
       ],
       "file": "source-1",
       "lines": [
-        13,
-        14,
+        12,
         16,
+        17,
+        21,
         23,
-        24,
-        25,
-        26
+        25
       ]
     },
     {
@@ -83,12 +82,25 @@
       ],
       "file": "source-1",
       "lines": [
-        36,
-        39,
         40,
-        41,
         42,
-        43
+        44
+      ]
+    },
+    {
+      "title": "Xóa có xác nhận",
+      "ref": "react/nextjs/actions.md#kiểm-tra-lại-khi-ghi",
+      "text": "Kiểm tra lại phiên và quyền. Giữ trang khi gặp 412. Thành công mới làm mới cache và chuyển về danh sách.",
+      "file": "source-1",
+      "focus": [
+        0
+      ],
+      "lines": [
+        47,
+        50,
+        53,
+        54,
+        63
       ]
     }
   ],

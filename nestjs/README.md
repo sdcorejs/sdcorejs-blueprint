@@ -2,6 +2,8 @@
 
 ## Bắt đầu từ một đơn hàng
 
+Có hai đường đi qua cùng backend. Với Product, tạo từ Angular ở `/alpha/product/create`, mở và đổi tên trên Next.js ở `/mdm/product/<id>` rồi xóa mềm về danh sách. Với Sales, lập và duyệt từ hai tài khoản ở `/sales/order`. Cả hai dùng chung MDM và tồn kho PostgreSQL. Giá niêm yết có sẵn trong dữ liệu Sales. SKU vừa tạo từ form chỉ có tên sẽ cần quy trình niêm yết giá trước khi bán.
+
 Một người lập đơn trên Next.js. Một người khác mở đơn bằng Angular. Cả hai thấy cùng phiên bản và tồn kho qua NestJS. Mở lại sau khi mất phản hồi phải cho biết thao tác đã ghi hay chưa. Mẫu tập trung vào ranh giới backend có thể kiểm chứng bằng PostgreSQL.
 
 | Khi cần | Tài liệu |
@@ -11,6 +13,10 @@ Một người lập đơn trên Next.js. Một người khác mở đơn bằng
 | Thêm endpoint, kiểm DTO và mã lỗi | [Hợp đồng HTTP](http.md) |
 | Thay đổi dữ liệu, tra giá và giữ kho | [PostgreSQL](persistence.md) |
 | Lập, gửi, duyệt và gửi lại | [Giao dịch Sales](sales.md) |
+| Nâng schema và tổ chức entity, mapper, repository | [Dữ liệu Product](product-data.md) |
+| Tạo, đọc, sửa, xóa từ hai giao diện | [Product](product.md) |
+| Cấu hình theo môi trường, gửi sự kiện duyệt và thử lại | [Tích hợp và worker](operations.md) |
+| Cưỡng chế hướng phụ thuộc và phạm vi cấu hình | [ESLint](conventions/eslint.md) |
 | Vận hành và kiểm chứng từ trình duyệt | [Kiểm thử](testing.md) |
 
 ## Chọn mức độ tách
@@ -21,6 +27,7 @@ API CRUD nhỏ có thể bắt đầu với controller, service và truy vấn t
 
 ## Quy tắc chung
 
+- Chọn Simple, Standard hoặc Complex theo độ phức tạp của từng feature. Bắt đầu từ [cây thư mục](architecture.md#quy-ước-module-và-feature).
 - Host ghép module, cấu hình, xác thực và giám sát. Mỗi module công bố phần nghiệp vụ mà bên gọi cần.
 - MUST lấy danh tính và tenant từ nguồn đã xác thực. Kiểm tra quyền tới từng bản ghi và từng hành động.
 - MUST kiểm tra DTO ở biên HTTP, giá trị nghiệp vụ ở service và tính toàn vẹn trong database.
@@ -37,7 +44,7 @@ Dùng [mẫu AGENTS.md](AGENTS.template.md) cho ứng dụng mới hoặc ghép 
 
 [Bộ kiểm chứng NestJS](../validation/nestjs-consumer/README.md) trích code từ Markdown, biên dịch strict và mở cổng HTTP trên loopback với PostgreSQL tạm. [Luồng trình duyệt](testing.md#hai-giao-diện) dùng Next.js App Router và Angular với cùng backend.
 
-Chỉ luồng Sales và phiên liên quan dùng NestJS trong bộ tích hợp. Catalog, Product và các bài kiểm tra SQLite độc lập vẫn có giá trị riêng. Chưa tích hợp nhà cung cấp danh tính, hạ tầng nhiều máy hay dịch vụ gửi thông báo.
+Bộ tích hợp chạy Product, Sales và phiên trên NestJS. Kiểm thử chuyển phát dùng HTTP loopback riêng. Catalog công khai và bộ SQLite vẫn kiểm riêng. Chưa kết nối IdP, dịch vụ thông báo thực hoặc hạ tầng nhiều máy.
 
 ## Nghiệm thu
 

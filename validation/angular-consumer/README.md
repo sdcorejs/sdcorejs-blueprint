@@ -95,7 +95,7 @@ Budget production trong `angular.json` dùng cặp cảnh báo/lỗi cho initial
 
 ## Giới hạn
 
-Chưa xác minh nhiều Angular runtime, backend bên ngoài, đăng nhập thật, Firefox/WebKit, drawer của Core, relation pipe/cache, select động hoặc mọi fragment UI. Product dùng HTTP mock. Sales dùng HTTP và SQLite cục bộ với tài khoản giả lập.
+Chưa xác minh nhiều Angular runtime, backend bên ngoài, đăng nhập thật, Firefox/WebKit, drawer của Core, relation pipe/cache, select động hoặc mọi fragment UI. Trong bộ thử riêng, Product dùng HTTP mock và Sales dùng HTTP với SQLite cục bộ. Bộ tích hợp NestJS dùng PostgreSQL với phiên giả lập.
 
 Mapping PagingReq đã kiểm tra tại base/HTTP và browser quick search, string column filter, sort, paging. Chưa bao phủ mọi control external/date/range của Core hoặc parser BE thật. JSON query là transport của consumer kiểm chứng; project tích hợp dùng serializer/endpoint của API đã chốt.
 
@@ -109,7 +109,7 @@ Quy tắc tối đa ba mục tác vụ và gom từ tác vụ thứ ba khi có h
 
 [Form và page](../../angular/order-editor.md) dùng HTML gốc với OnPush. Menu mở thẳng Sales. MDM/Product vẫn dùng Core. [order-model.mjs](../order-model.mjs) chỉ trích ba file TypeScript không phụ thuộc framework từ [mô hình đơn](../../react/project-structure/order-editor.md). Không cần React trong build Angular. Entry Sales lazy cấp bộ đăng ký draft của Core ngay tại route.
 
-Playwright chạy server tĩnh với `--sales-fixture` cho [test trình duyệt](e2e/specs/sales.e2e-spec.ts) tại 390 px. Phiên lập và duyệt tách biệt. Mẫu dùng SQLite trong bộ nhớ cho Sales, không đóng gói mã cấp phiên vào bundle. Chạy `node --test ../product-api/*.test.mjs` để kiểm riêng backend và tranh chấp. Host thật phải xác thực và chống CSRF ở biên HTTP. Bộ [E2E liên ứng dụng](../nestjs-consumer/README.md) chạy server với `--sales-nest` để chuyển tiếp Sales tới NestJS trên loopback và dùng chung PostgreSQL với Next.js.
+Playwright chạy server tĩnh với `--sales-fixture` cho [test trình duyệt](e2e/specs/sales.e2e-spec.ts) tại 390 px. Phiên lập và duyệt tách biệt. Mẫu dùng SQLite trong bộ nhớ cho Sales, không đóng gói mã cấp phiên vào bundle. Chạy `node --test ../product-api/*.test.mjs` để kiểm riêng backend và tranh chấp. Host thật phải xác thực và chống CSRF ở biên HTTP. Bộ [E2E liên ứng dụng](../nestjs-consumer/README.md) chạy server với `--sales-nest` để chuyển tiếp Product, quyền và Sales tới NestJS trên loopback và dùng chung PostgreSQL với Next.js.
 
 ## Toàn vẹn dữ liệu và phiên
 

@@ -40,7 +40,7 @@ Khi phù hợp, ưu tiên `sdcorejs-brainstorming` để khám phá phương án
 
 ## Khi làm việc với consumer NestJS
 
-Đọc [hướng dẫn cho AI](nestjs/README.md#ai-review-và-áp-dụng) và chỉ dẫn của repo consumer. Đối chiếu phiên bản Nest, Core, ORM và engine thực tế. SQL viết tay phải kiểm scope của từng truy vấn. Khi đổi hợp đồng Sales, kiểm cả hai frontend qua NestJS và PostgreSQL.
+Đọc [hướng dẫn cho AI](nestjs/README.md#ai-review-và-áp-dụng) và chỉ dẫn của repo consumer. Đối chiếu phiên bản Nest, Core, ORM và engine thực tế. SQL viết tay phải kiểm scope của từng truy vấn. Khi đổi hợp đồng Product, Sales hoặc phiên, kiểm cả hai frontend qua NestJS và PostgreSQL. Đọc [quy tắc phụ thuộc](nestjs/conventions/eslint.md), kiểm tra cây thư mục, migration và outbox khi sửa phần liên quan.
 
 ## Nguồn sự thật
 
@@ -67,8 +67,8 @@ Markdown và site phải luôn nói cùng một điều. Mọi PR đều áp d�
 
 ```sh
 npm --prefix site run check:sync        # anchor tồn tại, code khớp block, checklist khớp, rule có trong eslint.md, không có Markdown chưa map
-npm --prefix validation/nestjs-consumer run check      # khi đổi mẫu NestJS
-npm --prefix validation/nestjs-consumer run test:e2e   # khi đổi Sales hoặc phiên, sau khi build NestJS và cả hai frontend
+npm --prefix validation/nestjs-consumer run check      # build, lint và test khi đổi NestJS
+npm --prefix validation/nestjs-consumer run test:e2e   # khi đổi Product, Sales hoặc phiên, sau khi build NestJS và cả hai frontend
 npm --prefix validation/angular-foundation run check   # khi đổi block Angular
 npm --prefix validation/react-foundation run check     # khi đổi block React dùng chung
 npm --prefix validation/nextjs-consumer run check      # khi đổi block React hoặc Next.js hay API dùng chung

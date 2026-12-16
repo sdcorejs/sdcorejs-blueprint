@@ -32,7 +32,7 @@ Test Product kiểm tra form tắt JavaScript sau 504 và 412, phát hiện draf
 
 ## Tích hợp NestJS
 
-Bộ [E2E liên ứng dụng](../nestjs-consumer/README.md) chạy bản build này với PRODUCT_API_ORIGIN trỏ tới NestJS. Bộ thử chỉ dùng Sales và phiên. Các test độc lập của consumer vẫn dùng API SQLite.
+Bộ [E2E liên ứng dụng](../nestjs-consumer/README.md) chạy bản build này với PRODUCT_API_ORIGIN trỏ tới NestJS. Bộ thử dùng Product, Sales và phiên. Kiểm tra cả SSR và Server Action xóa mềm có xác nhận. Các test độc lập của consumer vẫn dùng API SQLite.
 
 ## Giới hạn
 

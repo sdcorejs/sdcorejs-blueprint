@@ -1,0 +1,140 @@
+{
+  "desc": "Từ bảng giá đang có đến entity và repository cho hai frontend.",
+  "tldr": [
+    "Giữ nguyên giá và tồn kho",
+    "Chọn trường trả về",
+    "Mọi truy vấn đều theo tenant"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Product và migration",
+    "items": [
+      {
+        "t": "Giữ dữ liệu cũ"
+      },
+      {
+        "t": "Nạp entity"
+      },
+      {
+        "t": "Khóa và phiên bản"
+      },
+      {
+        "t": "Trả DTO"
+      },
+      {
+        "t": "Đọc theo tenant"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Giữ dữ liệu cũ",
+      "ref": "nestjs/product-data.md#chuyển-đổi-dữ-liệu-đang-có",
+      "text": "Giữ khóa cũ và giá niêm yết. Cho phép tạo sản phẩm chưa có giá. Cấp mã AUTO- cho các dòng cũ.",
+      "file": "migration",
+      "focus": [
+        0
+      ],
+      "lines": [
+        11,
+        12,
+        15,
+        17,
+        19,
+        21
+      ]
+    },
+    {
+      "title": "Nạp entity",
+      "ref": "nestjs/product-data.md#cấu-hình-typeorm",
+      "text": "Khai báo migration theo thứ tự. Entity do module sở hữu đăng ký qua forFeature. Tắt synchronize.",
+      "file": "db",
+      "focus": [
+        1
+      ],
+      "lines": [
+        7,
+        15,
+        16
+      ]
+    },
+    {
+      "title": "Khóa và phiên bản",
+      "ref": "nestjs/product-data.md#entity-và-mapper",
+      "text": "Ánh xạ khóa ghép tenant và ID. Tách giá chưa niêm yết, trạng thái sử dụng và thời điểm xóa.",
+      "file": "entity",
+      "focus": [
+        2
+      ],
+      "lines": [
+        5,
+        6,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "title": "Trả DTO",
+      "ref": "nestjs/product-data.md#entity-và-mapper",
+      "text": "Chọn rõ trường công khai. Chuyển ID thành chuỗi và chỉ thêm version khi lấy chi tiết.",
+      "file": "mapper",
+      "focus": [
+        3
+      ],
+      "lines": [
+        3,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "title": "Đọc theo tenant",
+      "ref": "nestjs/product-data.md#repository-trong-giao-dịch",
+      "text": "Cùng tenant và điều kiện chưa xóa cho danh sách và chi tiết. Truy vấn ghi lấy khóa từ cùng manager.",
+      "file": "repo",
+      "focus": [
+        4
+      ],
+      "lines": [
+        11,
+        16,
+        21,
+        31,
+        32
+      ]
+    },
+    {
+      "title": "Chống tạo trùng",
+      "ref": "nestjs/product-data.md#repository-trong-giao-dịch",
+      "text": "Giữ trong repository cả khóa tenant, actor, UUID và câu lệnh lưu kết quả. Service quyết định khi nào trả lại phản hồi trước.",
+      "file": "repo",
+      "focus": [
+        4
+      ],
+      "lines": [
+        41,
+        42,
+        45,
+        51,
+        52
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/product-data.md#repository-trong-giao-dịch",
+    "text": "Dùng cùng manager và lọc tenant khi truy vấn."
+  },
+  "dont": {
+    "ref": "nestjs/product-data.md#cấu-hình-typeorm",
+    "text": "Tự đồng bộ schema khi API khởi động.",
+    "quote": "Không bật synchronize trên dữ liệu nghiệp vụ."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Chạy bộ kiểm chứng trong validation/nestjs-consumer."
+    }
+  ]
+}

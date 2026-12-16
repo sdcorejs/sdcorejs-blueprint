@@ -33,11 +33,10 @@
       ],
       "file": "identity",
       "lines": [
-        20,
-        22,
-        24,
+        21,
         25,
-        26
+        26,
+        29
       ]
     },
     {
@@ -49,13 +48,10 @@
       ],
       "file": "identity",
       "lines": [
-        27,
-        28,
-        31,
         32,
-        33,
-        37,
-        38
+        34,
+        38,
+        39
       ]
     },
     {
@@ -67,29 +63,25 @@
       ],
       "file": "identity",
       "lines": [
-        44,
-        45,
-        46,
-        47,
-        48,
-        53
+        51,
+        54,
+        55,
+        61
       ]
     },
     {
       "title": "Giới hạn dữ liệu",
       "ref": "nestjs/identity.md#guard-và-request-context",
-      "text": "Chỉ công bố scope cho giao diện. Guard chung bảo vệ cả API phiên và Sales.",
+      "text": "Phiên Product có quyền đọc và ghi riêng. Angular nhận danh sách quyền và scope. Next.js nhận cờ quyền trong lần đọc SSR hoặc qua session.",
       "focus": [
         3
       ],
       "file": "identity",
       "lines": [
-        60,
-        61,
-        69,
-        70,
+        72,
         74,
-        75
+        85,
+        98
       ]
     }
   ],

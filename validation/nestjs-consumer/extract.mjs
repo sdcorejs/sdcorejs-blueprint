@@ -15,19 +15,21 @@ for (const name of fs.readdirSync(docs, { recursive: true }).filter(name => name
       assert.ok(fs.existsSync(path.resolve(path.dirname(source), href.split('#')[0])), name + ' → ' + href);
     }
   }
-  const matches = [...markdown.matchAll(/^<!-- example: (.+?) -->\n```ts\n([\s\S]*?)^```$/gm)];
+  const matches = [...markdown.matchAll(/^<!-- example: (.+?) -->\n```(ts|js)\n([\s\S]*?)^```$/gm)];
   assert.equal(matches.length, markdown.split('<!-- example:').length - 1, name);
-  for (const [, file, code] of matches) {
-    assert.match(file, /^src\/(?:[a-z0-9-]+\/)*[a-z0-9.-]+\.ts$/);
+  for (const [, file, language, code] of matches) {
+    if (language === 'js') assert.equal(file, 'eslint.config.mjs');
+    else assert.match(file, /^src\/(?:[a-z0-9-]+\/)*[a-z0-9.-]+\.ts$/);
     assert(!files.has(file), 'duplicate ' + file);
     files.set(file, code);
   }
 }
-assert(files.has('src/app.ts'));
+assert(files.has('eslint.config.mjs'));
+for (const entry of ['main.ts', 'app.module.ts', 'app.config.ts']) assert(files.has('src/' + entry), entry);
 for (const folder of ['generated', 'dist']) fs.rmSync(path.join(root, folder), { recursive: true, force: true });
 for (const [file, code] of files) {
   const output = path.join(root, 'generated', file);
   fs.mkdirSync(path.dirname(output), { recursive: true });
   fs.writeFileSync(output, code);
 }
-console.log('NestJS · ' + files.size + ' TypeScript files from Markdown');
+console.log('NestJS · ' + (files.size - 1) + ' TypeScript files and ESLint from Markdown');

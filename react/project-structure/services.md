@@ -46,6 +46,8 @@ Khi bảng yêu cầu `fields`, bổ sung `id` và `name` mà không sửa reque
 
 ## Service theo entity
 
+Khi backend công bố canArchive và version hợp lệ trong chi tiết, client có thể đề nghị xóa mềm qua DELETE với If-Match. Chỉ coi 204 là đã xóa. [NestJS Product](../../nestjs/product.md) hỗ trợ khả năng này. API SQLite hiện giữ nguyên hợp đồng cũ.
+
 Feature nhận hàm gửi request từ host. Service giữ endpoint, kiểm tra status, ID trả về và hình dạng JSON. DTO chỉ chứa trường công khai được phép. Không ép kiểu toàn bộ payload thành DTO. Danh sách rỗng, lỗi quyền, lỗi mạng và response sai định dạng là các kết quả khác nhau.
 
 <!-- example: src/modules/mdm/features/product/services/product.service.ts -->
@@ -107,9 +109,12 @@ export function createProductService(send: Send) {
       const dto = product(raw, id);
       if (raw && typeof raw === 'object' && 'starred' in raw) {
         if (typeof raw.starred !== 'boolean') throw new ProductError(502);
-        return { ...dto, starred: raw.starred };
+        const archiveVersion = 'canArchive' in raw && raw.canArchive === true &&
+          'version' in raw && typeof raw.version === 'number' && Number.isSafeInteger(raw.version) && raw.version > 0
+          ? raw.version : undefined;
+        return { ...dto, starred: raw.starred, archiveVersion };
       }
-      return { ...dto, starred: false };
+      return { ...dto, starred: false, archiveVersion: undefined };
     },
     async star(id: string, starred: boolean) {
       if (!productId(id) || typeof starred !== 'boolean') throw new ProductError(400);
@@ -137,6 +142,13 @@ export function createProductService(send: Send) {
           || typeof raw.quantity !== 'number' || !Number.isSafeInteger(raw.quantity)
           || raw.quantity < 0) throw new ProductError(502);
       return { quantity: raw.quantity };
+    },
+    async archive(id: string, version: number) {
+      if (!productId(id) || !Number.isSafeInteger(version) || version < 1) throw new ProductError(400);
+      const res = await send('/products/' + id, {
+        method: 'DELETE', headers: { 'If-Match': '"' + version + '"' },
+      });
+      if (res.status !== 204) throw new ProductError(res.ok ? 502 : res.status);
     },
     async save(intent: WriteIntent, value: string) {
       const { id } = intent;

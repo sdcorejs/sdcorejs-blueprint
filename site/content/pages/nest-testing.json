@@ -27,7 +27,7 @@
     {
       "title": "Chạy backend",
       "ref": "nestjs/testing.md#kiểm-tra-http",
-      "text": "Dùng Node 24, tài khoản thường và lockfile. Trích TypeScript từ Markdown và chạy HTTP với database riêng.",
+      "text": "Chạy build strict, đối chiếu cây thư mục, lint, unit và HTTP trên PostgreSQL. Kiểm tra cả schema cũ khi nâng cấp.",
       "focus": [
         0
       ],
@@ -36,7 +36,7 @@
     {
       "title": "Tranh chấp",
       "ref": "nestjs/testing.md#tranh-chấp-và-khôi-phục",
-      "text": "Hai đơn cần 6 sản phẩm mỗi đơn trong khi chỉ còn 9. Kiểm một 200, một 409 và còn 3. Thử thêm rollback khi ghi audit lỗi.",
+      "text": "Hai đơn cùng cần 6 trong khi chỉ còn 9. Kiểm tra 200, 409 và còn 3. Thử rollback khi ghi audit hoặc outbox lỗi, rồi thử gửi lại khi bên nhận báo 503.",
       "focus": [
         1
       ]
@@ -44,7 +44,7 @@
     {
       "title": "Hai giao diện",
       "ref": "nestjs/testing.md#hai-giao-diện",
-      "text": "Cài dependency và Chromium theo [hướng dẫn](../validation/nestjs-consumer/README.md). Thử cả hai chiều giữa Next.js và Angular, từ lưu nháp đến đăng xuất. Kiểm tra tab cũ giữ nguyên nội dung khi nhận 412. Phiên được cấp bằng fixture.",
+      "text": "Cài theo [hướng dẫn](../validation/nestjs-consumer/README.md). Chạy Product và Sales hai chiều. Kiểm tra 412 ở tab cũ, xóa mềm và đăng xuất với phiên mô phỏng.",
       "focus": [
         2
       ],

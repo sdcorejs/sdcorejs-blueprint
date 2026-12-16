@@ -27,7 +27,7 @@
     {
       "title": "Chọn phạm vi",
       "ref": "nestjs/README.md#bắt-đầu-từ-một-đơn-hàng",
-      "text": "Mở cùng mã đơn ở hai giao diện. Đọc lại phiên bản và số tồn sau khi duyệt.",
+      "text": "Tạo Product ở Angular rồi đổi tên bằng Next.js. Với Sales, mở cùng mã đơn trên hai giao diện, đối chiếu phiên bản và tồn sau duyệt.",
       "focus": [
         0
       ]
@@ -41,11 +41,11 @@
       ],
       "file": "tree",
       "lines": [
-        2,
-        5,
-        6,
-        7,
-        8
+        13,
+        14,
+        17,
+        30,
+        33
       ]
     },
     {
@@ -59,7 +59,7 @@
     {
       "title": "Kiểm chứng",
       "ref": "nestjs/README.md#kiểm-chứng",
-      "text": "Thử [luồng hai giao diện](testing.md) với phiên mô phỏng. Catalog và Product có bộ thử độc lập.",
+      "text": "Kiểm [hai giao diện](testing.md) với phiên mô phỏng. Dùng HTTP loopback cho bên nhận sự kiện. Catalog công khai và SQLite vẫn có bộ thử riêng.",
       "focus": [
         3
       ]

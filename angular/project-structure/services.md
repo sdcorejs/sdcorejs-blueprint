@@ -168,6 +168,8 @@ Mẫu DTO chỉ có các trường cần cho ví dụ. Không suy giới hạn f
 
 ## Feature API service
 
+Với [NestJS Product](../../nestjs/product.md), host giữ X-View-Scope của lần nạp quyền và gắn vào request Product. Service gửi `If-Match` khi sửa hoặc xóa mềm một bản ghi. Chỉ hiển thị xóa khi có `MDM_PRODUCT_C_DELETE` và người dùng đã xác nhận. Nếu nhận 412, yêu cầu mở lại để xem thay đổi. Nếu còn hàng, backend trả 409. Backend kiểm quyền mỗi lần ghi.
+
 ### src/modules/mdm/features/product/services/product.service.ts
 
 <!-- example: src/modules/mdm/features/product/services/product.service.ts -->
@@ -200,6 +202,12 @@ export class ProductService extends BaseApiService {
   create(req: ProductSaveReq, intent: string): Observable<ProductDto> {
     return this.http.post<ProductDto>(this.apiUrl('products'), req, {
       headers: { 'Idempotency-Key': intent },
+    });
+  }
+
+  archive(id: string, version: number): Observable<void> {
+    return this.http.delete<void>(this.apiUrl('products', id), {
+      headers: { 'If-Match': '"' + version + '"' },
     });
   }
 

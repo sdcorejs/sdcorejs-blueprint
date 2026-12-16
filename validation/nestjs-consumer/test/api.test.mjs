@@ -47,7 +47,7 @@ test('migration is repeatable and Core keeps concurrent request identities separ
 
 test('a product with no inventory row is listed with zero availability and cannot be submitted', async () => {
   const p = path();
-  await api.db.query("INSERT INTO mdm_products VALUES('a',103,'Cam',12000)");
+  await api.db.query("INSERT INTO mdm_products(tenant,id,name,price,code) VALUES('a',103,'Cam',12000,'CAM')");
   try {
     const directory = await (await status(200, author, '/sales/directory')).json();
     assert.equal(directory.items.find(row => row.id === '103').name, 'Cam');

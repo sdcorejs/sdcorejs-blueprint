@@ -405,3 +405,16 @@ test('AI templates display and download the exact Markdown from their track', as
     expect(await noHorizontalScroll(page)).toBe(true);
   }
 });
+
+test('NestJS Explorer links Product, outbox, ESLint and the two archive clients', async ({ page }) => {
+  for (const [id, step, source] of [
+    ['nest-tree', 1, 'order.policy.ts'], ['nest-product-data', 4, 'function detail'],
+    ['nest-product', 4, 'this.stock.hasAvailable'], ['nest-operations', 6, 'await client.send(event)'],
+    ['nest-lint', 4, 'blueprint/module-boundaries'], ['next-rendering', 5, 'Xác nhận xóa sản phẩm'],
+    ['bp-services', 6, 'this.http.delete<void>'],
+  ]) {
+    await page.goto('#/' + id + '/buoc-' + step);
+    await expect(page.locator('.ex-code')).toContainText(source);
+    await expect(page.locator('.ex-step.current')).toHaveAttribute('data-step', String(step));
+  }
+});

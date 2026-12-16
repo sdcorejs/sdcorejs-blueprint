@@ -9,6 +9,8 @@ npm ci --prefix validation/nestjs-consumer
 npm --prefix validation/nestjs-consumer run check
 ```
 
+Lệnh check đọc trực tiếp Markdown, đối chiếu cây thư mục với trọn bộ TypeScript, build strict, chạy [ESLint](conventions/eslint.md) và test. Unit test cô lập policy và cấu hình. Test hợp đồng kiểm truy vấn GET của Angular và POST của Next.js. Chạy migration từ DB sạch và từ schema Sales đã có giá, số tồn. Thử hai người ghi cùng version, hai lần tạo cùng khóa, hai tenant trùng mã, SKU chưa có giá, sản phẩm ngừng hoạt động và xóa khi còn tồn.
+
 Test dùng controller, guard, Core context, service, TypeORM và driver PostgreSQL thật. Thử hai request trùng mã đơn ở hai tenant, DTO có trường thừa, sai giá, đổi scope, sai vai trò, tự duyệt, ghi lại cùng lệnh và xung đột phiên bản. Đọc lại HTTP và đối chiếu trực tiếp hàng trong DB để bắt lỗi mà thông báo thành công trên UI có thể che khuất.
 
 ## Tranh chấp và khôi phục
@@ -21,6 +23,9 @@ Test dùng controller, guard, Core context, service, TypeORM và driver PostgreS
 | Hai đơn cần 6 sản phẩm mỗi đơn, chỉ còn 9 | Một 200, một 409, còn 3 |
 | Sản phẩm thứ hai hết hàng sau khi gửi | Không trừ sản phẩm đầu, đơn vẫn submitted |
 | Chờ khóa đơn trong khi phiên bị thu hồi | 401, không có bản ghi mới |
+| Ghi outbox thất bại khi duyệt | Đơn vẫn submitted, tồn và audit không đổi |
+| Bên nhận thông báo trả 503 | Hai worker tranh cùng một sự kiện, thử lại với cùng ID, dừng sau 5 lần |
+| Tab khác sửa sản phẩm trước khi xóa | 412, người dùng đối chiếu rồi xác nhận lại |
 | Ghi audit thất bại | 500 kèm request ID, không lộ chi tiết DB, rollback rồi có thể thử lại |
 
 Khi lỗi có thể đã commit, kiểm tra phiên, đọc đơn và lịch sử theo ID. Khi chưa thấy kết quả, lặp lại nguyên nội dung và version. Đừng đổi UUID chỉ vì timeout. Kiểm tra lỗi 412 trước khi cho phép người dùng thay đổi nội dung.
@@ -39,7 +44,9 @@ npm --prefix validation/nestjs-consumer run test:e2e
 - Phiên khác mở cùng đơn từ giao diện còn lại, kiểm tra tổng 41.600 VND, nội dung tệp và duyệt. Reload cả hai giao diện. Kiểm tra lịch sử v3, request ID trong audit, số lượng 7 và 5 ở PostgreSQL.
 - Đăng xuất ở Next.js và gọi lại Nest để xác nhận 401. Đổi vai trò hai frontend và chạy lại ở tenant thứ hai.
 
-Playwright cấp cookie phiên kiểm thử. Luồng chưa kiểm đăng nhập qua IdP, lưu tệp ngoài, cân bằng tải hoặc nhiều vùng triển khai. Server Angular kiểm thử chỉ chuyển tiếp Sales. Các API Product của từng frontend có bộ kiểm chứng riêng.
+Với Product, thử tạo từ Angular, mở bằng SSR, đổi tên trên Next.js, tìm lại bằng mã và xóa từ Angular. Đổi chiều ở tenant thứ hai, dùng tab cũ xóa để kiểm 412, tải lại và xác nhận xóa trên Next.js. Người chỉ đọc được theo dõi tồn qua SSE, không thấy thao tác ghi. Xác minh trực tiếp version và thời điểm xóa trong DB.
+
+Playwright cấp cookie phiên kiểm thử. Luồng chưa kiểm đăng nhập qua IdP, lưu tệp ngoài, cân bằng tải hoặc nhiều vùng triển khai. Gateway Angular chuyển tiếp Sales, quyền và Product trên hai mount được phép. Hai frontend vẫn có bộ Product độc lập. Worker dùng HTTP cục bộ giả lập bên nhận, không gọi dịch vụ ngoài.
 
 ## Quan sát hệ thống
 
@@ -51,4 +58,5 @@ Theo dõi tỷ lệ 401/403 theo thay đổi đăng nhập, 409 theo tồn, 412 
 
 - [ ] Dựng lại từ lockfile, migration và Markdown trên DB riêng.
 - [ ] Chạy giao dịch cạnh tranh, kịch bản lỗi audit và thu hồi phiên.
+- [ ] Kiểm tra nâng schema cũ, xóa mềm xung đột và thử lại thông báo với cùng sự kiện.
 - [ ] Kiểm tra hai chiều giữa Next.js và Angular cùng một API NestJS.

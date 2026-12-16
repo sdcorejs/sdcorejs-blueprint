@@ -2,6 +2,8 @@
 
 ## Kiểm tra lại khi ghi
 
+Xóa mềm cần xác nhận, kiểm tra phiên tại Server Action và quyền tại [NestJS](../../nestjs/product.md). Gửi phiên bản đã xem, giữ nguyên trang khi gặp lỗi 412. Chỉ chuyển về danh sách sau phản hồi 204.
+
 Dùng Server Action cho thao tác ghi gắn với form của ứng dụng. Khi cần hợp đồng HTTP cho client khác, dùng Route Handler với chính sách tương ứng. Không tin dữ liệu bind, state trước đó hay FormData. Kiểm tra quyền, ID và tên tại server. Tách quyền tạo với quyền sửa nếu consumer phân biệt hai thao tác.
 
 <!-- example: src/app/mdm/product/actions.ts -->
@@ -9,6 +11,7 @@ Dùng Server Action cho thao tác ghi gắn với form của ứng dụng. Khi c
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { ProductError, productId, productName, type SaveState } from '@/modules/mdm/features/product';
 import { products } from '@/server/products';
 
@@ -49,6 +52,25 @@ export async function saveProduct(
   revalidatePath(detail);
   if (id !== null) revalidatePath(detail + '/update');
   return { error: '', savedId };
+}
+
+export async function archiveProduct(
+  scope: string, id: string, version: number, _previous: string, data: FormData,
+): Promise<string> {
+  if (data.get('confirm') !== 'yes' || !productId(id)) return 'Hãy xác nhận xóa.';
+  try {
+    const current = await products('write');
+    if (current.scope !== scope) return 'Phiên đã thay đổi. Hãy tải lại.';
+    await current.service.archive(id, version);
+  } catch (error) {
+    return error instanceof ProductError && error.status === 412
+      ? 'Sản phẩm đã thay đổi. Mở lại để đối chiếu.'
+      : 'Chưa xác nhận xóa. Kiểm tra phiên, quyền và tồn kho.';
+  }
+  revalidatePath('/mdm/product');
+  revalidatePath('/mdm/product/' + id);
+  revalidatePath('/mdm/product/' + id + '/update');
+  redirect('/mdm/product');
 }
 ```
 

@@ -26,6 +26,14 @@ describe('ProductService foundation HTTP contract', () => {
     expect(request.request.params.has('pageIndex')).toBe(false);
     request.flush({ items: [], total: 0 });
   });
+  it('archives only the version displayed by the detail resolver', () => {
+    service.archive('314', 7).subscribe();
+    const request = http.expectOne('/api/test/products/314');
+    expect(request.request.method).toBe('DELETE');
+    expect(request.request.headers.get('If-Match')).toBe('"7"');
+    expect(request.request.body).toBeNull();
+    request.flush(null, { status: 204, statusText: 'No Content' });
+  });
   it('propagates API failure without fake empty success', () => {
     const error = vi.fn(); const next = vi.fn();
     service.detail('one').subscribe({ next, error });

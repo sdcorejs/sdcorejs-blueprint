@@ -1,0 +1,109 @@
+{
+  "desc": "Chạy rule trên cùng mã TypeScript với ứng dụng NestJS.",
+  "tldr": [
+    "Import qua public entry",
+    "Chặn chiều phụ thuộc ngược",
+    "Test cả trường hợp hợp lệ và bị cấm"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "ESLint và phụ thuộc",
+    "items": [
+      {
+        "t": "Khai báo chiều"
+      },
+      {
+        "t": "Qua public entry"
+      },
+      {
+        "t": "Kiểm tra import"
+      },
+      {
+        "t": "Áp dụng vào CI"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Khai báo chiều",
+      "ref": "nestjs/conventions/eslint.md#phạm-vi-kiểm-tra",
+      "text": "Sales được gọi MDM và Inventory. Điều chỉnh danh sách theo sơ đồ phụ thuộc thực tế của dự án.",
+      "file": "config",
+      "focus": [
+        0
+      ],
+      "lines": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "title": "Qua public entry",
+      "ref": "nestjs/conventions/eslint.md#phạm-vi-kiểm-tra",
+      "text": "Kiểm tra đích import sau khi chuẩn hóa đường dẫn. Từ ngoài module chỉ đi qua index.",
+      "file": "config",
+      "focus": [
+        1
+      ],
+      "lines": [
+        23,
+        27,
+        32,
+        33,
+        35
+      ]
+    },
+    {
+      "title": "Kiểm tra import",
+      "ref": "nestjs/conventions/eslint.md#kiểm-thử-quy-tắc",
+      "text": "Thử re-export, import động, require và alias. Ngoài các ca lỗi, kiểm tra import hợp lệ vẫn được chấp nhận.",
+      "file": "config",
+      "focus": [
+        2
+      ],
+      "lines": [
+        39,
+        40,
+        42,
+        44
+      ]
+    },
+    {
+      "title": "Áp dụng vào CI",
+      "ref": "nestjs/conventions/eslint.md#cấu-hình-chạy-được",
+      "text": "Dùng ESLint với parser TypeScript. Chỉ đọc môi trường ở điểm vào và kiểm tra việc dùng forwardRef.",
+      "file": "config",
+      "focus": [
+        3
+      ],
+      "lines": [
+        51,
+        52,
+        56,
+        58
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/conventions/eslint.md#kiểm-thử-quy-tắc",
+    "text": "Kiểm tra cả import được phép và bị chặn."
+  },
+  "dont": {
+    "ref": "nestjs/conventions/eslint.md#phạm-vi-kiểm-tra",
+    "text": "Truy cập controller nội bộ từ module khác.",
+    "quote": "Không đi thẳng vào repository và controller của module khác."
+  },
+  "lint": [
+    {
+      "status": "custom",
+      "rule": "blueprint/module-boundaries",
+      "note": "Kiểm tra đường import và chiều phụ thuộc."
+    },
+    {
+      "status": "on",
+      "rule": "no-restricted-syntax",
+      "note": "Giới hạn process.env và forwardRef."
+    }
+  ]
+}

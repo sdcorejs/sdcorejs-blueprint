@@ -1,14 +1,58 @@
 {
   "eyebrow": "NestJS · TypeORM · PostgreSQL",
   "title": "Xây dựng API với NestJS",
-  "lead": "Theo một đơn từ Next.js đến Angular. Kiểm tra ai được duyệt, điều gì xảy ra khi hai đơn tranh cùng lượng tồn và cách đối chiếu một lần ghi bằng request ID.",
+  "lead": "Tạo sản phẩm từ Angular, sửa trong Next.js rồi thử xóa từ tab cũ. Theo dõi cách NestJS kiểm quyền, giữ kho và gửi thông báo sau khi duyệt đơn.",
   "tree": "nest-tree",
   "checks": "nest-testing",
   "jobs": [
-    { "title": "Bắt đầu một dịch vụ", "text": "Chia module theo nghiệp vụ, kết nối Core và cấu hình database.", "pages": ["nest-overview", "nest-tree"] },
-    { "title": "Bảo vệ API", "text": "Đưa phiên vào request context, kiểm quyền và xác minh dữ liệu đầu vào.", "pages": ["nest-identity", "nest-http"] },
-    { "title": "Duyệt đơn và giữ kho", "text": "Xử lý lệnh gửi lại, cạnh tranh tồn và rollback.", "pages": ["nest-persistence", "nest-sales"] },
-    { "title": "Kiểm chứng tại dự án", "text": "Chạy HTTP và E2E với PostgreSQL, tải mẫu hướng dẫn AI.", "pages": ["nest-testing", "nest-ai"] }
+    {
+      "title": "Bắt đầu một dịch vụ",
+      "text": "Chọn cấu trúc module và feature. Khởi động Core và host HTTP.",
+      "pages": [
+        "nest-overview",
+        "nest-tree"
+      ]
+    },
+    {
+      "title": "Bảo vệ API",
+      "text": "Đưa phiên vào request context, kiểm quyền và xác minh dữ liệu đầu vào.",
+      "pages": [
+        "nest-identity",
+        "nest-http"
+      ]
+    },
+    {
+      "title": "Quản lý sản phẩm",
+      "text": "Nâng schema, tái sử dụng DTO và truy vấn cho Angular và Next.js.",
+      "pages": [
+        "nest-product-data",
+        "nest-product"
+      ]
+    },
+    {
+      "title": "Duyệt đơn và giữ kho",
+      "text": "Xử lý lệnh gửi lại, cạnh tranh tồn và rollback.",
+      "pages": [
+        "nest-persistence",
+        "nest-sales"
+      ]
+    },
+    {
+      "title": "Vận hành và lint",
+      "text": "Gửi thông báo sau commit, xử lý lỗi và kiểm tra phụ thuộc module.",
+      "pages": [
+        "nest-operations",
+        "nest-lint"
+      ]
+    },
+    {
+      "title": "Kiểm chứng tại dự án",
+      "text": "Chạy HTTP và E2E với PostgreSQL, tải mẫu hướng dẫn AI.",
+      "pages": [
+        "nest-testing",
+        "nest-ai"
+      ]
+    }
   ],
   "rules": "nestjs/README.md#quy-tắc-chung",
   "verification": "nestjs/README.md#kiểm-chứng"

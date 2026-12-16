@@ -1,0 +1,324 @@
+# Product dùng chung cho Angular và Next.js
+
+## Hai cách gọi một hợp đồng
+
+[Angular](../angular/project-structure/services.md) chuyển `GET /api/alpha/products` hoặc mount beta qua gateway thành `GET /products`, dùng scalar và mảng JSON trong query. [Next.js](../react/nextjs/authentication.md) gửi trạng thái lọc trong body của `POST /products/search`, dùng `/products/count` để xem trước. Cả hai tính trang từ 0, trả ID dạng chuỗi, chỉ sắp xếp và lọc theo danh sách cột công khai. Mẫu hỗ trợ CONTAIN và một cấp nhóm OR hoặc AND. Giới hạn 100 dòng mỗi trang. Bổ sung operator mới bằng schema và kiểm thử cả hai đường đọc.
+
+| Phương thức và đường dẫn | Ý nghĩa |
+| --- | --- |
+| GET /products, POST /products/search | Danh sách items và total |
+| POST /products/count | Chỉ trả total |
+| GET /products/:id | Chi tiết, version, starred và khả năng xóa |
+| POST /products | Tạo với Idempotency-Key UUID, trả 201 hoặc 200 khi gửi lại |
+| PUT /products/:id | Đổi tên hoặc trạng thái với If-Match, giữ nguyên mã |
+| DELETE /products/:id | Xóa mềm với If-Match, trả 204 khi thành công |
+| PUT /products/:id/star | Đặt trạng thái yêu thích của người đang đăng nhập |
+| GET /products/:id/stock, GET /products/:id/events | Tồn hiện tại và cập nhật qua SSE |
+
+## Chuẩn hóa đầu vào
+
+Mọi lệnh ghi cần X-View-Scope đã nhận khi đọc quyền. Scope là dấu nhận biết phiên cũ. Bearer do host chuyển từ cookie đã kiểm tra tại biên. Quyền của phiên do backend quyết định. DTO ghi từ Next.js chỉ có name. Khi tạo, server cấp mã và trạng thái active. Khi sửa, bỏ qua trường vắng mặt. DTO Angular gửi cả code và status. Không nhận giá hay số tồn từ hai form này.
+
+<!-- example: src/modules/mdm/features/product/product.dto.ts -->
+```ts
+import { BadRequestException, HttpException } from '@nestjs/common';
+import { z } from 'zod';
+
+const text = z.string().refine(s => s.isWellFormed() && !s.includes('\0'));
+const field = z.enum(['code', 'name', 'status']);
+const term = z.strictObject({ field, operator: z.literal('CONTAIN'), data: text.pipe(z.string().max(80)) });
+const group = z.strictObject({ operator: z.enum(['AND', 'OR']), data: z.array(term).min(1).max(4) });
+const search = z.strictObject({
+  pageNumber: z.int().nonnegative().default(0), pageSize: z.int().min(1).max(100).default(20),
+  orders: z.array(z.strictObject({ field, direction: z.enum(['ASC', 'DESC']) })).max(3).default([]),
+  filters: z.array(z.union([term, group])).max(8).default([]),
+  fields: z.array(z.union([field, z.literal('id')])).max(4).optional(),
+}).refine(v => Number.isSafeInteger(v.pageNumber * v.pageSize));
+export type ProductSearch = z.infer<typeof search>;
+export const write = z.strictObject({
+  name: text.pipe(z.string().trim().min(1).max(80)),
+  code: text.pipe(z.string().trim().min(1).max(64)).optional(),
+  status: z.enum(['active', 'inactive']).optional(),
+});
+export type ProductInput = z.infer<typeof write>;
+export const favorite = z.strictObject({ starred: z.boolean() });
+export const identifier = z.string().regex(/^[1-9]\d{0,8}$/).transform(Number);
+export const intent = z.uuid().transform(s => s.toLowerCase());
+
+export function parse<T>(schema: z.ZodType<T>, value: unknown): T {
+  const result = schema.safeParse(value);
+  if (!result.success) throw new BadRequestException();
+  return result.data;
+}
+
+export function paging(value: unknown, query = false) {
+  if (!query) return parse(search, value);
+  const raw = parse(z.record(z.string(), z.string()), value);
+  const normalized: Record<string, unknown> = {};
+  for (const [key, input] of Object.entries(raw)) {
+    if (key === 'pageNumber' || key === 'pageSize') {
+      if (!/^\d+$/.test(input)) throw new BadRequestException();
+      normalized[key] = Number(input);
+    } else {
+      if (!['fields', 'filters', 'orders'].includes(key)) throw new BadRequestException();
+      try { normalized[key] = JSON.parse(input); } catch { throw new BadRequestException(); }
+    }
+  }
+  return parse(search, normalized);
+}
+
+export function match(header?: string) {
+  if (!header) throw new HttpException('IF_MATCH_REQUIRED', 428);
+  const version = /^"([1-9]\d{0,9})"$/.exec(header)?.[1];
+  if (!version || Number(version) > 2147483647) throw new BadRequestException();
+  return Number(version);
+}
+```
+
+## Tạo, sửa và xóa
+
+Khóa tạo có phạm vi tenant, actor và UUID. Bản ghi chống lặp lưu cùng giao dịch với sản phẩm. Lặp cùng dữ liệu trả lại kết quả lần đầu kể cả khi tên đã được cập nhật sau đó. Không tái tạo sản phẩm khi client gửi lại sau khi đã xóa. Quy định thời gian giữ khóa và phản hồi theo chính sách dữ liệu của dự án.
+
+Ghi thiếu phiên bản nhận 428. Khi nhận 412, giữ bản nháp và mở lại để đối chiếu. 409 báo xung đột mã, khóa tạo, phiên cũ hoặc còn hàng. Khóa theo tenant và ID trước khi cập nhật. Kiểm tra lại phiên sau khi chờ khóa. Đánh dấu yêu thích lưu theo actor và độc lập với version của sản phẩm.
+
+<!-- example: src/modules/mdm/features/product/product.service.ts -->
+```ts
+import { createHash } from 'node:crypto';
+import {
+  ConflictException, ForbiddenException, Injectable, PreconditionFailedException,
+} from '@nestjs/common';
+import { DataSource, QueryFailedError, type EntityManager } from 'typeorm';
+import { Identity, type Actor } from '../../../identity';
+import { Stock } from '../../../inventory';
+import type { ProductInput, ProductSearch } from './product.dto';
+import type { Product } from './product.entity';
+import { detail } from './product.mapper';
+import { ProductRepository } from './product.repository';
+
+@Injectable()
+export class ProductService {
+  constructor(
+    private readonly db: DataSource, private readonly identity: Identity,
+    private readonly repo: ProductRepository, private readonly stock: Stock,
+  ) {}
+
+  private viewer() {
+    const actor = this.identity.current();
+    if (!actor.read) throw new ForbiddenException();
+    return actor;
+  }
+
+  private writer(scope?: string) {
+    const actor = this.viewer();
+    if (!actor.write) throw new ForbiddenException();
+    if (actor.scope !== scope) throw new ConflictException('STALE_VIEW');
+    return actor;
+  }
+
+  list(query: ProductSearch, countOnly = false) {
+    const { tenant } = this.viewer();
+    return this.db.transaction('REPEATABLE READ', tx => this.repo.list(tx, tenant, query, countOnly));
+  }
+
+  async read(id: number) {
+    const { actor, tenant, write } = this.viewer();
+    const row = await this.repo.get(this.db.manager, tenant, id);
+    const starred = await this.repo.starred(this.db.manager, tenant, actor, id);
+    return { ...detail(row), starred, canArchive: write };
+  }
+
+  async quantity(id: number, checkSession = false) {
+    const user = this.viewer();
+    return this.db.transaction(async tx => {
+      if (checkSession) await this.identity.lockSession(tx, user);
+      await this.repo.get(tx, user.tenant, id);
+      const stock = await this.stock.read(tx, user.tenant, [String(id)]);
+      return { quantity: stock[id] };
+    });
+  }
+
+  async create(scope: string | undefined, key: string, data: ProductInput) {
+    const user = this.writer(scope);
+    const keys: [string, string, string] = [user.tenant, user.actor, key];
+    const digest = createHash('sha256').update(JSON.stringify(data)).digest('hex');
+    try {
+      return await this.db.transaction(async tx => {
+        await this.repo.lockIntent(tx, keys);
+        await this.identity.lockSession(tx, user);
+        const old = await this.repo.receipt(tx, keys);
+        if (old) {
+          if (old.digest !== digest) throw new ConflictException('INTENT');
+          return { status: 200, data: old.response };
+        }
+        if (data.code?.toUpperCase().startsWith('AUTO-')) throw new ConflictException('CODE');
+        const saved = detail(await this.repo.create(tx, user.tenant, data));
+        await this.repo.remember(tx, keys, { digest, response: saved });
+        return { status: 201, data: saved };
+      });
+    } catch (e) {
+      if (e instanceof QueryFailedError && e.driverError.constraint === 'product_code') {
+        throw new ConflictException('CODE');
+      }
+      throw e;
+    }
+  }
+
+  private change<T>(scope: string | undefined, id: number, version: number | null,
+    save: (tx: EntityManager, row: Product, user: Actor) => Promise<T>) {
+    const user = this.writer(scope);
+    return this.db.transaction(async tx => {
+      const row = await this.repo.get(tx, user.tenant, id, true);
+      await this.identity.lockSession(tx, user);
+      if (version !== null && row.version !== version) throw new PreconditionFailedException();
+      return save(tx, row, user);
+    });
+  }
+
+  update(scope: string | undefined, id: number, version: number, data: ProductInput) {
+    return this.change(scope, id, version, async (tx, row) => {
+      if (data.code !== undefined && row.code !== data.code) throw new ConflictException('CODE');
+      row.name = data.name;
+      row.status = data.status ?? row.status;
+      row.version++;
+      return detail(await this.repo.save(tx, row));
+    });
+  }
+
+  archive(scope: string | undefined, id: number, version: number) {
+    return this.change(scope, id, version, async (tx, row) => {
+      if (await this.stock.hasAvailable(tx, row.tenant, id)) throw new ConflictException('IN_STOCK');
+      row.archivedAt = new Date();
+      row.version++;
+      await this.repo.save(tx, row);
+    });
+  }
+
+  star(scope: string | undefined, id: number, starred: boolean) {
+    return this.change(scope, id, null, (tx, row, user) =>
+      this.repo.star(tx, row.tenant, user.actor, id, starred));
+  }
+}
+```
+
+## Endpoint và phân quyền
+
+Dùng response header khi SSR yêu cầu X-Include-View. Angular giữ scope gắn với lần tải quyền. Khi phát hiện thay đổi phiên, hủy UI cũ trước khi nạp lại. Trình duyệt gọi qua host cùng origin. Gateway kiểm tra origin và CSRF, chỉ chuyển tiếp những route và header cần dùng.
+
+SSE gửi ảnh chụp tồn kho mới khi thay đổi, giới hạn 60 giây mỗi kết nối, kiểm lại phiên khi đọc. Đây là ví dụ polling có giới hạn mỗi tiến trình. Nếu cần phục vụ nhiều kết nối, đo tải pool, dùng kênh phân phối riêng và phân quyền từng lần đăng ký.
+
+<!-- example: src/modules/mdm/features/product/product.controller.ts -->
+```ts
+import {
+  Body, Controller, Delete, Get, Headers, HttpCode, HttpException, Param,
+  Post, Put, Query, Res,
+} from '@nestjs/common';
+import type { Response } from 'express';
+import { setTimeout as pause } from 'node:timers/promises';
+import { favorite, identifier, intent, match, paging, parse, write } from './product.dto';
+import { ProductService } from './product.service';
+
+@Controller('products')
+export class ProductController {
+  constructor(private readonly service: ProductService) {}
+  private streams = 0;
+
+  @Get()
+  list(@Query() request: unknown) { return this.service.list(paging(request, true)); }
+
+  @Post('search') @HttpCode(200)
+  search(@Body() request: unknown) { return this.service.list(paging(request)); }
+
+  @Post('count') @HttpCode(200)
+  count(@Body() request: unknown) { return this.service.list(paging(request), true); }
+
+  @Get(':id')
+  read(@Param('id') id: string) { return this.service.read(parse(identifier, id)); }
+
+  @Post()
+  async create(@Headers('x-view-scope') scope: string | undefined, @Headers('idempotency-key') key: string,
+    @Body() body: unknown, @Res({ passthrough: true }) res: Response) {
+    const result = await this.service.create(scope, parse(intent, key), parse(write, body));
+    res.status(result.status);
+    return result.data;
+  }
+
+  @Put(':id')
+  update(@Headers('x-view-scope') scope: string, @Param('id') id: string,
+    @Headers('if-match') version: string, @Body() body: unknown) {
+    return this.service.update(scope, parse(identifier, id), match(version), parse(write, body));
+  }
+
+  @Delete(':id') @HttpCode(204)
+  archive(@Headers('x-view-scope') scope: string, @Param('id') id: string, @Headers('if-match') version: string) {
+    return this.service.archive(scope, parse(identifier, id), match(version));
+  }
+
+  @Put(':id/star')
+  star(@Headers('x-view-scope') scope: string, @Param('id') id: string, @Body() body: unknown) {
+    return this.service.star(scope, parse(identifier, id), parse(favorite, body).starred);
+  }
+
+  @Get(':id/stock')
+  stock(@Param('id') id: string) { return this.service.quantity(parse(identifier, id)); }
+
+  @Get(':id/events')
+  async events(@Param('id') raw: string, @Res() res: Response) {
+    const id = parse(identifier, raw);
+    if (this.streams >= 100) throw new HttpException('LIMIT', 429);
+    this.streams++;
+    try {
+      let last: number | undefined;
+      const expires = Date.now() + 60_000;
+      while (!res.destroyed && Date.now() < expires) {
+        const { quantity } = await this.service.quantity(id, true);
+        if (res.destroyed) return;
+        if (!res.headersSent) res.writeHead(200, { 'Content-Type': 'text/event-stream', 'X-Accel-Buffering': 'no' });
+        if (last !== quantity && !res.writableNeedDrain) {
+          res.write('data: ' + JSON.stringify({ quantity }) + '\n\n');
+          last = quantity;
+        }
+        await pause(500);
+      }
+      res.end();
+    } finally { this.streams--; }
+  }
+}
+```
+
+## Đăng ký trong module
+
+ProductModule đăng ký entity và provider nội bộ. MdmModule chỉ export Directory để Sales đọc bảng giá. Không inject ProductRepository từ Sales. Phần kho cung cấp thao tác có tên nghiệp vụ qua entry của Inventory.
+
+<!-- example: src/modules/mdm/features/product/product.module.ts -->
+```ts
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { IdentityModule } from '../../../identity';
+import { InventoryModule } from '../../../inventory';
+import { Product } from './product.entity';
+import { ProductController } from './product.controller';
+import { ProductRepository } from './product.repository';
+import { ProductService } from './product.service';
+
+@Module({
+  imports: [IdentityModule, InventoryModule, TypeOrmModule.forFeature([Product])],
+  providers: [ProductRepository, ProductService], controllers: [ProductController],
+})
+export class ProductModule {}
+```
+
+<!-- example: src/modules/mdm/mdm.module.ts -->
+```ts
+import { Module } from '@nestjs/common';
+import { Directory } from './features/directory/directory.service';
+import { ProductModule } from './features/product/product.module';
+
+@Module({ imports: [ProductModule], providers: [Directory], exports: [Directory] })
+export class MdmModule {}
+```
+
+## Nghiệm thu
+
+- [ ] Cùng bản ghi mở được từ hai giao diện, giữ mã và trạng thái khi chỉ cập nhật tên.
+- [ ] Retry lệnh tạo, xung đột khi cập nhật và khi xóa, scope cũ và quyền chỉ đọc được kiểm qua HTTP.
+- [ ] Danh sách và tổng số cùng bộ lọc, phân biệt tenant và không hiển thị bản ghi đã xóa.

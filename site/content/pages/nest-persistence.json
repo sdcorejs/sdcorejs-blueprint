@@ -44,17 +44,15 @@
     {
       "title": "Tra giá",
       "ref": "nestjs/persistence.md#tra-cứu-mdm",
-      "text": "Tra tất cả SKU trong một truy vấn. Giữ khóa chia sẻ khi đối chiếu bảng giá hiện tại.",
+      "text": "Chỉ bán sản phẩm còn hoạt động, chưa xóa và có giá. Khi ghi, kiểm tra lại giá với khóa chia sẻ.",
       "focus": [
         1
       ],
       "file": "mdm",
       "lines": [
-        17,
-        19,
-        22,
-        23,
-        24
+        13,
+        14,
+        25
       ]
     },
     {
@@ -84,12 +82,12 @@
       ],
       "file": "stock",
       "lines": [
-        24,
-        25,
         28,
-        29,
-        30,
-        33
+        31,
+        34,
+        35,
+        36,
+        39
       ]
     }
   ],

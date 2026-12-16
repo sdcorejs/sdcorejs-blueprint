@@ -4,7 +4,7 @@ Bộ quy ước, kiến trúc và mẫu triển khai cho các project trong hệ
 
 - [Angular](angular/README.md): kiến trúc ứng dụng Angular với module/feature tự chứa, public configuration, routes, services, assets và tổ chức test.
 - [React Foundation và Next.js App Router](react/README.md) gồm cấu trúc feature, service, form, SSR, hydration, CSR theo tương tác, phân quyền, Server Actions và cache. [Mở Next.js trên site](https://sdcorejs.github.io/sdcorejs-blueprint/#/nextjs).
-- [NestJS](nestjs/README.md) gồm module nghiệp vụ, phiên, DTO, TypeORM, PostgreSQL và giao dịch lập duyệt đơn. [Mở NestJS trên site](https://sdcorejs.github.io/sdcorejs-blueprint/#/nestjs).
+- [NestJS](nestjs/README.md) gồm [module và feature](nestjs/architecture.md), [CRUD Product](nestjs/product.md), TypeORM, PostgreSQL, giao dịch lập duyệt đơn, [outbox](nestjs/operations.md) và [ESLint](nestjs/conventions/eslint.md). [Mở NestJS trên site](https://sdcorejs.github.io/sdcorejs-blueprint/#/nestjs).
 
 Markdown là tài liệu tham khảo cho AI và developer và là nguồn quy tắc. [Site trực quan](https://sdcorejs.github.io/sdcorejs-blueprint/) trình bày lại cùng các quy tắc bằng hình, từng bước và code explorer; mã nguồn site ở [site/](site/README.md). Quy tắc đồng bộ Markdown ↔ UI nằm trong [AGENTS.md](AGENTS.md).
 
@@ -33,6 +33,10 @@ Các mẫu giả định Blueprint ở `docs/blueprint/`. Đổi đường dẫn
 Đã có [cấu trúc project Angular](angular/project-structure/README.md) và các mẫu code nền tảng. Giao diện nghiệp vụ dùng Core UI thuộc [UI patterns](angular/ui-patterns.md), được phát triển riêng.
 
 Mẫu React dùng HTML chuẩn. Next.js minh họa [catalog công khai SSG và ISR](react/nextjs/public-catalog.md), portal theo phiên, [bảng và tương tác](react/nextjs/interactions.md), [tenant và tồn kho realtime](react/nextjs/operations.md). [React SPA](react/spa/README.md) chạy độc lập với Next.js. Hai consumer dùng [API HTTP với SQLite](validation/product-api/README.md) cục bộ. Chưa kiểm chứng Core React, backend bên ngoài hay CDN.
+
+## Product qua hai giao diện
+
+Tạo tại `/alpha/product/create` trên Angular hoặc `/mdm/product/create` trên Next.js. Mở cùng ID từ ứng dụng kia để sửa, thử xóa mềm khi phiên bản cũ và đối chiếu PostgreSQL. [Hợp đồng](nestjs/product.md) giữ cả GET và POST cho danh sách. [Bộ tích hợp](validation/nestjs-consumer/README.md) cấp phiên kiểm thử riêng.
 
 ## Lập và duyệt đơn hàng
 

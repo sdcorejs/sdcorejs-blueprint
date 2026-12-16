@@ -68,13 +68,11 @@
       ],
       "file": "source-2",
       "lines": [
-        10,
-        11,
         12,
-        14,
+        15,
+        19,
         21,
-        22,
-        24
+        27
       ]
     },
     {
@@ -87,10 +85,24 @@
       "file": "source-2",
       "lines": [
         2,
-        3,
-        21,
-        23,
-        24
+        22,
+        24,
+        25
+      ]
+    },
+    {
+      "title": "Xác nhận xóa",
+      "ref": "react/nextjs/rendering.md#chi-tiết-theo-id",
+      "text": "Hiển thị xác nhận khi có quyền và phiên bản hợp lệ. Khóa nút trong khi chờ Server Action.",
+      "file": "archive",
+      "focus": [
+        2
+      ],
+      "lines": [
+        5,
+        7,
+        8,
+        9
       ]
     }
   ],

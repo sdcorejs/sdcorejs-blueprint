@@ -143,8 +143,8 @@ test('NestJS controller, track and template are locked to their Markdown source'
   edit(root, 'site/content/nestjs-home.json', 'API với NestJS', 'API với NestJS 11.0');
   const { status, output } = run(root);
   assert.equal(status, 1);
-  assert.match(output, /N-04 nest-http \(#\/nest-http\)\n  - nestjs\/http\.md:\d+ \(src\/sales\/index\.ts\): code mẫu đã đổi/u);
-  assert.match(output, /N-08 nest-ai \(#\/nest-ai\)\n  - nestjs\/AGENTS\.template\.md:/u);
+  assert.match(output, /N-04 nest-http \(#\/nest-http\)\n  - nestjs\/http\.md:\d+ \(src\/modules\/sales\/features\/order\/order\.controller\.ts\): code mẫu đã đổi/u);
+  assert.match(output, /N-12 nest-ai \(#\/nest-ai\)\n  - nestjs\/AGENTS\.template\.md:/u);
   assert.match(output, /phiên bản viết cứng/u);
 });
 
@@ -154,4 +154,32 @@ test('an AI template cannot reference a different stack', () => {
   const { status, output } = run(root);
   assert.equal(status, 1);
   assert.match(output, /R-18 next-ai \(#\/next-ai\)\n  - files\.agents: Mẫu AGENTS\.md sai track/u);
+});
+
+test('Product, worker and ESLint are tracked from runnable Markdown', () => {
+  const root = copyRepo();
+  edit(root, 'nestjs/product.md', 'this.stock.hasAvailable', 'this.stock.ignoreAvailable');
+  edit(root, 'nestjs/operations.md', 'await client.send(event)', 'await client.notify(event)');
+  edit(root, 'nestjs/conventions/eslint.md', 'blueprint/module-boundaries', 'blueprint/new-rule');
+  edit(root, 'site/content/pages/nest-lint.json', 'blueprint/module-boundaries', 'blueprint/missing-rule');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /product\.service\.ts\): code mẫu đã đổi/u);
+  assert.match(output, /outbox\.worker\.ts\): code mẫu đã đổi/u);
+  assert.match(output, /blueprint\/missing-rule: rule không có/u);
+});
+
+test('the NestJS explorer includes every runnable file outside hidden documents', async () => {
+  const { exampleIndex, exampleKey, loadDocs, loadSite } = await import('../lib/model.mjs');
+  const { pageMap } = loadSite();
+  const hidden = new Set((pageMap.hidden ?? []).map(item => item.file));
+  const shown = new Set(Object.values(pageMap.pages)
+    .filter(page => page.stack === 'nestjs')
+    .flatMap(page => Object.values(page.files ?? {}).filter(file => file.example)
+      .map(file => exampleKey('nestjs', file.example))));
+  const expected = [...exampleIndex(loadDocs())]
+    .filter(([, [source]]) => source.doc.file.startsWith('nestjs/') && !hidden.has(source.doc.file))
+    .map(([key]) => key);
+  assert.ok(expected.length > 0);
+  for (const key of expected) assert.ok(shown.has(key), 'Missing NestJS example ' + key);
 });

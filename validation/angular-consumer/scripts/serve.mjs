@@ -18,16 +18,18 @@ if (process.argv.includes('--sales-fixture')) {
   seedSales(sales, db);
 }
 http.createServer((req, res) => {
-  // Fixed loopback test gateway. Only forward the Sales route, scope and session credential.
-  if (nest && /^\/api\/sales\/(?:directory|[\da-f-]{36})$/.test(req.url)) {
-    if (req.method !== 'GET' && (req.method !== 'PUT' || req.headers.origin !== 'http://127.0.0.1:4317')) {
+  // Fixed loopback gateway. Mount names are not tenant identities.
+  const products = /^\/api\/(?:alpha|beta)(\/products(?:\/[1-9]\d{0,8})?(?:\?[^#]*)?)$/.exec(req.url);
+  const productPath = req.url === '/api/permissions' ? '/permissions' : products?.[1];
+  if (nest && (productPath || /^\/api\/sales\/(?:directory|[\da-f-]{36})$/.test(req.url))) {
+    if (req.method !== 'GET' && (!['PUT', 'POST', 'DELETE'].includes(req.method) || req.headers.origin !== 'http://127.0.0.1:4317')) {
       return res.writeHead(403).end();
     }
-    const session = /(?:^|; *)session=([ab]-(?:author|approver))(?:;|$)/.exec(req.headers.cookie ?? '');
+    const session = /(?:^|; *)session=([ab]-(?:author|approver|editor|viewer))(?:;|$)/.exec(req.headers.cookie ?? '');
     const headers = { authorization: 'Bearer ' + (session?.[1] ?? 'missing') };
-    for (const key of ['content-type', 'x-view-scope']) if (req.headers[key]) headers[key] = req.headers[key];
+    for (const key of ['content-type', 'x-view-scope', 'if-match', 'idempotency-key']) if (req.headers[key]) headers[key] = req.headers[key];
     const proxy = http.request({
-      host: '127.0.0.1', port: 4330, path: req.url.slice(4), method: req.method, headers,
+      host: '127.0.0.1', port: 4330, path: productPath ?? req.url.slice(4), method: req.method, headers,
       signal: AbortSignal.timeout(8000),
     }, upstream => {
       res.writeHead(upstream.statusCode, upstream.headers);
@@ -42,7 +44,7 @@ http.createServer((req, res) => {
   }
   if (sales && req.url.startsWith('/api/sales/')) {
     req.url = req.url.slice(4);
-    const session = /(?:^|; )session=([ab]-(?:author|approver))(?:;|$)/.exec(req.headers.cookie ?? '');
+    const session = /(?:^|; )session=([ab]-(?:author|approver|editor|viewer))(?:;|$)/.exec(req.headers.cookie ?? '');
     req.headers.authorization = 'Bearer ' + (session?.[1] ?? 'missing');
     return sales.handle(req, res);
   }

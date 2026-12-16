@@ -188,6 +188,7 @@ export function versions() {
   const react = readJson(path.join(repoDir, 'validation/react-foundation/package.json'));
   const next = readJson(path.join(repoDir, 'validation/nextjs-consumer/package.json'));
   const nest = readJson(path.join(repoDir, 'validation/nestjs-consumer/package.json'));
+  if (nest.dependencies['@nestjs/common'] !== nest.dependencies['@nestjs/core']) throw new Error('NestJS common / core version mismatch');
   const spa = readJson(path.join(repoDir, 'validation/react-spa/package.json'));
   for (const name of ['react', 'react-dom', '@sdcorejs/utils']) {
     if (spa.dependencies[name] !== react.dependencies[name]) throw new Error('React / SPA version mismatch: ' + name);

@@ -81,6 +81,8 @@ Khi truy cập trực tiếp, kiểm quyền trước khi đọc bản ghi. Ch�
 ```tsx
 import Link from 'next/link';
 import { LiveStock } from '../live-stock';
+import { Archive } from '../archive';
+import { archiveProduct } from '../actions';
 import { Favorite } from '../favorite';
 import { setFavorite } from '../favorite-action';
 import { StockCheck } from '@/modules/mdm/features/product/client';
@@ -103,8 +105,27 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
       <LiveStock key={scope + ':' + id} id={id} scope={scope}>
         <StockCheck key={id} scope={scope} endpoint={'/api/product/' + id + '/stock'} />
       </LiveStock>
+      {canWrite && product.archiveVersion && <Archive key={scope + ':' + id + ':' + product.archiveVersion}
+        remove={archiveProduct.bind(null, scope, id, product.archiveVersion)} />}
     </PrivateView>
   );
+}
+```
+
+Chỉ cho phép xác nhận xóa mềm khi backend báo canArchive, có phiên bản hợp lệ và người dùng có quyền ghi. Khóa thao tác đang gửi. Mở lại chi tiết khi có xung đột để đối chiếu.
+
+<!-- example: src/app/mdm/product/archive.tsx -->
+```tsx
+'use client';
+import { useActionState } from 'react';
+
+export function Archive({ remove }: { remove: (previous: string, data: FormData) => Promise<string> }) {
+  const [message, action, pending] = useActionState(remove, '');
+  return <form action={action}>
+    <label><input type="checkbox" name="confirm" value="yes" required /> Xác nhận xóa sản phẩm</label>
+    <button type="submit" disabled={pending}>Xóa sản phẩm</button>
+    {message && <p role="alert">{message}</p>}
+  </form>;
 }
 ```
 

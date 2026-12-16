@@ -27,7 +27,7 @@
     {
       "title": "Phân chia theo nghiệp vụ",
       "ref": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
-      "text": "Chỉ công bố dịch vụ mà module khác cần. Với CRUD đơn giản, bắt đầu bằng controller và service. Khi phải giữ kho và ghi đơn cùng lúc, Sales điều phối và Inventory giữ khóa. Nếu xuất hiện phụ thuộc vòng, xem lại bên điều phối.",
+      "text": "Tổ chức theo nghiệp vụ và feature. Đặt controller, store, policy cạnh phần sở hữu. Sales điều phối, Inventory giữ khóa.",
       "focus": [
         0
       ],
@@ -36,11 +36,39 @@
         2,
         3,
         4,
-        5,
-        6,
-        7,
-        8,
-        11
+        13,
+        18,
+        22,
+        33
+      ]
+    },
+    {
+      "title": "Công bố API",
+      "ref": "nestjs/architecture.md#quy-ước-module-và-feature",
+      "text": "Công bố MdmModule và Directory ở index. Chỉ export provider cần cho module gọi. Dùng import trực tiếp bên trong module.",
+      "file": "mdm",
+      "focus": [
+        1
+      ],
+      "lines": [
+        1,
+        2
+      ]
+    },
+    {
+      "title": "Chọn mức tách",
+      "ref": "nestjs/architecture.md#quy-ước-module-và-feature",
+      "text": "Simple cho CRUD nhỏ. Product tách mapper và repository. Order tách policy, query và use case. Tên file dùng kebab-case và hậu tố vai trò.",
+      "file": "tree",
+      "focus": [
+        0
+      ],
+      "lines": [
+        27,
+        29,
+        40,
+        41,
+        42
       ]
     },
     {
@@ -52,13 +80,8 @@
       ],
       "file": "host",
       "lines": [
-        16,
-        20,
-        21,
-        22,
-        23,
-        24,
-        26
+        14,
+        15
       ]
     },
     {
@@ -68,15 +91,13 @@
       "focus": [
         2
       ],
-      "file": "host",
+      "file": "config",
       "lines": [
-        42,
-        44,
-        45,
-        46,
-        48,
-        52,
-        53
+        19,
+        21,
+        23,
+        29,
+        30
       ]
     },
     {
@@ -86,12 +107,29 @@
       "focus": [
         3
       ],
-      "file": "host",
+      "file": "config",
       "lines": [
-        34,
-        35,
-        36,
-        40
+        11,
+        17
+      ]
+    },
+    {
+      "title": "Từ mẫu đến repo",
+      "ref": "nestjs/architecture.md#thư-mục-cấp-dự-án",
+      "text": "Ở dự án độc lập, đặt mã ở src, tách test tích hợp, fixture và E2E. Chỉ thêm công cụ triển khai khi cần.",
+      "file": "root",
+      "focus": [
+        0
+      ],
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        13,
+        14,
+        16
       ]
     }
   ],

@@ -76,6 +76,21 @@
         42,
         43
       ]
+    },
+    {
+      "title": "Xóa theo phiên bản",
+      "ref": "react/project-structure/services.md#service-theo-entity",
+      "text": "Chỉ bật xóa khi backend trả canArchive và version hợp lệ. Gửi DELETE kèm If-Match và chờ 204.",
+      "file": "source-2",
+      "focus": [
+        1
+      ],
+      "lines": [
+        58,
+        92,
+        95,
+        97
+      ]
     }
   ],
   "do": {

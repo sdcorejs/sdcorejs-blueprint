@@ -2,27 +2,60 @@
 
 ## Phân chia theo nghiệp vụ
 
-`src/app.ts` là điểm ghép ứng dụng. Đặt code thay đổi cùng nhau trong một module. Trong mẫu nhỏ, file `index.ts` công bố module và dịch vụ cho bên gọi. Khi lớn lên, tách controller, use case, store và policy bên trong module, giữ nguyên entry. Không import controller hay bảng nội bộ của module khác từ Sales.
+`src/app.module.ts` ghép các module. `main.ts` khởi động tiến trình, `app.config.ts` cấu hình HTTP. Đặt code thay đổi cùng nhau trong một module. File `index.ts` ở gốc module là điểm vào công khai. Khi lớn lên, tách controller, use case, store và policy bên trong module, giữ nguyên entry. Không import controller hay bảng nội bộ của module khác từ Sales.
 
 ```text
 src/
-  app.ts
-  errors.ts
-  database/initial.ts
-  identity/index.ts
-  mdm/index.ts
-  inventory/index.ts
-  sales/
-    command.ts
-    orders.ts
-    service.ts
-    index.ts
+  main.ts
+  app.module.ts
+  app.config.ts
+  configurations/environment.config.ts
+  database/
+    database.module.ts
+    migrations/
+      initial.ts
+      product.ts
+      outbox.ts
+  shared/filters/api-errors.filter.ts
+  modules/
+    identity/
+      index.ts
+      features/session/session.module.ts
+    mdm/
+      index.ts
+      mdm.module.ts
+      features/
+        directory/directory.service.ts
+        product/
+          product.module.ts
+          product.controller.ts
+          product.service.ts
+          product.dto.ts
+          product.mapper.ts
+          product.entity.ts
+          product.repository.ts
+    inventory/
+      index.ts
+      features/stock/stock.module.ts
+    sales/
+      index.ts
+      features/order/
+        order.module.ts
+        order.controller.ts
+        order.command.ts
+        order.repository.ts
+        order.policy.ts
+        order-query.service.ts
+        change-order.use-case.ts
+  infrastructure/outbox/outbox.module.ts
+  integrations/notification/notification.client.ts
+  workers/outbox.worker.ts
 ```
 
 | Chủ sở hữu | Hợp đồng công khai | Quyết định nội bộ |
 | --- | --- | --- |
 | Identity | Phiên hiện tại và kiểm tra lại khi ghi | Cách xác thực, thu hồi và lấy tenant |
-| MDM | Tra cứu khách hàng, hàng hóa và giá | Điều kiện có thể bán |
+| MDM | Product và tra cứu khách hàng, hàng hóa, giá | Mã, trạng thái, phiên bản và điều kiện có thể bán |
 | Inventory | Xem và giữ số lượng | Khóa dòng, xử lý thiếu hàng |
 | Sales | Danh mục cho form, đọc, xử lý lệnh và lịch sử | Vòng đời đơn, quyền bản ghi, bản ghi chống lặp |
 
@@ -37,42 +70,107 @@ Với tính năng mới, xác định ai có quyền thay đổi dữ liệu và
 
 Nên truyền EntityManager theo tham số cho các thao tác cần chung giao dịch. Mức liên kết này phù hợp khi cùng dùng TypeORM. Với Prisma, truyền transaction client của cùng callback. Nếu có hai engine độc lập, không coi hai callback lồng nhau là một giao dịch.
 
+## Quy ước module và feature
+
+Dùng cây `src/modules/<module>/features/<feature>` thống nhất với [Angular](../angular/project-structure/README.md) và [Next.js](../react/project-structure/README.md). Router và vòng đời của mỗi framework vẫn do host quản lý. Module là ranh giới quyền sở hữu dữ liệu. Feature nhóm những file thường sửa cùng nhau. Không bắt buộc tạo một Nest module cho từng thư mục.
+
+| Mức | Điểm bắt đầu | Khi tách tiếp |
+| --- | --- | --- |
+| Simple | Controller, service và DTO. Dùng repository sẵn có khi đủ. | Khi cần ánh xạ, lọc theo tenant hoặc truy vấn lặp |
+| Standard | Product có entity, mapper, repository và service cạnh nhau | Khi một lệnh có nhiều bước, quyền và điểm rollback |
+| Complex | Order tách policy, query, use case và repository | Khi nhiều lệnh có quy trình khác nhau, tách từng use case. Thêm outbox cho tác vụ sau commit cần thử lại |
+
+Tên file dùng kebab-case và hậu tố chỉ vai trò, chẳng hạn `product.repository.ts` và `change-order.use-case.ts`. Tên class dùng PascalCase. Chỉ tạo thư mục `dto/`, `policies/` hay `use-cases/` khi nhóm đã có nhiều file. Đặt unit test cạnh logic hoặc trong `tests/` của feature. Tách HTTP, migration và E2E liên ứng dụng ở cấp dự án.
+
+MUST đi qua `index.ts` khi dùng module khác. Chọn đích danh symbol TypeScript và dùng `exports` của Nest để công bố provider cho DI. Trong cùng module, import file trực tiếp để tránh vòng qua index của chính mình. Không xuất toàn bộ repository hay entity ra ngoài. Chỉ đưa tiện ích độc lập nghiệp vụ vào `shared/`. Không kéo worker hoặc adapter tích hợp vào controller.
+
+Ví dụ public API của ba module bên dưới. MDM công bố tra cứu cho Sales, giữ repository Product bên trong. Sales chỉ cần công bố module cho host.
+
+<!-- example: src/modules/identity/index.ts -->
+```ts
+export { IdentityModule, Identity, type Actor } from './features/session/session.module';
+```
+
+<!-- example: src/modules/inventory/index.ts -->
+```ts
+export { InventoryModule, Stock } from './features/stock/stock.module';
+```
+
+<!-- example: src/modules/sales/index.ts -->
+```ts
+export { SalesModule } from './features/order/order.module';
+```
+
+<!-- example: src/modules/mdm/index.ts -->
+```ts
+export { MdmModule } from './mdm.module';
+export { Directory } from './features/directory/directory.service';
+```
+
+## Thư mục cấp dự án
+
+Bố cục gợi ý cho ứng dụng độc lập dưới đây. Chỉ tạo thư mục khi có nội dung. Trong Blueprint, runner nằm tại `validation/nestjs-consumer`. Thư mục `generated/src/` là kết quả trích từ Markdown. Khi dùng cho ứng dụng mới, đặt cây TypeScript ở `src/` và giữ code của dự án trong Git.
+
+```text
+backend/
+  src/
+  test/
+    integration/
+    e2e/
+    fixtures/
+  docs/
+    architecture/
+    decisions/
+    api/
+  scripts/
+  .github/workflows/
+  .env.example
+  AGENTS.md
+  README.md
+  eslint.config.mjs
+  tsconfig.json
+  package.json
+  package-lock.json
+```
+
+Ghi lệnh cài, build, migration và chạy trong README. `.env.example` chỉ liệt kê tên biến và giá trị mẫu an toàn. Tách seed tham chiếu khỏi fixture tài khoản thử. Chỉ thêm Dockerfile, Compose hoặc cấu hình Nest CLI khi dự án dùng công cụ đó. Hệ thống cũ có thể chuyển từng feature sau khi có test hợp đồng ở cả hai đầu.
+
 ## Ghép host
 
 Dùng `SdCoreModule.forRoot` một lần, đặt `ContextService` trong vòng đời request của Core. Không lưu tenant hiện tại trong biến cấp module. Dùng DataSource của host và đăng ký migration tường minh. Mẫu bật migration khi dựng database thử nghiệm. Ở môi trường thật, áp dụng migration bằng một job triển khai riêng trước khi nhận traffic.
 
-<!-- example: src/app.ts -->
+<!-- example: src/app.module.ts -->
 ```ts
-import 'reflect-metadata';
-import { randomUUID } from 'node:crypto';
 import { Module, type DynamicModule } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
-import type { NestExpressApplication } from '@nestjs/platform-express';
-import { TypeOrmModule } from '@nestjs/typeorm';
 import { SdCoreModule } from '@sdcorejs/nestjs';
-import { DataSource } from 'typeorm';
-import { InitialSales1780000000000 } from './database/initial';
-import { ApiErrors } from './errors';
-import { IdentityModule } from './identity';
-import { SalesModule } from './sales';
+import { DatabaseModule } from './database/database.module';
+import { IdentityModule } from './modules/identity';
+import { MdmModule } from './modules/mdm';
+import { SalesModule } from './modules/sales';
 
 @Module({})
-class AppModule {
+export class AppModule {
   static register(url: string): DynamicModule {
     return {
       module: AppModule,
       imports: [
-        SdCoreModule.forRoot(),
-        TypeOrmModule.forRoot({
-          type: 'postgres', url, synchronize: false, retryAttempts: 1,
-          migrations: [InitialSales1780000000000],
-          extra: { connectionTimeoutMillis: 3000, statement_timeout: 5000, lock_timeout: 3000 },
-        }),
-        IdentityModule, SalesModule,
+        SdCoreModule.forRoot(), DatabaseModule.register(url),
+        IdentityModule, MdmModule, SalesModule,
       ],
     };
   }
 }
+```
+
+<!-- example: src/app.config.ts -->
+```ts
+import 'reflect-metadata';
+import { randomUUID } from 'node:crypto';
+import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { DataSource } from 'typeorm';
+import { AppModule } from './app.module';
+import { ApiErrors } from './shared/filters/api-errors.filter';
 
 type Log = (row: { requestId: string; method: string; status: number; durationMs: number }) => void;
 
@@ -105,6 +203,8 @@ export async function createApi(url: string, log: Log, migrate = false) {
 ```
 
 ## Tích hợp vào dự án
+
+Xem [cấu hình và tác vụ nền](operations.md) cho `main.ts`, cấu hình theo môi trường và worker. Xem [dữ liệu Product](product-data.md) cho DatabaseModule và migration.
 
 Đọc URL qua cấu hình đã kiểm tra của host, gọi `createApi(url, log)` rồi `app.listen`. Bật shutdown hooks cho tiến trình phục vụ lâu dài. Kiểm tra kết nối và trạng thái migration khi đánh giá readiness. Nếu dùng CLI TypeORM, chia sẻ danh sách migration và tách credential DDL khỏi tài khoản chạy ứng dụng. Chọn pool theo tổng số replica và hạn mức DB. Các timeout trong ví dụ cần điều chỉnh theo số đo.
 

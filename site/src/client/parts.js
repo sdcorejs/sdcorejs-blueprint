@@ -124,7 +124,7 @@ export function lintList(page) {
 function lintSection(page) {
   if (page.stack === 'nestjs') {
     return `<section aria-labelledby="lint-${page.id}"><h2 id="lint-${page.id}">Tự động kiểm tra</h2>${lintList(page)}
-      <p class="source-link"><a href="#/nest-testing">Kiểm thử HTTP và E2E với PostgreSQL</a></p></section>`;
+      <p class="source-link"><a href="#/nest-lint">ESLint và phụ thuộc</a> · <a href="#/nest-testing">HTTP và E2E với PostgreSQL</a></p></section>`;
   }
   if (page.stack === 'react') {
     return `<section aria-labelledby="lint-${page.id}"><h2 id="lint-${page.id}">Tự động kiểm tra</h2>${lintList(page)}
@@ -172,7 +172,9 @@ function verification(data, page) {
   if (Object.values(page.files).some(file => file.kind === 'template')) {
     lines.push('Đối chiếu bản tải xuống với Markdown nguồn. Điều chỉnh đường dẫn và lệnh theo dự án.');
   }
-  if (nest && examples) {
+  if (nest && page.id === 'nest-lint') {
+    lines.push('Cấu hình ESLint được trích từ Markdown, chạy trên mã TypeScript và thử với các import hợp lệ lẫn vi phạm.');
+  } else if (nest && examples) {
     lines.push(`${examples} mẫu TypeScript được trích từ Markdown và biên dịch cùng NestJS ${esc(data.versions.nest)}.`);
   } else if (react && examples) {
     const runner = spa ? 'react-spa' : page.sources[0].file.startsWith('react/nextjs/') ? 'nextjs-consumer' : 'react-foundation';
@@ -186,7 +188,7 @@ function verification(data, page) {
   return `<section aria-labelledby="verify-${page.id}"><h2 id="verify-${page.id}">Kiểm chứng</h2>
     <ul class="verify-list">${lines.map(line => `<li>${line}</li>`).join('')}</ul>${demo}
     <p class="source-link" style="margin-top:8px">${nest
-      ? `PostgreSQL ${esc(data.versions.postgres)} · @sdcorejs/nestjs ${esc(data.versions.nestCore)}. <a href="${esc(data.githubBlob)}validation/nestjs-consumer/README.md">validation/nestjs-consumer</a> · HTTP và E2E Sales với phiên mô phỏng.`
+      ? `PostgreSQL ${esc(data.versions.postgres)} · @sdcorejs/nestjs ${esc(data.versions.nestCore)}. <a href="${esc(data.githubBlob)}validation/nestjs-consumer/README.md">validation/nestjs-consumer</a> · HTTP và E2E Product, Sales với phiên mô phỏng.`
       : spa
       ? `React ${esc(data.versions.react)} · React Router ${esc(data.versions.router)} · Vite ${esc(data.versions.vite)}. Build SPA và Playwright với API SQLite cục bộ.`
       : react
