@@ -2,14 +2,15 @@ import { test as base, expect, type Route } from '@playwright/test';
 import { FilterUtilities } from '@sdcorejs/utils/fns';
 import type { PagingReq } from '@sdcorejs/utils/models';
 
-type Product = { id: string; code: string; name: string; status: 'active' | 'inactive' };
+type Product = { version: number; id: string; code: string; name: string; status: 'active' | 'inactive' };
 export const permissions = ['LIST', 'DETAIL', 'CREATE', 'UPDATE'].map(action => 'MDM_PRODUCT_C_' + action);
-export const product = (id = 'one', mount = 'alpha'): Product => ({ id, code: mount.toUpperCase() + '-' + id, name: mount + ' product ' + id, status: 'active' });
+export const product = (id = 'one', mount = 'alpha'): Product => ({ version: 1, id, code: mount.toUpperCase() + '-' + id, name: mount + ' product ' + id, status: 'active' });
 export interface Api {
   requests: Array<{ url: URL; method: string; body: unknown }>;
   permissions: string[];
   records: Map<string, Product>;
   detail?: (route: Route, id: string, mount: string) => Promise<void>;
+  timeoutAfterCreate?: boolean;
   failSave: boolean;
   failList: boolean;
 }
@@ -21,6 +22,7 @@ export const test = base.extend<{ api: Api; browserErrors: void }>({
     expect(errors, 'Uncaught browser exceptions').toEqual([]);
   }, { auto: true }],
   api: async ({ page }, use) => {
+    const intents = new Map<string, Product>();
     const api: Api = { requests: [], permissions: [...permissions], records: new Map(), failSave: false, failList: false };
     await page.route('**/api/**', async route => {
       const request = route.request();
@@ -44,11 +46,18 @@ export const test = base.extend<{ api: Api; browserErrors: void }>({
           filters: JSON.parse(url.searchParams.get('filters') ?? '[]'),
           orders: JSON.parse(url.searchParams.get('orders') ?? '[]'),
         };
-        const rows = Array.from({ length: 65 }, (_, index) => product(index === 0 ? 'one' : String(index + 1), mount))
-          .filter(row => FilterUtilities.match(req.filters ?? [], row));
+        const catalog = new Map<string, Product>();
+        for (let i = 1; i <= 65; i++) {
+          const row = product(i === 1 ? 'one' : String(i), mount);
+          catalog.set(row.id, row);
+        }
+        for (const [key, row] of api.records) {
+          if (key.startsWith(mount + '/')) catalog.set(row.id, row);
+        }
+        const rows = [...catalog.values()].filter(row => FilterUtilities.match(req.filters ?? [], row));
         rows.sort((a, b) => {
           for (const order of req.orders ?? []) {
-            const compared = a[order.field].localeCompare(b[order.field]);
+            const compared = String(a[order.field]).localeCompare(String(b[order.field]));
             if (compared) return order.direction === 'ASC' ? compared : -compared;
           }
           return 0;
@@ -57,8 +66,26 @@ export const test = base.extend<{ api: Api; browserErrors: void }>({
         await route.fulfill({ json: { items: rows.slice(start, start + req.pageSize!), total: rows.length } }); return;
       }
       if (api.failSave) { await route.fulfill({ status: 503, json: { message: 'test failure' } }); return; }
-      const saved = { ...(body as Omit<Product, 'id'>), id: id ?? 'created' };
+      const current = id ? api.records.get(mount + '/' + id) ?? product(id, mount) : undefined;
+      if (current && request.headers()['if-match'] !== '"' + current.version + '"') {
+        await route.fulfill({ status: 412 }); return;
+      }
+      const key = request.headers()['idempotency-key'];
+      if (!id && !key) { await route.fulfill({ status: 400 }); return; }
+      const previous = !id && intents.get(mount + '/' + key);
+      if (previous) {
+        const { code, name, status } = previous;
+        await route.fulfill(JSON.stringify({ code, name, status }) === JSON.stringify(body)
+          ? { json: previous } : { status: 409 });
+        return;
+      }
+      const saved = { ...(body as Omit<Product, 'id' | 'version'>),
+        version: (current?.version ?? 0) + 1, id: id ?? (intents.size ? 'created-' + intents.size : 'created') };
       api.records.set(mount + '/' + saved.id, saved);
+      if (!id) {
+        intents.set(mount + '/' + key, saved);
+        if (api.timeoutAfterCreate) { await route.fulfill({ status: 504 }); return; }
+      }
       await route.fulfill({ json: saved });
     });
     await use(api);

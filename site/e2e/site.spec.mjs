@@ -352,3 +352,13 @@ test('React / Next.js has its own home, search, TSX and Markdown links', async (
   await expect(page.locator('.ex-code')).toContainText('initialName');
   await expect(page.locator('.doc-header a')).toHaveAttribute('href', '#/react');
 });
+
+test('React SPA links to its own consumer and source', async ({ page }) => {
+  await page.goto('#/react-spa');
+  await expect(page.locator('.ex-code')).toContainText('createBrowserRouter');
+  const verification = page.locator('section[aria-labelledby="verify-react-spa"]');
+  await expect(verification).toContainText('validation/react-spa');
+  await expect(verification).toContainText('Vite ' + data.versions.vite);
+  await expect(verification).not.toContainText('nextjs-consumer');
+  await expect(page.locator('.gh-link')).toHaveAttribute('href', /react\/spa\/README\.md$/);
+});

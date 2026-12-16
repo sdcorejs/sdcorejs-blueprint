@@ -36,7 +36,7 @@ Khi phù hợp, ưu tiên `sdcorejs-brainstorming` để khám phá phương án
 
 ## Khi làm việc với consumer React hoặc Next.js
 
-Đọc [hướng dẫn cho AI](react/README.md#ai-review-và-áp-dụng) và hướng dẫn tại repo consumer. Kiểm tra router và phiên bản trước khi áp dụng. Mẫu React dùng chung được kiểm tra độc lập với Next.js. Ví dụ App Router thuộc `react/nextjs/`.
+Đọc [hướng dẫn cho AI](react/README.md#ai-review-và-áp-dụng) và hướng dẫn tại repo consumer. Kiểm tra router và phiên bản trước khi áp dụng. Mẫu React dùng chung được kiểm tra độc lập với Next.js. Ví dụ App Router thuộc `react/nextjs/`. Ví dụ React Router cho SPA thuộc `react/spa/`.
 
 ## Nguồn sự thật
 
@@ -65,7 +65,8 @@ Markdown và site phải luôn nói cùng một điều. Mọi PR đều áp d�
 npm --prefix site run check:sync        # anchor tồn tại, code khớp block, checklist khớp, rule có trong eslint.md, không có Markdown chưa map
 npm --prefix validation/angular-foundation run check   # khi đổi block Angular
 npm --prefix validation/react-foundation run check     # khi đổi block React dùng chung
-npm --prefix validation/nextjs-consumer run check      # khi đổi block React hoặc Next.js
+npm --prefix validation/nextjs-consumer run check      # khi đổi block React hoặc Next.js hay API dùng chung
+npm --prefix validation/react-spa run check            # khi đổi block React hoặc SPA hay API dùng chung
 ```
 
 Không xóa assertion hoặc nới kiểm tra chỉ để PASS. Báo đúng những kiểm tra thực sự đã chạy.

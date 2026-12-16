@@ -1,0 +1,105 @@
+{
+  "desc": "Giữ dữ liệu bảng trong HTML. Xem trước kết quả và phản hồi thao tác ngay sau hydration.",
+  "tldr": [
+    "URL giữ từ khóa và sort",
+    "Hủy truy vấn cũ",
+    "Hoàn tác khi máy chủ từ chối"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Bảng dữ liệu và cập nhật lạc quan",
+    "items": [
+      {
+        "t": "Bộ lọc"
+      },
+      {
+        "t": "Xem trước"
+      },
+      {
+        "t": "Yêu thích"
+      },
+      {
+        "t": "Xác nhận"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Bộ lọc",
+      "ref": "react/nextjs/interactions.md#bộ-lọc-từ-url",
+      "text": "GET đặt lại trang và giữ sort. Xem trước sau khi ngừng gõ, hủy truy vấn cũ.",
+      "file": "source-1",
+      "focus": [
+        0
+      ],
+      "lines": [
+        12,
+        13,
+        27,
+        30
+      ]
+    },
+    {
+      "title": "Xem trước",
+      "ref": "react/nextjs/interactions.md#truy-vấn-xem-trước",
+      "text": "Trả tổng theo đúng phiên. Phân biệt số 0 và lỗi.",
+      "file": "source-2",
+      "focus": [
+        1
+      ],
+      "lines": [
+        6,
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "title": "Yêu thích",
+      "ref": "react/nextjs/interactions.md#phản-hồi-tức-thời",
+      "text": "Hiển thị giá trị mới ngay, khóa nút lúc chờ. Nếu lỗi, quay lại giá trị cũ.",
+      "file": "source-3",
+      "focus": [
+        2
+      ],
+      "lines": [
+        8,
+        15,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "title": "Xác nhận",
+      "ref": "react/nextjs/interactions.md#xác-nhận-phía-server",
+      "text": "Ghi trạng thái đích sau khi kiểm quyền, làm mới chi tiết.",
+      "file": "source-4",
+      "focus": [
+        3
+      ],
+      "lines": [
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  ],
+  "lint": [
+    {
+      "status": "external",
+      "note": "Chạy bộ kiểm chứng và đối chiếu hợp đồng với hệ thống đích."
+    }
+  ],
+  "do": {
+    "ref": "react/nextjs/interactions.md#bộ-lọc-từ-url",
+    "text": "Giữ bộ lọc đã áp dụng trong URL."
+  },
+  "dont": {
+    "ref": "react/nextjs/interactions.md#xác-nhận-phía-server",
+    "text": "Báo đã thanh toán khi chưa có xác nhận.",
+    "quote": "Không hiển thị thành công lạc quan cho thanh toán hoặc duyệt giao dịch."
+  }
+}

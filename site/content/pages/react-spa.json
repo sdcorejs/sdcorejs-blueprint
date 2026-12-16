@@ -1,0 +1,91 @@
+{
+  "desc": "Dùng chung feature Product với một ứng dụng chạy hoàn toàn trên trình duyệt.",
+  "tldr": [
+    "Host phục vụ deep link",
+    "Loader cũ được hủy khi đổi route",
+    "Dùng lại form và service"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "React SPA với Vite và React Router",
+    "items": [
+      {
+        "t": "Điểm vào"
+      },
+      {
+        "t": "Loader"
+      },
+      {
+        "t": "Feature"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Điểm vào",
+      "ref": "react/spa/README.md#điểm-vào-trình-duyệt",
+      "text": "Gắn React vào root. Cấu hình route, trang lỗi và trạng thái chờ trên trình duyệt.",
+      "file": "source-1",
+      "focus": [
+        0
+      ],
+      "lines": [
+        26,
+        30,
+        31,
+        38,
+        52
+      ]
+    },
+    {
+      "title": "Loader",
+      "ref": "react/spa/README.md#loader-và-phiên",
+      "text": "Cấp scope cho transport. Hủy lượt đọc khi chuyển route, đặt timeout riêng cho lần ghi.",
+      "file": "source-2",
+      "focus": [
+        1
+      ],
+      "lines": [
+        7,
+        10,
+        14,
+        24,
+        44
+      ]
+    },
+    {
+      "title": "Feature",
+      "ref": "react/spa/README.md#tái-sử-dụng-feature",
+      "text": "Giữ query trong URL. Dùng lại form và kiểm tra tồn kho từ Foundation. Khi xung đột, vẫn khóa lưu nếu chưa đọc được bản mới.",
+      "file": "source-3",
+      "focus": [
+        2
+      ],
+      "lines": [
+        13,
+        32,
+        39,
+        46,
+        52,
+        53,
+        54,
+        62
+      ]
+    }
+  ],
+  "lint": [
+    {
+      "status": "external",
+      "note": "Chạy bộ kiểm chứng và đối chiếu hợp đồng với hệ thống đích."
+    }
+  ],
+  "do": {
+    "ref": "react/spa/README.md#điểm-vào-trình-duyệt",
+    "text": "Phục vụ HTML cho URL giao diện."
+  },
+  "dont": {
+    "ref": "react/spa/README.md#tái-sử-dụng-feature",
+    "text": "Dùng Server Action để lưu từ SPA.",
+    "quote": "Không dùng Server Action trong SPA."
+  }
+}

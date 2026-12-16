@@ -76,7 +76,7 @@ Playwright bắt mọi `pageerror`; lỗi HTTP được chủ động giả lậ
 - **Hủy Back/Forward phải khôi phục history index.** Với mặc định `canceledNavigationResolution: 'replace'`, Back sau một lần hủy có thể bỏ qua trang trước (create về `about:blank`, update về list thay vì detail). Host dùng `withRouterConfig({ canceledNavigationResolution: 'computed' })`; các regression browser Back/Forward cancel/retry đã qua. Đây là cấu hình host; module/feature không tự can thiệp browser history.
 - **Core đã bảo vệ native unload từ cùng dirty registry.** Không cần thêm listener ở page. Test reload kích hoạt `window.location.reload()` thật; test đóng tab dùng `page.close({ runBeforeUnload: true })`, kiểm tra dialog `beforeunload` và cả cancel/accept. Test đợi effect đăng ký/gỡ listener sau input bằng kiểm tra `defaultPrevented` rồi mới đóng tab thật; không mock `confirm`/`beforeunload`.
 
-Các lựa chọn riêng của host này: sau lưu đi detail; lỗi API lưu dùng thông báo chung và giữ draft; lookup timeout 10 giây; native confirmation của Core cho dirty. Chúng không đặt mặc định nghiệp vụ mới cho Blueprint.
+Các lựa chọn riêng của host này: sau lưu đi detail; khi gặp 409/412, giữ draft, khóa lưu và tải bản mới để đối chiếu, chỉ thử lại GET nếu đọc lỗi, dùng phiên bản mới khi người sửa chấp nhận; lookup timeout 10 giây; native confirmation của Core cho dirty. Chúng không đặt mặc định nghiệp vụ mới cho Blueprint.
 
 ## Core UI được dùng
 
@@ -104,3 +104,7 @@ Unload được kiểm chứng trên desktop Chromium, không suy từ Pixel 7 e
 Quy tắc tối đa ba mục tác vụ và gom từ tác vụ thứ ba khi có hơn ba đã được ghi trong [UI patterns](../../angular/ui-patterns.md). Consumer hiện có ít tác vụ, chưa chạy browser coverage cho `command.children`, `selector.actions.children` hoặc popover detail; các fragment minh họa nhóm không phải bằng chứng AOT/E2E. Bộ quyền được nạp trước activation và giữ ổn định; đổi quyền ngay khi page đang mở chưa nằm trong coverage.
 
 Đã gặp lỗi resolve import Prism của Core khi chạy component specs trong Node/jsdom. Suite dùng browser mode chính thức của Angular/Vitest để chạy Core thật, không mock component hoặc patch `node_modules`. Build còn cảnh báo Sass `if()` deprecated và CommonJS từ dependencies Core; các cảnh báo này không bị tắt. Consumer kiểm chứng correctness và scope, chưa đặt ngân sách performance cho bundle Core.
+
+## Toàn vẹn dữ liệu và phiên
+
+Bộ thử giả lập lỗi 504 sau khi đã tạo, thử lại cùng khóa tạo và sửa từ phiên bản cũ. Host nhận tín hiệu `auth-change`, bỏ cây route và chạy lại kiểm tra quyền khi mở module. Consumer không triển khai nhà cung cấp đăng nhập. API thật cần hỗ trợ kiểm tra phiên bản nguyên tử và lưu khóa chống ghi trùng. Xem [service](../../angular/project-structure/services.md#feature-api-service).

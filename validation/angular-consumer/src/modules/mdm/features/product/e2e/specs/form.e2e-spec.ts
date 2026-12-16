@@ -1,4 +1,4 @@
-import { test, expect } from '../../../../e2e/fixtures/api.fixture';
+import { test, expect, product } from '../../../../e2e/fixtures/api.fixture';
 
 test('create validates, preserves draft on failed save, then saves only SaveReq fields', async ({ page, api }) => {
   const dialogs: string[] = [];
@@ -39,6 +39,8 @@ test('update receives preload, locks business identifier and saves edited data',
   await page.getByRole('button', { name: 'Lưu', exact: true }).click();
   await expect(page).toHaveURL(/\/one$/);
   await expect(page.locator('detail')).toContainText('Updated product');
+  await page.getByRole('button', { name: 'Quay lại' }).click();
+  await expect(page.locator('sd-table')).toContainText('Updated product');
   expect(api.requests.find(request => request.method === 'PUT')?.body).toEqual({ code: 'ALPHA-one', name: 'Updated product', status: 'active' });
   const closed = page.waitForEvent('close');
   await page.close({ runBeforeUnload: true });
@@ -67,4 +69,60 @@ test('reverting an edit to the loaded value does not prompt for an unchanged dra
   await page.getByRole('button', { name: 'Quay lại', exact: true }).click();
   await expect(page).toHaveURL(/\/one$/);
   expect(dialogs).toEqual([]);
+});
+
+test('one create intent survives an ambiguous response', async ({ page, api }) => {
+  await page.clock.install();
+  api.timeoutAfterCreate = true;
+  await page.goto('/alpha/product/create');
+  await page.getByRole('textbox', { name: 'Mã sản phẩm' }).fill('NEW-002');
+  await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Retry');
+  const save = page.getByRole('button', { name: 'Lưu', exact: true });
+  await save.click();
+  await expect(page.getByRole('alert')).toContainText('Không thể lưu');
+  await page.clock.runFor(301);
+  await save.click();
+  await expect(page).toHaveURL(/created$/);
+  expect(api.records.size).toBe(1);
+  expect(api.requests.filter(r => r.method === 'POST')).toHaveLength(2);
+});
+
+test('stale edit preserves draft and newer server data', async ({ page, api }) => {
+  await page.clock.install();
+  await page.goto('/alpha/product/one/update');
+  const name = page.getByRole('textbox', { name: 'Tên sản phẩm' });
+  await name.fill('Draft');
+  api.records.set('alpha/one', { ...product(), version: 2, name: 'Newer' });
+  await page.getByRole('button', { name: 'Lưu', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('đã thay đổi');
+  await expect(name).toHaveValue('Draft');
+  expect(api.records.get('alpha/one')?.name).toBe('Newer');
+  const save = page.getByRole('button', { name: 'Lưu', exact: true });
+  await expect(save).toBeDisabled();
+  await expect(page.getByText('Phiên bản mới nhất #2 · Newer')).toBeVisible();
+  await page.getByRole('button', { name: 'Bỏ bản nháp và dùng phiên bản mới' }).click();
+  await expect(name).toHaveValue('Newer');
+  await expect(save).toBeEnabled();
+  await name.fill('Merged');
+  await page.clock.runFor(301);
+  await save.click();
+  await expect(page).toHaveURL(/\/one$/);
+  expect(api.records.get('alpha/one')).toMatchObject({ version: 3, name: 'Merged' });
+});
+
+test('comparison can retry a failed read without resending the stale write', async ({ page, api }) => {
+  await page.goto('/alpha/product/one/update');
+  const name = page.getByRole('textbox', { name: 'Tên sản phẩm' });
+  await name.fill('Keep me');
+  api.records.set('alpha/one', { ...product(), version: 2, name: 'Current' });
+  api.detail = async route => { await route.fulfill({ status: 503 }); };
+  const save = page.getByRole('button', { name: 'Lưu', exact: true });
+  await save.click();
+  await expect(page.getByRole('alert')).toContainText('Chưa tải được phiên bản mới');
+  await expect(save).toBeDisabled();
+  delete api.detail;
+  await page.getByRole('button', { name: 'Thử tải lại phiên bản mới' }).click();
+  await expect(page.getByText('Phiên bản mới nhất #2 · Current')).toBeVisible();
+  await expect(name).toHaveValue('Keep me');
+  expect(api.requests.filter(r => r.method === 'PUT')).toHaveLength(1);
 });

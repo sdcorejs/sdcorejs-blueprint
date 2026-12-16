@@ -1,4 +1,4 @@
-// Both consumers compile the same marked samples. No overrides or fallback files.
+// The three consumers compile the same marked samples. No overrides or fallback files.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,8 +7,9 @@ import { fileURLToPath } from 'node:url';
 const validation = path.dirname(fileURLToPath(import.meta.url));
 const docs = path.resolve(validation, '../react');
 const mode = process.argv[2];
-assert.ok(['foundation', 'next'].includes(mode));
-const project = path.join(validation, mode === 'next' ? 'nextjs-consumer' : 'react-foundation');
+const targets = { foundation: 'react-foundation', next: 'nextjs-consumer', spa: 'react-spa' };
+assert.ok(Object.hasOwn(targets, mode));
+const project = path.join(validation, targets[mode]);
 const out = path.join(project, 'generated');
 const files = new Map();
 for (const name of fs.readdirSync(docs, { recursive: true }).sort()) {
@@ -27,21 +28,24 @@ for (const name of fs.readdirSync(docs, { recursive: true }).sort()) {
     assert.match(target, /^src\/(?:[\w\[\]-]+\/)*[\w.-]+\.tsx?$/);
     assert.ok(target.endsWith('.' + lang), target);
     assert.ok(!files.has(target), 'Duplicate example ' + target);
-    const next = name.startsWith('nextjs' + path.sep);
-    if (!next) {
-      assert.match(target, /^src\/modules\//);
-      assert.doesNotMatch(source, /from ['"](?:next(?:\/[^'"]*)?|server-only)['"]/);
+    const folder = name.split(path.sep)[0];
+    const owner = folder === 'nextjs' ? 'next' : folder === 'spa' ? 'spa' : 'foundation';
+    if (owner !== 'next') {
+      assert.match(target, owner === 'spa' ? /^src\/spa\// : /^src\/modules\//);
+      assert.doesNotMatch(source, /['"](?:next(?:\/[^'"]*)?|server-only)['"]/);
     }
-    files.set(target, { source, next });
+    if (owner !== 'spa') assert.doesNotMatch(source, /['"]react-router(?:\/[^'"]*)?['"]/);
+    files.set(target, { source, owner });
   }
 }
 assert.ok(files.has('src/modules/mdm/features/product/index.ts'));
 assert.ok(files.has('src/app/mdm/product/[id]/page.tsx'));
+assert.ok(files.has('src/spa/main.tsx'));
 fs.rmSync(out, { force: true, recursive: true });
 if (mode === 'foundation') fs.rmSync(path.join(project, 'dist'), { force: true, recursive: true });
 let count = 0;
-for (const [target, { next, source }] of files) {
-  if (next && mode === 'foundation') continue;
+for (const [target, { owner, source }] of files) {
+  if (owner !== 'foundation' && owner !== mode) continue;
   const dest = path.join(out, target);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, source);

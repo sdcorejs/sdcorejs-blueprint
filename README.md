@@ -22,7 +22,7 @@ Markdown là tài liệu tham khảo cho AI và developer và là nguồn quy t�
 
 Đã có [cấu trúc project Angular](angular/project-structure/README.md) và các mẫu code nền tảng. Giao diện nghiệp vụ dùng Core UI thuộc [UI patterns](angular/ui-patterns.md), được phát triển riêng.
 
-Mẫu React dùng HTML chuẩn. Next.js consumer chạy list, detail, create, update và tra cứu tồn kho với API kiểm thử riêng. Chưa có ứng dụng React SPA độc lập hay kiểm chứng Core React.
+Mẫu React dùng HTML chuẩn. Next.js minh họa [catalog công khai SSG và ISR](react/nextjs/public-catalog.md), portal theo phiên, [bảng và tương tác](react/nextjs/interactions.md), [tenant và tồn kho realtime](react/nextjs/operations.md). [React SPA](react/spa/README.md) chạy độc lập với Next.js. Hai consumer dùng [API HTTP với SQLite](validation/product-api/README.md) cục bộ. Chưa kiểm chứng Core React, backend bên ngoài hay CDN.
 
 Các ví dụ MDM/Product là tên minh họa, không phải module bắt buộc hoặc API backend đã tồn tại.
 
@@ -31,5 +31,6 @@ Các ví dụ MDM/Product là tên minh họa, không phải module bắt buộc
 - [Angular Foundation](validation/angular-foundation/README.md): trích block Markdown, TypeScript/Sass, DI và HTTP.
 - [Angular consumer](validation/angular-consumer/README.md): Core UI thật, production AOT, router integration và Playwright desktop/mobile; có CI chạy lại.
 - [React Foundation](validation/react-foundation/README.md) kiểm tra strict TypeScript, hợp đồng dữ liệu và HTML ban đầu.
-- [Next.js consumer](validation/nextjs-consumer/README.md) build production từ Markdown và chạy Playwright trên ứng dụng thật với API giả lập.
+- [Next.js consumer](validation/nextjs-consumer/README.md) build production từ Markdown và chạy Playwright trên ứng dụng và API HTTP SQLite cục bộ.
+- [React SPA](validation/react-spa/README.md) kiểm chứng Vite, React Router và Playwright.
 - [Site](site/README.md): `npm run check:sync` kiểm site khớp Markdown; build tĩnh và Playwright cho deep link, bàn phím, 390px, contrast.

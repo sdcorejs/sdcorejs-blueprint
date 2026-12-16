@@ -1,0 +1,97 @@
+{
+  "desc": "Gắn kết nối với đúng phiên và tenant, đóng khi rời màn hình và truy vết lỗi HTTP.",
+  "tldr": [
+    "API quyết định tenant",
+    "Nhận snapshot qua SSE",
+    "Dùng request ID để đối chiếu"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Tenant, realtime và log",
+    "items": [
+      {
+        "t": "Kiểm tra phiên"
+      },
+      {
+        "t": "Luồng dữ liệu"
+      },
+      {
+        "t": "Theo dõi"
+      },
+      {
+        "t": "Log HTTP"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Kiểm tra phiên",
+      "ref": "react/nextjs/operations.md#cách-ly-tenant",
+      "text": "Mỗi truy vấn ràng buộc tenant từ phiên. Giá trị scope công khai giúp phát hiện giao diện cũ.",
+      "file": "source-1",
+      "focus": [
+        0
+      ],
+      "lines": [
+        20,
+        26,
+        28,
+        37
+      ]
+    },
+    {
+      "title": "Luồng dữ liệu",
+      "ref": "react/nextjs/operations.md#kênh-một-chiều",
+      "text": "Chỉ mở luồng tới endpoint cố định khi quyền đọc và phạm vi phiên còn hợp lệ.",
+      "file": "source-2",
+      "focus": [
+        1
+      ],
+      "lines": [
+        8,
+        9,
+        13,
+        19
+      ]
+    },
+    {
+      "title": "Theo dõi",
+      "ref": "react/nextjs/operations.md#trạng-thái-kết-nối",
+      "text": "Bật kết nối khi cần. Nhận giá trị tuyệt đối và đóng khi dừng theo dõi hoặc rời trang.",
+      "file": "source-3",
+      "focus": [
+        2
+      ],
+      "lines": [
+        9,
+        10,
+        17,
+        21
+      ]
+    },
+    {
+      "title": "Log HTTP",
+      "ref": "react/nextjs/operations.md#đối-chiếu-backend",
+      "text": "Đối chiếu request ID với route, status và thời gian. Che dữ liệu riêng, theo dõi tỷ lệ 409/412. Đo chi phí phân trang với offset lớn và giữ thứ tự theo ID khi trùng tên.",
+      "file": "source-2",
+      "focus": [
+        3
+      ]
+    }
+  ],
+  "lint": [
+    {
+      "status": "external",
+      "note": "Chạy bộ kiểm chứng và đối chiếu hợp đồng với hệ thống đích."
+    }
+  ],
+  "do": {
+    "ref": "react/nextjs/operations.md#cách-ly-tenant",
+    "text": "Xác định tenant từ phiên phía server."
+  },
+  "dont": {
+    "ref": "react/nextjs/operations.md#cách-ly-tenant",
+    "text": "Dùng tenant đã gửi từ browser để quyết định quyền.",
+    "quote": "Không dùng tenant do browser gửi để quyết định phạm vi đọc hay ghi."
+  }
+}

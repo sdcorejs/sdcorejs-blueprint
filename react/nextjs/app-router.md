@@ -23,7 +23,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi">
       <body>
-        <nav aria-label="Điều hướng chính"><Link href="/mdm/product">Sản phẩm</Link></nav>
+        <nav aria-label="Điều hướng chính"><Link href="/mdm/product">Sản phẩm</Link>{' '}<Link href="/vi/catalog">Danh mục</Link></nav>
         <main>{children}</main>
       </body>
     </html>
@@ -33,18 +33,11 @@ export default function Layout({ children }: { children: ReactNode }) {
 
 ## Chờ dữ liệu
 
-Trong baseline này, `params` và `searchParams` là Promise. Đọc tại page hoặc handler, kiểm tra dữ liệu trước khi sử dụng. Dùng `loading.tsx` để stream phần khung trước khi dữ liệu đến. Mẫu chỉ đặt loading ở update. Khi đặt ngay trên list và detail, browser tắt JavaScript có thể giữ nguyên fallback dù nội dung đã đến trong stream. Giữ phần đọc chính ngoài boundary này và kiểm tra nội dung nhìn thấy. Không hiển thị bản ghi cũ như kết quả của ID mới. Khi chỉ một vùng chậm, cân nhắc Suspense gần vùng đó.
-
-<!-- example: src/app/mdm/product/[id]/update/loading.tsx -->
-```tsx
-export default function Loading() {
-  return <p role="status">Đang tải sản phẩm…</p>;
-}
-```
+Trong baseline này, `params` và `searchParams` là Promise. Đọc tại page hoặc handler, kiểm tra dữ liệu trước khi sử dụng. Dùng `loading.tsx` để stream phần khung trước khi dữ liệu đến. Để list, detail và form sửa hiện được khi tắt JavaScript, mẫu bỏ `loading.tsx` trên các segment này. Chỉ stream vùng phụ chấp nhận phụ thuộc hydration.
 
 ## Không tìm thấy
 
-Dùng `notFound()` khi ID sai hoặc bản ghi không tồn tại. Khi đã stream header, giao diện not-found có thể đi kèm HTTP 200. Kiểm tra nội dung hiển thị và contract HTTP riêng của API. Không đổi lỗi quyền hay mất mạng thành 404.
+Dùng `notFound()` khi ID sai hoặc bản ghi không tồn tại. Khi đã stream header, giao diện not-found có thể đi kèm HTTP 200. Với deep link tắt JavaScript, bảo đảm có thông báo ở lớp HTTP nếu boundary lỗi của framework cần hydration. Kiểm tra nội dung hiển thị và contract HTTP riêng của API. Không đổi lỗi quyền hay mất mạng thành 404.
 
 <!-- example: src/app/mdm/product/not-found.tsx -->
 ```tsx
@@ -73,8 +66,36 @@ export default function ProductErrorPage() {
 
 Xem [Quy ước page](https://nextjs.org/docs/app/api-reference/file-conventions/page) và [xử lý lỗi](https://nextjs.org/docs/app/getting-started/error-handling).
 
+## HTML 404 tại gateway
+
+Khi mở trực tiếp một bản ghi thiếu với JavaScript bị tắt, Next.js trong bộ kiểm chứng trả HTTP 404 nhưng nội dung lỗi có thể chỉ hiện sau hydration. Nếu cần hỗ trợ trường hợp này, gateway có thể gọi `productFallback(request, response)` sau khi nhận response từ Next.js, trước khi gửi header cho browser. Chỉ thay tài liệu HTML 404 của detail và update bằng trang tĩnh có đường quay lại. Giữ nguyên các phản hồi RSC, API, chuyển hướng, lỗi khác và trang đã stream với status 200.
+
+Đây là hàm dành cho host dùng Fetch API. `next start` không tự kích hoạt hàm này. Bộ thử dùng gateway HTTP trên loopback. Khi áp dụng, giữ chính sách header của host và đối chiếu đường dẫn với base path của ứng dụng.
+
+<!-- example: src/gateway/product-fallback.ts -->
+```ts
+export async function productFallback(request: Request, upstream: Response) {
+  const path = new URL(request.url).pathname;
+  if (request.method !== 'GET' || upstream.status !== 404 ||
+      !/^\/mdm\/product\/[^/]+(?:\/update)?\/?$/.test(path) ||
+      request.headers.has('rsc') || !request.headers.get('accept')?.includes('text/html') ||
+      upstream.headers.get('content-type')?.split(';')[0] !== 'text/html') return upstream;
+
+  await upstream.body?.cancel();
+  return new Response(
+    '<!doctype html><html lang="vi"><meta charset="utf-8"><title>Không tìm thấy sản phẩm</title>' +
+    '<main><h1>Không tìm thấy sản phẩm</h1><a href="/mdm/product">Sản phẩm</a></main></html>',
+    { status: 404, headers: {
+      'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store',
+      'X-Robots-Tag': 'noindex',
+    } },
+  );
+}
+```
+
 ## Nghiệm thu
 
 - [ ] Deep link và reload hoạt động cho list, detail, create và update.
 - [ ] URL sai, lỗi quyền và lỗi upstream dẫn tới trạng thái riêng.
 - [ ] Điều hướng không phụ thuộc việc mở list trước.
+- [ ] Nếu bật gateway, mở thẳng ID thiếu khi tắt JavaScript vẫn thấy thông báo và nhận HTTP 404.

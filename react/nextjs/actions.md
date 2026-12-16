@@ -9,33 +9,45 @@ Dùng Server Action cho thao tác ghi gắn với form của ứng dụng. Khi c
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import { redirect } from 'next/navigation';
 import { ProductError, productId, productName, type SaveState } from '@/modules/mdm/features/product';
 import { products } from '@/server/products';
 
 export async function saveProduct(
-  id: string | null, _previous: SaveState, data: FormData,
+  scope: string, id: string | null, version: number, _previous: SaveState, data: FormData,
 ): Promise<SaveState> {
   let savedId: string;
+  const name = productName(data.get('name'));
   try {
-    const { service } = await products('write');
+    const { service, scope: current } = await products('write');
+    if (current !== scope) return { error: 'Phiên đã thay đổi. Hãy tải lại.' };
     if (id !== null && !productId(id)) return { error: 'Mã định danh không hợp lệ.' };
-    const name = productName(data.get('name'));
-    if (!name) return { error: 'Nhập tên từ 1 đến 80 ký tự.' };
-    savedId = (await service.save(id, name)).id;
+    if (!name) return { invalidName: true, error: 'Nhập tên từ 1 đến 80 ký tự.' };
+    const key = data.get('intent');
+    if (id === null && typeof key !== 'string') return { error: 'Thiếu khóa tạo sản phẩm.' };
+    const intent = id === null ? { id, key: String(key) } : { id, version };
+    try {
+      savedId = (await service.save(intent, name)).id;
+    } catch (error) {
+      if (id && error instanceof ProductError && error.status === 412) {
+        const latest = await service.detail(id).catch(() => null);
+        return { conflict: { id, name: latest?.name }, error: 'Sản phẩm đã thay đổi. Đối chiếu trước khi lưu.' };
+      }
+      throw error;
+    }
   } catch (error) {
     if (error instanceof ProductError) {
       if (error.status === 401) return { error: 'Phiên đã hết hạn.' };
       if (error.status === 403) return { error: 'Bạn không có quyền lưu.' };
+      if (error.status === 409) return { error: 'Yêu cầu trước đã lưu dữ liệu khác. Hãy kiểm tra lại.' };
       if (error.status === 404) return { error: 'Sản phẩm không còn tồn tại.' };
     }
-    return { error: 'Chưa xác nhận được kết quả lưu. Hãy kiểm tra lại.' };
+    return { submitted: name ?? '', error: 'Chưa xác nhận được kết quả lưu. Hãy kiểm tra lại.' };
   }
   const detail = '/mdm/product/' + savedId;
   revalidatePath('/mdm/product');
   revalidatePath(detail);
   if (id !== null) revalidatePath(detail + '/update');
-  redirect(detail);
+  return { error: '', savedId };
 }
 ```
 
@@ -46,17 +58,20 @@ Server kiểm quyền trước khi hiển thị. Truyền tham chiếu action v�
 <!-- example: src/app/mdm/product/create/page.tsx -->
 ```tsx
 import { ProductForm } from '@/modules/mdm/features/product/client';
+import { PrivateView } from '@/app/mdm/product/private-view';
 import { productPage } from '@/server/product-page';
 import { products } from '@/server/products';
 import { saveProduct } from '../actions';
 
 export default async function Create() {
-  await productPage(() => products('write'));
+  const { scope } = await productPage(() => products('write'));
   return (
-    <>
+    <PrivateView scope={scope}>
       <h1>Tạo sản phẩm</h1>
-      <ProductForm initialName="" saveAction={saveProduct.bind(null, null)} />
-    </>
+      <ProductForm key={scope} initialName="" draftKey={'product:' + scope + ':create'}
+        createKey={crypto.randomUUID()} detailPath="/mdm/product/"
+        saveAction={saveProduct.bind(null, scope, null, 0)} />
+    </PrivateView>
   );
 }
 ```
@@ -68,28 +83,35 @@ Chỉ mở form sau khi tải đúng bản ghi và đủ quyền. Dùng ID cho `
 <!-- example: src/app/mdm/product/[id]/update/page.tsx -->
 ```tsx
 import { ProductForm } from '@/modules/mdm/features/product/client';
+import { PrivateView } from '@/app/mdm/product/private-view';
 import { productPage } from '@/server/product-page';
 import { products } from '@/server/products';
 import { saveProduct } from '../../actions';
 
 export default async function Update({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const product = await productPage(async () => {
-    const { service } = await products('write');
-    return service.detail(id);
+  const { product, scope } = await productPage(async () => {
+    const { service, scope } = await products('write');
+    return { product: await service.edit(id), scope };
   });
+  const draftKey = 'product:' + scope + ':' + id + ':' + product.version;
   return (
-    <>
+    <PrivateView scope={scope}>
       <h1>Cập nhật sản phẩm</h1>
-      <ProductForm key={id} initialName={product.name} saveAction={saveProduct.bind(null, id)} />
-    </>
+      <ProductForm key={scope + ':' + id} initialName={product.name} draftKey={draftKey}
+        detailPath="/mdm/product/" saveAction={saveProduct.bind(null, scope, id, product.version)} />
+    </PrivateView>
   );
 }
 ```
 
 ## Sau khi lưu
 
-Mẫu chọn quay về detail bằng ID đã xác nhận. Gọi [revalidatePath](caching.md) trước `redirect`, đặt redirect ngoài catch vì chuyển hướng dùng tín hiệu điều khiển của framework. Lỗi giữ form và nội dung nhập. Khóa submit khi pending chỉ hỗ trợ UX. Với ghi có thể gây trùng, dùng idempotency phía API và xử lý xung đột phiên bản theo nghiệp vụ. Không tự gửi lại sau timeout có kết quả chưa rõ.
+Mẫu chọn quay về detail bằng ID đã xác nhận. Gọi [revalidatePath](caching.md) rồi trả ID để form xóa draft và mở detail bằng `location.replace`. Khi tắt JavaScript, dùng link tới bản ghi vừa lưu. Lỗi giữ form và nội dung nhập. Khóa submit khi pending chỉ hỗ trợ UX.
+
+Khi tạo, API lưu khóa theo tenant, người dùng và thao tác cùng kết quả trong một giao dịch. Với cùng khóa, trả lại ID cũ nếu nội dung khớp hoặc báo 409 nếu nội dung đã đổi.
+
+Với PUT, kiểm tra `If-Match` và tăng phiên bản trong một thao tác nguyên tử, báo 412 để giữ draft khi bản ghi đã đổi. Form hiển thị giá trị server bên cạnh bản nháp. Kể cả khi đọc lại thất bại, vẫn khóa lưu và cho đối chiếu ở tab mới. Người sửa có thể sao chép nội dung cần giữ trước khi chủ động bỏ bản nháp và tải phiên bản mới. Không tự gửi lại sau timeout có kết quả chưa rõ.
 
 Xem [Mutating data](https://nextjs.org/docs/app/getting-started/mutating-data).
 

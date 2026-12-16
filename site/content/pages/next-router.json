@@ -20,6 +20,9 @@
       },
       {
         "t": "Lỗi bất ngờ"
+      },
+      {
+        "t": "HTML 404 tại gateway"
       }
     ]
   },
@@ -41,13 +44,14 @@
     {
       "title": "Chờ dữ liệu",
       "ref": "react/nextjs/app-router.md#chờ-dữ-liệu",
-      "text": "Chỉ đặt loading ở trang sửa. Khi bao cả list và detail, trình duyệt tắt JavaScript có thể giữ fallback dù dữ liệu đã đến.",
+      "text": "Giữ list, detail và form ngoài loading boundary để đọc được HTML khi tắt JavaScript. Chỉ stream vùng phụ phù hợp.",
       "focus": [
         1
       ],
-      "file": "source-2",
+      "file": "source-1",
       "lines": [
-        2
+        7,
+        10
       ]
     },
     {
@@ -74,6 +78,24 @@
         1,
         6,
         7
+      ]
+    },
+    {
+      "title": "HTML 404 tại gateway",
+      "ref": "react/nextjs/app-router.md#html-404-tại-gateway",
+      "text": "Host có thể thay tài liệu HTML 404 của detail và update để hiện lỗi khi tắt JavaScript. Giữ nguyên RSC, API và phản hồi khác.",
+      "file": "source-5",
+      "focus": [
+        4
+      ],
+      "lines": [
+        3,
+        4,
+        5,
+        6,
+        12,
+        13,
+        14
       ]
     }
   ],

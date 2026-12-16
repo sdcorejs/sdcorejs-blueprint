@@ -8,11 +8,11 @@ import { SD_PERMISSION_CONFIGURATION, SdPermissionGuard } from '@sdcorejs/angula
 import { routes } from '../../routes';
 import { provideMdmConfiguration } from '../../../../configurations/provide-mdm-configuration';
 import { DetailComponent } from '../../pages/detail/detail.component';
-import type { ProductDto } from '../../services/product.model';
+import type { ProductDetailDto } from '../../services/product.model';
 
 @Component({ template: 'idle', changeDetection: ChangeDetectionStrategy.OnPush })
 class IdleComponent {}
-const entity = (id: string): ProductDto => ({ id, code: id.toUpperCase(), name: 'Product ' + id, status: 'active' });
+const entity = (id: string): ProductDetailDto => ({ id, code: id.toUpperCase(), name: 'Product ' + id, status: 'active', version: 1 });
 
 describe('real lazy feature routes', () => {
   let http: HttpTestingController;

@@ -36,24 +36,28 @@
       ],
       "file": "source-1",
       "lines": [
-        10,
-        11
+        14,
+        15,
+        16,
+        21
       ]
     },
     {
       "title": "Form dùng chung",
       "ref": "react/project-structure/state-management.md#form-dùng-chung",
-      "text": "ProductForm dùng cùng action contract cho tạo và sửa. Khi submit lỗi, giữ tên người dùng đã nhập và thông báo lỗi.",
+      "text": "Đặt lỗi ngay tại trường nhập. Giữ bản nháp và hiển thị dữ liệu mới khi xung đột. Nếu đọc lỗi, vẫn khóa lưu và có link mở detail ở tab khác.",
       "focus": [
         1
       ],
       "file": "source-1",
       "lines": [
-        13,
-        16,
-        17,
-        19,
-        20
+        64,
+        69,
+        72,
+        75,
+        77,
+        78,
+        79
       ]
     },
     {
@@ -81,24 +85,26 @@
       "lines": [
         8,
         10,
-        16,
-        18,
-        24,
-        28
+        11,
+        13,
+        19,
+        31
       ]
     },
     {
       "title": "Bảo vệ bản nháp",
       "ref": "react/project-structure/state-management.md#bảo-vệ-bản-nháp",
-      "text": "Nếu cần bảo vệ draft, kiểm tra Link, điều hướng bằng code, Back/Forward và unload riêng. Mẫu chỉ giữ draft khi submit lỗi.",
+      "text": "Lưu draft được phép trong sessionStorage theo phiên, ID và phiên bản. Khôi phục trong cùng tab. Xóa khi lưu thành công, bỏ bản nháp hoặc đổi phiên.",
       "focus": [
         4
       ],
       "file": "source-1",
       "lines": [
-        10,
-        16,
-        17
+        25,
+        30,
+        40,
+        50,
+        58
       ]
     }
   ],

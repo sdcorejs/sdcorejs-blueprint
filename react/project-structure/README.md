@@ -34,8 +34,8 @@ Consumer ngoài feature dùng tên đã công bố. Trong feature ưu tiên impo
 <!-- example: src/modules/mdm/features/product/index.ts -->
 ```ts
 export { createProductService, ProductError } from './services/product.service';
-export { productId, productName, productQuery } from './services/product.model';
-export type { ProductDto, SaveState } from './services/product.model';
+export { productId, productName, productFilter, productQuery } from './services/product.model';
+export type { ProductDto, SaveState, EditProduct, WriteIntent } from './services/product.model';
 ```
 
 ## Cấu hình và tài nguyên

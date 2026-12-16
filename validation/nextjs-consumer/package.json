@@ -4,10 +4,10 @@
   "engines": { "node": ">=22.15.0" },
   "scripts": {
     "prepare:source": "node ../extract-react.mjs next",
-    "build": "npm run prepare:source && next build generated --webpack",
+    "build": "npm run prepare:source && node build.mjs",
     "start": "next start generated --hostname 127.0.0.1 --port 4321",
     "test:e2e": "playwright test",
-    "check": "npm run build && npm run test:e2e"
+    "check": "node --test ../product-api/api.test.mjs && npm run build && npm run test:e2e"
   },
   "dependencies": {
     "@sdcorejs/utils": "1.2.5",

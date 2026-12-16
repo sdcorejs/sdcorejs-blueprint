@@ -24,33 +24,36 @@
     {
       "title": "Hợp đồng danh sách",
       "ref": "react/project-structure/services.md#hợp-đồng-danh-sách",
-      "text": "Đổi chỉ số một lần. Giới hạn sort theo tên và kiểm tra đầu vào. Đối chiếu kiểu paging nếu ghép Core của consumer.",
+      "text": "Đổi chỉ số một lần và kiểm tra số nguyên an toàn. Giữ sort và filter, tránh cắt đôi ký tự khi mã hóa URL. Bảng cần đủ trường của DTO.",
       "focus": [
         0
       ],
       "file": "source-1",
       "lines": [
-        7,
-        8,
+        4,
         10,
-        12
+        14,
+        15,
+        18,
+        19,
+        20,
+        22
       ]
     },
     {
       "title": "Service theo entity",
       "ref": "react/project-structure/services.md#service-theo-entity",
-      "text": "Nhận hàm HTTP từ host. Kiểm tra status và ID, chỉ lấy id và name từ payload. Phân biệt lỗi với danh sách rỗng.",
+      "text": "Kiểm tra DTO đọc và phiên bản cho form sửa. Gửi If-Match khi cập nhật và Idempotency-Key khi tạo.",
       "focus": [
         1
       ],
       "file": "source-2",
       "lines": [
-        12,
-        14,
-        17,
-        19,
-        24,
-        25
+        65,
+        70,
+        86,
+        89,
+        94
       ]
     },
     {

@@ -1,17 +1,28 @@
 // Loopback-only upstream. Test identities and control routes never enter generated/src.
 import { createServer } from 'node:http';
 
-let catalogs;
-let stockReads;
-let writes;
+import { DatabaseSync } from 'node:sqlite';
+import { productApi } from '../../product-api/api.mjs';
+
+const db = new DatabaseSync(':memory:');
+const events = [];
+const api = productApi(db, event => events.push(event));
+let stockReads, writes, timeout, failStar, failSave, failRead, publicName, publicReads;
 function reset() {
-  catalogs = new Map(['editor', 'reader'].map(session => [
-    session, ['Cam', 'Dâu', 'Ổi'].map((name, i) => ({
-      id: String(i + 1), name: session === 'reader' ? 'B · ' + name : name, cost: 'private-cost',
-    })),
-  ]));
-  stockReads = 0;
-  writes = 0;
+  events.length = 0;
+  publicName = 'Cam';
+  stockReads = writes = publicReads = 0;
+  failStar = timeout = failSave = failRead = false;
+  db.exec('DELETE FROM products; DELETE FROM sessions; DELETE FROM creates; DELETE FROM favorites;');
+  for (const tenant of ['a', 'b']) {
+    const token = tenant === 'a' ? 'editor' : 'reader';
+    api.grant({ token, actor: 'person', tenant, write: tenant === 'a' });
+    for (const [i, name] of ['Cam', 'Dâu', 'Ổi'].entries()) {
+      db.prepare('INSERT INTO products(tenant,id,name,quantity) VALUES (?,?,?,?)')
+        .run(tenant, i + 1, tenant === 'a' ? name : 'B · ' + name, tenant === 'a' ? 0 : 42);
+    }
+  }
+  api.grant({ token: 'other-editor', actor: 'person', tenant: 'b', write: true });
 }
 reset();
 
@@ -23,45 +34,47 @@ createServer(async (req, res) => {
   const url = req.url;
   if (url === '/health') return send(200);
   if (url === '/reset' && req.method === 'POST') { reset(); return send(200); }
+  if (url === '/large' && req.method === 'POST') {
+    api.grant({ token: 'large', tenant: 'many', actor: 'reader', write: false });
+    db.exec(`
+      WITH RECURSIVE seq(n) AS (VALUES(1) UNION ALL SELECT n+1 FROM seq WHERE n < 199999)
+      INSERT INTO products(tenant, id, name) SELECT 'many', n, printf('SP-%06d', n) FROM seq
+    `);
+    return send(200);
+  }
+  if (url === '/simulate-timeout' && req.method === 'POST') { timeout = true; return send(200); }
+  if (url === '/fail-star') { failStar = true; return send(200); }
   if (url === '/stats') return send(200, { stockReads, writes });
+  if (url === '/publish' && req.method === 'POST') { publicName = 'Cam sành'; return send(200); }
+  if (url === '/public-stats') return send(200, { publicReads });
+  if (url.startsWith('/published/')) {
+    if (req.headers.cookie || req.headers.authorization) return send(403);
+    const [, , locale, slug] = url.split('/');
+    if (slug !== 'cam') return send(404);
+    publicReads++;
+    return send(200, { locale, slug, name: locale === 'vi' ? publicName : 'Orange',
+      description: locale === 'vi' ? 'Trái cây theo mùa' : 'Seasonal fruit' });
+  }
   const session = req.headers.authorization?.replace(/^Bearer /, '');
   if (session === 'blocked') return send(403);
   if (session === 'offline') return send(503);
-  const catalog = catalogs.get(session);
-  if (!catalog) return send(401);
-  const write = session === 'editor';
-  if (url === '/session') return send(200, { read: true, write, internal: 'fixture-identity' });
-  let body = '';
-  for await (const chunk of req) body += chunk;
-  const data = body ? JSON.parse(body) : {};
-  if (url === '/products/search' && req.method === 'POST') {
-    const { pageNumber, pageSize, orders } = data;
-    const start = pageNumber * pageSize;
-    const items = [...catalog].sort((a, b) => a.name.localeCompare(b.name, 'vi'));
-    if (orders[0].direction === 'DESC') items.reverse();
-    return send(200, { items: items.slice(start, start + pageSize), total: items.length });
+  if (url === '/fail-read' && req.method === 'POST') { failRead = true; return send(200); }
+  if (failRead && req.method === 'GET' && /^\/products\/\d+$/.test(url)) {
+    failRead = false;
+    return send(503);
   }
-  const [, , id, resource] = url.split('/');
-  if (id === '99') return send(403);
-  const product = catalog.find(p => p.id === id);
-  if (id && !product) return send(404);
-  if (req.method === 'GET' && resource === 'stock') {
-    stockReads++;
-    return send(200, { quantity: session === 'reader' ? 42 : 0, private: 'private-cost' });
-  }
-  if (req.method === 'GET') return send(200, product);
-  if (!write) return send(403);
-  if (data.name === 'Fail') return send(503);
-  if (req.method === 'POST' && url === '/products') {
-    const created = { id: String(catalog.length + 1), name: data.name };
-    catalog.push(created);
-    writes++;
-    return send(201, created);
-  }
-  if (req.method === 'PUT' && product) {
-    product.name = data.name;
-    writes++;
-    return send(200, product);
-  }
-  return send(405);
+  if (url === '/fail-save') { failSave = true; return send(200); }
+  if (url === '/events-log') return send(200, events);
+  if (/^\/products\/99(?:\/|$)/.test(url)) return send(403);
+  if (url.endsWith('/stock') && req.method === 'GET') stockReads++;
+  if (url.endsWith('/star') && failStar) { failStar = false; return send(503); }
+  if (failSave && req.method === 'PUT') { failSave = false; return send(503); }
+  await api.handle(req, res, ({ status, body }) => {
+    if (status === 201 || (status === 200 && req.method === 'PUT' && /^\/products\/\d+$/.test(url))) writes++;
+    if (status === 201 && timeout) { timeout = false; return send(504); }
+    if (status === 200 && body.scope) body.internal = 'fixture-identity';
+    if (status === 200 && body.name) body.cost = 'private-cost';
+    if (status === 200 && body.quantity !== undefined) body.private = 'private-cost';
+    send(status, body);
+  });
 }).listen(4322, '127.0.0.1');

@@ -5,7 +5,7 @@
   "tldr": [
     "C = quyền frontend · A = quyền backend · G = nhóm gán vào Role",
     "UI: `*sdPermission` · route: `data.permission` + `canActivateChild` ở route cha",
-    "Backend kiểm A và phạm vi bản ghi"
+    "Backend kiểm A và phạm vi bản ghi. Đổi phiên phải khởi tạo lại quyền và cây route"
   ],
   "hero": {
     "type": "tree",

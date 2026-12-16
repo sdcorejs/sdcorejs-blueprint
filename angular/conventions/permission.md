@@ -44,6 +44,8 @@ allowed = hasPermission(user, 'MDM_PRODUCT_A_VIEW')
 - Không lưu quyền toàn cục từ một task riêng; assignment hết hạn phải được thu hồi theo dữ liệu server.
 - Chỉ lọc list ở frontend vẫn lộ dữ liệu qua API/detail.
 
+Khi đổi tài khoản hoặc tenant, host giải quyết bản nháp trước khi đổi phiên, bỏ cây route, khởi tạo lại provider quyền và báo cho các tab cùng origin bằng `BroadcastChannel`. Consumer kiểm thử nhận tín hiệu `auth-change` hoặc khôi phục từ bfcache rồi mở lại trang gốc. Tín hiệu chỉ dùng để bỏ trạng thái cũ. Không nhận quyền từ thông điệp của tab khác.
+
 Quy tắc phạm vi cụ thể do domain quyết định; đoạn trên là mã giả minh họa.
 
 ## Kiểm tra tự động

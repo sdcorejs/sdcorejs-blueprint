@@ -18,7 +18,7 @@ npm run test:e2e     # Playwright: deep link, bàn phím, 390px, contrast
 
 ## Chuyển nhóm Blueprint
 
-`#/` mở Angular. `#/react` mở React / Next.js. Deep link dùng ID trang duy nhất, ví dụ `#/next-rendering/buoc-2`. URL Angular cũ giữ nguyên. Header, tìm kiếm, mục lục, trước/sau và liên kết nguồn theo nhóm hiện tại.
+`#/` mở Angular. `#/react` mở React / Next.js. Deep link dùng ID trang duy nhất, ví dụ `#/next-rendering/buoc-2`. URL Angular cũ giữ nguyên. Xem thêm `#/next-public`, `#/next-interactions`, `#/next-operations` và `#/react-spa`. Mục kiểm chứng của trang SPA dẫn tới runner Vite riêng. Header, tìm kiếm, mục lục, trước/sau và liên kết nguồn theo nhóm hiện tại.
 
 Trong `page-map.json`, khai báo `"stack": "react"` trên cả group và page của React và Next.js. Khi không khai báo, mặc định là Angular. Build tra mẫu bằng cặp framework và đường dẫn nên hai nhóm dùng được cùng tên `src/modules/mdm/features/product/services/product.model.ts`. Trong cùng một nhóm mỗi đường dẫn chỉ có một block `example`. Dùng fence `tsx` cho JSX có kiểu. Chạy `node scripts/outline.mjs react/nextjs/rendering.md` để tra heading và block.
 

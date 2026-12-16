@@ -21,7 +21,7 @@ describe('ProductService foundation HTTP contract', () => {
     expect(request.request.params.get('pageSize')).toBe('10');
     expect(JSON.parse(request.request.params.get('filters')!)).toEqual(filters);
     expect(JSON.parse(request.request.params.get('orders')!)).toEqual([{ field: 'code', direction: 'DESC' }]);
-    expect(JSON.parse(request.request.params.get('fields')!)).toEqual(['id', 'name']);
+    expect(JSON.parse(request.request.params.get('fields')!)).toEqual(['id', 'name', 'code', 'status']);
     expect(request.request.params.has('keyword')).toBe(false);
     expect(request.request.params.has('pageIndex')).toBe(false);
     request.flush({ items: [], total: 0 });

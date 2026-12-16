@@ -13,72 +13,97 @@ Hai câu hỏi độc lập là component chạy ở đâu và dữ liệu sẵn
 
 ## Danh sách theo URL
 
-Page đọc query, tạo request bằng model và gọi service. Link giữ sort khi đổi trang. Đổi sort bỏ page cũ. HTML dùng danh sách liên kết thật nên vẫn đọc được khi tắt JavaScript. Không tải lại danh sách trong Effect sau hydration. Với danh sách rỗng vẫn giữ link quay về khi người dùng nhập trang vượt phạm vi.
+Page đọc query, tạo request bằng model và gọi service. Bảng có tiêu đề cột, tổng số dòng và chiều sort. Link giữ sort và tên cần tìm khi đổi trang. [Bộ lọc](interactions.md) giới hạn tên ở 80 ký tự và trả về trang đầu khi áp dụng. Đổi sort bỏ page cũ. HTML dùng danh sách liên kết thật nên vẫn đọc được khi tắt JavaScript. Không tải lại danh sách trong Effect sau hydration. Khi URL vượt phạm vi, chuyển về trang cuối hợp lệ và giữ sort.
 
 <!-- example: src/app/mdm/product/page.tsx -->
 ```tsx
 import Link from 'next/link';
-import { productQuery } from '@/modules/mdm/features/product';
+import { redirect } from 'next/navigation';
+import { ProductSearch } from './product-search';
+import { productQuery, productFilter } from '@/modules/mdm/features/product';
 import { products } from '@/server/products';
+import { PrivateView } from '@/app/mdm/product/private-view';
 import { productPage } from '@/server/product-page';
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export default async function List({ searchParams }: Props) {
-  const query = productQuery(await searchParams);
-  const { items, total, canWrite } = await productPage(async () => {
-    const { service, canWrite } = await products('read');
-    return { ...await service.list(query), canWrite };
+  const params = await searchParams;
+  const query = productQuery(params);
+  const term = productFilter(params.q);
+  const suffix = term ? '&q=' + encodeURIComponent(term) : '';
+  const { items, total, canWrite, scope } = await productPage(async () => {
+    const { service, canWrite, scope } = await products('read');
+    return { ...await service.list(query), canWrite, scope };
   });
   const page = (query.pageNumber ?? 0) + 1;
   const sort = query.orders?.[0].direction === 'DESC' ? 'desc' : 'asc';
-  const href = (n: number) => '/mdm/product?page=' + n + '&sort=' + sort;
+  const href = (n: number) => '/mdm/product?page=' + n + '&sort=' + sort + suffix;
 
+  const last = Math.max(1, Math.ceil(total / (query.pageSize ?? 2)));
+  if (page > last) redirect(href(last));
   return (
-    <>
+    <PrivateView scope={scope}>
       <h1>Danh sách sản phẩm</h1>
       {canWrite && <Link href="/mdm/product/create">Tạo sản phẩm</Link>}
-      <p><Link href={'/mdm/product?sort=' + (sort === 'asc' ? 'desc' : 'asc')}>
+      <ProductSearch key={scope + ':' + term} initial={term} sort={sort} scope={scope} />
+      <p><Link href={'/mdm/product?sort=' + (sort === 'asc' ? 'desc' : 'asc') + suffix}>
         {sort === 'asc' ? 'Tên giảm dần' : 'Tên tăng dần'}
       </Link></p>
       {items.length === 0 && <p>Không có sản phẩm</p>}
-      <ul>{items.map(p => (
-        <li key={p.id}><Link href={'/mdm/product/' + p.id}>{p.name}</Link></li>
-      ))}</ul>
+      <table>
+        <caption>{total} sản phẩm</caption>
+        <thead><tr><th scope="col">ID</th>
+          <th scope="col" aria-sort={sort === 'asc' ? 'ascending' : 'descending'}>Tên</th>
+        </tr></thead>
+        <tbody>{items.map(p => (
+          <tr key={p.id}><td>{p.id}</td>
+            <td><Link href={'/mdm/product/' + p.id}>{p.name}</Link></td>
+          </tr>
+        ))}</tbody>
+      </table>
       <nav aria-label="Phân trang">
         {page > 1 && <Link href={href(page - 1)}>Trang trước</Link>}
         <span> Trang {page} </span>
-        {page * (query.pageSize ?? 2) < total && <Link href={href(page + 1)}>Trang sau</Link>}
+        {page < last && <Link href={href(page + 1)}>Trang sau</Link>}
       </nav>
-    </>
+    </PrivateView>
   );
 }
 ```
 
 ## Chi tiết theo ID
 
-Khi truy cập trực tiếp, kiểm quyền trước khi đọc bản ghi. Chỉ render tên đã được ánh xạ từ DTO đúng ID. Truyền URL tương đối đã tạo từ ID hợp lệ xuống component tra cứu. Không đưa credential hay hàm transport vào props client.
+Khi truy cập trực tiếp, kiểm quyền trước khi đọc bản ghi. Chỉ render tên đã được ánh xạ từ DTO đúng ID. Truyền URL tương đối đã tạo từ ID hợp lệ và scope công khai xuống component tra cứu. Chỉ bật một trong hai cách tra cứu hoặc theo dõi [tồn kho trực tiếp](operations.md). Không đưa credential hay hàm transport vào props client.
 
 <!-- example: src/app/mdm/product/[id]/page.tsx -->
 ```tsx
 import Link from 'next/link';
+import { LiveStock } from '../live-stock';
+import { Favorite } from '../favorite';
+import { setFavorite } from '../favorite-action';
 import { StockCheck } from '@/modules/mdm/features/product/client';
 import { products } from '@/server/products';
+import { PrivateView } from '@/app/mdm/product/private-view';
 import { productPage } from '@/server/product-page';
 
 export default async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { product, canWrite } = await productPage(async () => {
-    const { service, canWrite } = await products('read');
-    return { product: await service.detail(id), canWrite };
+  const { product, canWrite, scope } = await productPage(async () => {
+    const { service, canWrite, scope } = await products('read');
+    return { product: await service.detail(id), canWrite, scope };
   });
 
   return (
-    <>
+    <PrivateView scope={scope}>
       <h1>{product.name}</h1>
       {canWrite && <Link href={'/mdm/product/' + id + '/update'}>Cập nhật</Link>}
-      <StockCheck key={id} endpoint={'/api/product/' + id + '/stock'} />
-    </>
+      {canWrite && <Favorite key={scope + ':' + id} initial={product.starred}
+        save={setFavorite.bind(null, scope, id)} />}
+      <LiveStock key={scope + ':' + id} id={id} scope={scope}>
+        <StockCheck key={id} scope={scope} endpoint={'/api/product/' + id + '/stock'} />
+      </LiveStock>
+    </PrivateView>
   );
 }
 ```

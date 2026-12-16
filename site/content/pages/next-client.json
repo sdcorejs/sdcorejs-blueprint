@@ -32,7 +32,7 @@
     {
       "title": "Biên HTTP",
       "ref": "react/nextjs/client-data.md#biên-http",
-      "text": "Handler đọc ID, xác thực theo phiên và chỉ trả quantity. Giữ 401, 403 và 404. Response thành công và lỗi đều hạn chế cache.",
+      "text": "Kiểm phiên mỗi lần đọc. Khi giao diện mang scope cũ, trả 409 để tải lại đúng phiên. Chỉ công bố quantity.",
       "focus": [
         1
       ],
@@ -41,8 +41,8 @@
         4,
         9,
         10,
-        12,
-        14
+        11,
+        12
       ]
     },
     {

@@ -22,7 +22,7 @@ Resolver phụ thuộc service của đúng entity, ví dụ ProductService/Cust
 - Model request dùng hậu tố Req, response dùng Res: ProductListReq, ProductListRes, ProductSaveReq. DTO entity vẫn là ProductDto; không bắt buộc tạo thêm kiểu Res nếu response chính là DTO hoặc không có body.
 - Mặc định gom const, enum, type/interface, DTO và Req/Res liên quan của entity vào cùng file `<entity>.model.ts`. Với feature có ít model, một file là đủ; có thể nhóm các khai báo liên quan trong file để dễ đọc.
 - Có thể tách file khi nội dung lớn hoặc một nhóm có trách nhiệm/phạm vi sử dụng riêng rõ ràng. Tách theo nhóm liên quan, không mặc định tạo một file cho mỗi model/const/enum hay thêm các thư mục constants/enums/models riêng.
-- Hàm CRUD: list(req), detail(id), create(req), update(id, req), delete(idOrIds). Trang detail dùng URL `:id`. HTTP client vẫn gửi GET.
+- Hàm CRUD gồm list(req), detail(id), create(req, intent), update(id, req, version) và delete(idOrIds) khi có. Tham số intent và version áp dụng cho API hỗ trợ chống trùng và kiểm tra xung đột. Trang detail dùng URL `:id`. HTTP client vẫn gửi GET.
 - Hàm tác vụ đặt lowerCamelCase theo nghiệp vụ: approve(reqOrReqs), reject(reqOrReqs). Chỉ thêm tác vụ mà consumer thực sự có.
 - delete nhận một ID hoặc mảng ID; approve/reject nhận một Req hoặc mảng Req. Dữ liệu riêng của từng bản ghi nằm trong Req tương ứng, không buộc cả lô dùng chung một payload.
 
@@ -153,6 +153,10 @@ export interface ProductDto {
 export type ProductListReq = PagingReq<ProductDto>;
 export type ProductListRes = PagingRes<ProductDto>;
 
+export interface ProductDetailDto extends ProductDto {
+  readonly version: number;
+}
+
 export interface ProductSaveReq {
   readonly code: string;
   readonly name: string;
@@ -173,6 +177,7 @@ import type { Observable } from 'rxjs';
 import { BaseApiService } from '../../../services/base-api.service';
 import type {
   ProductDto,
+  ProductDetailDto,
   ProductListReq,
   ProductListRes,
   ProductSaveReq,
@@ -181,26 +186,38 @@ import type {
 @Injectable()
 export class ProductService extends BaseApiService {
   list(req: ProductListReq): Observable<ProductListRes> {
+    // The table needs complete rows even when a column requests fewer fields.
+    const fields = req.fields && [...new Set([...req.fields, ...(['id', 'code', 'name', 'status'] as const)])];
     return this.http.get<ProductListRes>(this.apiUrl('products'), {
-      params: this.buildPagingReq(req),
+      params: this.buildPagingReq({ ...req, fields }),
     });
   }
 
-  detail(id: string): Observable<ProductDto> {
-    return this.http.get<ProductDto>(this.apiUrl('products', id));
+  detail(id: string): Observable<ProductDetailDto> {
+    return this.http.get<ProductDetailDto>(this.apiUrl('products', id));
   }
 
-  create(req: ProductSaveReq): Observable<ProductDto> {
-    return this.http.post<ProductDto>(this.apiUrl('products'), req);
+  create(req: ProductSaveReq, intent: string): Observable<ProductDto> {
+    return this.http.post<ProductDto>(this.apiUrl('products'), req, {
+      headers: { 'Idempotency-Key': intent },
+    });
   }
 
-  update(id: string, req: ProductSaveReq): Observable<ProductDto> {
-    return this.http.put<ProductDto>(this.apiUrl('products', id), req);
+  update(id: string, req: ProductSaveReq, version: number): Observable<ProductDto> {
+    return this.http.put<ProductDto>(this.apiUrl('products', id), req, {
+      headers: { 'If-Match': '"' + version + '"' },
+    });
   }
 }
 ```
 
 ProductService không đặt providedIn root; đăng ký ở route feature theo [Routes](routes.md). Service import model từ product.model.ts; class và các type giữ tên nghiệp vụ để dễ nhận diện.
+
+Với bảng cần DTO đầy đủ, `list` bổ sung các trường bắt buộc khi có `fields`, giữ nguyên request gốc. Với lookup chỉ đọc một số trường, dùng DTO riêng. Base mapping tiếp tục giữ nguyên từng trường được truyền vào.
+
+Khi tạo, page cấp một `Idempotency-Key` cho một ý định ghi và giữ nguyên khi thử lại sau timeout. API lưu khóa theo tenant, người dùng và thao tác trong cùng giao dịch với bản ghi, trả lại kết quả cũ cho cùng payload và từ chối payload khác bằng 409. Với cập nhật, detail mang phiên bản dương. Gửi `If-Match` với phiên bản lúc mở form. API so sánh và tăng phiên bản nguyên tử. Khi nhận 412, giữ bản nháp và yêu cầu đối chiếu dữ liệu mới. Không tự ghi đè phiên bản mới hơn.
+
+Consumer khóa thao tác lưu khi xung đột, đọc lại bản ghi và hiển thị phiên bản mới bên cạnh form. Khi đọc lỗi, chỉ thử lại GET. Người dùng có thể sao chép phần muốn giữ rồi chủ động bỏ bản nháp để dùng dữ liệu mới. Lần lưu tiếp theo dùng phiên bản vừa chấp nhận. Khóa trong bộ nhớ của form chỉ bảo vệ lần thử lại trong cùng form.
 
 Service trả lỗi HTTP cho consumer/interceptor xử lý, không đổi lỗi thành mảng rỗng hoặc success giả. Với detail/update có ID, resolver hoặc cơ chế tương đương gọi service của entity để tải dữ liệu trước activation và chuyển lỗi theo [Routes](routes.md). Page nhận entity đã tải, không gọi lại cùng API khi khởi tạo. Loading điều hướng thuộc Application/route; loading tác vụ, dirty state, notification và điều hướng sau lưu thuộc page/drawer theo UI patterns.
 

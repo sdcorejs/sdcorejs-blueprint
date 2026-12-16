@@ -22,3 +22,5 @@ validation/react-foundation/generated/
 validation/react-foundation/dist/
 validation/nextjs-consumer/generated/
 validation/nextjs-consumer/.next/
+validation/react-spa/generated/
+validation/react-spa/dist/

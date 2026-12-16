@@ -68,7 +68,7 @@ export async function verifyRuntime(dist) {
     apiA.detail('id/with ?#').subscribe(value => { received = value; });
     const detail = backend.requests.at(-1);
     assert.equal(detail.request.url, '/api/a/products/id%2Fwith%20%3F%23');
-    const product = { id: 'record-1', code: 'SP-001', name: 'Sản phẩm A', status: 'active' };
+    const product = { id: 'record-1', code: 'SP-001', name: 'Sản phẩm A', status: 'active', version: 1 };
     detail.respond(product);
     assert.equal(received, product);
 
@@ -81,23 +81,25 @@ export async function verifyRuntime(dist) {
     assert.equal(list.request.params.get('pageNumber'), '0');
     assert.equal(list.request.params.get('pageSize'), '20');
     for (const key of ['filters', 'orders', 'fields']) {
-      assert.deepEqual(JSON.parse(list.request.params.get(key)), paging[key]);
+      assert.deepEqual(JSON.parse(list.request.params.get(key)), key === 'fields' ? [...paging.fields, 'status'] : paging[key]);
     }
     assert.equal(list.request.params.has('keyword'), false);
     list.respond({ items: [], total: 0 });
 
     const body = { code: 'SP-002', name: 'Sản phẩm B', status: 'active' };
-    apiA.create(body).subscribe();
+    apiA.create(body, 'create-once').subscribe();
     const create = backend.requests.at(-1);
     assert.equal(create.request.method, 'POST');
+    assert.equal(create.request.headers.get('Idempotency-Key'), 'create-once');
     assert.equal(create.request.body, body);
     create.respond({ id: 'created-id', ...body });
 
     let error;
-    apiB.update('record-2', body).subscribe({ error: value => { error = value; } });
+    apiB.update('record-2', body, 7).subscribe({ error: value => { error = value; } });
     const update = backend.requests.at(-1);
     assert.equal(update.request.url, '/api/b/products/record-2');
     assert.equal(update.request.method, 'PUT');
+    assert.equal(update.request.headers.get('If-Match'), '"7"');
     assert.equal(update.request.body, body);
     update.fail(503);
     assert.ok(error instanceof HttpErrorResponse);

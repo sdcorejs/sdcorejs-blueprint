@@ -81,13 +81,25 @@
         "next-client",
         "next-auth",
         "next-actions",
-        "next-cache"
+        "next-cache",
+        "next-public",
+        "next-interactions",
+        "next-operations"
+      ]
+    },
+    {
+      "id": "spa-app",
+      "stack": "react",
+      "no": "03",
+      "name": "React SPA",
+      "pages": [
+        "react-spa"
       ]
     },
     {
       "id": "react-validation",
       "stack": "react",
-      "no": "03",
+      "no": "04",
       "name": "Kiểm chứng",
       "pages": [
         "react-testing"
@@ -248,8 +260,8 @@
         "example:src/modules/mdm/configurations/mdm.configuration.ts": "sha256-35a7cfc091d8d0a9",
         "example:src/modules/mdm/configurations/provide-mdm-configuration.ts": "sha256-ce3fea1253cad935",
         "example:src/modules/mdm/features/product/routes.ts": "sha256-4213a80ea3d7f062",
-        "example:src/modules/mdm/features/product/services/product.model.ts": "sha256-c5fcbf2c768d9c82",
-        "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-1026063c61ae2ad6",
+        "example:src/modules/mdm/features/product/services/product.model.ts": "sha256-73aa9cdefc3b3a4e",
+        "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-3c5827177102d2da",
         "example:src/modules/mdm/index.ts": "sha256-944499216e1cf233",
         "example:src/modules/mdm/routes.ts": "sha256-6e3b879bb65ea10a",
         "example:src/modules/mdm/services/base-api.service.ts": "sha256-48cda26aab516c96",
@@ -397,7 +409,7 @@
         "block:angular/project-structure/routes.md#permission-theo-consumer[0]": "sha256-14394b2547203eb1",
         "block:angular/project-structure/routes.md#permission-theo-consumer[1]": "sha256-6626267c090a714a",
         "example:src/modules/mdm/features/product/routes.ts": "sha256-4213a80ea3d7f062",
-        "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-1026063c61ae2ad6",
+        "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-3c5827177102d2da",
         "example:src/modules/mdm/index.ts": "sha256-944499216e1cf233",
         "example:src/modules/mdm/routes.ts": "sha256-6e3b879bb65ea10a",
         "section:angular/project-structure/README.md#kiểm-tra-trước-bàn-giao": "sha256-d23614b0aa015907",
@@ -501,18 +513,18 @@
       "locks": {
         "block:angular/project-structure/services.md#delete-approve-và-reject-cho-một-hoặc-nhiều-bản-ghi[0]": "sha256-74552496aac23bfd",
         "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[1]": "sha256-58dac1e471465d3b",
-        "example:src/modules/mdm/features/product/services/product.model.ts": "sha256-c5fcbf2c768d9c82",
-        "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-1026063c61ae2ad6",
+        "example:src/modules/mdm/features/product/services/product.model.ts": "sha256-73aa9cdefc3b3a4e",
+        "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-3c5827177102d2da",
         "example:src/modules/mdm/services/asset.service.ts": "sha256-96780d47407e4adc",
         "example:src/modules/mdm/services/base-api.service.ts": "sha256-48cda26aab516c96",
         "example:src/modules/mdm/utils/resource-url.ts": "sha256-c6cd1413b632fcfa",
         "section:angular/project-structure/README.md#service-và-model": "sha256-5e3c2b595343e776",
-        "section:angular/project-structure/services.md": "sha256-6c233a5a809a2134",
+        "section:angular/project-structure/services.md": "sha256-c84e08034cc8698b",
         "section:angular/project-structure/services.md#base-api-service": "sha256-9d14d84952f119cc",
-        "section:angular/project-structure/services.md#convention-tên-file-class-và-hàm": "sha256-3f5e0f7295b836bb",
+        "section:angular/project-structure/services.md#convention-tên-file-class-và-hàm": "sha256-3533faca120ce318",
         "section:angular/project-structure/services.md#core-filters--pagingreq--http-request": "sha256-98fb7dfe3cf2836c",
         "section:angular/project-structure/services.md#delete-approve-và-reject-cho-một-hoặc-nhiều-bản-ghi": "sha256-9c0dadbd34292aff",
-        "section:angular/project-structure/services.md#feature-api-service": "sha256-a2b348ed80237700",
+        "section:angular/project-structure/services.md#feature-api-service": "sha256-5e18b4610e551e00",
         "section:angular/project-structure/services.md#helper-dùng-chung-trong-module": "sha256-a1040ac1a75e3a79",
         "section:angular/project-structure/services.md#nghiệm-thu": "sha256-89ab76a7d1871606",
         "section:angular/project-structure/services.md#ownership-của-services-và-model": "sha256-9ca2476bfe870327"
@@ -1039,11 +1051,11 @@
         "block:angular/conventions/permission.md#mã-quyền[0]": "sha256-c973e44500b2a17f",
         "block:angular/conventions/permission.md#phạm-vi-dữ-liệu[0]": "sha256-5090753cf00acba6",
         "block:angular/project-structure/routes.md#permission-theo-consumer[0]": "sha256-14394b2547203eb1",
-        "section:angular/conventions/permission.md": "sha256-9ecaa841d7b27fd9",
+        "section:angular/conventions/permission.md": "sha256-fea0304dcbdc08a1",
         "section:angular/conventions/permission.md#kiểm-tra-tự-động": "sha256-610f085e2ec337d6",
         "section:angular/conventions/permission.md#mã-quyền": "sha256-8f38d8fa2b2095fd",
         "section:angular/conventions/permission.md#nghiệm-thu": "sha256-451ae177a0b9a58a",
-        "section:angular/conventions/permission.md#phạm-vi-dữ-liệu": "sha256-0f8ee45aab651487",
+        "section:angular/conventions/permission.md#phạm-vi-dữ-liệu": "sha256-3b06670f12c32468",
         "section:angular/conventions/permission.md#quy-tắc": "sha256-16f6c0e327065561",
         "section:angular/project-structure/routes.md#permission-theo-consumer": "sha256-54b1db7a9148da1f"
       }
@@ -1117,13 +1129,13 @@
         }
       },
       "locks": {
-        "example:src/modules/mdm/features/product/index.ts": "sha256-4ccd53d874c369a2",
-        "section:react/project-structure/README.md#public-api": "sha256-84297629678916cb",
-        "section:react/README.md": "sha256-9d6874424b38e3e0",
+        "example:src/modules/mdm/features/product/index.ts": "sha256-ce26ddc252c37618",
+        "section:react/project-structure/README.md#public-api": "sha256-333c3cbfadc4bab0",
+        "section:react/README.md": "sha256-c3b1351c18e7bddd",
         "section:react/README.md#ai-review-và-áp-dụng": "sha256-a090a378b74d9c0d",
-        "section:react/README.md#kiểm-chứng": "sha256-48e6b6848639da15",
+        "section:react/README.md#kiểm-chứng": "sha256-7b6a6c68b9a1e310",
         "section:react/README.md#nghiệm-thu": "sha256-90f8ba076fd49440",
-        "section:react/README.md#phạm-vi": "sha256-0203928a1d27634a",
+        "section:react/README.md#phạm-vi": "sha256-19e628f597d01586",
         "section:react/README.md#quy-tắc-chung": "sha256-c13af0869846874e"
       }
     },
@@ -1148,12 +1160,12 @@
       },
       "locks": {
         "block:react/project-structure/README.md#application-module-và-feature[0]": "sha256-9ded5272ad03d760",
-        "example:src/modules/mdm/features/product/index.ts": "sha256-4ccd53d874c369a2",
-        "section:react/project-structure/README.md": "sha256-a4c053311bc15365",
+        "example:src/modules/mdm/features/product/index.ts": "sha256-ce26ddc252c37618",
+        "section:react/project-structure/README.md": "sha256-b9cf6539f71e82b5",
         "section:react/project-structure/README.md#application-module-và-feature": "sha256-d388b2c72d7c3e8b",
         "section:react/project-structure/README.md#cấu-hình-và-tài-nguyên": "sha256-7a8bb580449d2ee2",
         "section:react/project-structure/README.md#nghiệm-thu": "sha256-4acad04b7d2f5534",
-        "section:react/project-structure/README.md#public-api": "sha256-84297629678916cb"
+        "section:react/project-structure/README.md#public-api": "sha256-333c3cbfadc4bab0"
       }
     },
     "react-services": {
@@ -1174,13 +1186,13 @@
         }
       },
       "locks": {
-        "example:src/modules/mdm/features/product/services/product.model.ts": "sha256-4fab0cc1138fc57a",
-        "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-bc0ee1865f4b672c",
-        "section:react/project-structure/services.md": "sha256-3ed54938b2430e39",
-        "section:react/project-structure/services.md#hợp-đồng-danh-sách": "sha256-504326ad9c14ec68",
+        "example:src/modules/mdm/features/product/services/product.model.ts": "sha256-c5d2ae9f760f405d",
+        "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-2001459ab0575791",
+        "section:react/project-structure/services.md": "sha256-9cfd709beb336e4c",
+        "section:react/project-structure/services.md#hợp-đồng-danh-sách": "sha256-a0d8d6fca5b5ee9a",
         "section:react/project-structure/services.md#nghiệm-thu": "sha256-eedf27203cb142a6",
-        "section:react/project-structure/services.md#service-theo-entity": "sha256-2f3e4bb9a804bd87",
-        "section:react/project-structure/services.md#transport": "sha256-f7aee88ac93b0fa0"
+        "section:react/project-structure/services.md#service-theo-entity": "sha256-37c5c7fc4683227a",
+        "section:react/project-structure/services.md#transport": "sha256-b65914ea6ae94b30"
       }
     },
     "react-state": {
@@ -1205,15 +1217,15 @@
       },
       "locks": {
         "example:src/modules/mdm/features/product/client.ts": "sha256-481852a37672bff7",
-        "example:src/modules/mdm/features/product/components/product-form.tsx": "sha256-4af0818fd5d3b217",
-        "example:src/modules/mdm/features/product/components/stock-check.tsx": "sha256-664da8931c18b40e",
-        "section:react/project-structure/state-management.md": "sha256-6f3b2674229ef9ad",
-        "section:react/project-structure/state-management.md#bảo-vệ-bản-nháp": "sha256-ec711f2f04eac53b",
+        "example:src/modules/mdm/features/product/components/product-form.tsx": "sha256-4040d916b0278d10",
+        "example:src/modules/mdm/features/product/components/stock-check.tsx": "sha256-53ef65e90be9bc09",
+        "section:react/project-structure/state-management.md": "sha256-1c669d87f4a83ace",
+        "section:react/project-structure/state-management.md#bảo-vệ-bản-nháp": "sha256-894c85203bc512ac",
         "section:react/project-structure/state-management.md#chọn-chủ-sở-hữu": "sha256-d615f0c48f53562a",
-        "section:react/project-structure/state-management.md#dữ-liệu-tải-khi-bấm": "sha256-150c033db284dac9",
+        "section:react/project-structure/state-management.md#dữ-liệu-tải-khi-bấm": "sha256-8f255efe60a1fd84",
         "section:react/project-structure/state-management.md#entry-tương-tác": "sha256-d9c095db20989271",
-        "section:react/project-structure/state-management.md#form-dùng-chung": "sha256-6176698f18a04b7d",
-        "section:react/project-structure/state-management.md#nghiệm-thu": "sha256-5ff29d89868f4ac5"
+        "section:react/project-structure/state-management.md#form-dùng-chung": "sha256-93b0104beef77b1a",
+        "section:react/project-structure/state-management.md#nghiệm-thu": "sha256-18edf76e0a17fc48"
       }
     },
     "next-router": {
@@ -1229,27 +1241,28 @@
         "source-1": {
           "example": "src/app/layout.tsx"
         },
-        "source-2": {
-          "example": "src/app/mdm/product/[id]/update/loading.tsx"
-        },
         "source-3": {
           "example": "src/app/mdm/product/not-found.tsx"
         },
         "source-4": {
           "example": "src/app/mdm/product/error.tsx"
+        },
+        "source-5": {
+          "example": "src/gateway/product-fallback.ts"
         }
       },
       "locks": {
-        "example:src/app/layout.tsx": "sha256-e93ec661261946ea",
-        "example:src/app/mdm/product/[id]/update/loading.tsx": "sha256-642b713ad3425e85",
+        "example:src/app/layout.tsx": "sha256-e9ad6d8a9f77a29f",
         "example:src/app/mdm/product/error.tsx": "sha256-f42e6e8015069b34",
         "example:src/app/mdm/product/not-found.tsx": "sha256-c67abacc740112fb",
-        "section:react/nextjs/app-router.md": "sha256-54f6a8966589990b",
-        "section:react/nextjs/app-router.md#cây-route": "sha256-477fa3e3a3d26c5c",
-        "section:react/nextjs/app-router.md#chờ-dữ-liệu": "sha256-35de63469d25231e",
-        "section:react/nextjs/app-router.md#không-tìm-thấy": "sha256-18e7ae928be004a1",
+        "example:src/gateway/product-fallback.ts": "sha256-a7e9d477e6717234",
+        "section:react/nextjs/app-router.md": "sha256-0e16f09cbb56ffc5",
+        "section:react/nextjs/app-router.md#cây-route": "sha256-1fcc1402cde5afee",
+        "section:react/nextjs/app-router.md#chờ-dữ-liệu": "sha256-399387ec783add40",
+        "section:react/nextjs/app-router.md#html-404-tại-gateway": "sha256-ae665fe79b3f8477",
+        "section:react/nextjs/app-router.md#không-tìm-thấy": "sha256-bd140226d48bc1b1",
         "section:react/nextjs/app-router.md#lỗi-bất-ngờ": "sha256-4fefea7d1d295b19",
-        "section:react/nextjs/app-router.md#nghiệm-thu": "sha256-6c550b07c8894bca"
+        "section:react/nextjs/app-router.md#nghiệm-thu": "sha256-05ad69cbcac8edd0"
       }
     },
     "next-rendering": {
@@ -1272,12 +1285,12 @@
         }
       },
       "locks": {
-        "example:src/app/mdm/product/[id]/page.tsx": "sha256-50b1defcc7404bc3",
-        "example:src/app/mdm/product/page.tsx": "sha256-de0d9ad409a6ec5e",
-        "section:react/nextjs/rendering.md": "sha256-75b6b94d03a31f7c",
-        "section:react/nextjs/rendering.md#chi-tiết-theo-id": "sha256-e7f2be514894838d",
+        "example:src/app/mdm/product/[id]/page.tsx": "sha256-270fe0ae8abb466c",
+        "example:src/app/mdm/product/page.tsx": "sha256-6831d92ed1f3cbdf",
+        "section:react/nextjs/rendering.md": "sha256-3af034debf3ef8c2",
+        "section:react/nextjs/rendering.md#chi-tiết-theo-id": "sha256-9dcae281a2823816",
         "section:react/nextjs/rendering.md#chọn-vị-trí-render": "sha256-0081d1baa75016dc",
-        "section:react/nextjs/rendering.md#danh-sách-theo-url": "sha256-9884901b05e38a98",
+        "section:react/nextjs/rendering.md#danh-sách-theo-url": "sha256-ab45242c5ca1e119",
         "section:react/nextjs/rendering.md#hydration-và-điều-hướng": "sha256-dbdf46d63f32a00d",
         "section:react/nextjs/rendering.md#nghiệm-thu": "sha256-85f64d101b0e2f6b"
       }
@@ -1297,9 +1310,9 @@
         }
       },
       "locks": {
-        "example:src/app/api/product/[id]/stock/route.ts": "sha256-1abe3f53bf09e4fb",
-        "section:react/nextjs/client-data.md": "sha256-1489ca566cd9b8a0",
-        "section:react/nextjs/client-data.md#biên-http": "sha256-f7a6da76a62990dc",
+        "example:src/app/api/product/[id]/stock/route.ts": "sha256-c67c18bb22c35814",
+        "section:react/nextjs/client-data.md": "sha256-43fcdf3d7552538e",
+        "section:react/nextjs/client-data.md#biên-http": "sha256-81a7b85bdfdd680f",
         "section:react/nextjs/client-data.md#chờ-và-lỗi": "sha256-4a2e3850cc2a3238",
         "section:react/nextjs/client-data.md#nghiệm-thu": "sha256-6e36cd116a271edb",
         "section:react/nextjs/client-data.md#tải-sau-tương-tác": "sha256-f04acea1a400cd36"
@@ -1328,11 +1341,11 @@
       "locks": {
         "example:src/app/access/page.tsx": "sha256-a4f66e90fb278e17",
         "example:src/server/product-page.ts": "sha256-2d9f01f046538d3f",
-        "example:src/server/products.ts": "sha256-5900e7e042c78bb0",
-        "section:react/nextjs/authentication.md": "sha256-9d273fcada6781fd",
+        "example:src/server/products.ts": "sha256-29ca5536028fa3c0",
+        "section:react/nextjs/authentication.md": "sha256-416594ab7fe8d2bc",
         "section:react/nextjs/authentication.md#nghiệm-thu": "sha256-c7bacb19f185d5b5",
         "section:react/nextjs/authentication.md#quyền-theo-điểm-vào": "sha256-95d6006673991849",
-        "section:react/nextjs/authentication.md#tích-hợp-phía-server": "sha256-673aad5fd91c6cc7",
+        "section:react/nextjs/authentication.md#tích-hợp-phía-server": "sha256-a9eeabea464a175d",
         "section:react/nextjs/authentication.md#trang-truy-cập": "sha256-14858cd749be347c"
       }
     },
@@ -1359,15 +1372,15 @@
         }
       },
       "locks": {
-        "example:src/app/mdm/product/[id]/update/page.tsx": "sha256-7068f1c8bcecd64a",
-        "example:src/app/mdm/product/actions.ts": "sha256-0ab8d97cc2d4112a",
-        "example:src/app/mdm/product/create/page.tsx": "sha256-ce97169ee6fac012",
-        "section:react/nextjs/actions.md": "sha256-685673c32eafafe0",
-        "section:react/nextjs/actions.md#cập-nhật": "sha256-d792aaa6f1a163bd",
-        "section:react/nextjs/actions.md#kiểm-tra-lại-khi-ghi": "sha256-b9c6059161113d6f",
+        "example:src/app/mdm/product/[id]/update/page.tsx": "sha256-be4db6b1f4087207",
+        "example:src/app/mdm/product/actions.ts": "sha256-cb4955fbcfc0e9fc",
+        "example:src/app/mdm/product/create/page.tsx": "sha256-5295fd2269191fa9",
+        "section:react/nextjs/actions.md": "sha256-68c8a36a15296ff8",
+        "section:react/nextjs/actions.md#cập-nhật": "sha256-3e9492b5b935fc8b",
+        "section:react/nextjs/actions.md#kiểm-tra-lại-khi-ghi": "sha256-dbe20c8cd9655941",
         "section:react/nextjs/actions.md#nghiệm-thu": "sha256-f4a291d19e072c6f",
-        "section:react/nextjs/actions.md#sau-khi-lưu": "sha256-0033b9b05de0ea97",
-        "section:react/nextjs/actions.md#tạo-mới": "sha256-f404c781883c9a96"
+        "section:react/nextjs/actions.md#sau-khi-lưu": "sha256-bffb87b4f1403097",
+        "section:react/nextjs/actions.md#tạo-mới": "sha256-e98afda7abc2db23"
       }
     },
     "next-cache": {
@@ -1383,16 +1396,25 @@
       "files": {
         "invalidate": {
           "example": "src/app/mdm/product/actions.ts"
+        },
+        "private": {
+          "example": "src/app/mdm/product/private-view.tsx"
+        },
+        "session": {
+          "example": "src/app/api/session/route.ts"
         }
       },
       "locks": {
-        "example:src/app/mdm/product/actions.ts": "sha256-0ab8d97cc2d4112a",
-        "section:react/nextjs/actions.md#kiểm-tra-lại-khi-ghi": "sha256-b9c6059161113d6f",
-        "section:react/nextjs/caching.md": "sha256-6d9405b5f38c7bf0",
+        "example:src/app/api/session/route.ts": "sha256-d06d993d22e28400",
+        "example:src/app/mdm/product/actions.ts": "sha256-cb4955fbcfc0e9fc",
+        "example:src/app/mdm/product/private-view.tsx": "sha256-e6785956b286848f",
+        "section:react/nextjs/actions.md#kiểm-tra-lại-khi-ghi": "sha256-dbe20c8cd9655941",
+        "section:react/nextjs/caching.md": "sha256-ba49355042c96739",
         "section:react/nextjs/caching.md#dữ-liệu-công-khai": "sha256-cdd6eaebd924efe5",
         "section:react/nextjs/caching.md#dữ-liệu-theo-phiên": "sha256-f0c4bd5b2f54e88b",
-        "section:react/nextjs/caching.md#làm-mới-sau-ghi": "sha256-278c1db648839e78",
-        "section:react/nextjs/caching.md#nghiệm-thu": "sha256-0a0d5c25bba30475"
+        "section:react/nextjs/caching.md#làm-mới-sau-ghi": "sha256-d35241194a915aae",
+        "section:react/nextjs/caching.md#nghiệm-thu": "sha256-0a0d5c25bba30475",
+        "section:react/nextjs/caching.md#vòng-đời-phiên": "sha256-ad3e6a8c30f1b471"
       }
     },
     "react-testing": {
@@ -1413,11 +1435,147 @@
       },
       "locks": {
         "block:react/project-structure/testing.md#nextjs-production[0]": "sha256-b3e5a6efc4a74096",
-        "section:react/project-structure/testing.md": "sha256-9f7ca00e3cc2c134",
-        "section:react/project-structure/testing.md#foundation": "sha256-8d72772881341f6e",
-        "section:react/project-structure/testing.md#nextjs-production": "sha256-93eb3832389f3a80",
+        "section:react/project-structure/testing.md": "sha256-5491a701e7f92e02",
+        "section:react/project-structure/testing.md#foundation": "sha256-d3039567d65e66dc",
+        "section:react/project-structure/testing.md#nextjs-production": "sha256-c553a5cc339776cc",
         "section:react/project-structure/testing.md#nghiệm-thu": "sha256-698a60e02fd51a3b",
-        "section:react/project-structure/testing.md#site-và-consumer-thực-tế": "sha256-2290609d5a1514c9"
+        "section:react/project-structure/testing.md#site-và-consumer-thực-tế": "sha256-2290609d5a1514c9",
+        "section:react/project-structure/testing.md#spa-độc-lập": "sha256-dca53bc555cbc3cb"
+      }
+    },
+    "next-public": {
+      "stack": "react",
+      "no": "R-12",
+      "title": "Catalog công khai, SEO và ISR",
+      "layout": "explorer",
+      "sources": [
+        "react/nextjs/public-catalog.md"
+      ],
+      "checklist": "react/nextjs/public-catalog.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/app/[locale]/catalog/page.tsx"
+        },
+        "source-2": {
+          "example": "src/server/catalog.ts"
+        },
+        "source-3": {
+          "example": "src/app/[locale]/catalog/[slug]/page.tsx"
+        },
+        "source-4": {
+          "example": "src/app/api/catalog/revalidate/route.ts"
+        }
+      },
+      "locks": {
+        "example:src/app/[locale]/catalog/[slug]/page.tsx": "sha256-fdadba4e826e9927",
+        "example:src/app/[locale]/catalog/page.tsx": "sha256-9f06d35d12e5ed59",
+        "example:src/app/api/catalog/revalidate/route.ts": "sha256-70950e9cd20e5251",
+        "example:src/server/catalog.ts": "sha256-88c10d51631dc0fe",
+        "section:react/nextjs/public-catalog.md": "sha256-c58e3008bb9d241d",
+        "section:react/nextjs/public-catalog.md#chi-tiết-dựng-theo-nhu-cầu": "sha256-6a692114603b03c8",
+        "section:react/nextjs/public-catalog.md#dữ-liệu-công-khai": "sha256-ab21abd164a96ef0",
+        "section:react/nextjs/public-catalog.md#làm-mới-sau-xuất-bản": "sha256-994309e5d3347ba8",
+        "section:react/nextjs/public-catalog.md#nghiệm-thu": "sha256-b1063aab3fd95026",
+        "section:react/nextjs/public-catalog.md#trang-tĩnh-theo-ngôn-ngữ": "sha256-23e94a1895add70c"
+      }
+    },
+    "next-interactions": {
+      "stack": "react",
+      "no": "R-13",
+      "title": "Bảng dữ liệu và cập nhật lạc quan",
+      "layout": "explorer",
+      "sources": [
+        "react/nextjs/interactions.md"
+      ],
+      "checklist": "react/nextjs/interactions.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/app/mdm/product/product-search.tsx"
+        },
+        "source-2": {
+          "example": "src/app/api/product/preview/route.ts"
+        },
+        "source-3": {
+          "example": "src/app/mdm/product/favorite.tsx"
+        },
+        "source-4": {
+          "example": "src/app/mdm/product/favorite-action.ts"
+        }
+      },
+      "locks": {
+        "example:src/app/api/product/preview/route.ts": "sha256-41702adb7f3b5062",
+        "example:src/app/mdm/product/favorite-action.ts": "sha256-7d4fb3e53cbe1a78",
+        "example:src/app/mdm/product/favorite.tsx": "sha256-b915b5ca6a1275fe",
+        "example:src/app/mdm/product/product-search.tsx": "sha256-68fb9ff1dcf6ff3c",
+        "section:react/nextjs/interactions.md": "sha256-3a7614227da7917c",
+        "section:react/nextjs/interactions.md#bộ-lọc-từ-url": "sha256-fce7e511d7d80045",
+        "section:react/nextjs/interactions.md#nghiệm-thu": "sha256-197912a1d97f999f",
+        "section:react/nextjs/interactions.md#phản-hồi-tức-thời": "sha256-c47f00cb0d2dc3a3",
+        "section:react/nextjs/interactions.md#truy-vấn-xem-trước": "sha256-ee73457418732f53",
+        "section:react/nextjs/interactions.md#xác-nhận-phía-server": "sha256-fb1b18d13cce3b3e"
+      }
+    },
+    "next-operations": {
+      "stack": "react",
+      "no": "R-14",
+      "title": "Tenant, realtime và log",
+      "layout": "explorer",
+      "sources": [
+        "react/nextjs/operations.md"
+      ],
+      "checklist": "react/nextjs/operations.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/server/products.ts"
+        },
+        "source-2": {
+          "example": "src/app/api/product/[id]/live/route.ts"
+        },
+        "source-3": {
+          "example": "src/app/mdm/product/live-stock.tsx"
+        }
+      },
+      "locks": {
+        "example:src/app/api/product/[id]/live/route.ts": "sha256-e71b42b09a549816",
+        "example:src/app/mdm/product/live-stock.tsx": "sha256-c58134cd934bfc2e",
+        "example:src/server/products.ts": "sha256-29ca5536028fa3c0",
+        "section:react/nextjs/operations.md": "sha256-ed2dc84268d4a64b",
+        "section:react/nextjs/operations.md#cách-ly-tenant": "sha256-c294a00dbfb21358",
+        "section:react/nextjs/operations.md#đối-chiếu-backend": "sha256-7e14bbd115b30aca",
+        "section:react/nextjs/operations.md#kênh-một-chiều": "sha256-1684a6a290ec8cfa",
+        "section:react/nextjs/operations.md#nghiệm-thu": "sha256-2fd3a7807c55f0cb",
+        "section:react/nextjs/operations.md#trạng-thái-kết-nối": "sha256-c28919c339dc9dc1"
+      }
+    },
+    "react-spa": {
+      "stack": "react",
+      "no": "R-15",
+      "title": "React SPA với Vite và React Router",
+      "layout": "explorer",
+      "sources": [
+        "react/spa/README.md"
+      ],
+      "checklist": "react/spa/README.md#nghiệm-thu",
+      "files": {
+        "source-1": {
+          "example": "src/spa/main.tsx"
+        },
+        "source-2": {
+          "example": "src/spa/loaders.ts"
+        },
+        "source-3": {
+          "example": "src/spa/pages.tsx"
+        }
+      },
+      "locks": {
+        "example:src/spa/loaders.ts": "sha256-5eaf83abda874f47",
+        "example:src/spa/main.tsx": "sha256-deafa67baff5b5b8",
+        "example:src/spa/pages.tsx": "sha256-a1063afbc2b2b723",
+        "section:react/spa/README.md": "sha256-e7030bf2c3dc7088",
+        "section:react/spa/README.md#điểm-vào-trình-duyệt": "sha256-800707b2610c9197",
+        "section:react/spa/README.md#loader-và-phiên": "sha256-a97a1b41e71ea358",
+        "section:react/spa/README.md#nghiệm-thu": "sha256-50a08ffb68c31158",
+        "section:react/spa/README.md#tái-sử-dụng-feature": "sha256-cae87da1c2137771"
       }
     }
   },
