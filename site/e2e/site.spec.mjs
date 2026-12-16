@@ -324,15 +324,18 @@ test('tìm trang không cần gõ dấu', async ({ page }, testInfo) => {
   await expect(page.locator('.nav-empty')).toBeVisible();
 });
 
-test('React / Next.js has its own home, search, TSX and Markdown links', async ({ page }, testInfo) => {
+test('Next.js home, search, legacy URL, TSX and Markdown links', async ({ page }, testInfo) => {
   await page.goto('#/');
-  const reactTab = page.getByRole('link', { name: 'React / Next.js' });
+  const reactTab = page.getByRole('link', { name: 'Next.js', exact: true });
   await reactTab.click();
-  await expect(page).toHaveURL(/#\/react$/);
-  await expect(page.locator('h1')).toContainText('React và Next.js');
+  await expect(page).toHaveURL(/#\/nextjs$/);
+  await expect(page.locator('h1')).toContainText('Xây dựng ứng dụng Next.js');
+  await expect(page.locator('[data-nav="react-spa"]')).toHaveCount(0);
+  await page.goto('#/react');
+  await expect(page.locator('h1')).toContainText('Xây dựng ứng dụng Next.js');
   await expect(reactTab).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.version-chips')).toContainText('Next.js ' + data.versions.next);
-  await expect(page.locator('.all-pages a')).toHaveCount(data.order.filter(id => data.pages[id].stack === 'react').length);
+  await expect(page.locator('.all-pages a')).toHaveCount(data.order.filter(id => data.pages[id].stack === 'react' && !data.pages[id].archived).length);
   await expect(page.locator('.all-pages a[href*="bp-"]')).toHaveCount(0);
   expect(await noHorizontalScroll(page)).toBe(true);
   expect(await contrastFailures(page)).toEqual([]);
@@ -350,7 +353,7 @@ test('React / Next.js has its own home, search, TSX and Markdown links', async (
   await page.goto('#/next-actions/buoc-2');
   await expect(reactTab).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.ex-code')).toContainText('initialName');
-  await expect(page.locator('.doc-header a')).toHaveAttribute('href', '#/react');
+  await expect(page.locator('.doc-header a')).toHaveAttribute('href', '#/nextjs');
 });
 
 test('React SPA links to its own consumer and source', async ({ page }) => {
@@ -361,4 +364,44 @@ test('React SPA links to its own consumer and source', async ({ page }) => {
   await expect(verification).toContainText('Vite ' + data.versions.vite);
   await expect(verification).not.toContainText('nextjs-consumer');
   await expect(page.locator('.gh-link')).toHaveAttribute('href', /react\/spa\/README\.md$/);
+});
+
+test('NestJS has its own sources, runtime versions, search and consumer', async ({ page }, testInfo) => {
+  await page.goto('#/');
+  const tab = page.getByRole('link', { name: 'NestJS', exact: true });
+  await tab.click();
+  await expect(page).toHaveURL(/#\/nestjs$/);
+  await expect(tab).toHaveAttribute('aria-current', 'page');
+  await expect(page.locator('h1')).toHaveText('Xây dựng API với NestJS');
+  await expect(page.locator('.gh-link')).toHaveAttribute('href', /nestjs\/README\.md$/);
+  await expect(page.locator('.version-chips')).toContainText('NestJS ' + data.versions.nest);
+  await expect(page.locator('.version-chips')).toContainText('PostgreSQL ' + data.versions.postgres);
+  await expect(page.locator('.all-pages a')).toHaveCount(data.order.filter(id => data.pages[id].stack === 'nestjs').length);
+  expect(await noHorizontalScroll(page)).toBe(true);
+  expect(await contrastFailures(page)).toEqual([]);
+  if (testInfo.project.name === 'mobile') await page.locator('.menu-button').click();
+  await page.locator('#page-search').fill('duyet don');
+  await page.locator('[data-nav="nest-sales"]').click();
+  await expect(page.locator('.ex-code')).toContainText('sales_orders');
+  await expect(page.locator('.doc-header a')).toHaveAttribute('href', '#/nestjs');
+  await expect(page.locator('[aria-labelledby="verify-nest-sales"]')).toContainText('validation/nestjs-consumer');
+  await expect(page.locator('main')).not.toContainText('angular-foundation');
+  await expect(page.locator('.gh-link')).toHaveAttribute('href', /nestjs\/sales\.md$/);
+});
+
+test('AI templates display and download the exact Markdown from their track', async ({ page }) => {
+  for (const id of ['bp-ai', 'next-ai', 'nest-ai']) {
+    await page.goto('#/' + id + '/buoc-2');
+    const file = data.pages[id].files.agents;
+    const source = fs.readFileSync(path.resolve(dist, '../..', file.source.file), 'utf8').replaceAll('\r\n', '\n');
+    expect(file.code + '\n').toBe(source);
+    const download = page.waitForEvent('download');
+    await page.getByRole('link', { name: 'Tải AGENTS.md' }).click();
+    const result = await download;
+    expect(result.suggestedFilename()).toBe('AGENTS.md');
+    expect(fs.readFileSync(await result.path(), 'utf8')).toBe(source);
+    await expect(page.locator('.codeblock .copy-button')).toHaveAttribute('data-copy', id + ':agents');
+    await expect(page.locator('.codeblock')).toContainText('docs/blueprint/');
+    expect(await noHorizontalScroll(page)).toBe(true);
+  }
 });

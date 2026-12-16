@@ -109,7 +109,7 @@ Quy tắc tối đa ba mục tác vụ và gom từ tác vụ thứ ba khi có h
 
 [Form và page](../../angular/order-editor.md) dùng HTML gốc với OnPush. Menu mở thẳng Sales. MDM/Product vẫn dùng Core. [order-model.mjs](../order-model.mjs) chỉ trích ba file TypeScript không phụ thuộc framework từ [mô hình đơn](../../react/project-structure/order-editor.md). Không cần React trong build Angular. Entry Sales lazy cấp bộ đăng ký draft của Core ngay tại route.
 
-Playwright chạy server tĩnh với `--sales-fixture` cho [test trình duyệt](e2e/specs/sales.e2e-spec.ts) tại 390 px. Phiên lập và duyệt tách biệt. Mẫu dùng SQLite trong bộ nhớ cho Sales, không đóng gói mã cấp phiên vào bundle. Chạy `node --test ../product-api/*.test.mjs` để kiểm riêng backend và tranh chấp. Host thật phải xác thực và chống CSRF ở biên HTTP.
+Playwright chạy server tĩnh với `--sales-fixture` cho [test trình duyệt](e2e/specs/sales.e2e-spec.ts) tại 390 px. Phiên lập và duyệt tách biệt. Mẫu dùng SQLite trong bộ nhớ cho Sales, không đóng gói mã cấp phiên vào bundle. Chạy `node --test ../product-api/*.test.mjs` để kiểm riêng backend và tranh chấp. Host thật phải xác thực và chống CSRF ở biên HTTP. Bộ [E2E liên ứng dụng](../nestjs-consumer/README.md) chạy server với `--sales-nest` để chuyển tiếp Sales tới NestJS trên loopback và dùng chung PostgreSQL với Next.js.
 
 ## Toàn vẹn dữ liệu và phiên
 

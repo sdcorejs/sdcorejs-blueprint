@@ -1,0 +1,15 @@
+{
+  "eyebrow": "NestJS · TypeORM · PostgreSQL",
+  "title": "Xây dựng API với NestJS",
+  "lead": "Theo một đơn từ Next.js đến Angular. Kiểm tra ai được duyệt, điều gì xảy ra khi hai đơn tranh cùng lượng tồn và cách đối chiếu một lần ghi bằng request ID.",
+  "tree": "nest-tree",
+  "checks": "nest-testing",
+  "jobs": [
+    { "title": "Bắt đầu một dịch vụ", "text": "Chia module theo nghiệp vụ, kết nối Core và cấu hình database.", "pages": ["nest-overview", "nest-tree"] },
+    { "title": "Bảo vệ API", "text": "Đưa phiên vào request context, kiểm quyền và xác minh dữ liệu đầu vào.", "pages": ["nest-identity", "nest-http"] },
+    { "title": "Duyệt đơn và giữ kho", "text": "Xử lý lệnh gửi lại, cạnh tranh tồn và rollback.", "pages": ["nest-persistence", "nest-sales"] },
+    { "title": "Kiểm chứng tại dự án", "text": "Chạy HTTP và E2E với PostgreSQL, tải mẫu hướng dẫn AI.", "pages": ["nest-testing", "nest-ai"] }
+  ],
+  "rules": "nestjs/README.md#quy-tắc-chung",
+  "verification": "nestjs/README.md#kiểm-chứng"
+}

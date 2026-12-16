@@ -24,3 +24,7 @@ validation/nextjs-consumer/generated/
 validation/nextjs-consumer/.next/
 validation/react-spa/generated/
 validation/react-spa/dist/
+
+# NestJS samples extracted from Markdown
+validation/nestjs-consumer/generated/
+validation/nestjs-consumer/dist/

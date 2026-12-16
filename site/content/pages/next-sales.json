@@ -27,7 +27,7 @@
     {
       "title": "Ranh giới",
       "ref": "react/nextjs/sales.md#ranh-giới-ứng-dụng",
-      "text": "Host cấp phiên tại server. Người duyệt cùng tenant và khác người lập. Quyền Sales độc lập với quyền sửa Product.",
+      "text": "Host cấp phiên tại server. Người duyệt cùng tenant và khác người lập. Quyền Sales độc lập với quyền sửa Product. Kiểm chứng [hai chiều với Angular](../../nestjs/testing.md) qua NestJS và PostgreSQL.",
       "file": "source-1",
       "focus": [
         0

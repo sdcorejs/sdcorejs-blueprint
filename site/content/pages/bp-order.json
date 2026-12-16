@@ -125,7 +125,7 @@
     {
       "title": "Truy vết",
       "ref": "angular/order-editor.md#kiểm-tra-vận-hành",
-      "text": "Theo dõi yêu cầu đến API Sales. Đối chiếu X-Request-ID với log và audit khi duyệt. Kiểm tra rollback khi thiếu hàng ở một dòng.",
+      "text": "Theo dõi yêu cầu đến API Sales. Đối chiếu X-Request-ID với log và audit khi duyệt. Kiểm tra rollback khi thiếu hàng ở một dòng. Thử lập và duyệt trên [hai giao diện](../nestjs/testing.md) với cùng NestJS và PostgreSQL.",
       "file": "source-2",
       "focus": [
         5

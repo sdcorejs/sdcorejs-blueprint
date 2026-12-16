@@ -224,6 +224,7 @@ test('logout revokes the session in other tabs', async ({ page, context }) => {
   await expect(other.getByText('Đăng xuất')).toBeVisible();
   await page.getByText('Đăng xuất').click();
   for (const tab of [page, other]) await expect(heading(tab)).toHaveText('Vui lòng đăng nhập');
+  await expect(page).toHaveURL('/access');
   expect((await context.request.get('/api/session')).status()).toBe(401);
 });
 

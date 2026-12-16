@@ -1,0 +1,111 @@
+{
+  "desc": "Kiểm tra giá, khóa theo mã hàng và giữ kho theo lô.",
+  "tldr": [
+    "Khóa dữ liệu theo tenant",
+    "Kiểm tra lại giá khi duyệt",
+    "Thiếu một dòng thì rollback cả đơn"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "PostgreSQL và tồn kho",
+    "items": [
+      {
+        "t": "Ràng buộc"
+      },
+      {
+        "t": "Tra giá"
+      },
+      {
+        "t": "Xem tồn"
+      },
+      {
+        "t": "Giữ kho"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Ràng buộc",
+      "ref": "nestjs/persistence.md#migration-và-khóa",
+      "text": "Khóa chính và khóa ngoại theo tenant. Mỗi phiên bản đơn chỉ có một sự kiện.",
+      "focus": [
+        0
+      ],
+      "file": "schema",
+      "lines": [
+        16,
+        20,
+        25,
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "title": "Tra giá",
+      "ref": "nestjs/persistence.md#tra-cứu-mdm",
+      "text": "Tra tất cả SKU trong một truy vấn. Giữ khóa chia sẻ khi đối chiếu bảng giá hiện tại.",
+      "focus": [
+        1
+      ],
+      "file": "mdm",
+      "lines": [
+        17,
+        19,
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "title": "Xem tồn",
+      "ref": "nestjs/persistence.md#giữ-kho-theo-lô",
+      "text": "Thiếu dòng tồn thì trả số khả dụng bằng 0. Khi gửi, chỉ kiểm đủ số lượng ở thời điểm hiện tại.",
+      "focus": [
+        2
+      ],
+      "file": "stock",
+      "lines": [
+        9,
+        10,
+        11,
+        12,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "title": "Giữ kho",
+      "ref": "nestjs/persistence.md#giữ-kho-theo-lô",
+      "text": "Khi duyệt, khóa theo thứ tự mã, trừ có điều kiện rồi so số dòng cập nhật. Ném lỗi khi thiếu bất kỳ dòng nào.",
+      "focus": [
+        3
+      ],
+      "file": "stock",
+      "lines": [
+        24,
+        25,
+        28,
+        29,
+        30,
+        33
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/persistence.md#giữ-kho-theo-lô",
+    "text": "Khóa theo cùng một thứ tự và trừ có điều kiện."
+  },
+  "dont": {
+    "ref": "nestjs/persistence.md#giữ-kho-theo-lô",
+    "quote": "Không ghi số tồn tuyệt đối do trình duyệt tính.",
+    "text": "Lấy tồn trên màn hình trừ số bán rồi ghi đè."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng HTTP và PostgreSQL trong validation/nestjs-consumer."
+    }
+  ]
+}

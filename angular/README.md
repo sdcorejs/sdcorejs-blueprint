@@ -20,6 +20,8 @@ Xem [đơn hàng nhiều bước](order-editor.md) khi kết hợp MDM, Inventor
 
 ## AI review và áp dụng cho consumer
 
+Dùng [mẫu AGENTS.md](AGENTS.template.md) cho ứng dụng mới hoặc ghép phần cần thiết vào hướng dẫn đang có. Đổi `docs/blueprint/` theo vị trí bản Blueprint đã chọn và ghi lại tag hoặc commit. Không ghi đè hướng dẫn của dự án.
+
 Consumer là dự án Angular đang được review hoặc sửa. Bắt đầu ở repo của dự án đó. Dùng Markdown của Blueprint tại phiên bản dự án chọn và ghi lại commit hoặc tag nếu có. Đọc `AGENTS.md` của consumer, phạm vi yêu cầu và các quyết định kiến trúc đã chốt. Đừng mang quy trình cập nhật website và handoff của repo Blueprint sang consumer.
 
 ### Review

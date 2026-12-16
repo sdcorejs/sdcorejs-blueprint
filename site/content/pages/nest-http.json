@@ -1,0 +1,110 @@
+{
+  "desc": "Xác minh từng lệnh ở biên API trước khi gọi Sales.",
+  "tldr": [
+    "Kiểm cả trường lồng nhau",
+    "Duyệt bằng ID và version",
+    "Giới hạn thông tin trả về khi lỗi"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "DTO và hợp đồng HTTP",
+    "items": [
+      {
+        "t": "Đầu vào"
+      },
+      {
+        "t": "Đọc"
+      },
+      {
+        "t": "Ghi"
+      },
+      {
+        "t": "Phục hồi"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Đầu vào",
+      "ref": "nestjs/http.md#dữ-liệu-vào",
+      "text": "Giới hạn 500 SKU khác nhau. Giá nguyên VND, tệp text tối đa 4 KiB. Lệnh duyệt chỉ mang version và tên thao tác.",
+      "focus": [
+        0
+      ],
+      "file": "command",
+      "lines": [
+        4,
+        6,
+        10,
+        15,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "title": "Đọc",
+      "ref": "nestjs/http.md#controller-và-phản-hồi",
+      "text": "Giữ đường dẫn tương thích Angular và Next.js. Tách lịch sử khỏi tải dữ liệu chính.",
+      "focus": [
+        1
+      ],
+      "file": "api",
+      "lines": [
+        17,
+        20,
+        22,
+        25,
+        27
+      ]
+    },
+    {
+      "title": "Ghi",
+      "ref": "nestjs/http.md#controller-và-phản-hồi",
+      "text": "Kiểm UUID, kiểu nội dung và schema. Truyền ID truy vết của host vào giao dịch.",
+      "focus": [
+        2
+      ],
+      "file": "api",
+      "lines": [
+        30,
+        33,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "title": "Phục hồi",
+      "ref": "nestjs/http.md#mã-lỗi-và-cách-phục-hồi",
+      "text": "409 cần kiểm tra trạng thái. 412 cần đối chiếu phiên bản. Sau timeout, đọc lại hoặc gửi cùng lệnh. Trả mã lỗi đã chọn và request ID.",
+      "focus": [
+        3
+      ],
+      "file": "errors",
+      "lines": [
+        7,
+        9,
+        10,
+        11,
+        12,
+        14
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/http.md#controller-và-phản-hồi",
+    "text": "Khi duyệt, chỉ gửi command và version tới URL của đơn."
+  },
+  "dont": {
+    "ref": "nestjs/http.md#dữ-liệu-vào",
+    "quote": "Không nhận tổng tiền, người lập hoặc quyền từ client.",
+    "text": "Tin vào tổng tiền do trình duyệt gửi."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng HTTP và PostgreSQL trong validation/nestjs-consumer."
+    }
+  ]
+}

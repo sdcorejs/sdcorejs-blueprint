@@ -1,0 +1,133 @@
+{
+  "desc": "Chống lặp lệnh, kiểm phiên bản và giữ lịch sử trong cùng giao dịch.",
+  "tldr": [
+    "Mã đơn có trước lần ghi đầu",
+    "Phân tách người lập và người duyệt",
+    "Một lần commit cho kho, đơn và audit"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Lập, gửi và duyệt đơn",
+    "items": [
+      {
+        "t": "Phạm vi đọc"
+      },
+      {
+        "t": "Khóa và gửi lại"
+      },
+      {
+        "t": "Kiểm trạng thái"
+      },
+      {
+        "t": "Tính và giữ kho"
+      },
+      {
+        "t": "Ghi lịch sử"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Phạm vi đọc",
+      "ref": "nestjs/sales.md#trạng-thái-và-quyền",
+      "text": "Người lập chỉ xem đơn của mình. Người duyệt cùng tenant không thấy draft. Lịch sử áp dụng cùng quyền.",
+      "focus": [
+        0
+      ],
+      "file": "store",
+      "lines": [
+        24,
+        25,
+        27,
+        28,
+        34,
+        36,
+        37
+      ]
+    },
+    {
+      "title": "Khóa và gửi lại",
+      "ref": "nestjs/sales.md#lưu-trữ-và-chống-lặp",
+      "text": "Khóa cặp tenant và UUID kể cả khi chưa có bản ghi. Sau khi kiểm quyền, trả lại kết quả nếu lặp đúng lệnh cuối.",
+      "focus": [
+        1
+      ],
+      "file": "store",
+      "lines": [
+        19,
+        20,
+        25
+      ]
+    },
+    {
+      "title": "Kiểm trạng thái",
+      "ref": "nestjs/sales.md#một-chủ-giao-dịch",
+      "text": "Xác minh người duyệt, kiểm phiên sau khi lấy khóa đơn. Từ chối version cũ.",
+      "focus": [
+        2
+      ],
+      "file": "service",
+      "lines": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50
+      ]
+    },
+    {
+      "title": "Tính và giữ kho",
+      "ref": "nestjs/sales.md#một-chủ-giao-dịch",
+      "text": "Khi duyệt, đọc lại snapshot đã gửi. Kiểm giá, làm tròn từng dòng rồi giữ kho qua cùng manager.",
+      "focus": [
+        3
+      ],
+      "file": "service",
+      "lines": [
+        54,
+        56,
+        59,
+        60,
+        61,
+        63,
+        65
+      ]
+    },
+    {
+      "title": "Ghi lịch sử",
+      "ref": "nestjs/sales.md#sau-commit",
+      "text": "Ghi đơn và audit trong transaction. Khi retry, log HTTP mới không tạo thêm audit. Với thông báo tin cậy, cân nhắc outbox và worker.",
+      "focus": [
+        4
+      ],
+      "file": "store",
+      "lines": [
+        44,
+        46,
+        48,
+        51,
+        52,
+        53,
+        54
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/sales.md#một-chủ-giao-dịch",
+    "text": "Truyền cùng transaction manager cho các bước của lệnh."
+  },
+  "dont": {
+    "ref": "nestjs/sales.md#một-chủ-giao-dịch",
+    "quote": "Không gửi email hoặc gọi HTTP khi đang giữ khóa DB.",
+    "text": "Chờ gửi email trong transaction."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng HTTP và PostgreSQL trong validation/nestjs-consumer."
+    }
+  ]
+}

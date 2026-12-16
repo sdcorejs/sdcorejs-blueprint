@@ -3,10 +3,16 @@
 Bộ quy ước, kiến trúc và mẫu triển khai cho các project trong hệ sinh thái SDCoreJS.
 
 - [Angular](angular/README.md): kiến trúc ứng dụng Angular với module/feature tự chứa, public configuration, routes, services, assets và tổ chức test.
-- [React Foundation và Next.js App Router](react/README.md) gồm cấu trúc feature, service, form, SSR, hydration, CSR theo tương tác, phân quyền, Server Actions và cache. [Mở nhóm React / Next.js trên site](https://sdcorejs.github.io/sdcorejs-blueprint/#/react).
-- NestJS sẽ có nhóm Blueprint riêng khi được xây dựng.
+- [React Foundation và Next.js App Router](react/README.md) gồm cấu trúc feature, service, form, SSR, hydration, CSR theo tương tác, phân quyền, Server Actions và cache. [Mở Next.js trên site](https://sdcorejs.github.io/sdcorejs-blueprint/#/nextjs).
+- [NestJS](nestjs/README.md) gồm module nghiệp vụ, phiên, DTO, TypeORM, PostgreSQL và giao dịch lập duyệt đơn. [Mở NestJS trên site](https://sdcorejs.github.io/sdcorejs-blueprint/#/nestjs).
 
 Markdown là tài liệu tham khảo cho AI và developer và là nguồn quy tắc. [Site trực quan](https://sdcorejs.github.io/sdcorejs-blueprint/) trình bày lại cùng các quy tắc bằng hình, từng bước và code explorer; mã nguồn site ở [site/](site/README.md). Quy tắc đồng bộ Markdown ↔ UI nằm trong [AGENTS.md](AGENTS.md).
+
+## Mẫu AGENTS.md cho dự án
+
+Chọn [Angular](angular/AGENTS.template.md), [Next.js](react/nextjs/AGENTS.template.md) hoặc [NestJS](nestjs/AGENTS.template.md). Mỗi mẫu là một file độc lập dùng cho repo ứng dụng. Nếu đã có AGENTS.md, ghép phần phù hợp, giữ quy tắc cục bộ. Với monorepo, đặt phần chung ở gốc và hướng dẫn theo phạm vi của từng app. Kiểm tra cơ chế nạp hướng dẫn của công cụ.
+
+Các mẫu giả định Blueprint ở `docs/blueprint/`. Đổi đường dẫn theo checkout, tag hoặc commit mà dự án sử dụng. Giữ nội dung mẫu cạnh tài liệu của track. Không sao chép quy trình vận hành site sang ứng dụng.
 
 ## Dùng AI trong dự án Angular
 
@@ -18,6 +24,10 @@ Markdown là tài liệu tham khảo cho AI và developer và là nguồn quy t�
 
 Đọc [hướng dẫn cho consumer](react/README.md#ai-review-và-áp-dụng). Xác định router, phiên bản, nơi lấy dữ liệu và runtime trước khi áp dụng. Với Next.js, đọc [App Router](react/nextjs/app-router.md) và [SSR, Server Components và hydration](react/nextjs/rendering.md). Giữ module dùng chung độc lập với Next.js.
 
+## Dùng AI trong dự án NestJS
+
+Đọc [hướng dẫn NestJS](nestjs/README.md#ai-review-và-áp-dụng). Theo một lệnh từ request tới bản ghi, thử tranh chấp và lỗi giữa giao dịch. Đối chiếu phiên bản Core và cách quản lý tenant của dự án.
+
 ## Phạm vi hiện tại
 
 Đã có [cấu trúc project Angular](angular/project-structure/README.md) và các mẫu code nền tảng. Giao diện nghiệp vụ dùng Core UI thuộc [UI patterns](angular/ui-patterns.md), được phát triển riêng.
@@ -26,12 +36,13 @@ Mẫu React dùng HTML chuẩn. Next.js minh họa [catalog công khai SSG và I
 
 ## Lập và duyệt đơn hàng
 
-Thử luồng nhiều module từ `/sales/order`. MDM cung cấp khách hàng và sản phẩm. Sales giữ dòng, tệp và phiên bản. Inventory kiểm tra lại số lượng khi duyệt. Đọc [form React](react/project-structure/order-editor.md), [Next.js App Router](react/nextjs/sales.md) và [Angular](angular/order-editor.md). Hai giao diện kiểm chứng trên [cùng API SQLite](validation/product-api/README.md) với phiên giả lập. Test hai tiến trình chạy trên cùng máy.
+Thử luồng nhiều module từ `/sales/order`. MDM cung cấp khách hàng và sản phẩm. Sales giữ dòng, tệp và phiên bản. Inventory kiểm tra lại số lượng khi duyệt. Đọc [form React](react/project-structure/order-editor.md), [Next.js App Router](react/nextjs/sales.md) và [Angular](angular/order-editor.md). Bộ [E2E liên ứng dụng](nestjs/testing.md#hai-giao-diện) chạy cả hai chiều qua NestJS và PostgreSQL với phiên giả lập. Các test độc lập vẫn có [API SQLite](validation/product-api/README.md) cho từng frontend và bài hai tiến trình cùng máy.
 
 Tên MDM, Sales và Inventory chỉ dùng minh họa. Áp dụng theo ranh giới nghiệp vụ của dự án.
 
 ## Kiểm tra
 
+- [NestJS consumer](validation/nestjs-consumer/README.md) chạy HTTP, giao dịch PostgreSQL và Playwright với hai giao diện.
 - [Angular Foundation](validation/angular-foundation/README.md): trích block Markdown, TypeScript/Sass, DI và HTTP.
 - [Angular consumer](validation/angular-consumer/README.md): Core UI thật, production AOT, router integration và Playwright desktop/mobile; có CI chạy lại.
 - [React Foundation](validation/react-foundation/README.md) kiểm tra strict TypeScript, hợp đồng dữ liệu và HTML ban đầu.

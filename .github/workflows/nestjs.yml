@@ -1,0 +1,33 @@
+name: NestJS and Sales integration
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  sales:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NG_CLI_ANALYTICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            validation/nestjs-consumer/package-lock.json
+            validation/nextjs-consumer/package-lock.json
+            validation/angular-consumer/package-lock.json
+      - run: npm ci --prefix validation/nestjs-consumer
+      - run: npm --prefix validation/nestjs-consumer run check
+      - run: npm ci --prefix validation/angular-consumer
+      - run: npm ci --prefix validation/nextjs-consumer
+      - run: npx playwright install --with-deps chromium
+        working-directory: validation/nestjs-consumer
+      - run: npm --prefix validation/angular-consumer run build
+      - run: npm --prefix validation/nextjs-consumer run build
+      - run: npm --prefix validation/nestjs-consumer run test:e2e

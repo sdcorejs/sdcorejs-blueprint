@@ -10,6 +10,7 @@
     { "title": "Tích hợp module vào Application", "text": "Public provider, lazy route, configuration.", "pages": ["bp-config", "bp-integration"] },
     { "title": "Gọi API danh sách", "text": "Service entity, model, PagingReq.", "pages": ["bp-services"] },
     { "title": "Làm màn list, detail, form", "text": "Bố cục, action, thay đổi chưa lưu, drawer.", "pages": ["bp-list", "bp-detail", "bp-create-update", "bp-order"] },
+    { "title": "Tích hợp AI", "text": "Tải AGENTS.md cho ứng dụng Angular.", "pages": ["bp-ai"] },
     { "title": "Viết test", "text": "Spec cạnh source, integration, E2E theo owner.", "pages": ["bp-testing"] }
   ],
   "rules": "angular/README.md#quy-tắc-chung",

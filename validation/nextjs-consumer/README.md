@@ -30,6 +30,10 @@ Luồng [tạo và duyệt đơn](../../react/nextjs/sales.md) ở `/sales/order
 
 Test Product kiểm tra form tắt JavaScript sau 504 và 412, phát hiện draft của phiên bản cũ, đếm request SSR và endpoint đếm riêng. Build kiểm chứng tự mở CMS loopback tạm nếu thiếu CATALOG_API_ORIGIN. Khi triển khai cần cung cấp CMS thật ở cả build và runtime. Đối chiếu redirect, sitemap và 404 khi đổi hoặc gỡ slug.
 
+## Tích hợp NestJS
+
+Bộ [E2E liên ứng dụng](../nestjs-consumer/README.md) chạy bản build này với PRODUCT_API_ORIGIN trỏ tới NestJS. Bộ thử chỉ dùng Sales và phiên. Các test độc lập của consumer vẫn dùng API SQLite.
+
 ## Giới hạn
 
 Bộ thử [e2e/api.mjs](e2e/api.mjs) dùng [API HTTP SQLite](../product-api/README.md) và thêm điều khiển lỗi chỉ trên loopback. Phiên và dữ liệu có sẵn cho test, reset trước từng ca. Không xuất bản API fixture. Chưa kiểm chứng đăng nhập thật, lưu trữ lâu dài, CDN, Core React, mọi đường rời form hay toàn bộ hành vi khi tắt JavaScript. Khi tự chạy `npm start` sau build, server cần `PRODUCT_API_ORIGIN` và cookie phiên theo [hợp đồng](../../react/nextjs/authentication.md). Điểm vào là `/mdm/product`.

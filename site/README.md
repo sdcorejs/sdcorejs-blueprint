@@ -1,6 +1,6 @@
 # Blueprint site
 
-Site HTML tĩnh trình bày lại Markdown trong `angular/` và `react/` bằng hình, từng bước và code explorer. **Markdown là nguồn quy tắc**; site không thêm quy tắc mới. Quy tắc đồng bộ nằm trong [AGENTS.md](../AGENTS.md#đồng-bộ-markdown--ui-bắt-buộc).
+Site HTML tĩnh trình bày lại Markdown trong `angular/`, `react/` và `nestjs/` bằng hình, từng bước và code explorer. **Markdown là nguồn quy tắc**; site không thêm quy tắc mới. Quy tắc đồng bộ nằm trong [AGENTS.md](../AGENTS.md#đồng-bộ-markdown--ui-bắt-buộc).
 
 ## Chạy
 
@@ -18,7 +18,9 @@ npm run test:e2e     # Playwright: deep link, bàn phím, 390px, contrast
 
 ## Chuyển nhóm Blueprint
 
-`#/` mở Angular. `#/react` mở React / Next.js. Deep link dùng ID trang duy nhất, ví dụ `#/next-rendering/buoc-2`. URL Angular cũ giữ nguyên. Xem thêm `#/next-public`, `#/next-interactions`, `#/next-operations` và `#/react-spa`. Mục kiểm chứng của trang SPA dẫn tới runner Vite riêng. Header, tìm kiếm, mục lục, trước/sau và liên kết nguồn theo nhóm hiện tại.
+`#/` mở Angular. `#/nextjs` mở Next.js. `#/react` vẫn trỏ tới cùng nhóm. `#/nestjs` mở NestJS. Deep link dùng ID trang duy nhất, ví dụ `#/next-rendering/buoc-2`. URL Angular cũ giữ nguyên. Xem thêm `#/next-public`, `#/next-interactions`, `#/next-operations` và `#/react-spa`. Trang SPA cũ giữ deep link và runner Vite, đã ẩn khỏi điều hướng chính qua `archived`. Header, tìm kiếm, mục lục, trước/sau và liên kết nguồn theo nhóm hiện tại.
+
+Nhóm NestJS dùng `stack` bằng `nestjs`. Từ `#/nest-testing` có thể xem lệnh kiểm chứng PostgreSQL và luồng Sales. Mẫu AGENTS.md ở `#/bp-ai`, `#/next-ai` và `#/nest-ai`. Mỗi mục `template` trỏ tới một AGENTS.template.md của track. Build dùng cùng nguồn để hiển thị, sao chép và tạo file tải về trong `dist/templates/<id>/AGENTS.md`. Không lưu bản tải về trong source.
 
 Trong `page-map.json`, khai báo `"stack": "react"` trên cả group và page của React và Next.js. Khi không khai báo, mặc định là Angular. Build tra mẫu bằng cặp framework và đường dẫn nên hai nhóm dùng được cùng tên `src/modules/mdm/features/product/services/product.model.ts`. Trong cùng một nhóm mỗi đường dẫn chỉ có một block `example`. Dùng fence `tsx` cho JSX có kiểu. Chạy `node scripts/outline.mjs react/nextjs/rendering.md` để tra heading và block.
 
@@ -29,7 +31,7 @@ Trong `page-map.json`, khai báo `"stack": "react"` trên cả group và page c�
 | Đường dẫn | Vai trò |
 | --- | --- |
 | `page-map.json` | Bản đồ trang → `file#heading` nguồn, file code, file minh họa, ảnh và dấu đồng bộ |
-| `content/home.json`, `content/react-home.json` | Trang chủ: thẻ “Đọc theo công việc”; quy tắc chung đọc trực tiếp từ Markdown |
+| `content/home.json`, `content/react-home.json`, `content/nestjs-home.json` | Trang chủ: thẻ “Đọc theo công việc”; quy tắc chung đọc trực tiếp từ Markdown |
 | `content/pages/<id>.json` | Nội dung trình bày của từng trang (tóm tắt, hình chính, bước, callout, Đúng/Sai, lint) |
 | `content/illustrative/<id>/` | File minh họa chưa có block trong Markdown; luôn hiển thị nhãn “Minh họa” |
 | `assets/img/` | Ảnh chụp; nguồn và ngày chụp khai báo trong `page-map.json → images` |

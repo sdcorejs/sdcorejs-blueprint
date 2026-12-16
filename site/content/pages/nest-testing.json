@@ -1,0 +1,77 @@
+{
+  "desc": "Kiểm từ HTTP đến PostgreSQL và hai giao diện với cùng một mã đơn.",
+  "tldr": [
+    "Tạo PostgreSQL tạm",
+    "Thử tranh chấp và lỗi giữa giao dịch",
+    "Truy ngược request ID đến audit"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Kiểm thử và vận hành",
+    "items": [
+      {
+        "t": "Chạy backend"
+      },
+      {
+        "t": "Tranh chấp"
+      },
+      {
+        "t": "Hai giao diện"
+      },
+      {
+        "t": "Truy vết"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Chạy backend",
+      "ref": "nestjs/testing.md#kiểm-tra-http",
+      "text": "Dùng Node 24, tài khoản thường và lockfile. Trích TypeScript từ Markdown và chạy HTTP với database riêng.",
+      "focus": [
+        0
+      ],
+      "file": "check"
+    },
+    {
+      "title": "Tranh chấp",
+      "ref": "nestjs/testing.md#tranh-chấp-và-khôi-phục",
+      "text": "Hai đơn cần 6 sản phẩm mỗi đơn trong khi chỉ còn 9. Kiểm một 200, một 409 và còn 3. Thử thêm rollback khi ghi audit lỗi.",
+      "focus": [
+        1
+      ]
+    },
+    {
+      "title": "Hai giao diện",
+      "ref": "nestjs/testing.md#hai-giao-diện",
+      "text": "Cài dependency và Chromium theo [hướng dẫn](../validation/nestjs-consumer/README.md). Thử cả hai chiều giữa Next.js và Angular, từ lưu nháp đến đăng xuất. Kiểm tra tab cũ giữ nguyên nội dung khi nhận 412. Phiên được cấp bằng fixture.",
+      "focus": [
+        2
+      ],
+      "file": "browser"
+    },
+    {
+      "title": "Truy vết",
+      "ref": "nestjs/testing.md#quan-sát-hệ-thống",
+      "text": "Đối chiếu X-Request-ID với log và sales_events. Đo thời gian chờ khóa và pool theo tải thực tế.",
+      "focus": [
+        3
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/testing.md#tranh-chấp-và-khôi-phục",
+    "text": "Đọc lại dữ liệu sau khi mất phản hồi."
+  },
+  "dont": {
+    "ref": "nestjs/testing.md#quan-sát-hệ-thống",
+    "quote": "Không log token, body, giá trị bind hoặc nội dung tệp.",
+    "text": "Ghi cả nội dung đơn vào log kỹ thuật."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng HTTP và PostgreSQL trong validation/nestjs-consumer."
+    }
+  ]
+}

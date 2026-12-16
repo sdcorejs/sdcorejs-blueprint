@@ -8,7 +8,7 @@ import { findHeading, parseMarkdown, sectionText } from './markdown.mjs';
 // BP_SITE_DIR/BP_REPO_DIR chỉ dùng trong test để chạy trên bản sao repo.
 export const siteDir = process.env.BP_SITE_DIR ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const repoDir = process.env.BP_REPO_DIR ?? path.resolve(siteDir, '..');
-export const docsRoots = ['angular', 'react'];
+export const docsRoots = ['angular', 'react', 'nestjs'];
 export const pageMapFile = path.join(siteDir, 'page-map.json');
 export const contentDir = path.join(siteDir, 'content');
 
@@ -90,6 +90,13 @@ export function resolveFile(docs, examples, entry, stack) {
 }
 
 function resolveFileSource(docs, examples, entry, stack) {
+  if (entry.template) {
+    const file = stack === 'react' ? 'react/nextjs/AGENTS.template.md' : stack + '/AGENTS.template.md';
+    const doc = docs.get(file);
+    if (entry.template !== file || !doc) return { error: 'Mẫu AGENTS.md sai track hoặc thiếu file: ' + entry.template };
+    return { kind: 'template', code: doc.text.trimEnd(), path: 'AGENTS.md', lang: 'text',
+      source: file, sourceLine: 1, lockKey: 'template:' + file };
+  }
   if (entry.example) {
     const matches = examples.get(exampleKey(stack, entry.example)) ?? [];
     if (matches.length !== 1) return { error: matches.length ? `block example ${entry.example} bị trùng` : `không có block <!-- example: ${entry.example} -->` };
@@ -120,7 +127,7 @@ function resolveFileSource(docs, examples, entry, stack) {
     return { kind: 'illustrative', code, lang: entry.lang ?? langOf(entry.path ?? entry.illustrative), path: entry.path ?? null, source: `site/content/${entry.illustrative}` };
   }
   if (entry.role) return { kind: 'role', code: null, lang: null, path: entry.path ?? null, role: entry.role, owner: entry.owner ?? null, source: entry.ref ?? null };
-  return { error: 'file phải có example, block, illustrative hoặc role' };
+  return { error: 'file phải có template, example, block, illustrative hoặc role' };
 }
 
 export function langOf(file) {
@@ -143,9 +150,10 @@ export function loadSite() {
     const file = path.join(contentDir, 'pages', id + '.json');
     contents.set(id, fs.existsSync(file) ? readJson(file) : null);
   }
-  const home = readJson(path.join(contentDir, 'home.json'));
-  const reactHome = readJson(path.join(contentDir, 'react-home.json'));
-  return { pageMap, contents, homes: { angular: home, react: reactHome } };
+  const homes = Object.fromEntries(docsRoots.map(stack => [
+    stack, readJson(path.join(contentDir, stack === 'angular' ? 'home.json' : stack + '-home.json')),
+  ]));
+  return { pageMap, contents, homes };
 }
 
 /** Every Markdown reference a page depends on, with the text that is locked. */
@@ -179,6 +187,7 @@ export function versions() {
   const consumer = readJson(path.join(repoDir, 'validation/angular-consumer/package.json'));
   const react = readJson(path.join(repoDir, 'validation/react-foundation/package.json'));
   const next = readJson(path.join(repoDir, 'validation/nextjs-consumer/package.json'));
+  const nest = readJson(path.join(repoDir, 'validation/nestjs-consumer/package.json'));
   const spa = readJson(path.join(repoDir, 'validation/react-spa/package.json'));
   for (const name of ['react', 'react-dom', '@sdcorejs/utils']) {
     if (spa.dependencies[name] !== react.dependencies[name]) throw new Error('React / SPA version mismatch: ' + name);
@@ -188,6 +197,10 @@ export function versions() {
   if (next.devDependencies.typescript !== react.devDependencies.typescript) throw new Error('React / Next.js TypeScript mismatch');
   const all = { ...consumer.dependencies, ...consumer.devDependencies };
   return {
+    nest: nest.dependencies['@nestjs/core'],
+    nestCore: nest.dependencies['@sdcorejs/nestjs'],
+    nestTypescript: nest.devDependencies.typescript,
+    postgres: nest.devDependencies['embedded-postgres'].split('-')[0].replace(/\.0$/, ''),
     react: react.dependencies.react,
     vite: spa.devDependencies.vite,
     router: spa.dependencies['react-router'],

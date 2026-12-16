@@ -2,6 +2,26 @@
 
 Cập nhật ngày 16/12/2026, Asia/Saigon.
 
+## NestJS và luồng Sales giữa hai ứng dụng — 16/12/2026
+
+Nhánh cục bộ `feat/nestjs-blueprint` tiếp nối `63cfff5` của giai đoạn 6–10. `origin/main` ở `53527e7` khi kiểm tra. Cần mang theo cả hai commit khi tích hợp. Chưa push hoặc xuất bản site.
+
+- [NestJS](nestjs/README.md) dùng module Identity, MDM, Inventory và Sales. Một use case điều phối giao dịch PostgreSQL. Mẫu dùng NestJS 11.2.8, @sdcorejs/nestjs 1.3.1, TypeORM và PostgreSQL 17.12. Lấy danh tính đã xác minh từ request context, lọc tenant tường minh trong SQL và kiểm lại phiên sau khi chờ khóa. [Hướng dẫn áp dụng](nestjs/architecture.md) nêu cách lựa chọn cho CRUD, giao dịch nhiều bảng và ứng dụng cũ.
+- [Bộ tích hợp](validation/nestjs-consumer/README.md) trích TypeScript từ Markdown và có [workflow CI](.github/workflows/nestjs.yml) cho hai frontend. Chưa chạy trên GitHub Actions. Angular có gateway kiểm thử `--sales-nest`. Next.js dùng App Router và đã sửa lỗi đăng xuất chủ động chuyển nhầm sang trang hết phiên. Mặt hàng chưa có dòng tồn trả số khả dụng 0.
+- Site thêm `#/nestjs` và 8 trang. `#/nextjs` là điểm vào nhóm Next.js. Giữ alias `#/react` và liên kết SPA cũ để tra cứu. Ba trang `#/bp-ai`, `#/next-ai`, `#/nest-ai` hiển thị và cho tải `AGENTS.md` từ đúng mẫu của Angular, Next.js và NestJS. Không có mẫu React thuần.
+
+### Kiểm chứng NestJS và các phần liên quan trên Node 24.22.3
+
+- `npm --prefix validation/nestjs-consumer run check` biên dịch 10 file và đạt 9 test HTTP trên PostgreSQL riêng. Đã thử cách ly tenant, tự duyệt, phiên bị thu hồi khi chờ khóa, giá đổi, SKU chưa có tồn, tranh chấp, retry, thiếu hàng dòng hai và rollback khi ghi audit lỗi.
+- `npm --prefix validation/nestjs-consumer run test:e2e` đạt cả hai chiều Next.js và Angular từ lập, lưu nháp, mở lại, gửi tới duyệt và đăng xuất. Tab cũ nhận 412 và giữ dữ liệu. Tổng 41.600 VND, lịch sử có ba phiên bản, ID thao tác duyệt khớp audit và log, tồn còn 7 và 5. Sau đăng xuất, Nest từ chối phiên cũ.
+- `run check` của Angular Foundation đạt 18 tài liệu, 128 liên kết, 19 TypeScript, 3 SCSS, DI, HTTP và lazy route. Angular consumer đạt type-check, 13 test, AOT, kiểm tra bundle và 56 Playwright. React Foundation đạt 10 test. Next.js consumer đạt 4 test HTTP SQLite, build production và 33 Playwright. SPA cũ build và đạt 6 Playwright.
+- `npm --prefix site run check` đạt 48 trang, 41 Markdown, 73 block example, 19 unit test, build và 126 Playwright. Bỏ qua 10 ca theo cấu hình viewport. Đối chiếu 73 mẫu với code đã trích và ba file tải xuống với Markdown nguồn. Tổng các bộ có 278 test đạt, trong đó 223 Playwright.
+- Đã áp dụng thay đổi lên bản sạch từ `53527e7`, dùng `npm ci` cho NestJS, Angular, Next.js và site. Chạy lại HTTP, build production hai frontend, E2E Sales, kiểm tra đồng bộ, unit test, build site và 8 ca Playwright trên desktop và mobile cho hai trang kiến trúc, liên kết nguồn và mẫu tải xuống. Kiểm tra PostgreSQL đã đóng và không còn thư mục cluster tạm.
+
+### Phạm vi còn mở
+
+Chỉ Sales và phiên liên quan dùng NestJS trong E2E. Hai người dùng nhận cookie do fixture cấp. Chưa kiểm đăng nhập IdP, kho tệp ngoài, outbox, nhiều máy hay tải production. Các bài Product và Catalog vẫn dùng bộ thử riêng. Còn cảnh báo dependency khi cài, Sass và CommonJS của Angular, `use client` trên Vite và exit-hook của embedded-postgres khi Playwright thoát. Fixture chủ động chờ đóng Nest và PostgreSQL.
+
 ## Roadmap giai đoạn 6–10 — 16/12/2026
 
 [PR #9](https://github.com/sdcorejs/sdcorejs-blueprint/pull/9) đã vào `main` tại `53527e7`. Phần tiếp theo nằm trên nhánh cục bộ `feat/blueprint-roadmap-6-10`. Chưa push hoặc xuất bản site.

@@ -1,0 +1,113 @@
+{
+  "desc": "Từ cây thư mục đến ứng dụng Nest khởi tạo Core và kết nối PostgreSQL.",
+  "tldr": [
+    "Một lần gọi SdCoreModule.forRoot",
+    "Module công bố dịch vụ",
+    "Tách migration khỏi lúc nhận traffic"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Module và cấu hình host",
+    "items": [
+      {
+        "t": "Phân chia theo nghiệp vụ"
+      },
+      {
+        "t": "Ghép module"
+      },
+      {
+        "t": "Quan sát request"
+      },
+      {
+        "t": "Triển khai"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Phân chia theo nghiệp vụ",
+      "ref": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+      "text": "Chỉ công bố dịch vụ mà module khác cần. Với CRUD đơn giản, bắt đầu bằng controller và service. Khi phải giữ kho và ghi đơn cùng lúc, Sales điều phối và Inventory giữ khóa. Nếu xuất hiện phụ thuộc vòng, xem lại bên điều phối.",
+      "focus": [
+        0
+      ],
+      "file": "tree",
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11
+      ]
+    },
+    {
+      "title": "Ghép module",
+      "ref": "nestjs/architecture.md#ghép-host",
+      "text": "Host cấp Core, cấu hình pool và ghép Identity với Sales. Tắt synchronize.",
+      "focus": [
+        1
+      ],
+      "file": "host",
+      "lines": [
+        16,
+        20,
+        21,
+        22,
+        23,
+        24,
+        26
+      ]
+    },
+    {
+      "title": "Quan sát request",
+      "ref": "nestjs/architecture.md#ghép-host",
+      "text": "Tạo request ID tại biên và dùng nó trong log. Không cache phản hồi riêng. Giới hạn JSON theo hợp đồng.",
+      "focus": [
+        2
+      ],
+      "file": "host",
+      "lines": [
+        42,
+        44,
+        45,
+        46,
+        48,
+        52,
+        53
+      ]
+    },
+    {
+      "title": "Triển khai",
+      "ref": "nestjs/architecture.md#tích-hợp-vào-dự-án",
+      "text": "Dựng DB riêng khi kiểm thử. Môi trường thật chạy migration bằng job riêng và kiểm readiness trước khi phục vụ.",
+      "focus": [
+        3
+      ],
+      "file": "host",
+      "lines": [
+        34,
+        35,
+        36,
+        40
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+    "text": "Dùng entry của module để ghép các nghiệp vụ."
+  },
+  "dont": {
+    "ref": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+    "quote": "Không import controller hay bảng nội bộ của module khác từ Sales.",
+    "text": "Sales gọi thẳng controller nội bộ của Inventory."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng HTTP và PostgreSQL trong validation/nestjs-consumer."
+    }
+  ]
+}

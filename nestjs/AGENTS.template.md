@@ -1,0 +1,23 @@
+# Hướng dẫn làm việc với NestJS
+
+## Phạm vi
+
+Đọc `docs/blueprint/nestjs/README.md` và quyết định kiến trúc của dự án. Dùng bản Blueprint đã chọn cho repo này. Nếu đường dẫn khác, tra README dự án trước. Đối chiếu phiên bản Nest, Core, driver, ORM và engine từ manifest và lockfile. Không tự đổi ORM hoặc đưa thêm hạ tầng khi yêu cầu chỉ liên quan một luồng.
+
+## Khi review
+
+- Giữ nguyên source. Lần theo endpoint, guard, DTO, use case, truy vấn và phản hồi. Kiểm tra quyền bản ghi, phạm vi tenant và dữ liệu trả về.
+- Với lệnh ghi, xác định ranh giới giao dịch, phiên bản, điều kiện chống lặp và sự kiện sau commit. Kiểm tra đường lỗi, retry và rollback.
+- Dẫn file và dòng, tình huống tái hiện, tác động, mục Blueprint tương ứng và cách kiểm tra lại. Phân biệt phát hiện có bằng chứng với giả định.
+
+## Khi triển khai
+
+- Giữ endpoint và DTO có consumer. Nếu đổi contract, lập phương án tương thích và chuyển đổi trước khi sửa.
+- Tách module theo nghiệp vụ. Chỉ dùng phần công khai của module khác. Dùng cùng transaction manager cho các bước cần commit cùng nhau.
+- Dùng danh tính đã xác thực và kiểm tra lại quyền tại nơi truy cập dữ liệu. Không dùng fixture cho production.
+- Tôn trọng chính sách migration của dự án. Không ghi credential, nội dung tệp hoặc tham số nhạy cảm vào log.
+
+## Kiểm tra trước bàn giao
+
+- [ ] Chạy lệnh thật của dự án. Kiểm HTTP, migration, cách ly tenant và ghi đồng thời trên database thử nghiệm phù hợp.
+- [ ] Nêu thay đổi, kiểm tra đã chạy và rủi ro còn mở.

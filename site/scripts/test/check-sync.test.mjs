@@ -13,9 +13,10 @@ const script = path.join(siteDir, 'scripts', 'check-sync.mjs');
 
 function copyRepo() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-sync-'));
+  fs.cpSync(path.join(repoDir, 'nestjs'), path.join(root, 'nestjs'), { recursive: true });
   fs.cpSync(path.join(repoDir, 'angular'), path.join(root, 'angular'), { recursive: true });
   fs.cpSync(path.join(repoDir, 'react'), path.join(root, 'react'), { recursive: true });
-  for (const name of ['angular-foundation', 'angular-consumer', 'react-foundation', 'nextjs-consumer', 'react-spa']) {
+  for (const name of ['angular-foundation', 'angular-consumer', 'react-foundation', 'nextjs-consumer', 'react-spa', 'nestjs-consumer']) {
     fs.mkdirSync(path.join(root, 'validation', name), { recursive: true });
     fs.copyFileSync(path.join(repoDir, 'validation', name, 'package.json'), path.join(root, 'validation', name, 'package.json'));
   }
@@ -133,4 +134,24 @@ test('React docs and Next.js versions are covered by sync checks', () => {
   assert.equal(status, 1);
   assert.match(output, /react\/nextjs\/new\.md: file Markdown chưa có trang/u);
   assert.match(output, /phiên bản viết cứng/u);
+});
+
+test('NestJS controller, track and template are locked to their Markdown source', () => {
+  const root = copyRepo();
+  edit(root, 'nestjs/http.md', "@Controller('sales')", "@Controller('orders')");
+  edit(root, 'nestjs/AGENTS.template.md', 'Hướng dẫn làm việc', 'Hướng dẫn mới');
+  edit(root, 'site/content/nestjs-home.json', 'API với NestJS', 'API với NestJS 11.0');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /N-04 nest-http \(#\/nest-http\)\n  - nestjs\/http\.md:\d+ \(src\/sales\/index\.ts\): code mẫu đã đổi/u);
+  assert.match(output, /N-08 nest-ai \(#\/nest-ai\)\n  - nestjs\/AGENTS\.template\.md:/u);
+  assert.match(output, /phiên bản viết cứng/u);
+});
+
+test('an AI template cannot reference a different stack', () => {
+  const root = copyRepo();
+  edit(root, 'site/page-map.json', '"template": "react/nextjs/AGENTS.template.md"', '"template": "angular/AGENTS.template.md"');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /R-18 next-ai \(#\/next-ai\)\n  - files\.agents: Mẫu AGENTS\.md sai track/u);
 });

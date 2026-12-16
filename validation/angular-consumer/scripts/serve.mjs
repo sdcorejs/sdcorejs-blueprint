@@ -7,6 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist
 if (!fs.existsSync(path.join(root, 'index.html'))) throw new Error('Run npm run build before serving production output');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.txt': 'text/plain' };
 // Optional loopback integration fixture. No test session or grant reaches generated/src.
+const nest = process.argv.includes('--sales-nest');
 let sales;
 if (process.argv.includes('--sales-fixture')) {
   const { DatabaseSync } = await import('node:sqlite');
@@ -17,6 +18,28 @@ if (process.argv.includes('--sales-fixture')) {
   seedSales(sales, db);
 }
 http.createServer((req, res) => {
+  // Fixed loopback test gateway. Only forward the Sales route, scope and session credential.
+  if (nest && /^\/api\/sales\/(?:directory|[\da-f-]{36})$/.test(req.url)) {
+    if (req.method !== 'GET' && (req.method !== 'PUT' || req.headers.origin !== 'http://127.0.0.1:4317')) {
+      return res.writeHead(403).end();
+    }
+    const session = /(?:^|; *)session=([ab]-(?:author|approver))(?:;|$)/.exec(req.headers.cookie ?? '');
+    const headers = { authorization: 'Bearer ' + (session?.[1] ?? 'missing') };
+    for (const key of ['content-type', 'x-view-scope']) if (req.headers[key]) headers[key] = req.headers[key];
+    const proxy = http.request({
+      host: '127.0.0.1', port: 4330, path: req.url.slice(4), method: req.method, headers,
+      signal: AbortSignal.timeout(8000),
+    }, upstream => {
+      res.writeHead(upstream.statusCode, upstream.headers);
+      upstream.pipe(res);
+    });
+    proxy.on('error', () => {
+      if (!res.headersSent) res.writeHead(502);
+      res.end();
+    });
+    req.pipe(proxy);
+    return;
+  }
   if (sales && req.url.startsWith('/api/sales/')) {
     req.url = req.url.slice(4);
     const session = /(?:^|; )session=([ab]-(?:author|approver))(?:;|$)/.exec(req.headers.cookie ?? '');

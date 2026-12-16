@@ -49,12 +49,12 @@ export async function DELETE(request: Request) {
 }
 ```
 
-Handler đăng xuất chỉ nhận same-origin từ browser có Fetch Metadata. Host giữ nguyên header này sau proxy và cookie gốc tại `/`. Khi đăng xuất, thu hồi phiên ở API trước khi xóa cookie. Nếu người dùng chủ động đăng xuất khi còn draft, xác nhận trước khi gọi API. Gỡ form trước khi chuyển trang để không hỏi lại sau khi thu hồi phiên. Đổi phiên từ tab khác phải bỏ dữ liệu riêng ở tab cũ.
+Handler đăng xuất chỉ nhận same-origin từ browser có Fetch Metadata. Host giữ nguyên header này sau proxy và cookie gốc tại `/`. Khi đăng xuất, thu hồi phiên ở API trước khi xóa cookie. Nếu người dùng chủ động đăng xuất khi còn draft, xác nhận trước khi gọi API. Gỡ form trước khi chuyển trang để không hỏi lại sau khi thu hồi phiên. Đổi phiên từ tab khác phải bỏ dữ liệu riêng ở tab cũ. Dùng cùng một BroadcastChannel để nhận và phát trong tab. Khi đăng xuất chủ động, bỏ qua kết quả kiểm tra phiên đang chờ để tab hiện tại chỉ điều hướng một lần.
 
 <!-- example: src/app/private-view.tsx -->
 ```tsx
 'use client';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 function clearDrafts(keepScope?: string) {
   try {
@@ -67,6 +67,8 @@ function clearDrafts(keepScope?: string) {
 }
 
 export function PrivateView({ scope, children }: { scope: string; children: ReactNode }) {
+  const authChannel = useRef<BroadcastChannel | null>(null);
+  const signingOut = useRef(false);
   const [exit, setExit] = useState<'changed' | 'logout'>();
   useEffect(() => {
     if (!exit) return;
@@ -79,18 +81,20 @@ export function PrivateView({ scope, children }: { scope: string; children: Reac
     clearDrafts(scope);
     let latest = 0;
     const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('auth-change') : null;
+    authChannel.current = channel;
     async function verify() {
+      if (signingOut.current) return;
       const current = ++latest;
       setStatus('checking');
       try {
         const res = await fetch('/api/session', { cache: 'no-store', signal: AbortSignal.timeout(6000) });
         if (!res.ok && res.status !== 401 && res.status !== 403) throw new Error();
         const next = res.ok ? (await res.json()).scope : null;
-        if (current !== latest) return;
+        if (current !== latest || signingOut.current) return;
         if (next !== scope) {
           setExit('changed');
         } else setStatus('ready');
-      } catch { if (current === latest) setStatus('failed'); }
+      } catch { if (current === latest && !signingOut.current) setStatus('failed'); }
     }
     function show(e: PageTransitionEvent) { if (e.persisted) void verify(); }
     function visibility() { if (document.visibilityState === 'visible') void verify(); }
@@ -105,6 +109,7 @@ export function PrivateView({ scope, children }: { scope: string; children: Reac
       window.removeEventListener('pageshow', show);
       window.removeEventListener('popstate', verify);
       document.removeEventListener('visibilitychange', visibility);
+      authChannel.current = null;
       channel?.close();
     };
   }, [scope]);
@@ -112,17 +117,15 @@ export function PrivateView({ scope, children }: { scope: string; children: Reac
   async function logout() {
     if (document.querySelector('form[data-unsaved="true"]') &&
         !window.confirm('Bỏ bản nháp và đăng xuất?')) return;
+    if (signingOut.current) return;
+    signingOut.current = true;
     setStatus('checking');
     try {
       const res = await fetch('/api/session', { method: 'DELETE', headers: { 'X-Logout': '1' } });
       if (!res.ok) throw new Error();
-      if (typeof BroadcastChannel === 'function') {
-        const channel = new BroadcastChannel('auth-change');
-        channel.postMessage('logout');
-        channel.close();
-      }
+      authChannel.current?.postMessage('logout');
       setExit('logout');
-    } catch { setStatus('failed'); }
+    } catch { signingOut.current = false; setStatus('failed'); }
   }
 
   if (exit) return <p role="status">Đang chuyển phiên…</p>;

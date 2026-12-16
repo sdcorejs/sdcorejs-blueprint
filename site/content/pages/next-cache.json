@@ -62,17 +62,18 @@
     {
       "title": "Vòng đời phiên",
       "ref": "react/nextjs/caching.md#vòng-đời-phiên",
-      "text": "Application kiểm tra phiên cho cả Sales và Product. Đối chiếu scope khi quay lại tab và lúc mount. Bỏ draft cũ nếu phiên đổi.",
+      "text": "Kiểm tra phiên khi mount và quay lại tab. Khi đăng xuất, bỏ qua kết quả kiểm tra đang chờ và phát qua cùng BroadcastChannel để tránh tự tải lại trang.",
       "file": "private",
       "focus": [
         3
       ],
       "lines": [
-        26,
-        27,
+        28,
+        29,
         31,
         35,
-        43,
+        38,
+        40,
         49
       ]
     },

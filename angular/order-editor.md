@@ -189,7 +189,7 @@ export class OrderPageComponent {
 
 ## Kiểm tra vận hành
 
-Ứng dụng Angular gửi cùng lệnh Sales như Next.js. Backend kiểm quyền theo tenant và người lập. Khi duyệt, ghi audit cùng giao dịch với giữ kho và phiên bản. Tra X-Request-ID từ gateway để đối chiếu log, không ghi nội dung tệp hay đơn. Kiểm tra tải trên [hai tiến trình API](../react/nextjs/operations.md#hai-tiến-trình-và-audit), thu hồi phiên và rollback khi thiếu một dòng. Frontend không tự trừ tồn lần nữa khi nhận snapshot mới.
+Ứng dụng Angular gửi cùng lệnh Sales như Next.js. Backend kiểm quyền theo tenant và người lập. Khi duyệt, ghi audit cùng giao dịch với giữ kho và phiên bản. Tra X-Request-ID từ gateway để đối chiếu log, không ghi nội dung tệp hay đơn. Kiểm tra tải trên [hai tiến trình API](../react/nextjs/operations.md#hai-tiến-trình-và-audit), thu hồi phiên và rollback khi thiếu một dòng. Frontend không tự trừ tồn lần nữa khi nhận snapshot mới. [Kiểm thử tích hợp](../nestjs/testing.md#hai-giao-diện) dùng thêm NestJS và PostgreSQL để lập đơn ở Angular, duyệt ở Next.js và đổi vai trò hai giao diện.
 
 ## Nghiệm thu
 

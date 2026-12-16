@@ -2,7 +2,7 @@
 
 ## Ranh giới ứng dụng
 
-Mở `/sales/order` để lập đơn hoặc mở `/sales/order?order=<uuid>` từ liên kết đã lưu. Người lập chỉ đọc đơn của mình. Người duyệt thuộc cùng tenant đọc đơn đã gửi, không duyệt đơn do chính mình lập. Host cấp quyền Sales riêng với quyền sửa Product. Khi dùng cho nghiệp vụ có phân công, bổ sung điều kiện người được giao vào truy vấn backend.
+Xem [kiểm thử tích hợp với NestJS và PostgreSQL](../../nestjs/testing.md#hai-giao-diện) để kiểm chứng cùng một đơn từ cả Next.js và Angular. Mở `/sales/order` để lập đơn hoặc mở `/sales/order?order=<uuid>` từ liên kết đã lưu. Người lập chỉ đọc đơn của mình. Người duyệt thuộc cùng tenant đọc đơn đã gửi, không duyệt đơn do chính mình lập. Host cấp quyền Sales riêng với quyền sửa Product. Khi dùng cho nghiệp vụ có phân công, bổ sung điều kiện người được giao vào truy vấn backend.
 
 Máy chủ chỉ nhận đường dẫn từ các adapter bên dưới. Cookie phiên HttpOnly kết thúc tại biên server. Backend cấp danh sách khách hàng, bảng giá và tồn kho cùng phạm vi phiên. Phạm vi chỉ giúp phát hiện tab cũ. API tự quyết định quyền. Không chuyển token vào component.
 

@@ -1,0 +1,83 @@
+{
+  "desc": "Theo một đơn từ lúc lập trên Next.js đến lúc duyệt trên Angular.",
+  "tldr": [
+    "Mỗi nghiệp vụ sở hữu dữ liệu của mình",
+    "Giữ kho và ghi đơn cùng giao dịch",
+    "Thử lại trên PostgreSQL"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Từ HTTP đến đơn hàng",
+    "items": [
+      {
+        "t": "Chọn phạm vi"
+      },
+      {
+        "t": "Chia module"
+      },
+      {
+        "t": "Quyết định triển khai"
+      },
+      {
+        "t": "Kiểm chứng"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Chọn phạm vi",
+      "ref": "nestjs/README.md#bắt-đầu-từ-một-đơn-hàng",
+      "text": "Mở cùng mã đơn ở hai giao diện. Đọc lại phiên bản và số tồn sau khi duyệt.",
+      "focus": [
+        0
+      ]
+    },
+    {
+      "title": "Chia module",
+      "ref": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+      "text": "Đặt nghiệp vụ trong Sales, tra cứu trong MDM và số lượng trong Inventory. Host chỉ ghép các module.",
+      "focus": [
+        1
+      ],
+      "file": "tree",
+      "lines": [
+        2,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "title": "Quyết định triển khai",
+      "ref": "nestjs/README.md#chọn-mức-độ-tách",
+      "text": "Một ứng dụng Nest cho phép các module cùng commit. Tách dịch vụ khi có lý do về triển khai, tải hoặc cô lập lỗi và đã có phương án bù trừ.",
+      "focus": [
+        2
+      ]
+    },
+    {
+      "title": "Kiểm chứng",
+      "ref": "nestjs/README.md#kiểm-chứng",
+      "text": "Thử [luồng hai giao diện](testing.md) với phiên mô phỏng. Catalog và Product có bộ thử độc lập.",
+      "focus": [
+        3
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/README.md#chọn-mức-độ-tách",
+    "text": "Chuyển từng luồng có test đối chiếu và giữ hợp đồng của ứng dụng cũ."
+  },
+  "dont": {
+    "ref": "nestjs/README.md#chọn-mức-độ-tách",
+    "quote": "Không yêu cầu thay ORM chỉ để giống mẫu.",
+    "text": "Đổi ORM trên toàn hệ thống chỉ để khớp ví dụ."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng HTTP và PostgreSQL trong validation/nestjs-consumer."
+    }
+  ]
+}

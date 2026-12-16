@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Bắt đầu bằng **React Foundation** khi tổ chức một feature. Đọc thêm **Next.js App Router** khi ứng dụng có cây `app/`. Với ứng dụng chạy ở trình duyệt, xem [React SPA](spa/README.md). Mẫu MDM/Product minh họa danh sách, chi tiết, tạo và cập nhật sản phẩm. Với website công khai có thể chỉ dùng phần đọc. Không bắt buộc cài Next.js cho SPA hay áp đặt i18n, SEO và bộ UI của một portal cho mọi dự án.
+Track chính là **Next.js App Router**. Dùng **React Foundation** để tổ chức feature và đặt logic dùng chung. Tài liệu [React SPA](spa/README.md) được giữ để tra cứu cho các dự án đã áp dụng. Mẫu MDM/Product minh họa danh sách, chi tiết, tạo và cập nhật sản phẩm. Với website công khai có thể chỉ dùng phần đọc. Không bắt buộc cài Next.js cho SPA hay áp đặt i18n, SEO và bộ UI của một portal cho mọi dự án.
 
 | Công việc | Điểm vào |
 | --- | --- |
@@ -31,13 +31,15 @@ Bắt đầu bằng **React Foundation** khi tổ chức một feature. Đọc t
 
 ## AI review và áp dụng
 
+Dùng [mẫu AGENTS.md](nextjs/AGENTS.template.md) cho ứng dụng mới hoặc ghép phần cần thiết vào hướng dẫn đang có. Đổi `docs/blueprint/` theo vị trí bản Blueprint đã chọn và ghi lại tag hoặc commit. Không ghi đè hướng dẫn của dự án.
+
 Xác định phiên bản từ manifest và lockfile của consumer, router đang dùng, runtime và chính sách cache. Lần theo URL trực tiếp, HTML đầu, thao tác sau hydration và điểm ghi. Khi chỉ review, giữ nguyên source và dẫn file, dòng, hành vi, tác động, mục Blueprint và cách kiểm tra lại. Khi được giao sửa, bảo toàn URL, contract và thay đổi cục bộ. Không tự chuyển Pages Router sang App Router. Chạy lệnh có thật của dự án và ghi rõ phần chưa kiểm chứng.
 
 ## Kiểm chứng
 
 [React Foundation](../validation/react-foundation/README.md) biên dịch các mẫu dùng chung và kiểm tra model, HTTP cùng HTML React. [Next.js consumer](../validation/nextjs-consumer/README.md) ghép thêm mẫu App Router, build production và chạy Playwright với API SQLite cục bộ và các tình huống giả lập.
 
-[React SPA](../validation/react-spa/README.md) build bằng Vite và chạy Playwright với React Router. Phiên bản kiểm tra lấy từ manifest của từng consumer. Mẫu dùng HTML chuẩn, chưa chứng minh tương thích của Core React hay backend sản xuất.
+Bộ [E2E Sales](../nestjs/testing.md#hai-giao-diện) dùng chung NestJS và PostgreSQL với Angular. [React SPA](../validation/react-spa/README.md) build bằng Vite và chạy Playwright với React Router. Phiên bản kiểm tra lấy từ manifest của từng consumer. Mẫu dùng HTML chuẩn, chưa chứng minh tương thích của Core React hay backend sản xuất.
 
 ## Nghiệm thu
 

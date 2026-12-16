@@ -12,6 +12,7 @@ function stepSection(data, page, step) {
     <h3 id="buoc-${step.n}-title"><span><span class="visually-hidden">Bước ${step.n}: </span>${step.titleHtml}</span>${stepBadges(step)}</h3>
     <p class="step-text">${step.textHtml}</p>
     ${callouts(step.callouts)}
+    ${file?.kind === 'template' ? `<p class="template-action"><a class="button" href="templates/${esc(page.id)}/AGENTS.md" download="AGENTS.md">Tải AGENTS.md</a></p>` : ''}
     ${code}${image}
     ${step.resultHtml ? `<p class="result">${step.resultHtml}</p>` : ''}
     <p class="source-link">Nguồn: <a href="${esc(step.source.href)}">${esc(step.source.file)}${step.source.heading ? ` · ${esc(step.source.heading)}` : ''}</a></p>

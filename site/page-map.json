@@ -60,10 +60,19 @@
       ]
     },
     {
+      "id": "bp-integration-ai",
+      "no": "06",
+      "name": "Tích hợp AI",
+      "stack": "angular",
+      "pages": [
+        "bp-ai"
+      ]
+    },
+    {
       "id": "react-foundation",
       "stack": "react",
       "no": "01",
-      "name": "React Foundation",
+      "name": "Nền tảng của Next.js",
       "pages": [
         "react-overview",
         "react-tree",
@@ -97,15 +106,73 @@
       "name": "React SPA",
       "pages": [
         "react-spa"
-      ]
+      ],
+      "archived": true
     },
     {
       "id": "react-validation",
       "stack": "react",
-      "no": "04",
+      "no": "03",
       "name": "Kiểm chứng",
       "pages": [
         "react-testing"
+      ]
+    },
+    {
+      "id": "next-integration-ai",
+      "no": "04",
+      "name": "Tích hợp AI",
+      "stack": "react",
+      "pages": [
+        "next-ai"
+      ]
+    },
+    {
+      "id": "nest-start",
+      "no": "01",
+      "name": "Ứng dụng NestJS",
+      "stack": "nestjs",
+      "pages": [
+        "nest-overview",
+        "nest-tree"
+      ]
+    },
+    {
+      "id": "nest-api",
+      "no": "02",
+      "name": "Phiên và HTTP",
+      "stack": "nestjs",
+      "pages": [
+        "nest-identity",
+        "nest-http"
+      ]
+    },
+    {
+      "id": "nest-data",
+      "no": "03",
+      "name": "Giao dịch",
+      "stack": "nestjs",
+      "pages": [
+        "nest-persistence",
+        "nest-sales"
+      ]
+    },
+    {
+      "id": "nest-checks",
+      "no": "04",
+      "name": "Kiểm chứng",
+      "stack": "nestjs",
+      "pages": [
+        "nest-testing"
+      ]
+    },
+    {
+      "id": "nest-integration-ai",
+      "no": "05",
+      "name": "Tích hợp AI",
+      "stack": "nestjs",
+      "pages": [
+        "nest-ai"
       ]
     }
   ],
@@ -129,8 +196,8 @@
       "illustrative": [],
       "locks": {
         "example:src/modules/mdm/index.ts": "sha256-944499216e1cf233",
-        "section:angular/README.md": "sha256-87b647f5831e3aa2",
-        "section:angular/README.md#ai-review-và-áp-dụng-cho-consumer": "sha256-be233a482f7439ad",
+        "section:angular/README.md": "sha256-c86da0686a35c940",
+        "section:angular/README.md#ai-review-và-áp-dụng-cho-consumer": "sha256-c2aa749a4de5f6c8",
         "section:angular/README.md#áp-dụng": "sha256-1acaf024f340ea9c",
         "section:angular/README.md#code-mẫu-và-kiểm-chứng": "sha256-25b856e9295aa152",
         "section:angular/README.md#đọc-theo-công-việc": "sha256-ba9ed8d991f94029",
@@ -1134,11 +1201,11 @@
       "locks": {
         "example:src/modules/mdm/features/product/index.ts": "sha256-ce26ddc252c37618",
         "section:react/project-structure/README.md#public-api": "sha256-333c3cbfadc4bab0",
-        "section:react/README.md": "sha256-b584a3f09f3aef06",
-        "section:react/README.md#ai-review-và-áp-dụng": "sha256-a090a378b74d9c0d",
-        "section:react/README.md#kiểm-chứng": "sha256-7b6a6c68b9a1e310",
+        "section:react/README.md": "sha256-32bb9853da0de767",
+        "section:react/README.md#ai-review-và-áp-dụng": "sha256-e670135ba2f7dca1",
+        "section:react/README.md#kiểm-chứng": "sha256-53ad536c604c1f5c",
         "section:react/README.md#nghiệm-thu": "sha256-90f8ba076fd49440",
-        "section:react/README.md#phạm-vi": "sha256-41ebded8931007fd",
+        "section:react/README.md#phạm-vi": "sha256-9801584c4a39f2c1",
         "section:react/README.md#quy-tắc-chung": "sha256-c13af0869846874e"
       }
     },
@@ -1415,14 +1482,14 @@
       "locks": {
         "example:src/app/api/session/route.ts": "sha256-ebc68c2c6369d02e",
         "example:src/app/mdm/product/actions.ts": "sha256-37db255b18d5a4c9",
-        "example:src/app/private-view.tsx": "sha256-e6785956b286848f",
+        "example:src/app/private-view.tsx": "sha256-6afb5bbad8b08b24",
         "section:react/nextjs/actions.md#kiểm-tra-lại-khi-ghi": "sha256-932282f4e4bb37ce",
-        "section:react/nextjs/caching.md": "sha256-ac6907dfb28045c0",
+        "section:react/nextjs/caching.md": "sha256-746b8db8f64b19ad",
         "section:react/nextjs/caching.md#dữ-liệu-công-khai": "sha256-cdd6eaebd924efe5",
         "section:react/nextjs/caching.md#dữ-liệu-theo-phiên": "sha256-f0c4bd5b2f54e88b",
         "section:react/nextjs/caching.md#làm-mới-sau-ghi": "sha256-d35241194a915aae",
         "section:react/nextjs/caching.md#nghiệm-thu": "sha256-0a0d5c25bba30475",
-        "section:react/nextjs/caching.md#vòng-đời-phiên": "sha256-ab25a703eadd5eee"
+        "section:react/nextjs/caching.md#vòng-đời-phiên": "sha256-518533806ef67a41"
       }
     },
     "react-testing": {
@@ -1611,10 +1678,10 @@
       "locks": {
         "example:src/modules/sales/order-form.component.ts": "sha256-ff04fb539506c595",
         "example:src/modules/sales/order-page.component.ts": "sha256-5171bb818c50acc8",
-        "section:angular/order-editor.md": "sha256-b228beb944868703",
+        "section:angular/order-editor.md": "sha256-98f9b34af55c09e9",
         "section:angular/order-editor.md#bảng-và-drawer": "sha256-e2b7bb09ff483fb9",
         "section:angular/order-editor.md#bước-xác-nhận": "sha256-a8947b83f790c5ff",
-        "section:angular/order-editor.md#kiểm-tra-vận-hành": "sha256-2a4452090400c299",
+        "section:angular/order-editor.md#kiểm-tra-vận-hành": "sha256-c048c46e8fdc133d",
         "section:angular/order-editor.md#mở-đơn-trực-tiếp": "sha256-68d1943338692092",
         "section:angular/order-editor.md#nghiệm-thu": "sha256-0699687781517c37",
         "section:angular/order-editor.md#quyền-sở-hữu": "sha256-66fc7987d31cfdf9"
@@ -1684,12 +1751,282 @@
         "example:src/app/sales/order/editor.tsx": "sha256-f79cccbe008f5ff9",
         "example:src/app/sales/order/page.tsx": "sha256-9c5647f29171b49d",
         "example:src/server/sales.ts": "sha256-682b2eb9f7724df6",
-        "section:react/nextjs/sales.md": "sha256-8a97026d70848b3d",
+        "section:react/nextjs/sales.md": "sha256-f098cd1e55b3f38d",
         "section:react/nextjs/sales.md#đổi-bước-và-lưu": "sha256-c74e41519161c7cb",
         "section:react/nextjs/sales.md#dữ-liệu-chính-và-lịch-sử": "sha256-9af6647ddc3e37fb",
         "section:react/nextjs/sales.md#nghiệm-thu": "sha256-3a0360fd26db93f1",
         "section:react/nextjs/sales.md#phê-duyệt": "sha256-ae55f6d87c890feb",
-        "section:react/nextjs/sales.md#ranh-giới-ứng-dụng": "sha256-29159d5ca867c6ab"
+        "section:react/nextjs/sales.md#ranh-giới-ứng-dụng": "sha256-b47a8471103516d2"
+      }
+    },
+    "nest-overview": {
+      "no": "N-01",
+      "title": "Từ HTTP đến đơn hàng",
+      "layout": "doc",
+      "stack": "nestjs",
+      "sources": [
+        "nestjs/README.md",
+        "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ"
+      ],
+      "files": {
+        "tree": {
+          "block": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+          "path": "src.txt",
+          "index": 0
+        }
+      },
+      "checklist": "nestjs/README.md#nghiệm-thu",
+      "locks": {
+        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-57e23a6de6932560",
+        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-e31d87c493aead1c",
+        "section:nestjs/README.md": "sha256-6fbd093bb49aa524",
+        "section:nestjs/README.md#bắt-đầu-từ-một-đơn-hàng": "sha256-b1c8de6b3c21a00d",
+        "section:nestjs/README.md#chọn-mức-độ-tách": "sha256-8f025fb5f51679c2",
+        "section:nestjs/README.md#kiểm-chứng": "sha256-f5a0372900c27419",
+        "section:nestjs/README.md#nghiệm-thu": "sha256-076750f92f05e7b5"
+      }
+    },
+    "nest-tree": {
+      "no": "N-02",
+      "title": "Module và cấu hình host",
+      "layout": "explorer",
+      "stack": "nestjs",
+      "sources": [
+        "nestjs/architecture.md"
+      ],
+      "files": {
+        "tree": {
+          "block": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+          "path": "src.txt",
+          "index": 0
+        },
+        "host": {
+          "example": "src/app.ts"
+        }
+      },
+      "checklist": "nestjs/architecture.md#nghiệm-thu",
+      "locks": {
+        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-57e23a6de6932560",
+        "example:src/app.ts": "sha256-81a2bc7c0fcee6f7",
+        "section:nestjs/architecture.md": "sha256-d8a106de37161c6b",
+        "section:nestjs/architecture.md#ghép-host": "sha256-86680122f01f3e3d",
+        "section:nestjs/architecture.md#nghiệm-thu": "sha256-60c51574a38464bf",
+        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-e31d87c493aead1c",
+        "section:nestjs/architecture.md#tích-hợp-vào-dự-án": "sha256-e8b74f5ad7e00254"
+      }
+    },
+    "nest-identity": {
+      "no": "N-03",
+      "title": "Phiên và quyền theo tenant",
+      "layout": "explorer",
+      "stack": "nestjs",
+      "sources": [
+        "nestjs/identity.md"
+      ],
+      "files": {
+        "identity": {
+          "example": "src/identity/index.ts"
+        }
+      },
+      "checklist": "nestjs/identity.md#nghiệm-thu",
+      "locks": {
+        "example:src/identity/index.ts": "sha256-b84cf5f2d8711c7a",
+        "section:nestjs/identity.md": "sha256-be99f859753d597c",
+        "section:nestjs/identity.md#guard-và-request-context": "sha256-e6d8e0b3546875bd",
+        "section:nestjs/identity.md#nghiệm-thu": "sha256-be6c73f8aaed09bf",
+        "section:nestjs/identity.md#nguồn-danh-tính": "sha256-b49418613d315f24",
+        "section:nestjs/identity.md#quyền-trên-đơn-hàng": "sha256-901c7c4d1f213df8"
+      }
+    },
+    "nest-http": {
+      "no": "N-04",
+      "title": "DTO và hợp đồng HTTP",
+      "layout": "explorer",
+      "stack": "nestjs",
+      "sources": [
+        "nestjs/http.md"
+      ],
+      "files": {
+        "command": {
+          "example": "src/sales/command.ts"
+        },
+        "api": {
+          "example": "src/sales/index.ts"
+        },
+        "errors": {
+          "example": "src/errors.ts"
+        }
+      },
+      "checklist": "nestjs/http.md#nghiệm-thu",
+      "locks": {
+        "example:src/errors.ts": "sha256-0dbdc35fbf412fd4",
+        "example:src/sales/command.ts": "sha256-d148151b75748736",
+        "example:src/sales/index.ts": "sha256-182037747671677d",
+        "section:nestjs/http.md": "sha256-dcd1a906b6578bb5",
+        "section:nestjs/http.md#controller-và-phản-hồi": "sha256-a751837e3b9bb169",
+        "section:nestjs/http.md#dữ-liệu-vào": "sha256-2a73aff5dca2c332",
+        "section:nestjs/http.md#mã-lỗi-và-cách-phục-hồi": "sha256-33784630c8b386d1",
+        "section:nestjs/http.md#nghiệm-thu": "sha256-e91acb3220a427e8"
+      }
+    },
+    "nest-persistence": {
+      "no": "N-05",
+      "title": "PostgreSQL và tồn kho",
+      "layout": "explorer",
+      "stack": "nestjs",
+      "sources": [
+        "nestjs/persistence.md"
+      ],
+      "files": {
+        "schema": {
+          "example": "src/database/initial.ts"
+        },
+        "mdm": {
+          "example": "src/mdm/index.ts"
+        },
+        "stock": {
+          "example": "src/inventory/index.ts"
+        }
+      },
+      "checklist": "nestjs/persistence.md#nghiệm-thu",
+      "locks": {
+        "example:src/database/initial.ts": "sha256-fd76800000ecfd5f",
+        "example:src/inventory/index.ts": "sha256-5cde22a8f247c403",
+        "example:src/mdm/index.ts": "sha256-9e3bb0073f806b45",
+        "section:nestjs/persistence.md": "sha256-60fcc0bcde1d895c",
+        "section:nestjs/persistence.md#giữ-kho-theo-lô": "sha256-8f6866dc96b693a7",
+        "section:nestjs/persistence.md#migration-và-khóa": "sha256-7d8ca187e0d95d84",
+        "section:nestjs/persistence.md#nghiệm-thu": "sha256-a3a49ef98eea19c5",
+        "section:nestjs/persistence.md#tra-cứu-mdm": "sha256-db7c646900843773"
+      }
+    },
+    "nest-sales": {
+      "no": "N-06",
+      "title": "Lập, gửi và duyệt đơn",
+      "layout": "explorer",
+      "stack": "nestjs",
+      "sources": [
+        "nestjs/sales.md"
+      ],
+      "files": {
+        "store": {
+          "example": "src/sales/orders.ts"
+        },
+        "service": {
+          "example": "src/sales/service.ts"
+        }
+      },
+      "checklist": "nestjs/sales.md#nghiệm-thu",
+      "locks": {
+        "example:src/sales/orders.ts": "sha256-f94188fed459d0db",
+        "example:src/sales/service.ts": "sha256-caadc615d34bf272",
+        "section:nestjs/sales.md": "sha256-2085dd1d5e0414e2",
+        "section:nestjs/sales.md#lưu-trữ-và-chống-lặp": "sha256-db429cd27cb68897",
+        "section:nestjs/sales.md#một-chủ-giao-dịch": "sha256-0a559fe416a5fe00",
+        "section:nestjs/sales.md#nghiệm-thu": "sha256-f53a333ee7e9676e",
+        "section:nestjs/sales.md#sau-commit": "sha256-d127c6f4566b1d96",
+        "section:nestjs/sales.md#trạng-thái-và-quyền": "sha256-08f57602af9ababb"
+      }
+    },
+    "nest-testing": {
+      "no": "N-07",
+      "title": "Kiểm thử và vận hành",
+      "layout": "doc",
+      "stack": "nestjs",
+      "sources": [
+        "nestjs/testing.md"
+      ],
+      "files": {
+        "check": {
+          "block": "nestjs/testing.md#kiểm-tra-http",
+          "path": "http.sh",
+          "index": 0
+        },
+        "browser": {
+          "block": "nestjs/testing.md#hai-giao-diện",
+          "path": "e2e.sh",
+          "index": 0
+        }
+      },
+      "checklist": "nestjs/testing.md#nghiệm-thu",
+      "locks": {
+        "block:nestjs/testing.md#hai-giao-diện[0]": "sha256-2bdcdbbfb3831c96",
+        "block:nestjs/testing.md#kiểm-tra-http[0]": "sha256-acacc4117216f0d8",
+        "section:nestjs/testing.md": "sha256-9c3a3624b622d421",
+        "section:nestjs/testing.md#hai-giao-diện": "sha256-55f84511da38af94",
+        "section:nestjs/testing.md#kiểm-tra-http": "sha256-332705b30a2f9946",
+        "section:nestjs/testing.md#nghiệm-thu": "sha256-a4e03fd83016a9ea",
+        "section:nestjs/testing.md#quan-sát-hệ-thống": "sha256-5522b1714d564379",
+        "section:nestjs/testing.md#tranh-chấp-và-khôi-phục": "sha256-50016fd3af39add5"
+      }
+    },
+    "bp-ai": {
+      "no": "BP-22",
+      "title": "AGENTS.md cho Angular",
+      "layout": "doc",
+      "stack": "angular",
+      "sources": [
+        "angular/AGENTS.template.md",
+        "angular/README.md#ai-review-và-áp-dụng-cho-consumer"
+      ],
+      "files": {
+        "agents": {
+          "template": "angular/AGENTS.template.md"
+        }
+      },
+      "checklist": "angular/AGENTS.template.md#kiểm-tra-trước-bàn-giao",
+      "locks": {
+        "section:angular/AGENTS.template.md": "sha256-986456feeb68dd58",
+        "section:angular/AGENTS.template.md#kiểm-tra-trước-bàn-giao": "sha256-d82b9a78184b6b65",
+        "section:angular/AGENTS.template.md#phạm-vi": "sha256-3575ba6d5fca7c65",
+        "section:angular/README.md#ai-review-và-áp-dụng-cho-consumer": "sha256-c2aa749a4de5f6c8",
+        "template:angular/AGENTS.template.md": "sha256-fe19ed1f5dba4360"
+      }
+    },
+    "next-ai": {
+      "no": "R-18",
+      "title": "AGENTS.md cho Next.js",
+      "layout": "doc",
+      "stack": "react",
+      "sources": [
+        "react/nextjs/AGENTS.template.md",
+        "react/README.md#ai-review-và-áp-dụng"
+      ],
+      "files": {
+        "agents": {
+          "template": "react/nextjs/AGENTS.template.md"
+        }
+      },
+      "checklist": "react/nextjs/AGENTS.template.md#kiểm-tra-trước-bàn-giao",
+      "locks": {
+        "section:react/nextjs/AGENTS.template.md": "sha256-4451f2aaeb1c0dda",
+        "section:react/nextjs/AGENTS.template.md#kiểm-tra-trước-bàn-giao": "sha256-c52ae628725abf68",
+        "section:react/nextjs/AGENTS.template.md#phạm-vi": "sha256-e3ee885e67b82e62",
+        "section:react/README.md#ai-review-và-áp-dụng": "sha256-e670135ba2f7dca1",
+        "template:react/nextjs/AGENTS.template.md": "sha256-5ce8abe65ef52574"
+      }
+    },
+    "nest-ai": {
+      "no": "N-08",
+      "title": "AGENTS.md cho NestJS",
+      "layout": "doc",
+      "stack": "nestjs",
+      "sources": [
+        "nestjs/AGENTS.template.md",
+        "nestjs/README.md#ai-review-và-áp-dụng"
+      ],
+      "files": {
+        "agents": {
+          "template": "nestjs/AGENTS.template.md"
+        }
+      },
+      "checklist": "nestjs/AGENTS.template.md#kiểm-tra-trước-bàn-giao",
+      "locks": {
+        "section:nestjs/AGENTS.template.md": "sha256-24839b047e304d50",
+        "section:nestjs/AGENTS.template.md#kiểm-tra-trước-bàn-giao": "sha256-8425f35d8adec10c",
+        "section:nestjs/AGENTS.template.md#phạm-vi": "sha256-3d68e61f19530460",
+        "section:nestjs/README.md#ai-review-và-áp-dụng": "sha256-8a1be310e65a3d00",
+        "template:nestjs/AGENTS.template.md": "sha256-73a1e99384bc0109"
       }
     }
   },
