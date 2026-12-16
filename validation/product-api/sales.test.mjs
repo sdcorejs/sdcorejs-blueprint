@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { randomUUID } from 'node:crypto';
+import { DatabaseSync } from 'node:sqlite';
+import { productApi } from './api.mjs';
+import { seedSales } from './sales.fixture.mjs';
+
+test('Sales author, tenant, replay, versions, stock rollback and audit', async t => {
+  const db = new DatabaseSync(':memory:');
+  const logs = [];
+  const api = productApi(db, event => logs.push(event));
+  seedSales(api, db);
+  api.grant({ token: 'own', tenant: 'a', actor: 'maker', write: false, salesRole: 'approver' });
+  api.grant({ token: 'other', tenant: 'a', actor: 'other', write: false, salesRole: 'author' });
+  api.grant({ token: 'product', tenant: 'a', actor: 'maker', write: true });
+  const server = createServer(api.handle);
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(async () => {
+    await new Promise(resolve => server.close(resolve));
+    db.close();
+  });
+  const id = randomUUID();
+  const author = 'a-author';
+  const approver = 'a-approver';
+  const call = (token, path, data, scope) => fetch('http://127.0.0.1:' + server.address().port + '/sales/' + path, {
+    headers: { Authorization: 'Bearer ' + token, ...scope && { 'X-View-Scope': scope } },
+    method: data ? 'PUT' : 'GET', body: JSON.stringify(data),
+  });
+  const lines = [{ id: '101', price: 12000, quantity: 2, discount: 10 }, { id: '102', price: 20000, quantity: 3, discount: 0 }];
+  const order = { customerId: '1', lines, attachment: { name: 'private.txt', text: 'Ghi chú riêng' } };
+  const save = { version: 0, command: 'save', order };
+  const submit = { version: 1, command: 'submit', order };
+  const approve = { version: 2, command: 'approve' };
+  const catalog = async token => (await call(token, 'directory')).json();
+  const { scope } = await catalog(author);
+  const checker = (await catalog(approver)).scope;
+  assert.equal((await call('product', 'directory')).status, 403);
+  assert.equal((await call(author, id, save, checker)).status, 409);
+  for (const invalid of [{ lines: [] }, { lines: [...lines, lines[0]] },
+    { lines: [{ ...lines[0], price: 1 }] }, { lines: [{ ...lines[0], quantity: -1 }] },
+    { attachment: { name: 'note.txt', text: 'a'.repeat(4097) } }, { attachment: { name: 'note.zip', text: 'x' } }]) {
+    assert.equal((await call(author, id, { ...save, order: { ...order, ...invalid } }, scope)).status, 422);
+  }
+  const first = await call(author, id, save, scope);
+  assert.equal(first.status, 200);
+  assert.equal((await first.json()).total, 81600);
+  assert.equal((await call(author, id, save, scope)).status, 200);
+  assert.equal((await call(author, id, { ...save, order: { ...order, attachment: null } }, scope)).status, 412);
+  for (const token of ['b-author', 'other', approver]) assert.equal((await call(token, id)).status, 404);
+  assert.equal((await call(author, id, submit, scope)).status, 200);
+  assert.equal((await call('b-approver', id)).status, 404);
+  assert.equal((await call(author, id, approve, scope)).status, 403);
+  assert.equal((await call('own', id, approve, (await catalog('own')).scope)).status, 403);
+  db.exec("UPDATE products SET quantity=1 WHERE tenant='a' AND id=102");
+  assert.equal((await call(approver, id, approve, checker)).status, 409);
+  assert.deepEqual((await catalog(author)).stock, { 101: 9, 102: 1 });
+  assert.equal((await (await call(author, id)).json()).status, 'submitted');
+  db.exec("UPDATE products SET quantity=6 WHERE tenant='a' AND id=102");
+  const success = await call(approver, id, approve, checker);
+  assert.equal(success.status, 200);
+  assert.equal((await call(approver, id, approve, checker)).status, 200);
+  assert.deepEqual((await catalog(author)).stock, { 101: 7, 102: 3 });
+  assert.deepEqual((await catalog('b-author')).stock, { 101: 9, 102: 6 });
+  const history = await (await call(author, id + '/history')).json();
+  assert.deepEqual(history.map(event => event.action), ['save', 'submit', 'approve']);
+  const requestId = success.headers.get('x-request-id');
+  const event = db.prepare('SELECT * FROM sales_events WHERE requestId=?').get(requestId);
+  assert.equal(event.actor, 'checker');
+  assert.equal(event.orderId, id);
+  assert.ok(logs.some(row => row.requestId === requestId && row.route === '/sales/:id' && row.status === 200));
+  for (const secret of [id, scope, author, 'private.txt', 'Ghi chú riêng']) assert.ok(!JSON.stringify(logs).includes(secret));
+});

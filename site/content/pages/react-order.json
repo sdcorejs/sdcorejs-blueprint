@@ -1,0 +1,157 @@
+{
+  "desc": "Kết hợp tra cứu, tồn kho và thao tác nhiều bước.",
+  "tldr": [
+    "Tách Sales và MDM",
+    "Kiểm số lượng trước khi duyệt",
+    "Giữ cùng draft qua các bước"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Form đơn hàng và drawer",
+    "items": [
+      {
+        "t": "Tra cứu"
+      },
+      {
+        "t": "Tồn kho"
+      },
+      {
+        "t": "Dòng hàng"
+      },
+      {
+        "t": "Chọn hàng"
+      },
+      {
+        "t": "Bản nháp"
+      },
+      {
+        "t": "Xác nhận"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Tra cứu",
+      "ref": "react/project-structure/order-editor.md#chọn-khách-hàng-và-sản-phẩm",
+      "text": "MDM công bố khách hàng, sản phẩm và tìm kiếm qua entry riêng.",
+      "file": "source-1",
+      "focus": [
+        0
+      ],
+      "lines": [
+        1,
+        2,
+        3,
+        5,
+        7
+      ]
+    },
+    {
+      "title": "Tồn kho",
+      "ref": "react/project-structure/order-editor.md#kiểm-tra-tồn-kho",
+      "text": "Kiểm số nguyên và số lượng khả dụng theo mã. Backend giữ kho khi duyệt.",
+      "file": "source-2",
+      "focus": [
+        1
+      ],
+      "lines": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "title": "Dòng hàng",
+      "ref": "react/project-structure/order-editor.md#bản-nháp-và-dòng-hàng",
+      "text": "Tính tiền và làm tròn từng dòng. Kiểm tra giá và mã sản phẩm trước khi đổi bước.",
+      "file": "source-3",
+      "focus": [
+        2
+      ],
+      "lines": [
+        16,
+        17,
+        20,
+        21,
+        22,
+        25,
+        27,
+        28
+      ]
+    },
+    {
+      "title": "Chọn hàng",
+      "ref": "react/project-structure/order-editor.md#form-và-drawer",
+      "text": "Tìm sản phẩm trong dialog. Chỉ thêm dòng khi chọn và khóa các mã đã có trong đơn. Escape đóng bộ chọn.",
+      "file": "source-4",
+      "focus": [
+        3
+      ],
+      "lines": [
+        68,
+        70,
+        71,
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "title": "Bản nháp",
+      "ref": "react/project-structure/order-editor.md#form-và-drawer",
+      "text": "Giữ cùng editor qua các bước. Báo cho host khi dữ liệu đã thay đổi và yêu cầu trình duyệt cảnh báo trước khi đóng trang.",
+      "file": "source-4",
+      "focus": [
+        4
+      ],
+      "lines": [
+        7,
+        8,
+        11,
+        13,
+        14,
+        15,
+        16,
+        20,
+        21
+      ]
+    },
+    {
+      "title": "Xác nhận",
+      "ref": "react/project-structure/order-editor.md#form-và-drawer",
+      "text": "Gửi nội dung tệp văn bản cùng đơn. Quay lại bước nhập, lưu nháp hoặc gửi duyệt. Người duyệt mở lại đơn qua liên kết.",
+      "file": "source-4",
+      "focus": [
+        5
+      ],
+      "lines": [
+        47,
+        48,
+        50,
+        51,
+        55,
+        56,
+        58,
+        59,
+        61,
+        62,
+        67
+      ]
+    }
+  ],
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng luồng bằng Playwright và đối chiếu hợp đồng API."
+    }
+  ],
+  "do": {
+    "ref": "react/project-structure/order-editor.md#kiểm-tra-tồn-kho",
+    "text": "Kiểm số lượng trước khi duyệt"
+  },
+  "dont": {
+    "ref": "react/project-structure/order-editor.md#chọn-khách-hàng-và-sản-phẩm",
+    "text": "Không import trang hay service private của module khác.",
+    "quote": "Không import trang hay service private của module khác."
+  }
+}

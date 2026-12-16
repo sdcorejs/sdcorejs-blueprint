@@ -8,24 +8,28 @@ Khi đổi tài khoản, xóa state riêng và làm mới cây route theo cơ ch
 
 ## Vòng đời phiên
 
-API cấp `scope` công khai, ngẫu nhiên, đổi theo lần đăng nhập, tenant và quyền. Giá trị này chỉ để nhận biết thay đổi. Không dùng scope để cấp quyền. Host thông báo đổi phiên qua `BroadcastChannel` sau khi thay cookie. Khi quay lại bằng history, khôi phục trang hoặc chuyển tab, ẩn vùng riêng trong lúc đối chiếu phiên. Nếu thay đổi, bỏ draft và tải lại tài liệu. Với API không phản hồi, giữ vùng riêng ở trạng thái ẩn và cho phép thử lại. Trình duyệt không có BroadcastChannel vẫn kiểm tra lúc trở lại tab. Xác thực và phân quyền luôn thuộc server.
+Application sở hữu PrivateView để Sales và Product kiểm tra phiên độc lập với quyền đọc từng module. API cấp `scope` công khai, ngẫu nhiên, đổi theo lần đăng nhập, tenant và quyền. Giá trị này chỉ để nhận biết thay đổi. Không dùng scope để cấp quyền. Host thông báo đổi phiên qua `BroadcastChannel` sau khi thay cookie. Khi quay lại bằng history, khôi phục trang hoặc chuyển tab, ẩn vùng riêng trong lúc đối chiếu phiên. Nếu thay đổi, bỏ draft và tải lại tài liệu. Với API không phản hồi, giữ vùng riêng ở trạng thái ẩn và cho phép thử lại. Trình duyệt không có BroadcastChannel vẫn kiểm tra lúc trở lại tab. Xác thực và phân quyền luôn thuộc server.
 
 <!-- example: src/app/api/session/route.ts -->
 ```ts
 import { cookies } from 'next/headers';
-import { products } from '@/server/products';
-import { ProductError } from '@/modules/mdm/features/product';
 
 const headers = { 'Cache-Control': 'private, no-store' };
 
 export async function GET() {
   try {
-    const { scope } = await products('read');
+    const token = (await cookies()).get('session')?.value;
+    if (!token || !/^[\w.-]{1,256}$/.test(token)) return new Response(null, { status: 401, headers });
+    const response = await fetch(new URL('/session', process.env.PRODUCT_API_ORIGIN), {
+      headers: { Authorization: 'Bearer ' + token }, cache: 'no-store', redirect: 'error',
+      signal: AbortSignal.timeout(5000),
+    });
+    if (response.status === 401 || response.status === 403) return new Response(null, { status: response.status, headers });
+    if (!response.ok) throw new Error();
+    const { scope } = await response.json();
+    if (typeof scope !== 'string' || !/^[\w-]{1,100}$/.test(scope)) throw new Error();
     return Response.json({ scope }, { headers });
-  } catch (error) {
-    const status = error instanceof ProductError && [401, 403].includes(error.status) ? error.status : 503;
-    return Response.json({}, { status, headers });
-  }
+  } catch { return new Response(null, { status: 503, headers }); }
 }
 
 export async function DELETE(request: Request) {
@@ -47,7 +51,7 @@ export async function DELETE(request: Request) {
 
 Handler đăng xuất chỉ nhận same-origin từ browser có Fetch Metadata. Host giữ nguyên header này sau proxy và cookie gốc tại `/`. Khi đăng xuất, thu hồi phiên ở API trước khi xóa cookie. Nếu người dùng chủ động đăng xuất khi còn draft, xác nhận trước khi gọi API. Gỡ form trước khi chuyển trang để không hỏi lại sau khi thu hồi phiên. Đổi phiên từ tab khác phải bỏ dữ liệu riêng ở tab cũ.
 
-<!-- example: src/app/mdm/product/private-view.tsx -->
+<!-- example: src/app/private-view.tsx -->
 ```tsx
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';

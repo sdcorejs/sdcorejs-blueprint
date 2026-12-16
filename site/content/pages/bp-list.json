@@ -98,7 +98,7 @@
     {
       "title": "Search và filter",
       "ref": "angular/ui-patterns.md#search-và-filter",
-      "text": "Dùng quick search để tìm theo các trường đã chọn, ví dụ mã/tên; dùng inline filter để lọc chính xác theo từng column. Chỉ thêm `externalFilters` theo nhu cầu nghiệp vụ; giữ mặc định inline filter của Core/consumer.",
+      "text": "Kết hợp quick search và bộ lọc cột. Tách truy vấn theo từng mount. Khi quay lại, khôi phục trang, sắp xếp, bộ lọc và đưa focus về dòng đã chọn nếu còn.",
       "file": "list-ts",
       "lines": [31, 32, 33, 34, 35],
       "focus": [1, 2],

@@ -42,7 +42,7 @@
     {
       "title": "Xem trước",
       "ref": "react/nextjs/interactions.md#truy-vấn-xem-trước",
-      "text": "Trả tổng theo đúng phiên. Phân biệt số 0 và lỗi.",
+      "text": "Đếm qua endpoint riêng. Truyền tín hiệu hủy tới fetch upstream. Khi duyệt tuần tự dữ liệu lớn, cân nhắc cursor theo trường sort và ID.",
       "file": "source-2",
       "focus": [
         1

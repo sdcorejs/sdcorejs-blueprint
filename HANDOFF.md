@@ -2,6 +2,31 @@
 
 Cập nhật ngày 16/12/2026, Asia/Saigon.
 
+## Roadmap giai đoạn 6–10 — 16/12/2026
+
+[PR #9](https://github.com/sdcorejs/sdcorejs-blueprint/pull/9) đã vào `main` tại `53527e7`. Phần tiếp theo nằm trên nhánh cục bộ `feat/blueprint-roadmap-6-10`. Chưa push hoặc xuất bản site.
+
+6. **Phục hồi khi ghi.** [Next.js](react/nextjs/actions.md) giữ cùng khóa tạo sau 504 và cho đối chiếu phiên bản khi gặp 412 cả lúc tắt JavaScript. Bản nháp khác phiên bản phải được người dùng chọn lại. [Angular](angular/ui-patterns.md) khóa trường đang lưu, bỏ qua phản hồi về muộn khi chuyển trang và xác nhận thành công khi người ghi thiếu quyền xem chi tiết.
+7. **Đọc dữ liệu và điều hướng.** Danh sách và chi tiết Product trên Next.js nhận thông tin phiên cùng dữ liệu trong một lượt đọc SSR. Tìm kiếm xem trước chỉ lấy số lượng. [Catalog](react/nextjs/public-catalog.md) thêm sitemap, đổi slug, gỡ sản phẩm và kiểm tra theo ngôn ngữ. Angular khôi phục bộ lọc, trang, thứ tự và focus khi quay về bảng trong từng mount.
+8. **Đơn hàng nhiều bước.** [React](react/project-structure/order-editor.md) và [Angular](angular/order-editor.md) dùng chung [ba file TypeScript](validation/order-model.mjs) cho tra cứu MDM, kiểm tra tồn và xử lý đơn. Mỗi giao diện giữ editor theo đơn, có tìm sản phẩm bằng bàn phím, chiết khấu, tệp văn bản, bước xác nhận và cảnh báo khi rời bản nháp.
+9. **Lập và duyệt.** Mở `/sales/order` hoặc `/sales/order?order=<uuid>` từ Angular và [Next.js](react/nextjs/sales.md). Lưu nháp, mở lại, gửi và duyệt bằng hai danh tính cùng tenant. API kiểm tra giá và phiên bản, giữ kho và ghi lịch sử trong một giao dịch. Next.js tải riêng lịch sử qua Suspense. Lỗi lịch sử không làm mất form.
+10. **Vận hành.** [Hướng dẫn](react/nextjs/operations.md#hai-tiến-trình-và-audit) đối chiếu X-Request-ID với audit. [Test hai tiến trình](validation/product-api/cluster.test.mjs) kiểm tranh chấp giữ kho, SSE, thu hồi phiên, khởi động lại và 120 lượt đọc hoặc gửi lại lệnh từ 12 client. [Test Sales](validation/product-api/sales.test.mjs) kiểm rollback nếu thiếu hàng ở dòng thứ hai.
+
+Site thêm `#/bp-order`, `#/react-order`, `#/next-sales` và cập nhật các trang Product, quyền, phiên, SSR, catalog và vận hành. Mã trong Code Explorer được trích trực tiếp từ Markdown.
+
+### Kiểm tra cục bộ trên Node 24.22.3
+
+- `npm --prefix validation/angular-foundation run check` đạt 17 tài liệu, 118 liên kết, 19 TypeScript, 3 SCSS, DI, HTTP và lazy route. `npm --prefix validation/angular-consumer run check` đạt type-check E2E, 13 test Angular, AOT, kiểm tra bundle và 56 Playwright. Còn cảnh báo Sass và CommonJS từ dependency.
+- `npm --prefix validation/react-foundation run check` biên dịch 10 mẫu, đạt 10 test gồm đơn 500 dòng. `npm --prefix validation/nextjs-consumer run check` đạt 4 test HTTP SQLite, build production Next.js 16.5.1 từ 41 mẫu và 33 Playwright. Kịch bản phục hồi tạo lỗi 503 có chủ đích. `npm --prefix validation/react-spa run check` build 13 mẫu và đạt 6 Playwright. Vite cảnh báo về chỉ thị `use client` trong bundle trình duyệt.
+- `npm --prefix site run sync:accept` sau khi đối chiếu nội dung. `npm --prefix site run check` đạt đồng bộ 38 trang, 31 file Markdown, 63 block example, 17 unit test, build và 102 Playwright. 10 ca bỏ qua theo cấu hình viewport. Đối chiếu mã của 63 mẫu trong `site/dist/data.js` với mã đã trích cho các bộ kiểm chứng.
+- Tổng cộng 241 test đạt, trong đó 197 ca Playwright. Đã kiểm luồng mở lại và duyệt đơn với người lập dùng màn hình 390 px trên cả hai framework.
+- `git diff --cached --check` đạt. Đã áp dụng thay đổi trên bản sạch từ `53527e7`, so khớp từng file, trích lại mã Angular, React, Next.js và SPA rồi chạy lại 4 test HTTP SQLite.
+
+### Phạm vi áp dụng
+
+- [API tham chiếu](validation/product-api/README.md) dùng SQLite WAL trên cùng máy. SSE phát snapshot mới theo chu kỳ kiểm tra 500 ms. Muốn mở rộng sang nhiều máy cần đo lại tải, thiết kế lưu trữ và phân phối sự kiện. Chưa kiểm thử SSO, CMS thật, CDN hoặc backend bên ngoài. Tài khoản giả lập chỉ phục vụ kiểm thử cục bộ.
+- Angular Product dùng Core UI và HTTP mock. Hai màn Sales dùng HTML gốc, có JavaScript. Chưa kiểm chứng drawer của Core hay Core React. Mẫu giới hạn 500 dòng, tệp `.txt` UTF-8 tối đa 4 KiB. Cần kho tệp riêng khi mở rộng. Host tích hợp đăng nhập, kiểm soát origin và phát tín hiệu khi đổi phiên. Gateway 404 cho Next.js vẫn là phần tích hợp tùy chọn.
+
 ## Năm giai đoạn sau review React và Next.js — 15/12/2026
 
 [PR #8](https://github.com/sdcorejs/sdcorejs-blueprint/pull/8) đã vào `main` tại `b43accf`. Năm giai đoạn dưới đây được phát triển từ commit đó trên nhánh `feat/blueprint-production-patterns`. Khi merge vào `main`, [workflow GitHub Pages](.github/workflows/site-pages.yml) build và xuất bản site.

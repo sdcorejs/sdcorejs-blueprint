@@ -9,7 +9,7 @@ Mẫu dùng `PagingReq` và `PagingRes` từ dependency trực tiếp `@sdcorejs
 import type { PagingReq } from '@sdcorejs/utils/models';
 
 export type ProductDto = Readonly<{ id: string; name: string }>;
-export type SaveState = { error: string; savedId?: string; submitted?: string; conflict?: { id: string; name?: string }; invalidName?: boolean };
+export type SaveState = { error: string; savedId?: string; submitted?: string; intent?: string; conflict?: { id: string; name?: string }; invalidName?: boolean };
 export type EditProduct = ProductDto & { readonly version: number };
 export type WriteIntent = { id: null; key: string } | { id: string; version: number };
 type Search = Record<string, string | string[] | undefined>;
@@ -79,6 +79,14 @@ export function createProductService(send: Send) {
   }
 
   return {
+    async count(req: PagingReq<ProductDto>, signal?: AbortSignal) {
+      const raw = await read('/products/count', {
+        method: 'POST', body: JSON.stringify(req), signal, headers: { 'Content-Type': 'application/json' },
+      });
+      if (!raw || typeof raw !== 'object' || !('total' in raw) || typeof raw.total !== 'number'
+          || !Number.isSafeInteger(raw.total) || raw.total < 0) throw new ProductError(502);
+      return raw.total;
+    },
     async list(req: PagingReq<ProductDto>): Promise<PagingRes<ProductDto>> {
       const raw = await read('/products/search', {
         method: 'POST',

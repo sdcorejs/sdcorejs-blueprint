@@ -23,6 +23,9 @@
       },
       {
         "t": "HTML 404 tại gateway"
+      },
+      {
+        "t": "Rời đơn"
       }
     ]
   },
@@ -30,7 +33,7 @@
     {
       "title": "Cây route",
       "ref": "react/nextjs/app-router.md#cây-route",
-      "text": "Layout chứa khung chung, page đọc tham số theo segment. API tồn kho tách khỏi URL của trang chi tiết.",
+      "text": "Layout chứa khung chung, page đọc tham số theo segment. Sales mở trực tiếp ở /sales/order. API tồn kho tách khỏi trang chi tiết.",
       "focus": [
         0
       ],
@@ -83,7 +86,7 @@
     {
       "title": "HTML 404 tại gateway",
       "ref": "react/nextjs/app-router.md#html-404-tại-gateway",
-      "text": "Host có thể thay tài liệu HTML 404 của detail và update để hiện lỗi khi tắt JavaScript. Giữ nguyên RSC, API và phản hồi khác.",
+      "text": "Gateway có thể thay HTML 404 của URL sản phẩm và slug catalog khi tắt JavaScript, giữ nguyên phản hồi API và RSC.",
       "file": "source-5",
       "focus": [
         4
@@ -96,6 +99,22 @@
         12,
         13,
         14
+      ]
+    },
+    {
+      "title": "Rời đơn đang sửa",
+      "ref": "react/nextjs/app-router.md#rời-đơn-đang-sửa",
+      "text": "Hỏi trước khi rời đơn có thay đổi qua Link. Khi tải tài liệu mới, trình duyệt xử lý cảnh báo.",
+      "file": "navigation",
+      "focus": [
+        5
+      ],
+      "lines": [
+        5,
+        6,
+        7,
+        10,
+        11
       ]
     }
   ],

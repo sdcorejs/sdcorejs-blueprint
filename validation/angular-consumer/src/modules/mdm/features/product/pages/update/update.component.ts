@@ -6,6 +6,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom, map, timeout } from 'rxjs';
 import { SdButton } from '@sdcorejs/angular/components/button';
 import { SdPageComponent } from '@sdcorejs/angular/modules/layout';
+import { SdPermissionService } from '@sdcorejs/angular/modules/permission';
 import { SdUnsavedChangesService } from '@sdcorejs/angular/services/unsaved-changes';
 import { ProductService } from '../../services/product.service';
 import { PRODUCT_STATUS_OPTIONS, type ProductDetailDto, type ProductStatus } from '../../services/product.model';
@@ -15,17 +16,23 @@ import { GeneralInformationFormComponent } from '../../components/general-inform
   selector: 'update', changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SdPageComponent, SdButton, RouterLink, GeneralInformationFormComponent],
   template: `<sd-page [title]="title()">
-    <div headerLeft class="d-flex align-items-center gap-8"><sd-button title="Quay lại" [routerLink]="['..']" /><span class="T20M">{{ title() }}</span></div>
-    <sd-button headerRight title="Lưu" type="fill" color="primary" [loading]="saving()" [disabled]="saving() || conflict()" (click)="save()" />
-    <div class="p-16"><general-information-form [form]="form" [seed]="seed()" [editing]="true" />
-      @if (error()) { <p role="alert">{{ error() }}</p> }
-      @if (latest(); as current) {
-        <p>Phiên bản mới nhất #{{ current.version }} · {{ current.name }} · {{ latestStatus() }}</p>
-        <sd-button title="Bỏ bản nháp và dùng phiên bản mới" (click)="seed.set(current)" />
-      } @else if (conflict() && !saving()) {
-        <sd-button title="Thử tải lại phiên bản mới" (click)="loadLatest()" />
-      }
-    </div></sd-page>`,
+    <div headerLeft class="d-flex align-items-center gap-8">@if (!saved()) { <sd-button title="Quay lại" [routerLink]="['..']" /> }<span class="T20M">{{ title() }}</span></div>
+    @if (saved()) {
+      <p role="status" class="p-16">Đã lưu sản phẩm.</p>
+      @if (canList) { <a [routerLink]="['../..']">Về danh sách</a> }
+    } @else {
+      <sd-button headerRight title="Lưu" type="fill" color="primary" [loading]="saving()" [disabled]="saving() || conflict()" (click)="save()" />
+      <div class="p-16"><general-information-form [locked]="saving()" [form]="form" [seed]="seed()" [editing]="true" />
+        @if (error()) { <p role="alert">{{ error() }}</p> }
+        @if (latest(); as current) {
+          <p>Phiên bản mới nhất #{{ current.version }} · {{ current.name }} · {{ latestStatus() }}</p>
+          <sd-button title="Bỏ bản nháp và dùng phiên bản mới" (click)="seed.set(current)" />
+        } @else if (conflict() && !saving()) {
+          <sd-button title="Thử tải lại phiên bản mới" (click)="loadLatest()" />
+        }
+      </div>
+    }
+    </sd-page>`,
 })
 export class UpdateComponent {
   readonly entity = input.required<ProductDetailDto>();
@@ -34,6 +41,9 @@ export class UpdateComponent {
   protected readonly latest = signal<ProductDetailDto | null>(null);
   protected readonly latestStatus = computed(() => PRODUCT_STATUS_OPTIONS.find(o => o.id === this.latest()?.status)?.name);
   readonly #destroyRef = inject(DestroyRef);
+  readonly #permissions = inject(SdPermissionService);
+  protected readonly saved = signal(false);
+  protected readonly canList = this.#permissions.hasPermission('MDM_PRODUCT_C_LIST');
   readonly #service = inject(ProductService);
   readonly #router = inject(Router);
   readonly #route = inject(ActivatedRoute);
@@ -53,6 +63,7 @@ export class UpdateComponent {
       this.form.reset({ code: entity.code, name: entity.name, status: entity.status });
       this.form.controls.code?.disable();
       this.error.set('');
+      this.saved.set(false);
       this.conflict.set(false);
       this.latest.set(null);
     });
@@ -79,7 +90,7 @@ export class UpdateComponent {
   }
 
   protected async save(): Promise<void> {
-    if (this.saving() || this.conflict()) return;
+    if (this.saving() || this.conflict() || this.saved()) return;
     this.form.markAllAsTouched();
     if (this.form.invalid) { this.error.set('Kiểm tra các trường bắt buộc.'); return; }
     const seed = this.seed();
@@ -93,7 +104,11 @@ export class UpdateComponent {
       }, seed.version));
       if (this.#destroyRef.destroyed || this.seed() !== seed) return;
       this.form.markAsPristine();
-      await this.#router.navigate(['..'], { relativeTo: this.#route });
+      this.saved.set(true);
+      if (this.#permissions.hasPermission('MDM_PRODUCT_C_DETAIL')) {
+        // Navigation failure leaves a successful receipt, never a second write.
+        await this.#router.navigate(['..'], { relativeTo: this.#route }).catch(() => false);
+      }
     } catch (error) {
       if (this.#destroyRef.destroyed || this.seed() !== seed) return;
       if (error instanceof HttpErrorResponse && [409, 412].includes(error.status)) {

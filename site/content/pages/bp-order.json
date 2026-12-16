@@ -1,0 +1,158 @@
+{
+  "desc": "Bảng dòng hàng và drawer tìm sản phẩm trong Sales.",
+  "tldr": [
+    "Mỗi đơn có một editor",
+    "Giữ mã ổn định cho từng dòng",
+    "Kiểm phiên bản trước khi đánh dấu sạch"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Đơn hàng nhiều bước",
+    "items": [
+      {
+        "t": "Chủ sở hữu"
+      },
+      {
+        "t": "Nhập liệu"
+      },
+      {
+        "t": "Chọn hàng"
+      },
+      {
+        "t": "Xác nhận"
+      },
+      {
+        "t": "Mở lại"
+      },
+      {
+        "t": "Truy vết"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Chủ sở hữu",
+      "ref": "angular/order-editor.md#quyền-sở-hữu",
+      "text": "Host cấp editor theo đơn. OnPush cập nhật khi bản nháp thay đổi. MDM và Inventory công bố giao diện riêng.",
+      "file": "source-1",
+      "focus": [
+        0
+      ],
+      "lines": [
+        97,
+        99,
+        102,
+        103
+      ]
+    },
+    {
+      "title": "Nhập liệu",
+      "ref": "angular/order-editor.md#bảng-và-drawer",
+      "text": "Giữ mã ổn định cho từng dòng. Kiểm tra số lượng với tồn kho và tính chiết khấu theo dòng.",
+      "file": "source-1",
+      "focus": [
+        1
+      ],
+      "lines": [
+        40,
+        42,
+        46,
+        48,
+        49,
+        51,
+        52,
+        58
+      ]
+    },
+    {
+      "title": "Chọn hàng",
+      "ref": "angular/order-editor.md#bảng-và-drawer",
+      "text": "Mở dialog bằng bàn phím, tìm kiếm và thêm sản phẩm. Escape chỉ đóng bộ chọn.",
+      "file": "source-1",
+      "focus": [
+        2
+      ],
+      "lines": [
+        84,
+        85,
+        86,
+        88,
+        89,
+        90
+      ]
+    },
+    {
+      "title": "Xác nhận",
+      "ref": "angular/order-editor.md#bước-xác-nhận",
+      "text": "Giữ cùng editor khi quay lại. Lưu nháp hoặc kiểm tra trước khi gửi duyệt. Khóa trường khi ghi.",
+      "file": "source-1",
+      "focus": [
+        3
+      ],
+      "lines": [
+        61,
+        64,
+        68,
+        70,
+        71,
+        73,
+        74,
+        77,
+        78
+      ]
+    },
+    {
+      "title": "Mở đơn trực tiếp",
+      "ref": "angular/order-editor.md#mở-đơn-trực-tiếp",
+      "text": "Host cấp đăng ký dirty theo trang, kiểm tra quyền và ID, hủy lượt đọc khi rời trang. Mở lại bằng liên kết theo đường dẫn hiện tại.",
+      "file": "source-2",
+      "focus": [
+        4
+      ],
+      "lines": [
+        29,
+        30,
+        31,
+        34,
+        45,
+        46,
+        47,
+        48,
+        50,
+        51
+      ]
+    },
+    {
+      "title": "Truy vết",
+      "ref": "angular/order-editor.md#kiểm-tra-vận-hành",
+      "text": "Theo dõi yêu cầu đến API Sales. Đối chiếu X-Request-ID với log và audit khi duyệt. Kiểm tra rollback khi thiếu hàng ở một dòng.",
+      "file": "source-2",
+      "focus": [
+        5
+      ],
+      "lines": [
+        36,
+        37,
+        38,
+        40,
+        46,
+        48
+      ]
+    }
+  ],
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng luồng bằng Playwright và đối chiếu hợp đồng API."
+    }
+  ],
+  "do": {
+    "ref": "angular/order-editor.md#bảng-và-drawer",
+    "text": "Giữ mã ổn định cho từng dòng"
+  },
+  "dont": {
+    "ref": "angular/order-editor.md#quyền-sở-hữu",
+    "text": "Không đưa đơn hàng vào provider toàn cục.",
+    "quote": "Không đưa đơn hàng vào provider toàn cục."
+  }
+}

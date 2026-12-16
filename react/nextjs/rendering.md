@@ -11,9 +11,11 @@ Hai câu hỏi độc lập là component chạy ở đâu và dữ liệu sẵn
 | Form tương tác | Client Component có HTML ban đầu | Nhập và submit sau hydration |
 | Tồn kho khi bấm | Client fetch qua handler | Không request trước thao tác |
 
+Chọn theo từng vùng. Nội dung công khai ổn định dùng SSG, thay đổi theo lượt xuất bản dùng ISR. Dữ liệu riêng quyết định quyền hoặc heading đi qua SSR trước khi gửi header. Chỉ stream vùng phụ bằng Suspense có fallback độc lập. Tra cứu theo thao tác dùng CSR. Các truy vấn độc lập có thể chạy song song sau khi xác thực, mỗi kết quả vẫn phải đúng phạm vi phiên. Đo TTFB, thời gian đến thao tác đầu và p95 theo route.
+
 ## Danh sách theo URL
 
-Page đọc query, tạo request bằng model và gọi service. Bảng có tiêu đề cột, tổng số dòng và chiều sort. Link giữ sort và tên cần tìm khi đổi trang. [Bộ lọc](interactions.md) giới hạn tên ở 80 ký tự và trả về trang đầu khi áp dụng. Đổi sort bỏ page cũ. HTML dùng danh sách liên kết thật nên vẫn đọc được khi tắt JavaScript. Không tải lại danh sách trong Effect sau hydration. Khi URL vượt phạm vi, chuyển về trang cuối hợp lệ và giữ sort.
+Page đọc query, tạo request bằng model và gọi service. Cùng phản hồi trả quyền hiển thị và phạm vi phiên. Sau hydration, đối chiếu phiên riêng để phát hiện đổi tài khoản. Bảng có tiêu đề cột, tổng số dòng và chiều sort. Link giữ sort và tên cần tìm khi đổi trang. [Bộ lọc](interactions.md) giới hạn tên ở 80 ký tự và trả về trang đầu khi áp dụng. Đổi sort bỏ page cũ. HTML dùng danh sách liên kết thật nên vẫn đọc được khi tắt JavaScript. Không tải lại danh sách trong Effect sau hydration. Khi URL vượt phạm vi, chuyển về trang cuối hợp lệ và giữ sort.
 
 <!-- example: src/app/mdm/product/page.tsx -->
 ```tsx
@@ -21,8 +23,8 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ProductSearch } from './product-search';
 import { productQuery, productFilter } from '@/modules/mdm/features/product';
-import { products } from '@/server/products';
-import { PrivateView } from '@/app/mdm/product/private-view';
+import { productView } from '@/server/products';
+import { PrivateView } from '@/app/private-view';
 import { productPage } from '@/server/product-page';
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -32,10 +34,9 @@ export default async function List({ searchParams }: Props) {
   const query = productQuery(params);
   const term = productFilter(params.q);
   const suffix = term ? '&q=' + encodeURIComponent(term) : '';
-  const { items, total, canWrite, scope } = await productPage(async () => {
-    const { service, canWrite, scope } = await products('read');
-    return { ...await service.list(query), canWrite, scope };
-  });
+  const { data: { items, total }, canWrite, scope } = await productPage(
+    () => productView(service => service.list(query))
+  );
   const page = (query.pageNumber ?? 0) + 1;
   const sort = query.orders?.[0].direction === 'DESC' ? 'desc' : 'asc';
   const href = (n: number) => '/mdm/product?page=' + n + '&sort=' + sort + suffix;
@@ -83,16 +84,15 @@ import { LiveStock } from '../live-stock';
 import { Favorite } from '../favorite';
 import { setFavorite } from '../favorite-action';
 import { StockCheck } from '@/modules/mdm/features/product/client';
-import { products } from '@/server/products';
-import { PrivateView } from '@/app/mdm/product/private-view';
+import { productView } from '@/server/products';
+import { PrivateView } from '@/app/private-view';
 import { productPage } from '@/server/product-page';
 
 export default async function Detail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { product, canWrite, scope } = await productPage(async () => {
-    const { service, canWrite, scope } = await products('read');
-    return { product: await service.detail(id), canWrite, scope };
-  });
+  const { data: product, canWrite, scope } = await productPage(
+    () => productView(service => service.detail(id))
+  );
 
   return (
     <PrivateView scope={scope}>

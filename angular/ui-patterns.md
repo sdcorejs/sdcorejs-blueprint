@@ -132,6 +132,7 @@ Các yêu cầu dưới đây thuộc layout chung của Application/Core và l�
 
 ### Search và filter
 
+- Khi quay về từ detail, khôi phục trang, kích thước trang, thứ tự, từ khóa và bộ lọc đã áp dụng. Consumer dùng provider ở route Product riêng cho từng mount. Sau khi bảng sẵn sàng, khôi phục một lần rồi đọc lại. Đưa focus và vùng cuộn về dòng đã chọn nếu còn trong kết quả. Chỉ giữ truy vấn trong bộ nhớ tới khi tạo lại phiên. Dùng URL nếu cần chia sẻ và dữ liệu được phép xuất hiện trong lịch sử.
 - Dùng quick search để tìm theo các trường đã chọn, ví dụ mã/tên; dùng inline filter để lọc chính xác theo từng column.
 - Khi thêm external filter, tránh tạo hai state độc lập cho cùng một điều kiện. Nếu score card cũng lọc trạng thái, card, filter và request phải phản ánh cùng giá trị đã áp dụng.
 - Tabs, score card, quick search và các filter phối hợp theo contract truy vấn của consumer; không để thao tác ở một vùng vô tình xóa điều kiện còn hiệu lực của vùng khác.
@@ -618,6 +619,8 @@ Fragment mã giả dùng cho create/update, `form`/`model` theo contract consume
 - Update khởi tạo draft từ entity đã preload; sửa draft không làm thay đổi view/detail đang được dùng ở nơi khác trước khi lưu thành công.
 - Chuyển tab/bước hoặc quay lại bước trước vẫn giữ dữ liệu đã nhập. Khi qua bước kế tiếp, kiểm tra điều kiện của bước hiện tại; trước khi lưu kiểm tra toàn bộ dữ liệu cần thiết.
 - Nút bước trước/bước tiếp là điều hướng trong form, khác với back rời page. Bước cuối có phần kiểm tra lại và action lưu; không giả lập tiến trình nhiều bước bằng các form độc lập làm mất draft.
+- Trong lúc lưu, khóa cả trường nhập, select và nút lưu. Nếu nghiệp vụ cho nhập tiếp, so phiên bản draft với ảnh chụp đã gửi trước khi đánh dấu sạch. Khi phản hồi về, kiểm tra trang còn sống và đúng bản ghi. Thử chuyển module trong lúc chờ.
+- Sau ghi, chỉ mở detail khi có quyền. Nếu thiếu quyền hoặc chuyển trang bị hủy, giữ xác nhận thành công và chỉ cho về danh sách khi có quyền LIST. Không gửi lại chỉ vì điều hướng bị lỗi.
 - Lưu đang pending không tạo request trùng; lỗi lưu giữ draft để sửa/thử lại. Dirty chỉ được xóa sau lưu thành công hoặc người dùng thực sự đồng ý bỏ thay đổi.
 - Khi đã sửa rồi hoàn tác về dữ liệu ban đầu, việc xác định dirty theo giá trị/contract form, không chỉ dựa vào “đã từng gõ”. Chi tiết thời điểm hiển thị validation và điều hướng sau lưu nằm trong các điểm cần chốt tiếp.
 - Core 22.3.1 `registerSdUnsavedChangesForm` theo `form.dirty`, không tự so sánh giá trị với baseline. Để đáp ứng quy tắc hoàn tác trên, consumer dùng `SdUnsavedChangesService.register` với dirty computed theo các field của form; không sửa quy tắc chung thành interaction-only. Khi test click lặp, lưu ý `SdButton` có throttle 300 ms.

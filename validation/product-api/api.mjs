@@ -1,6 +1,6 @@
 // Reference HTTP adapter for the React consumers. Session provisioning belongs to the host.
 import { createHash, randomUUID } from 'node:crypto';
-import { EventEmitter } from 'node:events';
+import { salesApi } from './sales.mjs';
 
 const digest = token => createHash('sha256').update(token).digest('hex');
 const result = (status, body = {}) => ({ status, body });
@@ -8,6 +8,8 @@ const event = data => 'data: ' + JSON.stringify(data) + '\n\n';
 
 export function productApi(db, log = info => console.info(JSON.stringify(info))) {
   db.exec(`
+    PRAGMA busy_timeout = 3000;
+    PRAGMA foreign_keys = ON;
     CREATE TABLE IF NOT EXISTS sessions (
       hash TEXT PRIMARY KEY, tenant TEXT NOT NULL, actor TEXT NOT NULL, scope TEXT UNIQUE NOT NULL,
       canWrite INTEGER NOT NULL, expires INTEGER NOT NULL
@@ -28,13 +30,16 @@ export function productApi(db, log = info => console.info(JSON.stringify(info)))
     );
   `);
   db.function('lower_vi', { deterministic: true }, name => name.toLocaleLowerCase('vi'));
-  const bus = new EventEmitter();
+  const sales = salesApi(db);
+  const streams = new Set();
   const one = (sql, ...values) => db.prepare(sql).get(...values);
   const run = (sql, ...values) => db.prepare(sql).run(...values);
   const session = hash => one('SELECT * FROM sessions WHERE hash = ? AND expires > ?', hash, Date.now());
 
-  function grant({ token, tenant, actor, write, expires = Date.now() + 3600000 }) {
+  function grant({ token, tenant, actor, write, salesRole, expires = Date.now() + 3600000 }) {
+    if (salesRole && !['author', 'approver'].includes(salesRole)) throw new Error('Invalid Sales role');
     run('INSERT INTO sessions VALUES (?,?,?,?,?,?)', digest(token), tenant, actor, randomUUID(), Number(write), expires);
+    if (salesRole) run('INSERT INTO sales_access VALUES (?,?)', digest(token), salesRole);
   }
 
   function create({ tenant, actor }, intent, name) {
@@ -60,7 +65,7 @@ export function productApi(db, log = info => console.info(JSON.stringify(info)))
     }
   }
 
-  function list(tenant, query) {
+  function list(tenant, query, countOnly) {
     const { pageNumber, pageSize, orders, filters = [] } = query;
     if (!Number.isSafeInteger(pageNumber) || pageNumber < 0 || !Number.isSafeInteger(pageSize)
         || pageSize < 1 || pageSize > 100 || !Number.isSafeInteger(pageNumber * pageSize)
@@ -75,6 +80,7 @@ export function productApi(db, log = info => console.info(JSON.stringify(info)))
     const args = term ? [tenant, term] : [tenant];
     const order = orders[0].direction === 'DESC' ? 'DESC' : 'ASC';
     const { total } = one('SELECT COUNT(*) AS total FROM products WHERE ' + where, ...args);
+    if (countOnly) return result(200, { total });
     const items = db.prepare(`
       SELECT CAST(id AS TEXT) AS id, name FROM products WHERE ${where}
       ORDER BY name COLLATE NOCASE ${order}, products.id ASC LIMIT ? OFFSET ?
@@ -82,39 +88,56 @@ export function productApi(db, log = info => console.info(JSON.stringify(info)))
     return result(200, { items, total });
   }
 
+  // Bound the per-instance work. Polling a current snapshot also sees commits from
+  // another process sharing the WAL database. This is not a durable event stream.
   function subscribe(res, hash, user, id) {
-    const topic = JSON.stringify([user.tenant, id]);
+    if (streams.size >= 100) return result(429);
+    const started = Date.now();
+    let last, heartbeat = started;
     function emit() {
-      if (session(hash)?.scope !== user.scope) return res.end();
-      const stock = one('SELECT quantity FROM products WHERE tenant=? AND id=?', user.tenant, id);
-      if (!stock) return res.end();
-      // Send only the current stock snapshot. No raw upstream payload or credential.
-      res.write(event(stock));
+      try {
+        const now = Date.now();
+        if (now - started >= 60000 || session(hash)?.scope !== user.scope) return res.end();
+        if (res.writableNeedDrain) return;
+        const stock = one('SELECT quantity FROM products WHERE tenant=? AND id=?', user.tenant, id);
+        if (!stock) return res.end();
+        if (stock.quantity !== last) {
+          res.write(event(stock));
+          last = stock.quantity;
+        } else if (now - heartbeat >= 10000) {
+          res.write(': alive\n\n');
+          heartbeat = now;
+        }
+      } catch { res.end(); }
     }
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'X-Accel-Buffering': 'no' });
-    bus.on(topic, emit);
-    const heartbeat = setInterval(() => {
-      if (session(hash)?.scope !== user.scope) res.end();
-      else res.write(': alive\n\n');
-    }, 10000);
-    res.once('close', () => { clearInterval(heartbeat); bus.off(topic, emit); });
+    const timer = setInterval(emit, 500);
+    streams.add(timer);
+    res.once('close', () => { clearInterval(timer); streams.delete(timer); });
     emit();
   }
 
-  function route(req, res, data, hash) {
+  function route(req, res, data, hash, requestId) {
     const { url, method } = req;
     const user = session(hash);
     if (!user) return result(401);
     const { actor, tenant, scope, canWrite } = user;
     const expected = req.headers['x-view-scope'];
     if (expected !== undefined && expected !== scope) return result(409);
+    if (url.startsWith('/sales/')) return sales.handle(req, data, user, requestId);
     if (url === '/session') {
       if (method === 'GET') return result(200, { scope, read: true, write: Boolean(canWrite) });
       if (method !== 'DELETE') return result(405);
       run('DELETE FROM sessions WHERE hash=?', hash);
       return result(204);
     }
-    if (url === '/products/search' && method === 'POST') return list(tenant, data);
+    if (req.headers['x-include-view'] === '1') {
+      res.setHeader('X-View-Scope', scope);
+      res.setHeader('X-Can-Write', canWrite ? '1' : '0');
+    }
+    if ((url === '/products/search' || url === '/products/count') && method === 'POST') {
+      return list(tenant, data, url === '/products/count');
+    }
     const name = typeof data.name === 'string' ? data.name.trim() : '';
     if (url === '/products' && method === 'POST') {
       if (!canWrite) return result(403);
@@ -145,7 +168,6 @@ export function productApi(db, log = info => console.info(JSON.stringify(info)))
     if (resource === 'stock') {
       if (!Number.isSafeInteger(data.quantity) || data.quantity < 0) return result(400);
       run('UPDATE products SET quantity=? WHERE tenant=? AND id=?', data.quantity, tenant, id);
-      bus.emit(JSON.stringify([tenant, id]));
       return result(200, { quantity: data.quantity });
     }
     if (!name || name.length > 80) return result(400);
@@ -166,7 +188,10 @@ export function productApi(db, log = info => console.info(JSON.stringify(info)))
     res.setHeader('X-Request-ID', requestId);
     res.setHeader('Cache-Control', 'private, no-store');
     res.once('close', () => {
-      const route = /^\/(?:session|products(?:\/search|\/\d+(?:\/(?:stock|star|events))?)?)$/.test(req.url)
+      const route = req.url === '/sales/directory' ? '/sales/directory'
+        : /^\/sales\/[a-f0-9-]{36}(\/history)?$/i.test(req.url)
+          ? '/sales/:id' + (req.url.endsWith('/history') ? '/history' : '')
+          : /^\/(?:session|products(?:\/search|\/count|\/\d+(?:\/(?:stock|star|events))?)?)$/.test(req.url)
         ? req.url.replace(/\/\d+/, '/:id') : 'unknown';
       log({ requestId, route, method: req.method, status: res.writableFinished ? res.statusCode : 499,
         durationMs: Math.round(performance.now() - started) });
@@ -175,16 +200,18 @@ export function productApi(db, log = info => console.info(JSON.stringify(info)))
       const auth = /^Bearer ([\w.-]{1,256})$/.exec(req.headers.authorization ?? '');
       if (!auth) return reply(result(401));
       let body = '';
+      let bytes = 0;
       req.setEncoding('utf8');
       for await (const chunk of req) {
+        bytes += Buffer.byteLength(chunk);
         body += chunk;
-        if (body.length > 16384) return reply(result(413));
+        if (bytes > (req.url.startsWith('/sales/') ? 98304 : 16384)) return reply(result(413));
       }
       let data;
       try { data = body ? JSON.parse(body) : {}; }
       catch { return reply(result(400)); }
       if (!data || typeof data !== 'object' || Array.isArray(data)) return reply(result(400));
-      const response = route(req, res, data, digest(auth[1]));
+      const response = route(req, res, data, digest(auth[1]), requestId);
       if (response) reply(response);
     } catch {
       if (res.headersSent) res.end();

@@ -6,7 +6,7 @@
   <div class="h-full p-8">
     <sd-table autoId="product-list" [option]="tableOption">
       <ng-template sdTableCellDef="code" let-product="item">
-        <a *sdPermission="'MDM_PRODUCT_C_DETAIL'" [routerLink]="[product.id]">{{ product.code }}</a>
+        <a #rowLink [attr.data-id]="product.id" (click)="remember(product.id)" *sdPermission="'MDM_PRODUCT_C_DETAIL'" [routerLink]="[product.id]">{{ product.code }}</a>
         @if (!canOpenDetail) {
           <span>{{ product.code }}</span>
         }

@@ -20,6 +20,9 @@
       },
       {
         "t": "Log HTTP"
+      },
+      {
+        "t": "Tải và audit"
       }
     ]
   },
@@ -72,10 +75,24 @@
     {
       "title": "Log HTTP",
       "ref": "react/nextjs/operations.md#đối-chiếu-backend",
-      "text": "Đối chiếu request ID với route, status và thời gian. Che dữ liệu riêng, theo dõi tỷ lệ 409/412. Đo chi phí phân trang với offset lớn và giữ thứ tự theo ID khi trùng tên.",
+      "text": "Đối chiếu request ID, route, status và độ trễ. API kiểm tra lại tồn và phiên mỗi 500 ms để nhận cả thay đổi từ tiến trình khác cùng máy.",
       "file": "source-2",
       "focus": [
         3
+      ]
+    },
+    {
+      "title": "Tải và audit",
+      "ref": "react/nextjs/operations.md#hai-tiến-trình-và-audit",
+      "text": "Cho hai đơn tranh cùng số tồn, thu hồi phiên rồi khởi động lại một tiến trình. Kiểm toán giao dịch theo request ID và đo p95 trên tải đại diện. SQLite WAL chỉ dùng trên một máy.",
+      "file": "source-2",
+      "focus": [
+        4
+      ],
+      "lines": [
+        7,
+        11,
+        16
       ]
     }
   ],

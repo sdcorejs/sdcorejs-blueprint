@@ -45,19 +45,17 @@
     {
       "title": "Form dùng chung",
       "ref": "react/project-structure/state-management.md#form-dùng-chung",
-      "text": "Đặt lỗi ngay tại trường nhập. Giữ bản nháp và hiển thị dữ liệu mới khi xung đột. Nếu đọc lỗi, vẫn khóa lưu và có link mở detail ở tab khác.",
+      "text": "Sau lỗi, ưu tiên nội dung action trả về khi dựng HTML. Hiện cả hai giá trị khi xung đột, khóa lưu cho tới khi người dùng đối chiếu.",
       "focus": [
         1
       ],
       "file": "source-1",
       "lines": [
-        64,
-        69,
-        72,
-        75,
-        77,
-        78,
-        79
+        15,
+        16,
+        17,
+        18,
+        19
       ]
     },
     {
@@ -94,17 +92,17 @@
     {
       "title": "Bảo vệ bản nháp",
       "ref": "react/project-structure/state-management.md#bảo-vệ-bản-nháp",
-      "text": "Lưu draft được phép trong sessionStorage theo phiên, ID và phiên bản. Khôi phục trong cùng tab. Xóa khi lưu thành công, bỏ bản nháp hoặc đổi phiên.",
+      "text": "Khôi phục đúng phiên, ID và phiên bản. Đặt draft cũ bên cạnh dữ liệu hiện tại cho người dùng chọn sao chép hoặc xóa. Dọn draft khi lưu, bỏ thay đổi hoặc đổi phiên.",
       "focus": [
         4
       ],
       "file": "source-1",
       "lines": [
-        25,
-        30,
-        40,
-        50,
-        58
+        27,
+        31,
+        35,
+        39,
+        44
       ]
     }
   ],

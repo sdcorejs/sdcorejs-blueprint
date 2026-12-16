@@ -24,18 +24,20 @@
     {
       "title": "Tích hợp phía server",
       "ref": "react/nextjs/authentication.md#tích-hợp-phía-server",
-      "text": "Phiên do API xác thực theo request. Chỉ gửi phạm vi công khai thay đổi khi đổi tài khoản, tenant hoặc quyền.",
+      "text": "Backend kiểm phiên và trả quyền hiển thị cùng dữ liệu SSR. Dùng productView cho một lượt đọc. Với API khác, đọc phiên riêng. Không chuyển token xuống client.",
       "focus": [
         0
       ],
       "file": "source-1",
       "lines": [
-        6,
-        16,
-        20,
-        26,
-        29,
-        30
+        7,
+        14,
+        21,
+        22,
+        27,
+        30,
+        31,
+        34
       ]
     },
     {

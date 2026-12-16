@@ -18,6 +18,7 @@ Bắt đầu bằng **React Foundation** khi tổ chức một feature. Đọc t
 | Lưu và làm mới | [Server Actions](nextjs/actions.md) và [cache](nextjs/caching.md) |
 | Vận hành nhiều tenant | [Phiên, realtime và log](nextjs/operations.md) |
 | Chạy React không dùng Next.js | [SPA và React Router](spa/README.md) |
+| Form nhiều bước | [Đơn hàng, picker và tệp](project-structure/order-editor.md) và [duyệt đơn](nextjs/sales.md) |
 | Kiểm chứng | [Testing](project-structure/testing.md) |
 
 ## Quy tắc chung

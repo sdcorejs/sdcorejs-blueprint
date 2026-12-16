@@ -22,6 +22,8 @@ npm run test:e2e     # Playwright: deep link, bàn phím, 390px, contrast
 
 Trong `page-map.json`, khai báo `"stack": "react"` trên cả group và page của React và Next.js. Khi không khai báo, mặc định là Angular. Build tra mẫu bằng cặp framework và đường dẫn nên hai nhóm dùng được cùng tên `src/modules/mdm/features/product/services/product.model.ts`. Trong cùng một nhóm mỗi đường dẫn chỉ có một block `example`. Dùng fence `tsx` cho JSX có kiểu. Chạy `node scripts/outline.mjs react/nextjs/rendering.md` để tra heading và block.
 
+Đọc luồng lập và duyệt đơn qua `#/bp-order`, `#/react-order` và `#/next-sales`. Hướng dẫn kiểm tra tranh chấp và đối chiếu audit nằm ở `#/next-operations`. Site tĩnh chỉ trình bày mẫu. Chạy Playwright trong hai consumer để tương tác với các phiên kiểm thử.
+
 ## Cấu trúc
 
 | Đường dẫn | Vai trò |

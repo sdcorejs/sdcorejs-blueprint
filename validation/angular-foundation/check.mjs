@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { orderModel } from '../order-model.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +18,7 @@ const documents = [
   path.join(here, 'README.md'),
   path.resolve(here, '../angular-consumer/README.md'),
 ];
-const examples = new Map();
+const examples = new Map([...orderModel].map(([name, content]) => [name, { content, language: 'ts' }]));
 let localLinks = 0;
 
 for (const file of documents) {

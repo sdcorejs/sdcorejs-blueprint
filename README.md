@@ -24,7 +24,11 @@ Markdown là tài liệu tham khảo cho AI và developer và là nguồn quy t�
 
 Mẫu React dùng HTML chuẩn. Next.js minh họa [catalog công khai SSG và ISR](react/nextjs/public-catalog.md), portal theo phiên, [bảng và tương tác](react/nextjs/interactions.md), [tenant và tồn kho realtime](react/nextjs/operations.md). [React SPA](react/spa/README.md) chạy độc lập với Next.js. Hai consumer dùng [API HTTP với SQLite](validation/product-api/README.md) cục bộ. Chưa kiểm chứng Core React, backend bên ngoài hay CDN.
 
-Các ví dụ MDM/Product là tên minh họa, không phải module bắt buộc hoặc API backend đã tồn tại.
+## Lập và duyệt đơn hàng
+
+Thử luồng nhiều module từ `/sales/order`. MDM cung cấp khách hàng và sản phẩm. Sales giữ dòng, tệp và phiên bản. Inventory kiểm tra lại số lượng khi duyệt. Đọc [form React](react/project-structure/order-editor.md), [Next.js App Router](react/nextjs/sales.md) và [Angular](angular/order-editor.md). Hai giao diện kiểm chứng trên [cùng API SQLite](validation/product-api/README.md) với phiên giả lập. Test hai tiến trình chạy trên cùng máy.
+
+Tên MDM, Sales và Inventory chỉ dùng minh họa. Áp dụng theo ranh giới nghiệp vụ của dự án.
 
 ## Kiểm tra
 

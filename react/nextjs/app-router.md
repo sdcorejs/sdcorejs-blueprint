@@ -6,6 +6,7 @@
 
 | URL | Điểm vào | Dữ liệu |
 | --- | --- | --- |
+| `/sales/order` | [Tạo và duyệt đơn](sales.md) | Phiên, danh mục, đơn và lịch sử |
 | `/mdm/product` | [Danh sách](rendering.md) | `searchParams`, quyền đọc và danh sách |
 | `/mdm/product/1` | [Chi tiết](rendering.md) | `params`, quyền và DTO đúng ID |
 | `/mdm/product/create` | [Tạo](actions.md) | Quyền ghi |
@@ -15,7 +16,7 @@
 <!-- example: src/app/layout.tsx -->
 ```tsx
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { Navigation } from './navigation';
 
 export const metadata = { title: 'Sản phẩm · MDM' };
 
@@ -23,11 +24,33 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi">
       <body>
-        <nav aria-label="Điều hướng chính"><Link href="/mdm/product">Sản phẩm</Link>{' '}<Link href="/vi/catalog">Danh mục</Link></nav>
+        <Navigation />
         <main>{children}</main>
       </body>
     </html>
   );
+}
+```
+
+## Rời đơn đang sửa
+
+Gắn onNavigate cho Link điều hướng nội bộ có thể rời đơn. Trình duyệt xử lý cảnh báo khi tải tài liệu khác. Dùng liên kết tài liệu thông thường để vào Sales và mở lại đơn. Lưu nháp server trước khi rời màn hình nếu cần giữ dữ liệu. Không dựa vào beforeunload để giữ nội dung khi thiết bị tắt đột ngột.
+
+<!-- example: src/app/navigation.tsx -->
+```tsx
+'use client';
+import Link from 'next/link';
+
+export function Navigation() {
+  function leave(event: { preventDefault(): void }) {
+    if (document.querySelector('form[data-confirm-leave="true"]') &&
+        !window.confirm('Rời đơn và bỏ thay đổi chưa lưu?')) event.preventDefault();
+  }
+  return <nav aria-label="Điều hướng chính">
+    <Link href="/mdm/product" onNavigate={leave}>Sản phẩm</Link>{' '}
+    <Link href="/vi/catalog" onNavigate={leave}>Danh mục</Link>{' '}
+    <a href="/sales/order">Đơn hàng</a>
+  </nav>;
 }
 ```
 
@@ -68,7 +91,7 @@ Xem [Quy ước page](https://nextjs.org/docs/app/api-reference/file-conventions
 
 ## HTML 404 tại gateway
 
-Khi mở trực tiếp một bản ghi thiếu với JavaScript bị tắt, Next.js trong bộ kiểm chứng trả HTTP 404 nhưng nội dung lỗi có thể chỉ hiện sau hydration. Nếu cần hỗ trợ trường hợp này, gateway có thể gọi `productFallback(request, response)` sau khi nhận response từ Next.js, trước khi gửi header cho browser. Chỉ thay tài liệu HTML 404 của detail và update bằng trang tĩnh có đường quay lại. Giữ nguyên các phản hồi RSC, API, chuyển hướng, lỗi khác và trang đã stream với status 200.
+Khi mở trực tiếp một bản ghi thiếu với JavaScript bị tắt, Next.js trong bộ kiểm chứng trả HTTP 404 nhưng nội dung lỗi có thể chỉ hiện sau hydration. Nếu cần hỗ trợ trường hợp này, gateway có thể gọi `productFallback(request, response)` sau khi nhận response từ Next.js, trước khi gửi header cho browser. Chỉ thay tài liệu HTML 404 của detail, update và slug catalog bằng trang tĩnh có đường quay lại đúng ngôn ngữ. Giữ nguyên các phản hồi RSC, API, chuyển hướng, lỗi khác và trang đã stream với status 200.
 
 Đây là hàm dành cho host dùng Fetch API. `next start` không tự kích hoạt hàm này. Bộ thử dùng gateway HTTP trên loopback. Khi áp dụng, giữ chính sách header của host và đối chiếu đường dẫn với base path của ứng dụng.
 
@@ -76,13 +99,16 @@ Khi mở trực tiếp một bản ghi thiếu với JavaScript bị tắt, Next
 ```ts
 export async function productFallback(request: Request, upstream: Response) {
   const path = new URL(request.url).pathname;
+  const locale = /^\/(vi|en)\/catalog\/[^/]+\/?$/.exec(path)?.[1];
   if (request.method !== 'GET' || upstream.status !== 404 ||
-      !/^\/mdm\/product\/[^/]+(?:\/update)?\/?$/.test(path) ||
+      (!locale && !/^\/mdm\/product\/[^/]+(?:\/update)?\/?$/.test(path)) ||
       request.headers.has('rsc') || !request.headers.get('accept')?.includes('text/html') ||
       upstream.headers.get('content-type')?.split(';')[0] !== 'text/html') return upstream;
 
   await upstream.body?.cancel();
   return new Response(
+    locale === 'en' ? '<!doctype html><html lang="en"><title>Not found</title><main><h1>Not found</h1><a href="/en/catalog">Catalog</a></main></html>' :
+    locale === 'vi' ? '<!doctype html><html lang="vi"><meta charset="utf-8"><title>Không tìm thấy</title><main><h1>Không tìm thấy</h1><a href="/vi/catalog">Danh mục</a></main></html>' :
     '<!doctype html><html lang="vi"><meta charset="utf-8"><title>Không tìm thấy sản phẩm</title>' +
     '<main><h1>Không tìm thấy sản phẩm</h1><a href="/mdm/product">Sản phẩm</a></main></html>',
     { status: 404, headers: {

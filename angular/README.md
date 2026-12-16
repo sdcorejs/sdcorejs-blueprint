@@ -16,6 +16,8 @@ MDM/Product chỉ là ví dụ. Quy ước này không tự động tạo cơ ch
 
 Trước khi viết code: đọc [Project structure](project-structure/README.md), sau đó chọn tài liệu liên quan từ mục lục của nhóm này. Không suy API Core UI từ tên component hoặc từ ví dụ Angular thuần.
 
+Xem [đơn hàng nhiều bước](order-editor.md) khi kết hợp MDM, Inventory và Sales.
+
 ## AI review và áp dụng cho consumer
 
 Consumer là dự án Angular đang được review hoặc sửa. Bắt đầu ở repo của dự án đó. Dùng Markdown của Blueprint tại phiên bản dự án chọn và ghi lại commit hoặc tag nếu có. Đọc `AGENTS.md` của consumer, phạm vi yêu cầu và các quyết định kiến trúc đã chốt. Đừng mang quy trình cập nhật website và handoff của repo Blueprint sang consumer.

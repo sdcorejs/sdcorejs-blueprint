@@ -101,3 +101,32 @@ test('list HTTP failure renders Core error instead of an empty success', async (
   await page.getByRole('button', { name: 'Thử lại', exact: true }).click();
   await expect(page.locator('sd-table')).toContainText('ALPHA-one');
 });
+
+test('Back restores the last table request within the current mount', async ({ page, api }) => {
+  await page.goto('/alpha/product');
+  const rows = page.locator('sd-table').getByRole('link');
+  await expect(rows.first()).toHaveText('ALPHA-one');
+  await page.getByRole('button', { name: 'Trang sau', exact: true }).click();
+  await expect(rows.first()).toHaveText('ALPHA-21');
+  await rows.first().click();
+  await expect(page.locator('detail')).toBeVisible();
+  await page.goBack();
+  await expect(rows.first()).toHaveText('ALPHA-21');
+  await expect(rows.first()).toBeFocused();
+  expect(latestListQuery(api)?.get('pageNumber')).toBe('1');
+  const search = page.getByRole('textbox', { name: 'Tìm kiếm', exact: true });
+  await search.fill('29');
+  await search.press('Enter');
+  await expect(rows).toHaveText(['ALPHA-29']);
+  await page.getByRole('button', { name: 'Mã sản phẩm', exact: true }).click();
+  await expect.poll(() => latestListQuery(api)?.get('orders')).toContain('ASC');
+  await rows.first().click();
+  await expect(page.locator('detail')).toBeVisible();
+  await page.goBack();
+  await expect(rows).toHaveText(['ALPHA-29']);
+  await expect(search).toHaveValue('29');
+  expect(latestListQuery(api)?.get('orders')).toContain('ASC');
+  await page.getByRole('button', { name: 'Beta', exact: true }).click();
+  await expect(rows.first()).toHaveText('BETA-one');
+  await expect(search).toHaveValue('');
+});

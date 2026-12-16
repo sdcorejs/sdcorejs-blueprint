@@ -87,3 +87,52 @@ test('filter permits one bounded value and ignores repeated URL values', () => {
     assert.equal(decodeURIComponent(encodeURIComponent(term)), n === 78 ? prefix + '🍐' : prefix);
   }
 });
+
+import sales from './dist/modules/sales/order.js';
+import orderUI from './dist/modules/sales/order-form.js';
+
+function orderFixture(n = 2) {
+  const items = Array.from({ length: n }, (_, i) => ({ id: String(i + 1), name: 'SP ' + i, price: 13005 }));
+  const catalog = { items, stock: Object.fromEntries(items.map(item => [item.id, 10])),
+    customers: [{ id: 'one', name: 'An' }], role: 'author', scope: 'a' };
+  const order = { ...sales.blankOrder('id'), customerId: 'one',
+    lines: items.map(row => ({ id: row.id, price: row.price, quantity: 1, discount: 10 })) };
+  return { catalog, order };
+}
+
+test('sales validates 500 lines, rounds per line and rejects duplicates and wrong prices', () => {
+  const { catalog, order } = orderFixture(500);
+  const editor = new sales.OrderEditor(catalog, order, async () => order);
+  assert.equal(sales.issue(order, catalog), '');
+  assert.equal(editor.total, 11705 * 500);
+  const markup = renderToStaticMarkup(createElement(orderUI.OrderForm, { catalog, initial: order, persist: async () => order }));
+  assert.equal((markup.match(/aria-label="Số lượng /g) ?? []).length, 500);
+  const [first] = order.lines;
+  for (const lines of [[], [first, first], [...order.lines, first], [{ ...first, price: 1 }],
+    [{ ...first, quantity: 11 }], [{ ...first, discount: 31 }]]) {
+    assert.ok(sales.issue({ ...order, lines }, catalog));
+  }
+});
+
+test('the editor preserves valid text across steps and ignores commands during a write', async () => {
+  const { catalog, order } = orderFixture();
+  const gate = Promise.withResolvers();
+  let writes = 0;
+  const editor = new sales.OrderEditor(catalog, order, () => { writes++; return gate.promise; });
+  await editor.attach(new File(['x'.repeat(4097)], 'large.txt'));
+  assert.ok(editor.state.error);
+  await editor.attach(new File(['Ghi chú'], 'note.txt'));
+  editor.review(true);
+  editor.review(false);
+  assert.equal(editor.state.order.attachment.text, 'Ghi chú');
+  assert.ok(editor.dirty);
+  const saving = editor.send('save');
+  editor.remove('1');
+  await editor.send('save');
+  assert.equal(writes, 1);
+  assert.equal(editor.state.order.lines.length, 2);
+  gate.resolve({ ...order, version: 8 });
+  await saving;
+  assert.ok(editor.dirty);
+  assert.ok(editor.state.error);
+});

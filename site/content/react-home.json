@@ -27,7 +27,9 @@
       "pages": [
         "react-state",
         "next-client",
-        "next-interactions"
+        "next-interactions",
+        "react-order",
+        "next-sales"
       ]
     },
     {
