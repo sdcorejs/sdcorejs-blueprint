@@ -1875,10 +1875,11 @@
       },
       "checklist": "nestjs/identity.md#nghiệm-thu",
       "locks": {
-        "example:src/modules/identity/features/session/session.module.ts": "sha256-f03a83f22889f559",
-        "section:nestjs/identity.md": "sha256-6c7f08399a684240",
-        "section:nestjs/identity.md#guard-và-request-context": "sha256-cfbbce5bae18637f",
-        "section:nestjs/identity.md#nghiệm-thu": "sha256-70f9651f69d2650e",
+        "example:src/modules/identity/features/session/session.module.ts": "sha256-644b1aa10289520c",
+        "section:nestjs/identity.md": "sha256-80cdaa953981acd6",
+        "section:nestjs/identity.md#guard-và-request-context": "sha256-2ce49837aeaeafc2",
+        "section:nestjs/identity.md#mã-quyền-của-product": "sha256-2c96ba58a6c20397",
+        "section:nestjs/identity.md#nghiệm-thu": "sha256-71a8a0c38c674e78",
         "section:nestjs/identity.md#nguồn-danh-tính": "sha256-69803c0aa0d88764",
         "section:nestjs/identity.md#quyền-trên-đơn-hàng": "sha256-901c7c4d1f213df8"
       }
@@ -2161,18 +2162,18 @@
       },
       "checklist": "nestjs/product.md#nghiệm-thu",
       "locks": {
-        "example:src/modules/mdm/features/product/product.controller.ts": "sha256-3c84cfb7bfb82b92",
+        "example:src/modules/mdm/features/product/product.controller.ts": "sha256-aa0a03243849005a",
         "example:src/modules/mdm/features/product/product.dto.ts": "sha256-ea0538e6f0a83028",
         "example:src/modules/mdm/features/product/product.module.ts": "sha256-c7223b488f2f7577",
         "example:src/modules/mdm/features/product/product.service.ts": "sha256-3e389b1222f8d48d",
         "example:src/modules/mdm/mdm.module.ts": "sha256-8b31fb2d9bd5462d",
-        "section:nestjs/product.md": "sha256-360dd2a6165154a3",
+        "section:nestjs/product.md": "sha256-9074f07544d6f680",
         "section:nestjs/product.md#chuẩn-hóa-đầu-vào": "sha256-cc3a1d2222131a5c",
         "section:nestjs/product.md#đăng-ký-trong-module": "sha256-2114a22d5dfc245f",
-        "section:nestjs/product.md#endpoint-và-phân-quyền": "sha256-b53bfd071f7564e7",
+        "section:nestjs/product.md#endpoint-và-phân-quyền": "sha256-4d580ae234644e78",
         "section:nestjs/product.md#hai-cách-gọi-một-hợp-đồng": "sha256-e6fa9d70b3ff620f",
         "section:nestjs/product.md#nghiệm-thu": "sha256-0cebf0614b006b3e",
-        "section:nestjs/product.md#tạo-sửa-và-xóa": "sha256-6cc33904e26463ab"
+        "section:nestjs/product.md#tạo-sửa-và-xóa": "sha256-b181da1cf6c7fa86"
       }
     },
     "nest-operations": {

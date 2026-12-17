@@ -66,7 +66,7 @@
     {
       "title": "Tạo một lần",
       "ref": "nestjs/product.md#tạo-sửa-và-xóa",
-      "text": "runInTransaction dùng chung giao dịch cho khóa tạo, sản phẩm, audit và biên nhận. Cùng khóa và dữ liệu trả kết quả cũ. Đổi nội dung trả 409.",
+      "text": "Dùng cùng runner cho khóa tạo, sản phẩm, audit và biên nhận. Chỉ bên mở giao dịch được commit, rollback và release.",
       "file": "service",
       "focus": [
         2
@@ -102,7 +102,7 @@
     {
       "title": "Kiểm quyền API",
       "ref": "nestjs/product.md#endpoint-và-phân-quyền",
-      "text": "VerifiedPermissionGuard đọc mã @HasPermission trên từng route sau khi xác minh phiên. Kết nối SSE kiểm lại phiên ở mỗi lần đọc tồn.",
+      "text": "VerifiedPermissionGuard kiểm quyền API loại A từ @HasPermission trên từng route sau khi xác minh phiên. Kết nối SSE kiểm lại phiên ở mỗi lần đọc tồn.",
       "file": "controller",
       "focus": [
         4

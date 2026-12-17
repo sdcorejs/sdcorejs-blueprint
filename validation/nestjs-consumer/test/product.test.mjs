@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, test } from 'node:test';
+import 'reflect-metadata';
+import { PERMISSION_METADATA_KEY } from '@sdcorejs/nestjs/auth';
+import { ProductController } from '../dist/modules/mdm/features/product/product.controller.js';
+import { Identity } from '../dist/modules/identity/features/session/session.module.js';
 import { start } from './fixture.mjs';
 
 let api;
@@ -19,6 +23,31 @@ test('upgrade preserves old prices and stock, assigns codes and supports repeate
   const rows = await api.db.query("SELECT code,name,price,version,quantity,created_at,updated_at FROM mdm_products JOIN inventory_stock USING(tenant,id) WHERE tenant='existing'");
   assert.deepEqual(rows, [{ code: 'AUTO-400', name: 'Ổi', price: 15000, version: 1, quantity: 17, created_at: null, updated_at: null }]);
   assert.deepEqual(await api.db.runMigrations(), []);
+});
+
+test('session groups expand into distinct API and UI permissions', async () => {
+  const keys = ['LIST', 'DETAIL', 'CREATE', 'UPDATE', 'DELETE'];
+  const methods = {
+    list: 'LIST', search: 'LIST', count: 'LIST', read: 'DETAIL', create: 'CREATE',
+    update: 'UPDATE', archive: 'DELETE', star: 'UPDATE', stock: 'DETAIL', events: 'DETAIL',
+  };
+  for (const [method, action] of Object.entries(methods)) {
+    assert.deepEqual(Reflect.getMetadata(PERMISSION_METADATA_KEY, ProductController.prototype[method]), ['MDM_PRODUCT_A_' + action]);
+  }
+  for (const [read, write, count] of [[true, true, 5], [true, false, 2], [false, true, 0], [false, false, 0]]) {
+    let actual;
+    const identity = new Identity({ setIdentity: value => { actual = value.permissions; }, set() {} },
+      { query: async () => [{ actor: 'reader', tenant: 'one', scope: 'view', read, write }] });
+    await identity.authenticate({ headers: { authorization: 'Bearer fixture' }, get: () => undefined }, 'req');
+    assert.deepEqual(actual, keys.slice(0, count).map(key => 'MDM_PRODUCT_A_' + key));
+  }
+  assert.deepEqual(await (await api.call(editor, '/permissions')).json(), keys.map(key => 'MDM_PRODUCT_C_' + key));
+  for (const permission of ['MDM_PRODUCT_G_UPDATE', 'MDM_PRODUCT_A_UPDATE', 'MDM_PRODUCT_C_UPDATE']) {
+    const response = await api.call('a-viewer', '/products/101', { name: 'Nho' }, {
+      headers: { 'If-Match': '"1"', 'X-Permissions': permission },
+    });
+    assert.equal(response.status, 403);
+  }
 });
 
 test('permissions are independent of Sales and bound to the current view', async () => {

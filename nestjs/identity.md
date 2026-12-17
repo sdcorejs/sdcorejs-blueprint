@@ -6,11 +6,25 @@ Trình duyệt gửi cookie HttpOnly tới host. Next.js hoặc gateway Angular 
 
 Không lấy vai trò hay tenant từ body hoặc header tự khai. Scope là mã công khai giúp nhận ra tab cũ, không thay thế credential. Mỗi phiên có tối đa một vai trò Sales. Quyền đọc và ghi Product độc lập với Sales. `GET /permissions` trả danh sách quyền Angular và scope qua header. `GET /session` trả scope cùng hai cờ read và write cho Next.js. Mẫu gộp tạo, sửa, xóa và đánh dấu yêu thích vào quyền ghi. Với phân quyền chi tiết, tách từng hành động ở cả policy và API. Khi quyền thay đổi, thu hồi phiên hoặc cấp scope mới. Với quyền theo chi nhánh, thêm điều kiện chi nhánh vào kiểm tra thành viên và câu truy vấn, kể cả lịch sử.
 
+## Mã quyền của Product
+
+Dùng `MODULE_ENTITY_KIND_ACTION` với tên thực thể số ít. Mẫu Product gán quyền theo các nhóm tường minh từ phiên đã xác minh.
+
+| Loại | Ví dụ | Nơi dùng |
+| --- | --- | --- |
+| A | `MDM_PRODUCT_A_UPDATE` | Guard kiểm quyền gọi API sửa |
+| C | `MDM_PRODUCT_C_UPDATE` | Angular hiển thị thao tác sửa |
+| G | `MDM_PRODUCT_G_UPDATE` | Nhóm khai báo rõ hai quyền trên |
+
+Chỉ đưa mã A vào context kiểm quyền API. `GET /permissions` chỉ trả mã C. Mã G phải được phân giải theo danh mục ở server trước khi kiểm quyền. Không suy quyền từ tiền tố, đổi chuỗi C sang A hay tin danh sách do client gửi. Nếu phân nhóm nhiều tầng, từ chối chu trình và tham chiếu không tồn tại. Tách quyền giữa API và giao diện khi hai bề mặt có chính sách khác nhau.
+
+Trong mẫu, đánh dấu yêu thích dùng quyền sửa và xem tồn dùng quyền chi tiết. Sales kiểm vai trò và trạng thái đơn theo nghiệp vụ. Khi tích hợp hệ thống cũ, giữ hợp đồng công khai và ánh xạ tại biên xác thực. Kiểm thử trước khi đổi mã đang lưu trong dữ liệu.
+
 ## Guard và request context
 
 Guard chung áp dụng cho mọi endpoint của ví dụ. Chỉ sau khi tìm thấy phiên mới gọi `ContextService.setIdentity`. Trích đúng phần đã xác minh cho các module khác. Mỗi HTTP request có context riêng. Job chạy ngoài HTTP phải có danh tính hệ thống và phạm vi công việc tường minh.
 
-Phiên là nguồn duy nhất cho cả `GET /permissions` và `VerifiedPermissionGuard`. Guard toàn cục kiểm token trước. Guard Product đối chiếu `@HasPermission` sau đó, trước khi controller xử lý DTO. Dùng ID do middleware gắn lên response để nối log HTTP với audit. Bỏ qua các header tự khai quyền, tenant và request ID.
+Phiên là nguồn duy nhất để tính hai tập quyền riêng cho `GET /permissions` và `VerifiedPermissionGuard`. Guard toàn cục kiểm token trước. Guard Product đối chiếu `@HasPermission` sau đó, trước khi controller xử lý DTO. Dùng ID do middleware gắn lên response để nối log HTTP với audit. Bỏ qua các header tự khai quyền, tenant và request ID.
 
 <!-- example: src/modules/identity/features/session/session.module.ts -->
 ```ts
@@ -29,9 +43,19 @@ export type Actor = Readonly<{
   read: boolean; write: boolean;
 }>;
 
-function productPermissions({ read, write }: Actor) {
-  const grants = write ? ['LIST', 'DETAIL', 'CREATE', 'UPDATE', 'DELETE'] : read ? ['LIST', 'DETAIL'] : [];
-  return grants.map(action => 'MDM_PRODUCT_C_' + action);
+const groups = {
+  MDM_PRODUCT_G_LIST: { api: 'MDM_PRODUCT_A_LIST', ui: 'MDM_PRODUCT_C_LIST' },
+  MDM_PRODUCT_G_DETAIL: { api: 'MDM_PRODUCT_A_DETAIL', ui: 'MDM_PRODUCT_C_DETAIL' },
+  MDM_PRODUCT_G_CREATE: { api: 'MDM_PRODUCT_A_CREATE', ui: 'MDM_PRODUCT_C_CREATE' },
+  MDM_PRODUCT_G_UPDATE: { api: 'MDM_PRODUCT_A_UPDATE', ui: 'MDM_PRODUCT_C_UPDATE' },
+  MDM_PRODUCT_G_DELETE: { api: 'MDM_PRODUCT_A_DELETE', ui: 'MDM_PRODUCT_C_DELETE' },
+} as const;
+
+function productPermissions({ read, write }: Actor, surface: 'api' | 'ui') {
+  if (!read) return [];
+  const allowed: Array<(typeof groups)[keyof typeof groups]> = [groups.MDM_PRODUCT_G_LIST, groups.MDM_PRODUCT_G_DETAIL];
+  if (write) allowed.push(groups.MDM_PRODUCT_G_CREATE, groups.MDM_PRODUCT_G_UPDATE, groups.MDM_PRODUCT_G_DELETE);
+  return allowed.map(grant => grant[surface]);
 }
 
 @Injectable()
@@ -52,7 +76,7 @@ export class Identity {
     }
     this.context.setIdentity({
       userId: actor.actor, tenant: actor.tenant, roles: actor.role ? [actor.role] : [],
-      permissions: productPermissions(actor),
+      permissions: productPermissions(actor, 'api'),
     }, 'verified-principal', Object.freeze(actor));
     this.context.set('requestId', requestId);
   }
@@ -121,7 +145,7 @@ class PermissionsController {
   list(@Res({ passthrough: true }) res: Response) {
     const actor = this.identity.current();
     res.setHeader('X-View-Scope', actor.scope);
-    return productPermissions(actor);
+    return productPermissions(actor, 'ui');
   }
 }
 
@@ -141,6 +165,7 @@ Kiểm tra phiên khi vào request và kiểm tra lại trong giao dịch sau kh
 
 ## Nghiệm thu
 
+- [ ] API chỉ kiểm mã A, giao diện chỉ nhận mã C và nhóm G chỉ cấp những quyền đã khai báo.
 - [ ] Hai tenant trùng mã đơn vẫn đọc đúng dữ liệu khi gọi đồng thời.
 - [ ] Từ chối phiên cũ, phiên đã thu hồi và hành động tự duyệt.
 - [ ] Từ chối truy cập Sales khi phiên chỉ có quyền Product và ngược lại.
