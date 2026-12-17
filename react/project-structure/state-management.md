@@ -34,7 +34,8 @@ export function ProductForm(props: Props) {
   const [{ initialName, draftKey, createKey, detailPath, saveAction }] = useState(props);
   const [state, submit, pending] = useActionState(saveAction, { error: '' });
   const [name, setName] = useState(state.submitted ?? initialName);
-  const [intent, setIntent] = useState(createKey);
+  const [intent, setIntent] = useState(state.intent ?? createKey);
+  const [older, setOlder] = useState<{ key: string; name: string; version: number }[]>([]);
   const [storageError, setStorageError] = useState(false);
   const message = useId();
   const [discarding, setDiscarding] = useState(false);
@@ -42,6 +43,21 @@ export function ProductForm(props: Props) {
 
   useEffect(() => {
     try {
+      if (!createKey) {
+        const prefix = draftKey.slice(0, draftKey.lastIndexOf(':') + 1);
+        const version = Number(draftKey.slice(prefix.length));
+        const previous = Object.keys(sessionStorage).flatMap(key => {
+          if (!key.startsWith(prefix)) return [];
+          const v = Number(key.slice(prefix.length));
+          if (!Number.isSafeInteger(v) || v < 1 || v >= version) return [];
+          try {
+            const value = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+            if (typeof value?.name === 'string' && value.name.length <= 80) return [{ key, version: v, name: value.name }];
+          } catch { /* Ignore a damaged draft without blocking the current one. */ }
+          return [];
+        });
+        setOlder(previous.sort((a, b) => b.version - a.version));
+      }
       const saved = sessionStorage.getItem(draftKey);
       if (!saved) return;
       const draft = JSON.parse(saved);
@@ -91,12 +107,26 @@ export function ProductForm(props: Props) {
       </label>
       <button type="submit" disabled={pending || !!state.conflict}>{pending ? 'Đang lưu…' : 'Lưu'}</button>
       {dirty && !state.conflict && <button type="button" disabled={pending} onClick={() => edit(initialName)}>Bỏ bản nháp</button>}
+      {older.map(draft => <section key={draft.key} aria-label="Đối chiếu bản nháp">
+        <p>Bản nháp v{draft.version} · {draft.name}</p>
+        <p>Giá trị khi mở · {initialName}</p>
+        <button type="button" disabled={pending || !!state.conflict} onClick={() => edit(draft.name)}>
+          Dùng tên từ bản nháp v{draft.version}
+        </button>
+        <button type="button" disabled={pending} onClick={() => {
+          try {
+            sessionStorage.removeItem(draft.key);
+            setOlder(items => items.filter(item => item.key !== draft.key));
+          } catch { setStorageError(true); }
+        }}>Xóa bản nháp v{draft.version}</button>
+      </section>)}
       {storageError && <p role="status">Không thể khôi phục bản nháp sau khi rời trang.</p>}
       {state.error && <p id={message} role="alert">{state.error}</p>}
       {state.conflict && <section>
         {state.conflict.name ? <p>Phiên bản mới nhất: {state.conflict.name}</p> :
           <p>Chưa đọc được phiên bản mới. <a href={detailPath + state.conflict.id}
             target="_blank" rel="noopener noreferrer">Đối chiếu ở tab mới</a></p>}
+        <noscript><a href={detailPath + state.conflict.id + '/update'}>Tải lại sau khi sao chép bản nháp</a></noscript>
         <button type="button" onClick={() => {
           edit(initialName);
           setDiscarding(true);
@@ -166,7 +196,7 @@ export function StockCheck({ endpoint, scope }: { endpoint: string; scope: strin
 
 ## Bảo vệ bản nháp
 
-Xác định dirty so với bản đã lưu, kể cả trường hợp đổi rồi hoàn tác. Nếu cần bảo vệ, kiểm tra riêng Link nội bộ, điều hướng bằng code, Back/Forward và unload. `onNavigate` chỉ xử lý điều hướng qua Link phù hợp. `beforeunload` do browser quản lý. Không coi hai API này là bảo đảm cho mọi đường rời trang. Cân nhắc khôi phục draft theo user và ID khi chính sách dữ liệu cho phép. Mẫu lưu tên và khóa tạo trong `sessionStorage` theo phạm vi phiên, ID và phiên bản cho dữ liệu được phép lưu cục bộ. Khôi phục sau điều hướng cùng tab. Khi lưu thành công, hoàn tác hoặc bỏ bản nháp, xóa khóa đó. Khi đổi phiên, xóa toàn bộ khóa của feature. Dùng `data-unsaved` để host hỏi trước khi đăng xuất chủ động. Khi kết thúc phiên, gỡ form trước khi điều hướng để không hiện hộp thoại unload sau khi phiên đã bị thu hồi. Không lưu secret hoặc nội dung nhạy cảm vào storage. Với dữ liệu nhạy cảm, dùng kho bản nháp có xác thực phía server. Khi phiên bản đã thay đổi, không gắn bản nháp cũ vào phiên bản mới.
+Xác định dirty so với bản đã lưu, kể cả trường hợp đổi rồi hoàn tác. Nếu cần bảo vệ, kiểm tra riêng Link nội bộ, điều hướng bằng code, Back/Forward và unload. `onNavigate` chỉ xử lý điều hướng qua Link phù hợp. `beforeunload` do browser quản lý. Không coi hai API này là bảo đảm cho mọi đường rời trang. Cân nhắc khôi phục draft theo user và ID khi chính sách dữ liệu cho phép. Mẫu lưu tên và khóa tạo trong `sessionStorage` theo phạm vi phiên, ID và phiên bản cho dữ liệu được phép lưu cục bộ. Khôi phục sau điều hướng cùng tab. Khi lưu thành công, hoàn tác hoặc bỏ bản nháp, xóa khóa đó. Khi đổi phiên, xóa toàn bộ khóa của feature. Dùng `data-unsaved` để host hỏi trước khi đăng xuất chủ động. Khi kết thúc phiên, gỡ form trước khi điều hướng để không hiện hộp thoại unload sau khi phiên đã bị thu hồi. Không lưu secret hoặc nội dung nhạy cảm vào storage. Với dữ liệu nhạy cảm, dùng kho bản nháp có xác thực phía server. Khi phiên bản đã thay đổi, hiển thị riêng các bản nháp cũ cùng phiên và ID. Chỉ sao chép giá trị khi người dùng chọn, giữ phiên bản hiện hành làm điều kiện ghi. Cho phép xóa từng bản cũ.
 
 ## Nghiệm thu
 

@@ -27,7 +27,7 @@ const word = list => new RegExp(`(?<!\\p{L})(${list.join('|')})(?!\\p{L})`, 'iu'
 const MUST_WORDS = word(['must', 'phải', 'bắt buộc']);
 const SHOULD_WORDS = word(['should', 'nên', 'ưu tiên', 'mặc định']);
 const FORBID_WORDS = word(['không', 'tránh', 'cấm', 'chặn']);
-const VERSION_LITERAL = /\b(angular|typescript|react|next(?:\.js)?|core|@sdcorejs\/angular)\s*v?\d+\.\d+/iu;
+const VERSION_LITERAL = /\b(angular|nestjs|@sdcorejs\/nestjs|postgresql|typescript|react|next(?:\.js)?|core|@sdcorejs\/angular)\s*v?\d+\.\d+/iu;
 
 function checkRef(id, where, ref) {
   if (!ref) return fail(id, where, 'thiếu `ref` tới file#heading trong Markdown (quy tắc 3)');

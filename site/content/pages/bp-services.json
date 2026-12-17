@@ -11,10 +11,22 @@
     "type": "flow",
     "label": "Core filters → PagingReq → HTTP request",
     "items": [
-      { "t": "sd-table", "s": "PagingReq<T>" },
-      { "t": "ProductService.list(req)", "s": "service entity" },
-      { "t": "buildPagingReq", "s": "BaseApiService" },
-      { "t": "HTTP", "s": "GET /products" }
+      {
+        "t": "sd-table",
+        "s": "PagingReq<T>"
+      },
+      {
+        "t": "ProductService.list(req)",
+        "s": "service entity"
+      },
+      {
+        "t": "buildPagingReq",
+        "s": "BaseApiService"
+      },
+      {
+        "t": "HTTP",
+        "s": "GET /products"
+      }
     ]
   },
   "steps": [
@@ -23,8 +35,17 @@
       "ref": "angular/project-structure/services.md#convention-tên-file-class-và-hàm",
       "text": "Mặc định gom const, enum, type/interface, DTO và Req/Res của entity vào `<entity>.model.ts`. Request dùng hậu tố `Req`, response dùng `Res`; DTO entity vẫn là `ProductDto`. Feature nhỏ có thể đặt model và service ngay ở gốc feature.",
       "file": "p-model",
-      "lines": [3, 5, 10, 18, 19, 21],
-      "focus": [1],
+      "lines": [
+        3,
+        5,
+        10,
+        18,
+        19,
+        21
+      ],
+      "focus": [
+        1
+      ],
       "result": "Feature có ít model chỉ cần một file model.",
       "callouts": [
         {
@@ -43,8 +64,17 @@
       "ref": "angular/project-structure/services.md#convention-tên-file-class-và-hàm",
       "text": "`ProductService` nằm trong `features/product/services`, hàm CRUD là `list(req)`, `detail(id)`, `create(req, intent)`, `update(id, req, version)`, `delete(idOrIds)`. Tác vụ nghiệp vụ như `approve`/`reject` chỉ thêm khi consumer thực sự có.",
       "file": "p-service",
-      "lines": [14, 16, 21, 25, 27, 31, 33],
-      "focus": [1],
+      "lines": [
+        13,
+        17,
+        23,
+        27,
+        33,
+        39
+      ],
+      "focus": [
+        1
+      ],
       "result": "Bảng bổ sung trường cần cho DTO. Resolver lấy phiên bản để gửi If-Match. Khi tạo, giữ Idempotency-Key nếu thử lại cùng thao tác. Khi xung đột, giữ bản nháp và khóa lưu đến khi người sửa đối chiếu, chọn dùng phiên bản mới.",
       "callouts": [
         {
@@ -65,8 +95,14 @@
       "ref": "angular/project-structure/services.md#core-filters--pagingreq--http-request",
       "text": "Với `sd-table` server, callback `items` đã nhận `PagingReq<T>` ở tham số thứ hai. Truyền nguyên request đó vào service; Core đổi quick search, filter và sort thành `PagingReq`.",
       "file": "p-list",
-      "lines": [3, 31],
-      "focus": [0, 1],
+      "lines": [
+        3,
+        31
+      ],
+      "focus": [
+        0,
+        1
+      ],
       "result": "Quick search, filter, sort và đổi trang gửi đúng request.",
       "callouts": [
         {
@@ -85,8 +121,18 @@
       "ref": "angular/project-structure/services.md#base-api-service",
       "text": "`BaseApiService` cung cấp HttpClient/config, `apiUrl` và `buildPagingReq`. Hàm mapping giữ nguyên `Filter` của Core, `orders`, `fields` và giá trị `0`/`false`; không mutate request. `pageNumber` bắt đầu từ **0**.",
       "file": "base-api",
-      "lines": [12, 17, 19, 20, 21, 22],
-      "focus": [2, 3],
+      "lines": [
+        12,
+        17,
+        19,
+        20,
+        21,
+        22
+      ],
+      "focus": [
+        2,
+        3
+      ],
       "result": "Query đi qua `HttpParams`; filter lồng nhau, sort và `0`/`false` không bị mất.",
       "callouts": [
         {
@@ -111,9 +157,17 @@
       "ref": "angular/project-structure/services.md#delete-approve-và-reject-cho-một-hoặc-nhiều-bản-ghi",
       "text": "`delete` nhận một ID hoặc mảng ID; `approve`/`reject` nhận một Req hoặc mảng Req. Service chuẩn hóa đầu vào đơn thành mảng nội bộ, chặn mảng rỗng và không sửa mảng/object của caller.",
       "file": "bulk-sig",
-      "lines": [13, 14, 15],
-      "focus": [3],
-      "must": { "quote": "Res phải giữ đủ kết quả theo ID của API để caller xử lý" },
+      "lines": [
+        13,
+        14,
+        15
+      ],
+      "focus": [
+        3
+      ],
+      "must": {
+        "quote": "Res phải giữ đủ kết quả theo ID của API để caller xử lý"
+      },
       "result": "Không báo thành công khi còn bản ghi lỗi.",
       "callouts": [
         {
@@ -132,6 +186,20 @@
           "quote": "Không báo thành công toàn bộ khi còn bản ghi thất bại."
         }
       ]
+    },
+    {
+      "title": "Xóa mềm",
+      "ref": "angular/project-structure/services.md#feature-api-service",
+      "text": "Với NestJS, gửi If-Match theo phiên bản đang xem và kiểm tra quyền xóa. Khi gặp 412, mở lại để đối chiếu.",
+      "file": "p-service",
+      "focus": [
+        1
+      ],
+      "lines": [
+        32,
+        33,
+        34
+      ]
     }
   ],
   "do": {
@@ -144,9 +212,20 @@
     "quote": "không chỉ lấy keyword từ tham số filter thô"
   },
   "lint": [
-    { "rule": "@typescript-eslint/naming-convention", "status": "config", "note": "hàm bắt đầu bằng list/detail/create/update/delete/approve/reject" },
-    { "rule": "@typescript-eslint/no-floating-promises", "status": "config", "note": "Promise phải được xử lý" },
-    { "status": "external", "note": "PagingReq đi nguyên tới request và lỗi HTTP được giữ — kiểm bằng review và browser test list" }
+    {
+      "rule": "@typescript-eslint/naming-convention",
+      "status": "config",
+      "note": "hàm bắt đầu bằng list/detail/create/update/delete/approve/reject"
+    },
+    {
+      "rule": "@typescript-eslint/no-floating-promises",
+      "status": "config",
+      "note": "Promise phải được xử lý"
+    },
+    {
+      "status": "external",
+      "note": "PagingReq đi nguyên tới request và lỗi HTTP được giữ — kiểm bằng review và browser test list"
+    }
   ],
   "demo": null
 }

@@ -1,0 +1,59 @@
+{
+  "eyebrow": "NestJS · TypeORM · PostgreSQL",
+  "title": "Xây dựng API với NestJS",
+  "lead": "Tạo sản phẩm từ Angular, sửa trong Next.js rồi thử xóa từ tab cũ. Theo dõi cách Core kiểm quyền và ghi audit trong PostgreSQL. Với Sales, xem cách giữ kho và gửi thông báo sau khi duyệt đơn.",
+  "tree": "nest-tree",
+  "checks": "nest-testing",
+  "jobs": [
+    {
+      "title": "Bắt đầu một dịch vụ",
+      "text": "Chọn cấu trúc module và feature. Khởi động Core và host HTTP.",
+      "pages": [
+        "nest-overview",
+        "nest-tree"
+      ]
+    },
+    {
+      "title": "Bảo vệ API",
+      "text": "Từ phiên đã xác minh đến quyền cho từng endpoint và từng bản ghi.",
+      "pages": [
+        "nest-identity",
+        "nest-http"
+      ]
+    },
+    {
+      "title": "Quản lý sản phẩm",
+      "text": "Nâng schema, giới hạn tenant và lưu audit cùng giao dịch cho Angular và Next.js.",
+      "pages": [
+        "nest-product-data",
+        "nest-product"
+      ]
+    },
+    {
+      "title": "Duyệt đơn và giữ kho",
+      "text": "Xử lý lệnh gửi lại, cạnh tranh tồn và rollback.",
+      "pages": [
+        "nest-persistence",
+        "nest-sales"
+      ]
+    },
+    {
+      "title": "Vận hành và lint",
+      "text": "Gửi thông báo sau commit, xử lý lỗi và kiểm tra phụ thuộc module.",
+      "pages": [
+        "nest-operations",
+        "nest-lint"
+      ]
+    },
+    {
+      "title": "Kiểm chứng tại dự án",
+      "text": "Chạy HTTP và E2E với PostgreSQL, tải mẫu hướng dẫn AI.",
+      "pages": [
+        "nest-testing",
+        "nest-ai"
+      ]
+    }
+  ],
+  "rules": "nestjs/README.md#quy-tắc-chung",
+  "verification": "nestjs/README.md#kiểm-chứng"
+}

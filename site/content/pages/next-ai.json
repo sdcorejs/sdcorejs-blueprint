@@ -1,0 +1,65 @@
+{
+  "desc": "Hướng dẫn AI review và triển khai trong dự án Next.js.",
+  "tldr": [
+    "Dùng phiên bản Blueprint đã chọn",
+    "Giữ hướng dẫn sẵn có",
+    "Kiểm chứng trong dự án đang làm"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "AGENTS.md cho Next.js",
+    "items": [
+      {
+        "t": "Chọn phạm vi"
+      },
+      {
+        "t": "Tích hợp"
+      },
+      {
+        "t": "Kiểm tra"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Chọn phạm vi",
+      "ref": "react/nextjs/AGENTS.template.md#phạm-vi",
+      "text": "Đọc React Foundation và App Router theo công việc. Kiểm tra HTML đầu, hydration, tương tác và vòng đời cache.",
+      "focus": [
+        0
+      ]
+    },
+    {
+      "title": "Tích hợp",
+      "ref": "react/README.md#ai-review-và-áp-dụng",
+      "text": "Tải hoặc sao chép mẫu. Ghép với chỉ dẫn đang có, chỉnh đường dẫn docs/blueprint/ và ghi lại tag hoặc commit đã chọn.",
+      "focus": [
+        1
+      ],
+      "file": "agents"
+    },
+    {
+      "title": "Kiểm tra",
+      "ref": "react/nextjs/AGENTS.template.md#kiểm-tra-trước-bàn-giao",
+      "text": "Dùng lệnh có thật của dự án, nêu kết quả và phần chưa kiểm chứng.",
+      "focus": [
+        2
+      ]
+    }
+  ],
+  "do": {
+    "ref": "react/README.md#ai-review-và-áp-dụng",
+    "text": "Giữ quyết định của dự án và điều chỉnh đường dẫn khi ghép mẫu."
+  },
+  "dont": {
+    "ref": "react/nextjs/AGENTS.template.md#phạm-vi",
+    "quote": "Không tự chuyển Pages Router sang App Router.",
+    "text": "Không tự chuyển Pages Router sang App Router."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Đối chiếu nội dung tải xuống với file Markdown của track."
+    }
+  ]
+}

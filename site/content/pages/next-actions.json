@@ -27,24 +27,24 @@
     {
       "title": "Kiểm tra lại khi ghi",
       "ref": "react/nextjs/actions.md#kiểm-tra-lại-khi-ghi",
-      "text": "Kiểm quyền, phạm vi phiên và dữ liệu. Sau 412, tải tên mới để so sánh. Nếu đọc lỗi, vẫn khóa ghi và cho đối chiếu ở tab mới.",
+      "text": "Kiểm quyền, phiên và dữ liệu. Sau 412, giữ nội dung đã gửi trong action state để đối chiếu với tên mới ngay trong HTML. Nếu đọc lỗi, vẫn khóa lưu và cho mở detail ở tab khác.",
       "focus": [
         0
       ],
       "file": "source-1",
       "lines": [
-        13,
-        14,
-        18,
-        20,
-        22,
-        23
+        12,
+        16,
+        17,
+        21,
+        23,
+        25
       ]
     },
     {
       "title": "Tạo mới",
       "ref": "react/nextjs/actions.md#tạo-mới",
-      "text": "Tạo một khóa cho mỗi ý định ghi. Khi thử lại cùng dữ liệu, dùng lại khóa đó.",
+      "text": "Cấp khóa cho một lần tạo. Trả lại khóa đã kiểm tra sau timeout để form HTML vẫn thử lại cùng khóa ngay cả khi tắt JavaScript.",
       "focus": [
         1
       ],
@@ -76,17 +76,31 @@
     {
       "title": "Sau khi lưu",
       "ref": "react/nextjs/actions.md#sau-khi-lưu",
-      "text": "Làm mới đường dẫn rồi trả ID để form xóa draft và mở detail. API ràng buộc khóa tạo với tenant, người dùng và thao tác. Sau timeout, kiểm tra kết quả trước khi thử lại.",
+      "text": "Sau khi ghi, làm mới đường dẫn rồi trả ID. Khóa gắn với tenant và người dùng. Kiểm tra kết quả trước khi tạo lại sau khi đóng tab.",
       "focus": [
         3
       ],
       "file": "source-1",
       "lines": [
-        38,
-        39,
         40,
-        41,
-        42
+        42,
+        44
+      ]
+    },
+    {
+      "title": "Xóa có xác nhận",
+      "ref": "react/nextjs/actions.md#kiểm-tra-lại-khi-ghi",
+      "text": "Kiểm tra lại phiên và quyền. Giữ trang khi gặp 412. Thành công mới làm mới cache và chuyển về danh sách.",
+      "file": "source-1",
+      "focus": [
+        0
+      ],
+      "lines": [
+        47,
+        50,
+        53,
+        54,
+        63
       ]
     }
   ],

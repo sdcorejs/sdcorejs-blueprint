@@ -1,0 +1,157 @@
+{
+  "desc": "Từ cây thư mục đến ứng dụng Nest khởi tạo Core và kết nối PostgreSQL.",
+  "tldr": [
+    "Một lần gọi SdCoreModule.forRoot",
+    "Module công bố dịch vụ",
+    "Tách migration khỏi lúc nhận traffic"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Module và cấu hình host",
+    "items": [
+      {
+        "t": "Phân chia theo nghiệp vụ"
+      },
+      {
+        "t": "Ghép module"
+      },
+      {
+        "t": "Quan sát request"
+      },
+      {
+        "t": "Triển khai"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Phân chia theo nghiệp vụ",
+      "ref": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+      "text": "Tổ chức theo nghiệp vụ và feature. Đặt controller, store, policy cạnh phần sở hữu. Sales điều phối, Inventory giữ khóa.",
+      "focus": [
+        0
+      ],
+      "file": "tree",
+      "lines": [
+        2,
+        3,
+        4,
+        14,
+        19,
+        23,
+        34
+      ]
+    },
+    {
+      "title": "Công bố API",
+      "ref": "nestjs/architecture.md#quy-ước-module-và-feature",
+      "text": "Công bố MdmModule và Directory ở index. Chỉ export provider cần cho module gọi. Dùng import trực tiếp bên trong module.",
+      "file": "mdm",
+      "focus": [
+        1
+      ],
+      "lines": [
+        1,
+        2
+      ]
+    },
+    {
+      "title": "Chọn mức tách",
+      "ref": "nestjs/architecture.md#quy-ước-module-và-feature",
+      "text": "Simple cho CRUD nhỏ. Product tách mapper và repository. Order tách policy, query và use case. Tên file dùng kebab-case và hậu tố vai trò.",
+      "file": "tree",
+      "focus": [
+        0
+      ],
+      "lines": [
+        28,
+        30,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "title": "Ghép module",
+      "ref": "nestjs/architecture.md#ghép-host",
+      "text": "Gọi SdCoreModule.forRoot một lần. Host ghép các module và đối chiếu tenant của tài nguyên với phiên trước khi ghi audit. Truyền recorder trực tiếp vào repository Product.",
+      "focus": [
+        1
+      ],
+      "file": "host",
+      "lines": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        23,
+        24
+      ]
+    },
+    {
+      "title": "Quan sát request",
+      "ref": "nestjs/architecture.md#ghép-host",
+      "text": "Tạo request ID tại biên và dùng nó trong log. Không cache phản hồi riêng. Giới hạn JSON theo hợp đồng.",
+      "focus": [
+        2
+      ],
+      "file": "config",
+      "lines": [
+        19,
+        21,
+        23,
+        29,
+        30
+      ]
+    },
+    {
+      "title": "Triển khai",
+      "ref": "nestjs/architecture.md#tích-hợp-vào-dự-án",
+      "text": "Dựng DB riêng khi kiểm thử. Môi trường thật chạy migration bằng job riêng và kiểm readiness trước khi phục vụ.",
+      "focus": [
+        3
+      ],
+      "file": "config",
+      "lines": [
+        11,
+        17
+      ]
+    },
+    {
+      "title": "Từ mẫu đến repo",
+      "ref": "nestjs/architecture.md#thư-mục-cấp-dự-án",
+      "text": "Ở dự án độc lập, đặt mã ở src, tách test tích hợp, fixture và E2E. Chỉ thêm công cụ triển khai khi cần.",
+      "file": "root",
+      "focus": [
+        0
+      ],
+      "lines": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        13,
+        14,
+        16
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+    "text": "Dùng entry của module để ghép các nghiệp vụ."
+  },
+  "dont": {
+    "ref": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+    "quote": "Không import controller hay bảng nội bộ của module khác từ Sales.",
+    "text": "Sales gọi thẳng controller nội bộ của Inventory."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng HTTP và PostgreSQL trong validation/nestjs-consumer."
+    }
+  ]
+}

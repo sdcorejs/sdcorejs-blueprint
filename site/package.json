@@ -2,7 +2,7 @@
   "name": "@sdcorejs-blueprint/site",
   "private": true,
   "type": "module",
-  "description": "Site HTML trình bày lại Markdown của Angular, React và Next.js. Markdown là nguồn quy tắc.",
+  "description": "Site HTML trình bày lại Markdown của Angular, NestJS và Next.js. Markdown là nguồn quy tắc.",
   "scripts": {
     "build": "node scripts/build.mjs",
     "check:sync": "node scripts/check-sync.mjs",

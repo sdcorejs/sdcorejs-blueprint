@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
+import { SD_PERMISSION_CONFIGURATION } from '@sdcorejs/angular/modules/permission';
 import { SdInput } from '@sdcorejs/angular/forms/input';
 import { SD_UNSAVED_CHANGES_CONFIRMATION_ADAPTER, SdUnsavedChangesService } from '@sdcorejs/angular/services/unsaved-changes';
 import { ProductService } from '../../services/product.service';
@@ -10,6 +11,7 @@ import { CreateComponent } from './create.component';
 
 it('registers Core controls and updates form validity and dirty state after native input', async () => {
   TestBed.configureTestingModule({ providers: [
+    { provide: SD_PERMISSION_CONFIGURATION, useValue: { loadPermissions: () => [] } },
     provideRouter([]), { provide: ProductService, useValue: { create: () => of({ id: 'created' }) } },
     { provide: SD_UNSAVED_CHANGES_CONFIRMATION_ADAPTER, useValue: { confirm: () => 'discard' } },
   ] });

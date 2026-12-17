@@ -36,7 +36,7 @@ function linkResolver(fromFile) {
     return page ? `#/${page}` : githubUrl(ref);
   };
 }
-const fillVersions = text => String(text ?? '').replace(/\{(angular|typescript|core|react|next|reactTypescript)\}/gu, (_, key) => baseline[key]);
+const fillVersions = text => String(text ?? '').replace(/\{(angular|typescript|core|react|next|reactTypescript|nest|nestCore|nestTypescript|postgres)\}/gu, (_, key) => baseline[key]);
 const inline = (text, fromFile = 'angular/README.md') => renderInline(fillVersions(text), linkResolver(fromFile));
 
 function sourceInfo(ref) {
@@ -169,6 +169,7 @@ for (const id of order) {
     no: page.no,
     title: page.title,
     layout: page.layout,
+    archived: Boolean(groupOf(id).archived),
     group: { id: groupOf(id).id, no: groupOf(id).no, name: groupOf(id).name },
     descHtml: inline(content.desc),
     desc: fillVersions(content.desc),
@@ -275,11 +276,19 @@ for (const [pkg, weights] of [['be-vietnam-pro', [400, 500, 600, 700]], ['jetbra
 }
 fs.cpSync(path.join(siteDir, 'src'), dist, { recursive: true });
 fs.cpSync(path.join(siteDir, 'assets'), path.join(dist, 'assets'), { recursive: true });
+for (const page of Object.values(pages)) {
+  for (const file of Object.values(page.files)) {
+    if (file.kind !== 'template') continue;
+    const folder = path.join(dist, 'templates', page.id);
+    fs.mkdirSync(folder, { recursive: true });
+    fs.writeFileSync(path.join(folder, 'AGENTS.md'), file.code + '\n');
+  }
+}
 fs.writeFileSync(path.join(dist, 'fonts.css'), fontCss.join('\n\n') + '\n');
 fs.writeFileSync(path.join(dist, 'data.js'), `window.BP_DATA = ${JSON.stringify(data)};\n`);
 
 // Trang tĩnh dự phòng khi tắt JavaScript: danh sách trang + link Markdown.
-const fallback = pageMap.groups.map(group => `<h2>${escapeHtml(group.no + ' · ' + group.name)}</h2><ul>${group.pages.map(id => `<li><a href="${escapeHtml(pages[id].githubHref)}">${escapeHtml(pages[id].no + ' ' + pages[id].title)}</a></li>`).join('')}</ul>`).join('');
+const fallback = pageMap.groups.filter(group => !group.archived).map(group => `<h2>${escapeHtml(group.no + ' · ' + group.name)}</h2><ul>${group.pages.map(id => `<li><a href="${escapeHtml(pages[id].githubHref)}">${escapeHtml(pages[id].no + ' ' + pages[id].title)}</a></li>`).join('')}</ul>`).join('');
 const indexHtml = fs.readFileSync(path.join(siteDir, 'src', 'index.html'), 'utf8').replace('<!--NOSCRIPT-->', fallback);
 fs.writeFileSync(path.join(dist, 'index.html'), indexHtml);
 fs.writeFileSync(path.join(dist, '404.html'), indexHtml);

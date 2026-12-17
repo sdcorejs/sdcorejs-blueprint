@@ -12,5 +12,5 @@ export default defineConfig({
     { name: 'mdm-chromium', testDir: './src/modules/mdm', use: { ...devices['Desktop Chrome'] } },
     { name: 'mdm-mobile', testDir: './src/modules/mdm', testMatch: '**/responsive.e2e-spec.ts', use: { ...devices['Pixel 7'] } },
   ],
-  webServer: { command: 'node scripts/serve.mjs', url: 'http://127.0.0.1:4317', reuseExistingServer: false },
+  webServer: { command: 'node scripts/serve.mjs --sales-fixture', url: 'http://127.0.0.1:4317', reuseExistingServer: false },
 });

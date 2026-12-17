@@ -6,6 +6,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom, map } from 'rxjs';
 import { SdButton } from '@sdcorejs/angular/components/button';
 import { SdPageComponent } from '@sdcorejs/angular/modules/layout';
+import { SdPermissionService } from '@sdcorejs/angular/modules/permission';
 import { SdUnsavedChangesService } from '@sdcorejs/angular/services/unsaved-changes';
 import { ProductService } from '../../services/product.service';
 import type { ProductSaveReq, ProductStatus } from '../../services/product.model';
@@ -15,14 +16,24 @@ import { GeneralInformationFormComponent } from '../../components/general-inform
   selector: 'create', changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SdPageComponent, SdButton, RouterLink, GeneralInformationFormComponent],
   template: `<sd-page title="Tạo sản phẩm">
-    <div headerLeft class="d-flex align-items-center gap-8"><sd-button title="Quay lại" [routerLink]="['..']" /><span class="T20M">Tạo sản phẩm</span></div>
-    <sd-button headerRight title="Lưu" type="fill" color="primary" [loading]="saving()" [disabled]="saving()" (click)="save()" />
-    <div class="p-16"><general-information-form [form]="form" [seed]="seed" />
-      @if (error()) { <p role="alert">{{ error() }}</p> }
-    </div></sd-page>`,
+    <div headerLeft class="d-flex align-items-center gap-8">@if (!saved()) { <sd-button title="Quay lại" [routerLink]="['..']" /> }<span class="T20M">Tạo sản phẩm</span></div>
+    @if (saved()) {
+      <p role="status" class="p-16">Đã lưu sản phẩm.</p>
+      @if (canList) { <a [routerLink]="['..']">Về danh sách</a> }
+    } @else {
+      <sd-button headerRight title="Lưu" type="fill" color="primary" [loading]="saving()" [disabled]="saving()" (click)="save()" />
+      <div class="p-16"><general-information-form [locked]="saving()" [form]="form" [seed]="seed" />
+        @if (error()) { <p role="alert">{{ error() }}</p> }
+      </div>
+    }
+    </sd-page>`,
 })
 export class CreateComponent {
+  readonly #destroyRef = inject(DestroyRef);
   readonly #intent = crypto.randomUUID();
+  readonly #permissions = inject(SdPermissionService);
+  protected readonly saved = signal(false);
+  protected readonly canList = this.#permissions.hasPermission('MDM_PRODUCT_C_LIST');
   readonly #service = inject(ProductService);
   readonly #router = inject(Router);
   readonly #route = inject(ActivatedRoute);
@@ -41,23 +52,29 @@ export class CreateComponent {
       id: 'product-create', isDirty: this.#dirty,
       discard: () => { this.form.markAsPristine(); return true; },
     });
-    inject(DestroyRef).onDestroy(() => registration.destroy());
+    this.#destroyRef.onDestroy(() => registration.destroy());
   }
   protected async save(): Promise<void> {
+    if (this.saving() || this.saved()) return;
     this.form.markAllAsTouched();
-    if (this.form.invalid || this.saving()) { this.error.set('Kiểm tra các trường bắt buộc.'); return; }
+    if (this.form.invalid) { this.error.set('Kiểm tra các trường bắt buộc.'); return; }
     this.saving.set(true); this.error.set('');
     try {
       const value = this.form.getRawValue();
       if (!value.code || !value.name || !value.status) return;
       const entity = await firstValueFrom(this.#service.create({ code: value.code, name: value.name, status: value.status }, this.#intent));
+      if (this.#destroyRef.destroyed) return;
       this.form.markAsPristine();
-      await this.#router.navigate(['..', entity.id], { relativeTo: this.#route });
+      this.saved.set(true);
+      if (this.#permissions.hasPermission('MDM_PRODUCT_C_DETAIL')) {
+        // Navigation failure leaves a successful receipt, never a second write.
+        await this.#router.navigate(['..', entity.id], { relativeTo: this.#route }).catch(() => false);
+      }
     } catch (error) {
+      if (this.#destroyRef.destroyed) return;
       this.error.set(error instanceof HttpErrorResponse && error.status === 409
         ? 'Lần tạo trước đã ghi dữ liệu khác. Kiểm tra danh sách trước khi tạo mới.'
         : 'Không thể lưu. Dữ liệu đã nhập được giữ lại.');
-    }
-    finally { this.saving.set(false); }
+    } finally { this.saving.set(false); }
   }
 }

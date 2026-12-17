@@ -43,17 +43,17 @@
     {
       "title": "Service theo entity",
       "ref": "react/project-structure/services.md#service-theo-entity",
-      "text": "Kiểm tra DTO đọc và phiên bản cho form sửa. Gửi If-Match khi cập nhật và Idempotency-Key khi tạo.",
+      "text": "Dùng count cho xem trước, list cho bảng. Kiểm tra DTO và phiên bản. Giữ khóa tạo khi chưa rõ kết quả ghi.",
       "focus": [
         1
       ],
       "file": "source-2",
       "lines": [
-        65,
-        70,
-        86,
-        89,
-        94
+        30,
+        31,
+        35,
+        38,
+        42
       ]
     },
     {
@@ -65,11 +65,31 @@
       ],
       "file": "source-2",
       "lines": [
-        30,
-        31,
-        32,
-        33,
-        34
+        23,
+        24,
+        25,
+        26,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ]
+    },
+    {
+      "title": "Xóa theo phiên bản",
+      "ref": "react/project-structure/services.md#service-theo-entity",
+      "text": "Chỉ bật xóa khi backend trả canArchive và version hợp lệ. Gửi DELETE kèm If-Match và chờ 204.",
+      "file": "source-2",
+      "focus": [
+        1
+      ],
+      "lines": [
+        58,
+        92,
+        95,
+        97
       ]
     }
   ],

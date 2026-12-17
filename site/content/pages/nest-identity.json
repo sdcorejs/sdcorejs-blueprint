@@ -1,0 +1,112 @@
+{
+  "desc": "Tra phiên, thiết lập quyền trong ContextService và kiểm tra lại trước khi ghi.",
+  "tldr": [
+    "Xác minh phiên trước khi kiểm quyền",
+    "Scope nhận biết tab cũ",
+    "Quyền xem áp dụng cả lịch sử"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Phiên và quyền theo tenant",
+    "items": [
+      {
+        "t": "Tra phiên"
+      },
+      {
+        "t": "Gắn danh tính"
+      },
+      {
+        "t": "Khóa phiên"
+      },
+      {
+        "t": "Giới hạn dữ liệu"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Tra phiên",
+      "ref": "nestjs/identity.md#nguồn-danh-tính",
+      "text": "Nhận Bearer từ host, tra hash và thời hạn của phiên. Tenant và actor do server quyết định.",
+      "focus": [
+        0
+      ],
+      "file": "identity",
+      "lines": [
+        25,
+        26,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "title": "Gắn danh tính",
+      "ref": "nestjs/identity.md#guard-và-request-context",
+      "text": "Kiểm scope, gắn verified-principal và quyền từ phiên vào ContextService. Dùng mã request do server sinh để nối log HTTP với audit.",
+      "focus": [
+        1
+      ],
+      "file": "identity",
+      "lines": [
+        33,
+        34,
+        37,
+        38,
+        39,
+        40,
+        41
+      ]
+    },
+    {
+      "title": "Khóa phiên",
+      "ref": "nestjs/identity.md#quyền-trên-đơn-hàng",
+      "text": "Khi đã giữ khóa sản phẩm hoặc đơn, kiểm lại phiên và quyền trong giao dịch để phát hiện thay đổi lúc chờ.",
+      "focus": [
+        2
+      ],
+      "file": "identity",
+      "lines": [
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ]
+    },
+    {
+      "title": "Giới hạn dữ liệu",
+      "ref": "nestjs/identity.md#guard-và-request-context",
+      "text": "GET /permissions và VerifiedPermissionGuard dùng chung mã quyền do server tính. Angular nhận scope cùng danh sách quyền, Next.js đọc cờ khi SSR hoặc qua session.",
+      "focus": [
+        3
+      ],
+      "file": "identity",
+      "lines": [
+        79,
+        81,
+        84,
+        95,
+        107,
+        108
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/identity.md#quyền-trên-đơn-hàng",
+    "text": "Kiểm quyền đọc đơn và lịch sử trên cùng phạm vi."
+  },
+  "dont": {
+    "ref": "nestjs/identity.md#nguồn-danh-tính",
+    "quote": "Không lấy vai trò hay tenant từ body hoặc header tự khai.",
+    "text": "Dùng tenant lấy trực tiếp từ trình duyệt."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng HTTP và PostgreSQL trong validation/nestjs-consumer."
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { HomeComponent } from './app.component';
 
 export const appRoutes: Routes = [
   { path: '', pathMatch: 'full', component: HomeComponent },
+  { path: 'sales', loadChildren: () => import('@modules/sales').then(module => module.salesRoutes) },
   ...['alpha', 'beta'].map(mount => ({
     path: mount,
     canActivate: [SdPermissionGuard],

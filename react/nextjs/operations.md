@@ -83,9 +83,21 @@ export function LiveStock({ id, scope, children }: { id: string; scope: string; 
 
 ## Đối chiếu backend
 
-[API HTTP với SQLite](../../validation/product-api/README.md) lưu phiên đã băm, phiên bản sản phẩm và kết quả tạo theo khóa. Bài kiểm tra dùng file thật, khởi động lại, thử hai cập nhật đồng thời, đổi tenant và xem log. Ghi request ID, route đã chuẩn hóa, phương thức, trạng thái và thời gian. Không ghi token, cookie, tiêu đề sản phẩm hoặc payload vào log. Theo dõi tỷ lệ 409/412, lỗi 5xx và độ trễ theo route. SQLite phân trang tại cơ sở dữ liệu, dùng ID để sắp xếp ổn định khi trùng tên. Đo chi phí lọc và offset sâu với dữ liệu thật. Khi triển khai nhiều instance, cần bus phân tán và chính sách thu hồi phiên của host.
+[API HTTP với SQLite](../../validation/product-api/README.md) lưu phiên đã băm, phiên bản sản phẩm và kết quả tạo theo khóa. Bài kiểm tra dùng file thật, khởi động lại, thử hai cập nhật đồng thời, đổi tenant và xem log. Ghi request ID, route đã chuẩn hóa, phương thức, trạng thái và thời gian. Không ghi token, cookie, tiêu đề sản phẩm hoặc payload vào log. Theo dõi tỷ lệ 409/412, lỗi 5xx và độ trễ theo route. SQLite phân trang tại cơ sở dữ liệu, dùng ID để sắp xếp ổn định khi trùng tên. Đo chi phí lọc và offset sâu với dữ liệu thật. Mẫu chạy nhiều tiến trình cùng máy theo cách bên dưới. Với cụm nhiều máy, dùng kho phiên và cơ sở dữ liệu giao dịch dùng chung, đồng bộ sự kiện qua outbox và bus khi cần phát tới nhiều máy.
+
+## Hai tiến trình và audit
+
+Chạy `node --test validation/product-api/cluster.test.mjs` từ root trên Node 24. Bài thử tạo SQLite tạm với WAL, mở hai tiến trình API riêng trên loopback và cho hai đơn tranh cùng số tồn. Một giao dịch thành công, một nhận 409. Kiểm tra SSE ở tiến trình khác và thu hồi phiên. Sau restart, 12 client phát 120 lần đọc và thử lại lệnh. Ghi p50, p95 tham khảo theo môi trường. Điều kiện đạt là không giữ kho trùng, không âm kho và chỉ một sự kiện mỗi phiên bản.
+
+- API mẫu giới hạn 100 luồng mỗi tiến trình và trả 429 khi đầy. Đọc lại phiên và số lượng mỗi 500 ms, chỉ phát giá trị thay đổi, heartbeat 10 giây và đóng sau 60 giây. Mất kết nối thì lấy snapshot mới. Không dùng snapshot làm lịch sử giao dịch.
+- Trong Sales, ghi tenant, actor, ID đơn, phiên bản, thao tác, thời điểm và request ID vào sales_events trong cùng giao dịch. Đối chiếu X-Request-ID trên phản hồi với log kỹ thuật và sự kiện. Không lưu tệp hoặc nội dung đơn trong log. Giới hạn người đọc và đặt chính sách lưu trữ audit theo nghiệp vụ.
+- Trước khi phát hành, đo p95, tỷ lệ lỗi và số kết nối trên tải đại diện. Theo dõi riêng 409 do hết tồn, 412 do xung đột, 429 do hết chỗ và 5xx. Nếu có ghi trùng hoặc sai tenant, dừng ghi, đối soát theo ID rồi mới cho phép thử lại. Kiểm tra khôi phục backup, rollback phiên bản ứng dụng và tính tương thích schema.
+- Giới hạn thử nghiệm là nhiều tiến trình trên một máy. Không chia sẻ file WAL qua ổ đĩa mạng. Đối với Next.js nhiều máy, đồng bộ cache và invalidation của các vùng công khai, giữ dữ liệu riêng no-store. Chạy kiểm tra đổi phiên và webhook qua từng instance sau khi triển khai.
 
 ## Nghiệm thu
+
+- [ ] Duyệt đồng thời và gửi lại lệnh sau restart không trừ lặp. Kiểm lại rollback khi thiếu dòng cuối.
+- [ ] Đối chiếu request ID với audit, xác nhận không có nội dung đơn trong log.
 
 - [ ] Cùng ID và cùng khóa tạo ở hai tenant không dùng chung bản ghi.
 - [ ] Ngắt theo dõi khi rời màn hình. Luồng bên A không nhận tồn kho bên B.

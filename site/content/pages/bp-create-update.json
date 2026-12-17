@@ -64,7 +64,7 @@
     {
       "title": "Draft và dirty",
       "ref": "angular/ui-patterns.md#draft-và-steps",
-      "text": "Update khởi tạo draft từ entity đã preload. Chuyển tab/bước hoặc quay lại bước trước vẫn giữ dữ liệu đã nhập. Dirty chỉ được xóa sau lưu thành công hoặc khi người dùng thực sự đồng ý bỏ thay đổi; đã sửa rồi hoàn tác thì dirty xác định theo giá trị/contract form.",
+      "text": "Khởi tạo draft từ dữ liệu đã tải. Giữ thay đổi qua các bước và khi lưu lỗi. Khóa cả form trong lúc lưu. Kiểm tra trang còn sống và đúng ID trước khi điều hướng. Nếu thiếu quyền detail, xác nhận thành công tại chỗ và kiểm quyền LIST trước khi mở danh sách.",
       "focus": [],
       "result": "Draft không mất khi chuyển tab/bước hoặc khi lưu lỗi.",
       "callouts": [

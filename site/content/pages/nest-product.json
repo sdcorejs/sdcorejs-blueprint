@@ -1,0 +1,149 @@
+{
+  "desc": "Dùng chung sản phẩm giữa Angular và Next.js, kể cả khi hai tab cùng sửa.",
+  "tldr": [
+    "GET và POST dùng chung bộ lọc",
+    "Khóa tạo theo người dùng",
+    "Xóa mềm theo phiên bản"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "CRUD Product hai giao diện",
+    "items": [
+      {
+        "t": "Hai cách đọc"
+      },
+      {
+        "t": "Kiểm DTO"
+      },
+      {
+        "t": "Tạo một lần"
+      },
+      {
+        "t": "Sửa và xóa"
+      },
+      {
+        "t": "Kiểm quyền API"
+      },
+      {
+        "t": "Đăng ký feature"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Hai cách đọc",
+      "ref": "nestjs/product.md#hai-cách-gọi-một-hợp-đồng",
+      "text": "Angular gửi query qua GET, Next.js dùng POST search và count. Cùng tính trang từ 0 và ID dạng chuỗi.",
+      "file": "controller",
+      "focus": [
+        0
+      ],
+      "lines": [
+        17,
+        19,
+        21,
+        23,
+        25,
+        27
+      ]
+    },
+    {
+      "title": "Kiểm DTO",
+      "ref": "nestjs/product.md#chuẩn-hóa-đầu-vào",
+      "text": "Giới hạn cột được lọc, kiểu dữ liệu, số dòng và phiên bản If-Match. Không nhận giá hoặc tồn từ form.",
+      "file": "dto",
+      "focus": [
+        1
+      ],
+      "lines": [
+        5,
+        9,
+        11,
+        15,
+        47
+      ]
+    },
+    {
+      "title": "Tạo một lần",
+      "ref": "nestjs/product.md#tạo-sửa-và-xóa",
+      "text": "runInTransaction dùng chung giao dịch cho khóa tạo, sản phẩm, audit và biên nhận. Cùng khóa và dữ liệu trả kết quả cũ. Đổi nội dung trả 409.",
+      "file": "service",
+      "focus": [
+        2
+      ],
+      "lines": [
+        61,
+        64,
+        66,
+        67,
+        68,
+        74,
+        75
+      ]
+    },
+    {
+      "title": "Sửa và xóa",
+      "ref": "nestjs/product.md#tạo-sửa-và-xóa",
+      "text": "So If-Match sau khi chờ khóa, kiểm lại phiên và cập nhật theo phiên bản. Dù trang đã bật canArchive, server kiểm tra lại tồn trước khi xóa mềm.",
+      "file": "service",
+      "focus": [
+        3
+      ],
+      "lines": [
+        89,
+        91,
+        92,
+        93,
+        101,
+        107,
+        108
+      ]
+    },
+    {
+      "title": "Kiểm quyền API",
+      "ref": "nestjs/product.md#endpoint-và-phân-quyền",
+      "text": "VerifiedPermissionGuard đọc mã @HasPermission trên từng route sau khi xác minh phiên. Kết nối SSE kiểm lại phiên ở mỗi lần đọc tồn.",
+      "file": "controller",
+      "focus": [
+        4
+      ],
+      "lines": [
+        12,
+        33,
+        42,
+        49,
+        55,
+        65,
+        75
+      ]
+    },
+    {
+      "title": "Đăng ký feature",
+      "ref": "nestjs/product.md#đăng-ký-trong-module",
+      "text": "Module Product giữ repository nội bộ, chỉ dùng dịch vụ công khai của Identity và Inventory.",
+      "file": "feature",
+      "focus": [
+        5
+      ],
+      "lines": [
+        11,
+        12
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/product.md#tạo-sửa-và-xóa",
+    "text": "Đối chiếu dữ liệu khi phiên bản không còn mới."
+  },
+  "dont": {
+    "ref": "nestjs/product.md#đăng-ký-trong-module",
+    "text": "Sales dùng trực tiếp repository của Product.",
+    "quote": "Không inject ProductRepository từ Sales."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Chạy bộ kiểm chứng trong validation/nestjs-consumer."
+    }
+  ]
+}

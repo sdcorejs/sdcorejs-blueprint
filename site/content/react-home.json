@@ -1,6 +1,6 @@
 {
-  "eyebrow": "React Foundation · Next.js App Router",
-  "title": "Xây dựng ứng dụng React và Next.js",
+  "eyebrow": "Next.js App Router",
+  "title": "Xây dựng ứng dụng Next.js",
   "lead": "Theo chân một sản phẩm từ URL đến HTML đầu tiên, thao tác trên trình duyệt và lần lưu về server. Mỗi bước có liên kết tới quy ước và mẫu code trong Markdown.",
   "tree": "react-tree",
   "checks": "react-testing",
@@ -27,7 +27,9 @@
       "pages": [
         "react-state",
         "next-client",
-        "next-interactions"
+        "next-interactions",
+        "react-order",
+        "next-sales"
       ]
     },
     {
@@ -60,17 +62,17 @@
       ]
     },
     {
-      "title": "Chạy React SPA",
-      "text": "Dùng lại feature với Vite và React Router.",
-      "pages": [
-        "react-spa"
-      ]
-    },
-    {
       "title": "Kiểm chứng",
       "text": "Đọc HTML khi tắt JavaScript và thử luồng sau hydration.",
       "pages": [
         "react-testing"
+      ]
+    },
+    {
+      "title": "Tích hợp AI",
+      "text": "Tải AGENTS.md cho Next.js và đối chiếu phạm vi review.",
+      "pages": [
+        "next-ai"
       ]
     }
   ],

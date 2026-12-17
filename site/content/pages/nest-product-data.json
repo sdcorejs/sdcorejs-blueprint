@@ -1,0 +1,182 @@
+{
+  "desc": "Mở rộng bảng giá, ghi theo tenant và giữ audit trong cùng giao dịch với sản phẩm.",
+  "tldr": [
+    "Giữ nguyên giá và tồn kho",
+    "So phiên bản khi ghi",
+    "Lưu audit cùng giao dịch"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Product và migration",
+    "items": [
+      {
+        "t": "Giữ dữ liệu cũ"
+      },
+      {
+        "t": "Nạp entity"
+      },
+      {
+        "t": "Khóa và phiên bản"
+      },
+      {
+        "t": "Trả DTO"
+      },
+      {
+        "t": "Đọc theo tenant"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Giữ dữ liệu cũ",
+      "ref": "nestjs/product-data.md#chuyển-đổi-dữ-liệu-đang-có",
+      "text": "Giữ khóa cũ và giá niêm yết. Cho phép tạo sản phẩm chưa có giá. Cấp mã AUTO- cho các dòng cũ.",
+      "file": "migration",
+      "focus": [
+        0
+      ],
+      "lines": [
+        11,
+        12,
+        15,
+        17,
+        19,
+        21
+      ]
+    },
+    {
+      "title": "Nạp entity",
+      "ref": "nestjs/product-data.md#cấu-hình-typeorm",
+      "text": "Đăng ký bốn migration và entity trong cùng DataSource. Giữ synchronize tắt và chạy migration trước khi nhận ghi.",
+      "file": "db",
+      "focus": [
+        1
+      ],
+      "lines": [
+        6,
+        8,
+        9,
+        18,
+        19
+      ]
+    },
+    {
+      "title": "Khóa và phiên bản",
+      "ref": "nestjs/product-data.md#entity-và-mapper",
+      "text": "Dùng @Scoped cho tenant trong khóa ghép và @VersionColumn cho số phiên bản. Ánh xạ deletedAt vào cột archived_at. Giá thuộc Sales và được loại khỏi truy vấn mặc định.",
+      "file": "entity",
+      "focus": [
+        2
+      ],
+      "lines": [
+        6,
+        7,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "title": "Trả DTO",
+      "ref": "nestjs/product-data.md#entity-và-mapper",
+      "text": "Dùng ActionFlags để định kiểu canUpdate, canArchive và canStar trên chi tiết. Chỉ bật canArchive khi có quyền ghi và tồn khả dụng bằng 0.",
+      "file": "mapper",
+      "focus": [
+        3
+      ],
+      "lines": [
+        4,
+        5,
+        8,
+        9,
+        12,
+        13
+      ]
+    },
+    {
+      "title": "Đọc theo tenant",
+      "ref": "nestjs/product-data.md#repository-trong-giao-dịch",
+      "text": "Lọc tenant, bỏ hàng đã xóa và khóa bản ghi khi ghi. Các câu SQL và query builder tùy biến cần tự giới hạn phạm vi.",
+      "file": "repo",
+      "focus": [
+        4
+      ],
+      "lines": [
+        34,
+        42,
+        54,
+        55
+      ]
+    },
+    {
+      "title": "Chống tạo trùng",
+      "ref": "nestjs/product-data.md#repository-trong-giao-dịch",
+      "text": "Giữ trong repository cả khóa tenant, actor, UUID và câu lệnh lưu kết quả. Service quyết định khi nào trả lại phản hồi trước.",
+      "file": "repo",
+      "focus": [
+        4
+      ],
+      "lines": [
+        62,
+        67,
+        72,
+        73
+      ]
+    },
+    {
+      "title": "Ghi theo phiên bản",
+      "ref": "nestjs/product-data.md#repository-trong-giao-dịch",
+      "text": "BaseRepository nhận ID số, lấy tenant từ context và yêu cầu ghi audit. Truyền cùng QueryRunner vào create, updateVersioned hoặc softDelete. Kiểm tra cả version lẫn tenant khi sửa.",
+      "focus": [
+        2
+      ],
+      "file": "repo",
+      "lines": [
+        13,
+        16,
+        18,
+        19,
+        78,
+        83,
+        84,
+        88
+      ]
+    },
+    {
+      "title": "Đối chiếu audit",
+      "ref": "nestjs/product-data.md#audit-product-với-core",
+      "text": "Dữ liệu cũ chưa rõ thời điểm giữ giá trị NULL. Tạo bảng lịch sử cho host mới. Host đã có bảng Core dùng migration nâng cấp để giữ lịch sử hiện hữu.",
+      "focus": [
+        0
+      ],
+      "file": "audit",
+      "lines": [
+        6,
+        7,
+        9,
+        11,
+        13,
+        14,
+        15,
+        17
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/product-data.md#repository-trong-giao-dịch",
+    "text": "Truyền cùng QueryRunner cho ghi dữ liệu và lịch sử. Kiểm tra rollback khi audit thất bại."
+  },
+  "dont": {
+    "ref": "nestjs/product-data.md#cấu-hình-typeorm",
+    "text": "Tự đồng bộ schema khi API khởi động.",
+    "quote": "Không bật synchronize trên dữ liệu nghiệp vụ."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Chạy bộ kiểm chứng trong validation/nestjs-consumer."
+    }
+  ]
+}

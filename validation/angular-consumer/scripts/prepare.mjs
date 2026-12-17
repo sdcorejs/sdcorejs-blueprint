@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { orderModel } from '../../order-model.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,9 +28,15 @@ for (const doc of walk(path.resolve(root, '../../angular')).filter(file => file.
     fs.writeFileSync(destination, source);
   }
 }
-// 17 = 16 nền tảng + order-line.component.ts của conventions/signals.md. Mẫu signals chỉ được trích ra,
+// 19 = 2 Sales + 16 nền tảng + order-line.component.ts của conventions/signals.md. Mẫu signals chỉ được trích ra,
 // không nằm trong đồ thị import của main.ts nên không vào AOT/bundle; foundation vẫn type-check nó.
-assert.equal(examples.size, 17, 'Review the extraction boundary when Blueprint examples change');
+assert.equal(examples.size, 19, 'Review the extraction boundary when Blueprint examples change');
+for (const [name, content] of orderModel) {
+  assert.ok(!examples.has(name));
+  examples.add(name);
+  fs.mkdirSync(path.dirname(path.join(generated, name)), { recursive: true });
+  fs.writeFileSync(path.join(generated, name), content);
+}
 for (const file of walk(path.join(root, 'src'))) {
   const name = path.relative(root, file).replaceAll('\\', '/');
   if (name.includes('/e2e/')) continue;

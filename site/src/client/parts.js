@@ -1,4 +1,5 @@
 // Thành phần dùng chung giữa layout Doc và Explorer.
+import { stackInfo } from './stacks.js';
 import { esc, storage } from './util.js';
 
 const CALLOUT = {
@@ -37,7 +38,7 @@ export function pageHeader(page, { compact = false } = {}) {
     page.movedFrom ? `<span class="chip warn">Từ portal-template ${esc(page.movedFrom)}</span>` : '',
   ].join('');
   return `<header class="doc-header">
-    <p class="eyebrow"><a href="${page.stack === 'react' ? '#/react' : '#/'}">Blueprint</a> / ${esc(page.group.name)} / ${esc(page.no)}</p>
+    <p class="eyebrow"><a href="${stackInfo(page.stack).href}">Blueprint</a> / ${esc(page.group.name)} / ${esc(page.no)}</p>
     <h1 class="page-title" id="page-title" tabindex="-1">${esc(page.title)}</h1>
     <p class="page-desc">${page.descHtml}</p>
     <div class="chips">${chips}</div>
@@ -121,6 +122,10 @@ export function lintList(page) {
 }
 
 function lintSection(page) {
+  if (page.stack === 'nestjs') {
+    return `<section aria-labelledby="lint-${page.id}"><h2 id="lint-${page.id}">Tự động kiểm tra</h2>${lintList(page)}
+      <p class="source-link"><a href="#/nest-lint">ESLint và phụ thuộc</a> · <a href="#/nest-testing">HTTP và E2E với PostgreSQL</a></p></section>`;
+  }
   if (page.stack === 'react') {
     return `<section aria-labelledby="lint-${page.id}"><h2 id="lint-${page.id}">Tự động kiểm tra</h2>${lintList(page)}
       <p class="source-link"><a href="#/react-testing">Phạm vi kiểm thử của React và Next.js</a></p></section>`;
@@ -163,18 +168,28 @@ function verification(data, page) {
   const lines = [];
   const react = page.stack === 'react';
   const spa = react && page.sources[0].file.startsWith('react/spa/');
-  if (react && examples) {
+  const nest = page.stack === 'nestjs';
+  if (Object.values(page.files).some(file => file.kind === 'template')) {
+    lines.push('Đối chiếu bản tải xuống với Markdown nguồn. Điều chỉnh đường dẫn và lệnh theo dự án.');
+  }
+  if (nest && page.id === 'nest-lint') {
+    lines.push('Cấu hình ESLint được trích từ Markdown, chạy trên mã TypeScript và thử với các import hợp lệ lẫn vi phạm.');
+  } else if (nest && examples) {
+    lines.push(`${examples} mẫu TypeScript được trích từ Markdown và biên dịch cùng NestJS ${esc(data.versions.nest)}.`);
+  } else if (react && examples) {
     const runner = spa ? 'react-spa' : page.sources[0].file.startsWith('react/nextjs/') ? 'nextjs-consumer' : 'react-foundation';
     lines.push(`${examples} mẫu TS/TSX trích từ Markdown trong <a href="${esc(data.githubBlob)}validation/${runner}/README.md">validation/${runner}</a>.`);
   } else if (examples) lines.push(`${examples} block <code>example</code> được <a href="${esc(data.githubBlob)}validation/angular-foundation/README.md">validation/angular-foundation</a> trích từ Markdown và type-check với Angular ${esc(data.versions.angular)} / TypeScript ${esc(data.versions.typescript)}.`);
-  if (react && blocks) lines.push(`${blocks} khối văn bản hoặc lệnh trích từ Markdown ngoài tập mẫu TS/TSX.`);
+  if ((react || nest) && blocks) lines.push(`${blocks} khối văn bản hoặc lệnh trích từ Markdown ngoài tập mẫu TS/TSX.`);
   else if (blocks) lines.push(`${blocks} đoạn code/mã giả trích từ Markdown không có marker <code>example</code>: không được type-check.`);
   if (illustrative) lines.push(`${illustrative} file <span class="badge illustrative">Minh họa</span> chưa có block trong Markdown, không thuộc bộ kiểm chứng.`);
   if (!lines.length) lines.push('Trang không có code mẫu.');
   const demo = page.demo ? `<p style="margin-top:10px">Demo: <a href="${esc(page.demo.url)}">${page.demo.labelHtml}</a></p>${page.demo.img ? `<figure class="demo-figure"><img src="${esc(page.demo.img)}" alt="" loading="lazy">${imageCaption(data, page.demo.img)}</figure>` : ''}` : '';
   return `<section aria-labelledby="verify-${page.id}"><h2 id="verify-${page.id}">Kiểm chứng</h2>
     <ul class="verify-list">${lines.map(line => `<li>${line}</li>`).join('')}</ul>${demo}
-    <p class="source-link" style="margin-top:8px">${spa
+    <p class="source-link" style="margin-top:8px">${nest
+      ? `PostgreSQL ${esc(data.versions.postgres)} · @sdcorejs/nestjs ${esc(data.versions.nestCore)}. <a href="${esc(data.githubBlob)}validation/nestjs-consumer/README.md">validation/nestjs-consumer</a> · HTTP và E2E Product, Sales với phiên mô phỏng.`
+      : spa
       ? `React ${esc(data.versions.react)} · React Router ${esc(data.versions.router)} · Vite ${esc(data.versions.vite)}. Build SPA và Playwright với API SQLite cục bộ.`
       : react
       ? `React ${esc(data.versions.react)} · Next.js ${esc(data.versions.next)} · TypeScript ${esc(data.versions.reactTypescript)}. <a href="${esc(data.githubBlob)}validation/nextjs-consumer/README.md">Build production và Playwright với API SQLite cục bộ</a>.`
@@ -190,7 +205,7 @@ function sources(page) {
 }
 
 function pager(data, page) {
-  const order = data.order.filter(id => data.pages[id].stack === page.stack);
+  const order = data.order.filter(id => data.pages[id].stack === page.stack && data.pages[id].archived === page.archived);
   const index = order.indexOf(page.id);
   const previous = data.pages[order[index - 1]];
   const next = data.pages[order[index + 1]];

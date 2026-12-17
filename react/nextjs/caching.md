@@ -8,24 +8,28 @@ Khi đổi tài khoản, xóa state riêng và làm mới cây route theo cơ ch
 
 ## Vòng đời phiên
 
-API cấp `scope` công khai, ngẫu nhiên, đổi theo lần đăng nhập, tenant và quyền. Giá trị này chỉ để nhận biết thay đổi. Không dùng scope để cấp quyền. Host thông báo đổi phiên qua `BroadcastChannel` sau khi thay cookie. Khi quay lại bằng history, khôi phục trang hoặc chuyển tab, ẩn vùng riêng trong lúc đối chiếu phiên. Nếu thay đổi, bỏ draft và tải lại tài liệu. Với API không phản hồi, giữ vùng riêng ở trạng thái ẩn và cho phép thử lại. Trình duyệt không có BroadcastChannel vẫn kiểm tra lúc trở lại tab. Xác thực và phân quyền luôn thuộc server.
+Application sở hữu PrivateView để Sales và Product kiểm tra phiên độc lập với quyền đọc từng module. API cấp `scope` công khai, ngẫu nhiên, đổi theo lần đăng nhập, tenant và quyền. Giá trị này chỉ để nhận biết thay đổi. Không dùng scope để cấp quyền. Host thông báo đổi phiên qua `BroadcastChannel` sau khi thay cookie. Khi quay lại bằng history, khôi phục trang hoặc chuyển tab, ẩn vùng riêng trong lúc đối chiếu phiên. Nếu thay đổi, bỏ draft và tải lại tài liệu. Với API không phản hồi, giữ vùng riêng ở trạng thái ẩn và cho phép thử lại. Trình duyệt không có BroadcastChannel vẫn kiểm tra lúc trở lại tab. Xác thực và phân quyền luôn thuộc server.
 
 <!-- example: src/app/api/session/route.ts -->
 ```ts
 import { cookies } from 'next/headers';
-import { products } from '@/server/products';
-import { ProductError } from '@/modules/mdm/features/product';
 
 const headers = { 'Cache-Control': 'private, no-store' };
 
 export async function GET() {
   try {
-    const { scope } = await products('read');
+    const token = (await cookies()).get('session')?.value;
+    if (!token || !/^[\w.-]{1,256}$/.test(token)) return new Response(null, { status: 401, headers });
+    const response = await fetch(new URL('/session', process.env.PRODUCT_API_ORIGIN), {
+      headers: { Authorization: 'Bearer ' + token }, cache: 'no-store', redirect: 'error',
+      signal: AbortSignal.timeout(5000),
+    });
+    if (response.status === 401 || response.status === 403) return new Response(null, { status: response.status, headers });
+    if (!response.ok) throw new Error();
+    const { scope } = await response.json();
+    if (typeof scope !== 'string' || !/^[\w-]{1,100}$/.test(scope)) throw new Error();
     return Response.json({ scope }, { headers });
-  } catch (error) {
-    const status = error instanceof ProductError && [401, 403].includes(error.status) ? error.status : 503;
-    return Response.json({}, { status, headers });
-  }
+  } catch { return new Response(null, { status: 503, headers }); }
 }
 
 export async function DELETE(request: Request) {
@@ -45,12 +49,12 @@ export async function DELETE(request: Request) {
 }
 ```
 
-Handler đăng xuất chỉ nhận same-origin từ browser có Fetch Metadata. Host giữ nguyên header này sau proxy và cookie gốc tại `/`. Khi đăng xuất, thu hồi phiên ở API trước khi xóa cookie. Nếu người dùng chủ động đăng xuất khi còn draft, xác nhận trước khi gọi API. Gỡ form trước khi chuyển trang để không hỏi lại sau khi thu hồi phiên. Đổi phiên từ tab khác phải bỏ dữ liệu riêng ở tab cũ.
+Handler đăng xuất chỉ nhận same-origin từ browser có Fetch Metadata. Host giữ nguyên header này sau proxy và cookie gốc tại `/`. Khi đăng xuất, thu hồi phiên ở API trước khi xóa cookie. Nếu người dùng chủ động đăng xuất khi còn draft, xác nhận trước khi gọi API. Gỡ form trước khi chuyển trang để không hỏi lại sau khi thu hồi phiên. Đổi phiên từ tab khác phải bỏ dữ liệu riêng ở tab cũ. Dùng cùng một BroadcastChannel để nhận và phát trong tab. Khi đăng xuất chủ động, bỏ qua kết quả kiểm tra phiên đang chờ để tab hiện tại chỉ điều hướng một lần.
 
-<!-- example: src/app/mdm/product/private-view.tsx -->
+<!-- example: src/app/private-view.tsx -->
 ```tsx
 'use client';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 function clearDrafts(keepScope?: string) {
   try {
@@ -63,6 +67,8 @@ function clearDrafts(keepScope?: string) {
 }
 
 export function PrivateView({ scope, children }: { scope: string; children: ReactNode }) {
+  const authChannel = useRef<BroadcastChannel | null>(null);
+  const signingOut = useRef(false);
   const [exit, setExit] = useState<'changed' | 'logout'>();
   useEffect(() => {
     if (!exit) return;
@@ -75,18 +81,20 @@ export function PrivateView({ scope, children }: { scope: string; children: Reac
     clearDrafts(scope);
     let latest = 0;
     const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('auth-change') : null;
+    authChannel.current = channel;
     async function verify() {
+      if (signingOut.current) return;
       const current = ++latest;
       setStatus('checking');
       try {
         const res = await fetch('/api/session', { cache: 'no-store', signal: AbortSignal.timeout(6000) });
         if (!res.ok && res.status !== 401 && res.status !== 403) throw new Error();
         const next = res.ok ? (await res.json()).scope : null;
-        if (current !== latest) return;
+        if (current !== latest || signingOut.current) return;
         if (next !== scope) {
           setExit('changed');
         } else setStatus('ready');
-      } catch { if (current === latest) setStatus('failed'); }
+      } catch { if (current === latest && !signingOut.current) setStatus('failed'); }
     }
     function show(e: PageTransitionEvent) { if (e.persisted) void verify(); }
     function visibility() { if (document.visibilityState === 'visible') void verify(); }
@@ -101,6 +109,7 @@ export function PrivateView({ scope, children }: { scope: string; children: Reac
       window.removeEventListener('pageshow', show);
       window.removeEventListener('popstate', verify);
       document.removeEventListener('visibilitychange', visibility);
+      authChannel.current = null;
       channel?.close();
     };
   }, [scope]);
@@ -108,17 +117,15 @@ export function PrivateView({ scope, children }: { scope: string; children: Reac
   async function logout() {
     if (document.querySelector('form[data-unsaved="true"]') &&
         !window.confirm('Bỏ bản nháp và đăng xuất?')) return;
+    if (signingOut.current) return;
+    signingOut.current = true;
     setStatus('checking');
     try {
       const res = await fetch('/api/session', { method: 'DELETE', headers: { 'X-Logout': '1' } });
       if (!res.ok) throw new Error();
-      if (typeof BroadcastChannel === 'function') {
-        const channel = new BroadcastChannel('auth-change');
-        channel.postMessage('logout');
-        channel.close();
-      }
+      authChannel.current?.postMessage('logout');
       setExit('logout');
-    } catch { setStatus('failed'); }
+    } catch { signingOut.current = false; setStatus('failed'); }
   }
 
   if (exit) return <p role="status">Đang chuyển phiên…</p>;

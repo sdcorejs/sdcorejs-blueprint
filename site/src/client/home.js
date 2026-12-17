@@ -3,9 +3,11 @@ import { esc } from './util.js';
 
 export function renderHome(data, stack) {
   const home = data.homes[stack];
-  const groups = data.groups.filter(group => (group.stack ?? 'angular') === stack);
+  const groups = data.groups.filter(group => !group.archived && (group.stack ?? 'angular') === stack);
   const first = groups[0].pages[0].id;
-  const versions = stack === 'react'
+  const versions = stack === 'nestjs'
+    ? { NestJS: data.versions.nest, '@sdcorejs/nestjs': data.versions.nestCore, PostgreSQL: data.versions.postgres, TypeScript: data.versions.nestTypescript }
+    : stack === 'react'
     ? { React: data.versions.react, 'Next.js': data.versions.next, TypeScript: data.versions.reactTypescript }
     : { Angular: data.versions.angular, TypeScript: data.versions.typescript, Core: data.versions.core };
   const link = id => `<a href="#/${id}">${esc(data.pages[id].no)} ${esc(data.pages[id].title)}</a>`;

@@ -24,6 +24,16 @@ Lệnh `check` kiểm tra giao dịch trên SQLite file, sau đó chạy build p
 - E2E thử lọc theo URL, hủy truy vấn cũ, hoàn tác yêu thích, nghe SSE và đóng luồng. ID trùng ở hai tenant chỉ nhận sự kiện trong phạm vi phiên.
 - Cấu hình API sản phẩm qua `PRODUCT_API_ORIGIN`. Test dùng SQLite trong bộ nhớ, riêng bài kiểm tra backend khởi động lại từ file. Khi chạy ngoài Playwright cần cấp phiên từ hệ thống xác thực của host.
 
+## Sales và phục hồi
+
+Luồng [tạo và duyệt đơn](../../react/nextjs/sales.md) ở `/sales/order` có hai danh tính kiểm thử, dữ liệu SQLite, lịch sử stream riêng, tải tệp văn bản, kiểm tra quyền và tồn kho. Test tại 390 px. Browser dùng cookie HttpOnly, mọi thao tác ghi kiểm origin ở server. Cấp SITE_ORIGIN bằng origin chuẩn của host khi chạy sau proxy.
+
+Test Product kiểm tra form tắt JavaScript sau 504 và 412, phát hiện draft của phiên bản cũ, đếm request SSR và endpoint đếm riêng. Build kiểm chứng tự mở CMS loopback tạm nếu thiếu CATALOG_API_ORIGIN. Khi triển khai cần cung cấp CMS thật ở cả build và runtime. Đối chiếu redirect, sitemap và 404 khi đổi hoặc gỡ slug.
+
+## Tích hợp NestJS
+
+Bộ [E2E liên ứng dụng](../nestjs-consumer/README.md) chạy bản build này với PRODUCT_API_ORIGIN trỏ tới NestJS. Bộ thử dùng Product, Sales và phiên. Kiểm tra cả SSR và Server Action xóa mềm có xác nhận. Các test độc lập của consumer vẫn dùng API SQLite.
+
 ## Giới hạn
 
 Bộ thử [e2e/api.mjs](e2e/api.mjs) dùng [API HTTP SQLite](../product-api/README.md) và thêm điều khiển lỗi chỉ trên loopback. Phiên và dữ liệu có sẵn cho test, reset trước từng ca. Không xuất bản API fixture. Chưa kiểm chứng đăng nhập thật, lưu trữ lâu dài, CDN, Core React, mọi đường rời form hay toàn bộ hành vi khi tắt JavaScript. Khi tự chạy `npm start` sau build, server cần `PRODUCT_API_ORIGIN` và cookie phiên theo [hợp đồng](../../react/nextjs/authentication.md). Điểm vào là `/mdm/product`.

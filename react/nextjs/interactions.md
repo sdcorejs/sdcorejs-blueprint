@@ -47,7 +47,7 @@ export function ProductSearch({ initial, sort, scope }: Props) {
 
 ## Truy vấn xem trước
 
-Handler chỉ trả tổng. Đối chiếu phiên và từ chối yêu cầu từ vùng giao diện cũ. Phân biệt kết quả bằng 0 với lỗi tải. Nếu truy vấn đắt, dùng endpoint đếm riêng và giới hạn tần suất tại server.
+Handler chỉ trả tổng. Đối chiếu phiên và từ chối yêu cầu từ vùng giao diện cũ. Phân biệt kết quả bằng 0 với lỗi tải. Mẫu dùng endpoint đếm riêng, truyền tín hiệu hủy từ handler tới fetch upstream. Truy vấn SQLite đồng bộ đã bắt đầu vẫn chạy tới hết. Đặt giới hạn tần suất tại server. Với danh sách lớn và duyệt tuần tự, dùng cursor theo cặp giá trị sort và ID. Khi cần nhảy tới trang bất kỳ, giữ offset và đo chi phí đếm, chỉ mục và offset sâu.
 
 <!-- example: src/app/api/product/preview/route.ts -->
 ```ts
@@ -61,9 +61,9 @@ export async function GET(request: Request) {
     return new Response(null, { status: 400, headers });
   }
   try {
-    const { service, scope } = await products('read');
+    const { service, scope } = await products('read', request.signal);
     if (request.headers.get('X-View-Scope') !== scope) return new Response(null, { status: 409, headers });
-    const { total } = await service.list(productQuery({ q: terms[0] }));
+    const total = await service.count(productQuery({ q: terms[0] }), request.signal);
     return Response.json({ total }, { headers });
   } catch (error) {
     const status = error instanceof ProductError && [401, 403].includes(error.status) ? error.status : 502;

@@ -224,6 +224,7 @@ test('logout revokes the session in other tabs', async ({ page, context }) => {
   await expect(other.getByText('Đăng xuất')).toBeVisible();
   await page.getByText('Đăng xuất').click();
   for (const tab of [page, other]) await expect(heading(tab)).toHaveText('Vui lòng đăng nhập');
+  await expect(page).toHaveURL('/access');
   expect((await context.request.get('/api/session')).status()).toBe(401);
 });
 
@@ -418,4 +419,77 @@ test('a failed comparison after 412 keeps the lock and provides a read-only way 
   await expect(save).toBeDisabled();
   const events = await (await request.get(api + '/events-log')).json();
   expect(events.filter(e => e.method === 'PUT').map(e => e.status)).toEqual([200, 412]);
+});
+
+test.describe('server-rendered form recovery', () => {
+  test.use({ javaScriptEnabled: false });
+  test('replays one intent after a lost create response without JS', async ({ page, request }) => {
+    await page.goto(list + '/create');
+    const key = page.locator('[name=intent]');
+    const initial = await key.inputValue();
+    const save = page.getByRole('button', { name: 'Lưu', exact: true });
+    await page.getByLabel('Tên sản phẩm').fill('Mận');
+    await request.post(api + '/simulate-timeout');
+    await save.click();
+    await expect(page.locator('form [role=alert]')).toContainText('Chưa xác nhận');
+    await expect(key).toHaveValue(initial);
+    await expect(page.getByLabel('Tên sản phẩm')).toHaveValue('Mận');
+    await save.click();
+    await expect(page.getByText('Xem sản phẩm đã lưu')).toHaveAttribute('href', list + '/4');
+    expect((await stats(request)).writes).toBe(1);
+  });
+
+  test('412 shows both names until the editor explicitly reloads without JS', async ({ page, request }) => {
+    await page.goto(list + '/1/update');
+    const field = page.getByLabel('Tên sản phẩm');
+    await field.fill('Local');
+    expect((await request.put(api + '/products/1', { data: { name: 'Remote' },
+      headers: { Authorization: 'Bearer editor', 'If-Match': '"1"' } })).status()).toBe(200);
+    await page.getByRole('button', { name: 'Lưu', exact: true }).click();
+    await expect(field).toHaveValue('Local');
+    await expect(page.getByText('Phiên bản mới nhất: Remote')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Lưu', exact: true })).toBeDisabled();
+    await page.getByRole('link', { name: 'Tải lại sau khi sao chép bản nháp' }).click({ timeout: 4000 });
+    await expect(field).toHaveValue('Remote');
+    expect((await stats(request)).writes).toBe(1);
+  });
+});
+
+test('a previous version draft is compared explicitly within the same record', async ({ page, request }) => {
+  await page.goto(list + '/1/update');
+  const field = page.getByLabel('Tên sản phẩm');
+  await field.fill('Local');
+  await page.getByRole('link', { name: 'Sản phẩm', exact: true }).click();
+  await expect(page.locator('tbody a').first()).toBeVisible();
+  await request.put(api + '/products/1', { data: { name: 'Remote' },
+    headers: { Authorization: 'Bearer editor', 'If-Match': '"1"' } });
+  await page.goto(list + '/1/update');
+  await expect(field).toHaveValue('Remote');
+  await expect(page.getByText('Bản nháp v1 · Local')).toBeVisible();
+  await page.getByText('Dùng tên từ bản nháp v1').click();
+  await expect(field).toHaveValue('Local');
+  await page.getByText('Xóa bản nháp v1').click();
+  await expect(page.getByText('Bản nháp v1 · Local')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Lưu', exact: true }).click();
+  await expect(heading(page)).toHaveText('Local');
+});
+
+test('one authenticated read during SSR and a count-only preview', async ({ page, request }) => {
+  const routes = async () => (await (await request.get(api + '/events-log')).json()).map(e => e.route);
+  await page.goto(list);
+  await expect.poll(routes).toEqual(['/products/search', '/session']);
+  await page.getByRole('searchbox').fill('Cam');
+  await expect(page.getByRole('search').getByRole('status')).toHaveText('Tìm thấy 1 sản phẩm');
+  expect(await routes()).toEqual(['/products/search', '/session', '/session', '/products/count']);
+});
+
+test('the fallback has locale-specific static catalog recovery links', async ({ baseURL }) => {
+  for (const locale of ['vi', 'en']) {
+    const url = '/' + locale + '/catalog';
+    const response = await productFallback(new Request(baseURL + url + '/missing', {
+      headers: { accept: 'text/html' },
+    }), new Response('', { status: 404, headers: { 'content-type': 'text/html' } }));
+    expect(response.status).toBe(404);
+    expect(await response.text()).toContain('href="' + url + '"');
+  }
 });

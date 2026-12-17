@@ -31,7 +31,7 @@ Suite module độc lập: terminal thứ nhất chạy `npm run serve`, termina
 
 | Vị trí | Vai trò |
 | --- | --- |
-| [scripts/prepare.mjs](scripts/prepare.mjs) | Trích 14 TypeScript + 3 SCSS từ marker `example` của Blueprint vào `generated/`, sau đó ghép source consumer |
+| [scripts/prepare.mjs](scripts/prepare.mjs) | Trích 16 file TypeScript và 3 file SCSS từ Angular cùng 3 file TypeScript dùng chung cho Sales vào `generated/`, sau đó ghép source consumer |
 | [src/app/app.routes.ts](src/app/app.routes.ts) | Chỉ import động public entry; mount cùng MDM tại `/alpha` và `/beta` với API/assets khác nhau |
 | [src/app/navigation-error.ts](src/app/navigation-error.ts) | Host sở hữu mapping 401/403/404/network/5xx/timeout và URL lỗi; module không import host |
 | [src/modules/mdm/features/product/routes.ts](src/modules/mdm/features/product/routes.ts) | Cấp ProductService, Core `canActivateChild`, resolver và lazy pages |
@@ -95,7 +95,7 @@ Budget production trong `angular.json` dùng cặp cảnh báo/lỗi cho initial
 
 ## Giới hạn
 
-Chưa xác minh remote/micro-frontend nhiều Angular runtime, backend/auth thật, Firefox/WebKit, drawer, relation pipe/cache, select động/inactive lookup, tabs/steps, bulk/workflow hay mọi fragment UI trong Markdown. Browser API được mock ở HTTP boundary; kiểm tra quyền backend nằm ngoài bằng chứng này.
+Chưa xác minh nhiều Angular runtime, backend bên ngoài, đăng nhập thật, Firefox/WebKit, drawer của Core, relation pipe/cache, select động hoặc mọi fragment UI. Trong bộ thử riêng, Product dùng HTTP mock và Sales dùng HTTP với SQLite cục bộ. Bộ tích hợp NestJS dùng PostgreSQL với phiên giả lập.
 
 Mapping PagingReq đã kiểm tra tại base/HTTP và browser quick search, string column filter, sort, paging. Chưa bao phủ mọi control external/date/range của Core hoặc parser BE thật. JSON query là transport của consumer kiểm chứng; project tích hợp dùng serializer/endpoint của API đã chốt.
 
@@ -105,6 +105,14 @@ Quy tắc tối đa ba mục tác vụ và gom từ tác vụ thứ ba khi có h
 
 Đã gặp lỗi resolve import Prism của Core khi chạy component specs trong Node/jsdom. Suite dùng browser mode chính thức của Angular/Vitest để chạy Core thật, không mock component hoặc patch `node_modules`. Build còn cảnh báo Sass `if()` deprecated và CommonJS từ dependencies Core; các cảnh báo này không bị tắt. Consumer kiểm chứng correctness và scope, chưa đặt ngân sách performance cho bundle Core.
 
+## Sales và Inventory
+
+[Form và page](../../angular/order-editor.md) dùng HTML gốc với OnPush. Menu mở thẳng Sales. MDM/Product vẫn dùng Core. [order-model.mjs](../order-model.mjs) chỉ trích ba file TypeScript không phụ thuộc framework từ [mô hình đơn](../../react/project-structure/order-editor.md). Không cần React trong build Angular. Entry Sales lazy cấp bộ đăng ký draft của Core ngay tại route.
+
+Playwright chạy server tĩnh với `--sales-fixture` cho [test trình duyệt](e2e/specs/sales.e2e-spec.ts) tại 390 px. Phiên lập và duyệt tách biệt. Mẫu dùng SQLite trong bộ nhớ cho Sales, không đóng gói mã cấp phiên vào bundle. Chạy `node --test ../product-api/*.test.mjs` để kiểm riêng backend và tranh chấp. Host thật phải xác thực và chống CSRF ở biên HTTP. Bộ [E2E liên ứng dụng](../nestjs-consumer/README.md) chạy server với `--sales-nest` để chuyển tiếp Product, quyền và Sales tới NestJS trên loopback và dùng chung PostgreSQL với Next.js.
+
 ## Toàn vẹn dữ liệu và phiên
+
+Test thêm khóa nhập trong lúc lưu, chuyển module khi request còn chạy, quyền ghi thiếu DETAIL, đổi phiên giữa lúc nhập và quay về trang đã lọc. Trạng thái bảng tồn tại trong bộ nhớ từng mount, không lưu sau tải lại tài liệu.
 
 Bộ thử giả lập lỗi 504 sau khi đã tạo, thử lại cùng khóa tạo và sửa từ phiên bản cũ. Host nhận tín hiệu `auth-change`, bỏ cây route và chạy lại kiểm tra quyền khi mở module. Consumer không triển khai nhà cung cấp đăng nhập. API thật cần hỗ trợ kiểm tra phiên bản nguyên tử và lưu khóa chống ghi trùng. Xem [service](../../angular/project-structure/services.md#feature-api-service).

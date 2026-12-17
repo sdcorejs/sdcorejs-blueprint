@@ -52,43 +52,47 @@
       ],
       "file": "invalidate",
       "lines": [
-        38,
         39,
         40,
         41,
-        42
+        42,
+        43
       ]
     },
     {
       "title": "Vòng đời phiên",
       "ref": "react/nextjs/caching.md#vòng-đời-phiên",
-      "text": "Đối chiếu phiên khi khôi phục history hoặc quay lại tab. Ẩn dữ liệu khi kiểm tra. Bỏ draft và tải lại khi đổi tài khoản.",
+      "text": "Kiểm tra phiên khi mount và quay lại tab. Khi đăng xuất, bỏ qua kết quả kiểm tra đang chờ và phát qua cùng BroadcastChannel để tránh tự tải lại trang.",
       "file": "private",
       "focus": [
         3
       ],
       "lines": [
-        26,
-        27,
+        28,
+        29,
         31,
         35,
-        43,
-        57
+        38,
+        40,
+        49
       ]
     },
     {
       "title": "Đăng xuất",
       "ref": "react/nextjs/caching.md#vòng-đời-phiên",
-      "text": "Xác nhận khi còn bản nháp trước khi thu hồi phiên, gỡ form và báo các tab cùng origin. Xóa cookie sau khi API xác nhận.",
+      "text": "Xác nhận trước khi đăng xuất chủ động, thu hồi phiên và thông báo cho các tab cùng origin.",
       "file": "session",
       "focus": [
         4
       ],
       "lines": [
-        17,
-        19,
+        21,
+        22,
         23,
-        29
+        26,
+        27,
+        31,
+        33
       ]
     }
   ],

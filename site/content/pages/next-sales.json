@@ -1,0 +1,112 @@
+{
+  "desc": "Sales sử dụng MDM và Inventory qua giao diện công khai.",
+  "tldr": [
+    "Phân tách quyền theo vai trò",
+    "Chỉ stream phần lịch sử",
+    "Thiếu kho thì rollback cả đơn"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Tạo và duyệt đơn",
+    "items": [
+      {
+        "t": "Ranh giới"
+      },
+      {
+        "t": "Mở đơn"
+      },
+      {
+        "t": "Bản nháp"
+      },
+      {
+        "t": "Duyệt"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Ranh giới",
+      "ref": "react/nextjs/sales.md#ranh-giới-ứng-dụng",
+      "text": "Host cấp phiên tại server. Người duyệt cùng tenant và khác người lập. Quyền Sales độc lập với quyền sửa Product. Kiểm chứng [hai chiều với Angular](../../nestjs/testing.md) qua NestJS và PostgreSQL.",
+      "file": "source-1",
+      "focus": [
+        0
+      ],
+      "lines": [
+        5,
+        6,
+        8,
+        10,
+        13
+      ]
+    },
+    {
+      "title": "Mở đơn",
+      "ref": "react/nextjs/sales.md#dữ-liệu-chính-và-lịch-sử",
+      "text": "SSR tải danh mục và đơn. Chỉ stream lịch sử trong Suspense để lỗi vùng phụ không làm mất form.",
+      "file": "source-2",
+      "focus": [
+        1
+      ],
+      "lines": [
+        19,
+        28,
+        33,
+        34,
+        35,
+        36,
+        37,
+        39
+      ]
+    },
+    {
+      "title": "Bản nháp",
+      "ref": "react/nextjs/sales.md#đổi-bước-và-lưu",
+      "text": "Gắn action của editor với phạm vi phiên. Mở lại bằng liên kết chỉ chứa ID.",
+      "file": "source-3",
+      "focus": [
+        2
+      ],
+      "lines": [
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "title": "Duyệt",
+      "ref": "react/nextjs/sales.md#phê-duyệt",
+      "text": "Kiểm tra origin và dữ liệu. Backend duyệt bản đã lưu và giữ kho cho tất cả dòng trong một giao dịch. Dùng X-Request-ID để tra audit.",
+      "file": "source-4",
+      "focus": [
+        3
+      ],
+      "lines": [
+        9,
+        10,
+        12,
+        16,
+        18,
+        19,
+        20,
+        22
+      ]
+    }
+  ],
+  "lint": [
+    {
+      "status": "external",
+      "note": "Kiểm chứng luồng bằng Playwright và đối chiếu hợp đồng API."
+    }
+  ],
+  "do": {
+    "ref": "react/nextjs/sales.md#dữ-liệu-chính-và-lịch-sử",
+    "text": "Chỉ stream phần lịch sử"
+  },
+  "dont": {
+    "ref": "react/nextjs/sales.md#ranh-giới-ứng-dụng",
+    "text": "Không chuyển token vào component.",
+    "quote": "Không chuyển token vào component."
+  }
+}

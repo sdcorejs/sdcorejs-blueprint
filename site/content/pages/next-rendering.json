@@ -31,14 +31,13 @@
     {
       "title": "Chọn vị trí render",
       "ref": "react/nextjs/rendering.md#chọn-vị-trí-render",
-      "text": "Tách nơi chạy component khỏi lúc dữ liệu sẵn sàng. List cá nhân hóa đọc theo request. Tồn kho chỉ cần sau thao tác.",
+      "text": "Chọn theo từng vùng. Dùng SSG hoặc ISR cho nội dung công khai, SSR cho dữ liệu riêng, Suspense cho phần phụ và CSR cho tra cứu theo thao tác.",
       "focus": [
         0
       ],
       "file": "source-1",
       "lines": [
-        11,
-        16,
+        12,
         17,
         18
       ]
@@ -46,19 +45,18 @@
     {
       "title": "Danh sách theo URL",
       "ref": "react/nextjs/rendering.md#danh-sách-theo-url",
-      "text": "Bảng hiển thị tổng và chiều sort. Lọc từ URL, bỏ trang cũ khi đổi sort và trả về trang cuối khi vượt tổng.",
+      "text": "URL giữ điều kiện tìm kiếm và trang. Lấy dữ liệu và phạm vi phiên trong cùng phản hồi. Đối chiếu lại sau hydration.",
       "focus": [
         1
       ],
       "file": "source-1",
       "lines": [
         13,
-        15,
-        22,
-        25,
-        30,
-        36,
-        38
+        14,
+        16,
+        17,
+        21,
+        24
       ]
     },
     {
@@ -70,13 +68,11 @@
       ],
       "file": "source-2",
       "lines": [
-        10,
-        11,
         12,
-        14,
+        15,
+        19,
         21,
-        22,
-        24
+        27
       ]
     },
     {
@@ -89,10 +85,24 @@
       "file": "source-2",
       "lines": [
         2,
-        3,
-        21,
-        23,
-        24
+        22,
+        24,
+        25
+      ]
+    },
+    {
+      "title": "Xác nhận xóa",
+      "ref": "react/nextjs/rendering.md#chi-tiết-theo-id",
+      "text": "Hiển thị xác nhận khi có quyền và phiên bản hợp lệ. Khóa nút trong khi chờ Server Action.",
+      "file": "archive",
+      "focus": [
+        2
+      ],
+      "lines": [
+        5,
+        7,
+        8,
+        9
       ]
     }
   ],

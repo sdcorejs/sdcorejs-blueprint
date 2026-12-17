@@ -38,9 +38,13 @@ Khi phù hợp, ưu tiên `sdcorejs-brainstorming` để khám phá phương án
 
 Đọc [hướng dẫn cho AI](react/README.md#ai-review-và-áp-dụng) và hướng dẫn tại repo consumer. Kiểm tra router và phiên bản trước khi áp dụng. Mẫu React dùng chung được kiểm tra độc lập với Next.js. Ví dụ App Router thuộc `react/nextjs/`. Ví dụ React Router cho SPA thuộc `react/spa/`.
 
+## Khi làm việc với consumer NestJS
+
+Đọc [hướng dẫn cho AI](nestjs/README.md#ai-review-và-áp-dụng) và chỉ dẫn của repo consumer. Đối chiếu phiên bản Nest, Core, ORM và engine thực tế. SQL viết tay phải kiểm scope của từng truy vấn. Khi đổi hợp đồng Product, Sales hoặc phiên, kiểm cả hai frontend qua NestJS và PostgreSQL. Đọc [quy tắc phụ thuộc](nestjs/conventions/eslint.md), kiểm tra cây thư mục, migration và outbox khi sửa phần liên quan.
+
 ## Nguồn sự thật
 
-- Markdown trong `angular/` và `react/` là nguồn quy tắc cho AI và developer.
+- Markdown trong `angular/`, `react/` và `nestjs/` là nguồn quy tắc cho AI và developer.
 - Site HTML trong `site/` là lớp trình bày lại bằng hình, từng bước và code explorer. Site không phải nguồn quy tắc.
 - Code mẫu nằm trong block Markdown có marker `<!-- example: <path> -->`. Không duy trì bản source mẫu thứ hai.
 
@@ -48,7 +52,7 @@ Khi phù hợp, ưu tiên `sdcorejs-brainstorming` để khám phá phương án
 
 Markdown và site phải luôn nói cùng một điều. Mọi PR đều áp dụng các quy tắc sau.
 
-1. **Cùng một PR.** Đổi quy tắc, code mẫu, checklist, tên file hoặc heading trong `angular/**/*.md` hoặc `react/**/*.md` thì cập nhật trang site tương ứng trong cùng PR. Đổi nội dung trang site thì Markdown phải có sẵn quy tắc đó, hoặc được bổ sung trong cùng PR.
+1. **Cùng một PR.** Đổi quy tắc, code mẫu, checklist, tên file hoặc heading trong `angular/**/*.md`, `react/**/*.md` hoặc `nestjs/**/*.md` thì cập nhật trang site tương ứng trong cùng PR. Đổi nội dung trang site thì Markdown phải có sẵn quy tắc đó, hoặc được bổ sung trong cùng PR.
 2. **Markdown thắng.** Khi site và Markdown khác nhau, sửa site theo Markdown. Nếu cho rằng Markdown sai, nêu trong PR và hỏi maintainer; không tự đổi quy tắc chỉ để khớp UI.
 3. **Không có quy tắc chỉ nằm trên UI.** Tóm tắt, Mẹo, Lưu ý, Tránh và Đúng/Sai trên site diễn đạt lại câu có trong Markdown nguồn. Badge MUST và callout Tránh chỉ dùng khi Markdown có câu MUST hoặc câu cấm tương ứng.
 4. **Bản đồ trang.** `site/page-map.json` ghi mỗi trang → các `file#heading` nguồn. Thêm, xóa hoặc đổi tên heading thì cập nhật map. File Markdown mới phải có trang tương ứng hoặc được khai báo `hidden` kèm lý do.
@@ -57,12 +61,14 @@ Markdown và site phải luôn nói cùng một điều. Mọi PR đều áp d�
 7. **Checklist.** Checklist của trang lấy từ mục “Nghiệm thu” hoặc “Kiểm tra trước bàn giao” của Markdown nguồn.
 8. **ESLint.** Tên rule hiển thị trên site phải có trong `conventions/eslint.md` của nhóm tương ứng, ví dụ `angular/conventions/eslint.md`. Đổi rule ở một nơi thì đổi cả hai.
 9. **Ảnh.** Mỗi ảnh ghi nguồn và ngày chụp trong page-map. Ảnh không còn đúng quy tắc hiện tại phải được chụp lại hoặc gắn nhãn “Ảnh cũ”.
-10. **Version.** Baseline Angular, React, Next.js, TypeScript và Core hiển thị trên site lấy từ cùng nguồn với `validation/`.
+10. **Version.** Baseline Angular, React, Next.js, NestJS, TypeScript và Core hiển thị trên site lấy từ cùng nguồn với `validation/`.
 
 ### Kiểm tra trước khi commit
 
 ```sh
 npm --prefix site run check:sync        # anchor tồn tại, code khớp block, checklist khớp, rule có trong eslint.md, không có Markdown chưa map
+npm --prefix validation/nestjs-consumer run check      # build, lint và test khi đổi NestJS
+npm --prefix validation/nestjs-consumer run test:e2e   # khi đổi Product, Sales hoặc phiên, sau khi build NestJS và cả hai frontend
 npm --prefix validation/angular-foundation run check   # khi đổi block Angular
 npm --prefix validation/react-foundation run check     # khi đổi block React dùng chung
 npm --prefix validation/nextjs-consumer run check      # khi đổi block React hoặc Next.js hay API dùng chung

@@ -13,9 +13,10 @@ const script = path.join(siteDir, 'scripts', 'check-sync.mjs');
 
 function copyRepo() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-sync-'));
+  fs.cpSync(path.join(repoDir, 'nestjs'), path.join(root, 'nestjs'), { recursive: true });
   fs.cpSync(path.join(repoDir, 'angular'), path.join(root, 'angular'), { recursive: true });
   fs.cpSync(path.join(repoDir, 'react'), path.join(root, 'react'), { recursive: true });
-  for (const name of ['angular-foundation', 'angular-consumer', 'react-foundation', 'nextjs-consumer', 'react-spa']) {
+  for (const name of ['angular-foundation', 'angular-consumer', 'react-foundation', 'nextjs-consumer', 'react-spa', 'nestjs-consumer']) {
     fs.mkdirSync(path.join(root, 'validation', name), { recursive: true });
     fs.copyFileSync(path.join(repoDir, 'validation', name, 'package.json'), path.join(root, 'validation', name, 'package.json'));
   }
@@ -133,4 +134,52 @@ test('React docs and Next.js versions are covered by sync checks', () => {
   assert.equal(status, 1);
   assert.match(output, /react\/nextjs\/new\.md: file Markdown chưa có trang/u);
   assert.match(output, /phiên bản viết cứng/u);
+});
+
+test('NestJS controller, track and template are locked to their Markdown source', () => {
+  const root = copyRepo();
+  edit(root, 'nestjs/http.md', "@Controller('sales')", "@Controller('orders')");
+  edit(root, 'nestjs/AGENTS.template.md', 'Hướng dẫn làm việc', 'Hướng dẫn mới');
+  edit(root, 'site/content/nestjs-home.json', 'API với NestJS', 'API với NestJS 11.0');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /N-04 nest-http \(#\/nest-http\)\n  - nestjs\/http\.md:\d+ \(src\/modules\/sales\/features\/order\/order\.controller\.ts\): code mẫu đã đổi/u);
+  assert.match(output, /N-12 nest-ai \(#\/nest-ai\)\n  - nestjs\/AGENTS\.template\.md:/u);
+  assert.match(output, /phiên bản viết cứng/u);
+});
+
+test('an AI template cannot reference a different stack', () => {
+  const root = copyRepo();
+  edit(root, 'site/page-map.json', '"template": "react/nextjs/AGENTS.template.md"', '"template": "angular/AGENTS.template.md"');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /R-18 next-ai \(#\/next-ai\)\n  - files\.agents: Mẫu AGENTS\.md sai track/u);
+});
+
+test('Product, worker and ESLint are tracked from runnable Markdown', () => {
+  const root = copyRepo();
+  edit(root, 'nestjs/product.md', 'this.stock.hasAvailable', 'this.stock.ignoreAvailable');
+  edit(root, 'nestjs/operations.md', 'await client.send(event)', 'await client.notify(event)');
+  edit(root, 'nestjs/conventions/eslint.md', 'blueprint/module-boundaries', 'blueprint/new-rule');
+  edit(root, 'site/content/pages/nest-lint.json', 'blueprint/module-boundaries', 'blueprint/missing-rule');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /product\.service\.ts\): code mẫu đã đổi/u);
+  assert.match(output, /outbox\.worker\.ts\): code mẫu đã đổi/u);
+  assert.match(output, /blueprint\/missing-rule: rule không có/u);
+});
+
+test('the NestJS explorer includes every runnable file outside hidden documents', async () => {
+  const { exampleIndex, exampleKey, loadDocs, loadSite } = await import('../lib/model.mjs');
+  const { pageMap } = loadSite();
+  const hidden = new Set((pageMap.hidden ?? []).map(item => item.file));
+  const shown = new Set(Object.values(pageMap.pages)
+    .filter(page => page.stack === 'nestjs')
+    .flatMap(page => Object.values(page.files ?? {}).filter(file => file.example)
+      .map(file => exampleKey('nestjs', file.example))));
+  const expected = [...exampleIndex(loadDocs())]
+    .filter(([, [source]]) => source.doc.file.startsWith('nestjs/') && !hidden.has(source.doc.file))
+    .map(([key]) => key);
+  assert.ok(expected.length > 0);
+  for (const key of expected) assert.ok(shown.has(key), 'Missing NestJS example ' + key);
 });

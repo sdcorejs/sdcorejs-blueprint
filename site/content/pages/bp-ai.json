@@ -1,0 +1,65 @@
+{
+  "desc": "Hướng dẫn AI review và triển khai trong dự án Angular.",
+  "tldr": [
+    "Dùng phiên bản Blueprint đã chọn",
+    "Giữ hướng dẫn sẵn có",
+    "Kiểm chứng trong dự án đang làm"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "AGENTS.md cho Angular",
+    "items": [
+      {
+        "t": "Chọn phạm vi"
+      },
+      {
+        "t": "Tích hợp"
+      },
+      {
+        "t": "Kiểm tra"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Chọn phạm vi",
+      "ref": "angular/AGENTS.template.md#phạm-vi",
+      "text": "Đối chiếu phiên bản Core, scope của provider và lazy route. Kiểm tra AOT khi thay đổi import.",
+      "focus": [
+        0
+      ]
+    },
+    {
+      "title": "Tích hợp",
+      "ref": "angular/README.md#ai-review-và-áp-dụng-cho-consumer",
+      "text": "Tải hoặc sao chép mẫu. Ghép với chỉ dẫn đang có, chỉnh đường dẫn docs/blueprint/ và ghi lại tag hoặc commit đã chọn.",
+      "focus": [
+        1
+      ],
+      "file": "agents"
+    },
+    {
+      "title": "Kiểm tra",
+      "ref": "angular/AGENTS.template.md#kiểm-tra-trước-bàn-giao",
+      "text": "Dùng lệnh có thật của dự án, nêu kết quả và phần chưa kiểm chứng.",
+      "focus": [
+        2
+      ]
+    }
+  ],
+  "do": {
+    "ref": "angular/README.md#ai-review-và-áp-dụng-cho-consumer",
+    "text": "Giữ quyết định của dự án và điều chỉnh đường dẫn khi ghép mẫu."
+  },
+  "dont": {
+    "ref": "angular/AGENTS.template.md#phạm-vi",
+    "quote": "Không suy API Core chỉ từ tên component.",
+    "text": "Không suy API Core chỉ từ tên component."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Đối chiếu nội dung tải xuống với file Markdown của track."
+    }
+  ]
+}

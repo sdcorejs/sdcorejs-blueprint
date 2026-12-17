@@ -1,4 +1,5 @@
 // Khởi động site: header, sidebar, router hash (#/<id>, #/<id>/buoc-<n>), phím ← →.
+import { homeFor, stacks, stackInfo } from './stacks.js';
 import { bindCodeActions } from './code.js';
 import { mountDoc, renderDoc } from './doc.js';
 import { mountExplorer, renderExplorer } from './explorer.js';
@@ -17,9 +18,7 @@ function shell() {
       <button type="button" class="menu-button" aria-label="Mở danh sách trang" aria-expanded="false" aria-controls="sidebar">☰</button>
       <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">BP</span><span class="brand-name">SDCoreJS Blueprint</span></a>
       <ul class="stack-tabs" aria-label="Nhóm Blueprint">
-        <li><a class="stack-tab" data-stack="angular" href="#/">Angular</a></li>
-        <li><span class="stack-tab" aria-disabled="true">NestJS · sắp có</span></li>
-        <li><a class="stack-tab" data-stack="react" href="#/react">React / Next.js</a></li>
+        ${stacks.map(item => `<li><a class="stack-tab" data-stack="${item.id}" href="${item.href}">${item.title}</a></li>`).join('')}
       </ul>
       <span class="topbar-spacer"></span>
       <a class="gh-link" href="${esc(data.githubBlob)}angular/README.md">Markdown trên GitHub ↗</a>
@@ -103,12 +102,12 @@ function selectStack(stack) {
     if (link.dataset.stack === stack) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  const homeHash = stack === 'react' ? '#/react' : '#/';
+  const homeHash = stackInfo(stack).href;
   app.querySelector('.nav-home').href = homeHash;
   app.querySelector('.brand').href = homeHash;
   document.getElementById('page-search').value = '';
   app.querySelector('.nav-empty').hidden = true;
-  const groups = data.groups.filter(group => (group.stack ?? 'angular') === stack);
+  const groups = data.groups.filter(group => !group.archived && (group.stack ?? 'angular') === stack);
   app.querySelector('.nav-groups').innerHTML = groups.map(group => `<div class="nav-group" data-group="${esc(group.id)}">
           <p class="nav-group-title">${esc(group.no)} ${esc(group.name)}</p>
           <ul class="nav-list">${group.pages.map(page => `<li data-search="${esc(fold([page.no, page.title, data.pages[page.id].desc, ...data.pages[page.id].tldrText].join(' ')))}"><a class="nav-link" href="#/${page.id}" data-nav="${page.id}"><span class="no">${esc(page.no)}</span><span>${esc(page.title)}</span></a></li>`).join('')}</ul>
@@ -130,8 +129,9 @@ function setActiveNav(id) {
 
 function route() {
   const { id: targetId, step, invalid } = parseHash();
-  const id = targetId === 'react' ? null : targetId;
-  const stack = targetId === 'react' ? 'react' : data.pages[id]?.stack ?? 'angular';
+  const home = homeFor(targetId);
+  const id = home ? null : targetId;
+  const stack = home ?? data.pages[id]?.stack ?? 'angular';
   selectStack(stack);
   const main = document.getElementById('main');
   if (id && id === currentId && controller) {
@@ -148,7 +148,7 @@ function route() {
     document.title = 'Không tìm thấy · SDCoreJS Blueprint';
     main.innerHTML = `<div class="notfound"><h1 id="page-title" tabindex="-1">Không tìm thấy trang</h1><p style="margin-top:8px">Đường dẫn <code>${esc(location.hash)}</code> không khớp trang nào. <a href="#/">Về trang chủ</a>.</p></div>`;
   } else if (!id) {
-    document.title = 'SDCoreJS Blueprint · ' + (stack === 'react' ? 'React / Next.js' : 'Angular');
+    document.title = 'SDCoreJS Blueprint · ' + stackInfo(stack).title;
     main.innerHTML = renderHome(data, stack);
   } else {
     const page = data.pages[id];

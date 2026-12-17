@@ -80,7 +80,7 @@
     {
       "title": "Phạm vi dữ liệu",
       "ref": "angular/conventions/permission.md#phạm-vi-dữ-liệu",
-      "text": "Có quyền action không đồng nghĩa xem được mọi bản ghi. Server kiểm cả quyền action và quan hệ giữa user với bản ghi cho list lẫn detail. Assignment gắn với user, bản ghi cụ thể và trạng thái còn hiệu lực.",
+      "text": "Có quyền action không đồng nghĩa xem được mọi bản ghi. Server kiểm cả quyền action và quan hệ giữa user với bản ghi cho list lẫn detail. Assignment gắn với user, bản ghi cụ thể và trạng thái còn hiệu lực. Khi đổi phiên bên ngoài, gỡ form và đăng ký bảo vệ draft trước khi tải lại. Luôn có đường tải lại dự phòng.",
       "file": "scope-check",
       "lines": [1, 2],
       "focus": [3],

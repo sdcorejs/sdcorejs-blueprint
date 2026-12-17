@@ -50,3 +50,26 @@ test('ISR shares public data only and refreshes just the published locale on a v
   expect(await (await request.get('/en/catalog/cam')).text()).toContain('Orange');
   expect(await reads()).toBe(initial + 1);
 });
+
+test('CMS rename and withdrawal refresh index, sitemap and both slug paths', async ({ request }) => {
+  await request.post(api + '/reset');
+  const update = () => request.post(webhook, { headers, data: { ...data, slug: 'cam-sanh', previousSlug: 'cam' } });
+  const get = async url => (await request.get(url)).text();
+  await request.post(api + '/rename');
+  expect((await update()).status()).toBe(204);
+  expect(await get('/vi/catalog')).toContain('href="/vi/catalog/cam-sanh"');
+  expect(await get('/sitemap.xml')).toContain('/vi/catalog/cam-sanh</loc>');
+  const old = await request.get(path, { maxRedirects: 0 });
+  expect(old.status()).toBe(308);
+  expect(old.headers().location).toContain('/vi/catalog/cam-sanh');
+  expect(await get(path + '-sanh')).toContain('<h1>Cam</h1>');
+  await request.post(api + '/withdraw');
+  expect((await update()).status()).toBe(204);
+  expect(await get('/vi/catalog')).not.toContain('/vi/catalog/cam-sanh');
+  const sitemap = await get('/sitemap.xml');
+  expect(sitemap).not.toContain('/vi/catalog/cam-sanh');
+  expect(sitemap).toContain('/en/catalog/cam</loc>');
+  expect((await request.get(path + '-sanh')).status()).toBe(404);
+  await request.post(api + '/reset');
+  await update();
+});
