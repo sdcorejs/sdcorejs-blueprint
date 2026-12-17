@@ -22,7 +22,7 @@
         "t": "Sửa và xóa"
       },
       {
-        "t": "Điều phối API"
+        "t": "Kiểm quyền API"
       },
       {
         "t": "Đăng ký feature"
@@ -39,10 +39,12 @@
         0
       ],
       "lines": [
-        16,
+        17,
         19,
-        22,
-        25
+        21,
+        23,
+        25,
+        27
       ]
     },
     {
@@ -64,48 +66,55 @@
     {
       "title": "Tạo một lần",
       "ref": "nestjs/product.md#tạo-sửa-và-xóa",
-      "text": "Khóa theo tenant, actor và UUID. Thử lại cùng dữ liệu lấy phản hồi trước. Trùng khóa nhưng khác dữ liệu trả 409.",
+      "text": "runInTransaction dùng chung giao dịch cho khóa tạo, sản phẩm, audit và biên nhận. Cùng khóa và dữ liệu trả kết quả cũ. Đổi nội dung trả 409.",
       "file": "service",
       "focus": [
         2
       ],
       "lines": [
-        57,
         61,
-        63,
-        65,
-        70
+        64,
+        66,
+        67,
+        68,
+        74,
+        75
       ]
     },
     {
       "title": "Sửa và xóa",
       "ref": "nestjs/product.md#tạo-sửa-và-xóa",
-      "text": "So version sau khi chờ khóa. Đổi tên từ Next.js vẫn giữ mã và trạng thái. Khi xóa kiểm tra tồn khả dụng.",
+      "text": "So If-Match sau khi chờ khóa, kiểm lại phiên và cập nhật theo phiên bản. Dù trang đã bật canArchive, server kiểm tra lại tồn trước khi xóa mềm.",
       "file": "service",
       "focus": [
         3
       ],
       "lines": [
-        87,
-        94,
-        96,
-        104,
-        105
+        89,
+        91,
+        92,
+        93,
+        101,
+        107,
+        108
       ]
     },
     {
-      "title": "Điều phối API",
+      "title": "Kiểm quyền API",
       "ref": "nestjs/product.md#endpoint-và-phân-quyền",
-      "text": "Gửi đúng mã HTTP sau khi tạo và xóa. Phát ảnh chụp tồn qua SSE cho phiên còn quyền đọc.",
+      "text": "VerifiedPermissionGuard đọc mã @HasPermission trên từng route sau khi xác minh phiên. Kết nối SSE kiểm lại phiên ở mỗi lần đọc tồn.",
       "file": "controller",
       "focus": [
         4
       ],
       "lines": [
-        31,
-        41,
-        54,
-        63
+        12,
+        33,
+        42,
+        49,
+        55,
+        65,
+        75
       ]
     },
     {

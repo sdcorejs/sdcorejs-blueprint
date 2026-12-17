@@ -53,6 +53,14 @@
       "focus": [
         2
       ]
+    },
+    {
+      "title": "Khi dùng Core",
+      "ref": "nestjs/AGENTS.template.md#khi-triển-khai",
+      "text": "Lần theo phiên, quyền, điều kiện tenant và QueryRunner. Kiểm tra các cờ can do server tính, tên trường audit và ánh xạ cột khi nâng cấp.",
+      "focus": [
+        2
+      ]
     }
   ],
   "do": {

@@ -1,6 +1,19 @@
 # Handoff — SDCoreJS Blueprint
 
-Cập nhật ngày 16/12/2026, Asia/Saigon.
+Cập nhật ngày 17/12/2026, Asia/Saigon.
+
+## Core NestJS 1.4 và Blueprint
+
+Bản này tích hợp ba commit `63cfff5`, `4d0badd`, `125b49b` cùng phần nâng cấp dưới đây. Các mốc ngày 16/12 mô tả trạng thái trước tích hợp.
+
+- Consumer cài `@sdcorejs/nestjs@1.4.0` từ npm, khớp [tag v1.4.0](https://github.com/sdcorejs/sdcorejs-nestjs/releases/tag/v1.4.0) tại `eff0262`. TypeORM, platform-express và BullMQ dùng đúng peer của Core. Giữ TypeORM và PostgreSQL.
+- Identity xác minh phiên cho `VerifiedPermissionGuard` và gắn mã request của server. Chi tiết Product trả `canUpdate`, `canStar` và `canArchive`. Chỉ cho xóa khi có quyền và hết tồn, kiểm tra lại dưới khóa khi ghi.
+- Product dùng `@Scoped` với ID số, `updateVersioned` và `softDelete`. Truyền cùng QueryRunner cho dữ liệu, audit bắt buộc và biên nhận. Sales giữ khóa kho, lịch sử nghiệp vụ và outbox. Xem [migration Product](nestjs/product-data.md) và [luồng ghi](nestjs/product.md).
+- Site lấy phiên bản từ consumer. Mở `#/nestjs`, `#/nest-product-data/buoc-7` và `#/nest-product-data/buoc-8` để xem lệnh ghi và migration audit. Kiểm tra đồng bộ 52 trang, 45 Markdown và 100 block example.
+- Kiểm chứng trên Node 24.22.3 bằng `npm ci`, `npm ls` và `npm audit --omit=dev` ở consumer NestJS. Trích 35 file TypeScript và cấu hình ESLint. Build strict, lint và 24 test đạt trên PostgreSQL tạm. Đã kiểm tra ID trùng giữa tenant, ghi trùng, thay đổi tồn, lỗi audit và lỗi ghi biên nhận. Bộ riêng Angular và Next.js đạt lần lượt 56 và 33 ca Playwright. Angular Foundation, React Foundation và bộ tương thích SPA đều qua.
+- Cả 5 ca tích hợp Angular, Next.js, NestJS và PostgreSQL qua Playwright đều đạt. Kiểm tra trực tiếp CREATE, UPDATE và SOFT_DELETE sau khi đổi giao diện. Site qua 21 test và 136 ca Playwright, 10 ca bỏ qua theo cấu hình viewport.
+
+Mẫu chỉ tạo bảng audit cho database chưa có bảng này. Với host đã có bảng hệ thống, dùng [hướng dẫn nâng cấp](https://github.com/sdcorejs/sdcorejs-nestjs/blob/v1.4.0/docs/migration-1.4.md) theo từng module. JobRun và FileAttachment được mô tả trong tài liệu vận hành. Mẫu chạy outbox và dùng tham chiếu tệp, chưa bật scheduler hoặc dịch vụ lưu tệp thật. Không dùng phiên fixture ngoài bộ kiểm chứng.
 
 ## Chuẩn hóa sáu nhóm NestJS — 16/12/2026
 

@@ -1,9 +1,9 @@
 {
-  "desc": "Từ bảng giá đang có đến entity và repository cho hai frontend.",
+  "desc": "Mở rộng bảng giá, ghi theo tenant và giữ audit trong cùng giao dịch với sản phẩm.",
   "tldr": [
     "Giữ nguyên giá và tồn kho",
-    "Chọn trường trả về",
-    "Mọi truy vấn đều theo tenant"
+    "So phiên bản khi ghi",
+    "Lưu audit cùng giao dịch"
   ],
   "hero": {
     "type": "flow",
@@ -47,62 +47,67 @@
     {
       "title": "Nạp entity",
       "ref": "nestjs/product-data.md#cấu-hình-typeorm",
-      "text": "Khai báo migration theo thứ tự. Entity do module sở hữu đăng ký qua forFeature. Tắt synchronize.",
+      "text": "Đăng ký bốn migration và entity trong cùng DataSource. Giữ synchronize tắt và chạy migration trước khi nhận ghi.",
       "file": "db",
       "focus": [
         1
       ],
       "lines": [
-        7,
-        15,
-        16
+        6,
+        8,
+        9,
+        18,
+        19
       ]
     },
     {
       "title": "Khóa và phiên bản",
       "ref": "nestjs/product-data.md#entity-và-mapper",
-      "text": "Ánh xạ khóa ghép tenant và ID. Tách giá chưa niêm yết, trạng thái sử dụng và thời điểm xóa.",
+      "text": "Dùng @Scoped cho tenant trong khóa ghép và @VersionColumn cho số phiên bản. Ánh xạ deletedAt vào cột archived_at. Giá thuộc Sales và được loại khỏi truy vấn mặc định.",
       "file": "entity",
       "focus": [
         2
       ],
       "lines": [
-        5,
         6,
-        10,
+        7,
         11,
-        12
+        12,
+        13,
+        14,
+        15
       ]
     },
     {
       "title": "Trả DTO",
       "ref": "nestjs/product-data.md#entity-và-mapper",
-      "text": "Chọn rõ trường công khai. Chuyển ID thành chuỗi và chỉ thêm version khi lấy chi tiết.",
+      "text": "Dùng ActionFlags để định kiểu canUpdate, canArchive và canStar trên chi tiết. Chỉ bật canArchive khi có quyền ghi và tồn khả dụng bằng 0.",
       "file": "mapper",
       "focus": [
         3
       ],
       "lines": [
-        3,
         4,
-        7,
-        8
+        5,
+        8,
+        9,
+        12,
+        13
       ]
     },
     {
       "title": "Đọc theo tenant",
       "ref": "nestjs/product-data.md#repository-trong-giao-dịch",
-      "text": "Cùng tenant và điều kiện chưa xóa cho danh sách và chi tiết. Truy vấn ghi lấy khóa từ cùng manager.",
+      "text": "Lọc tenant, bỏ hàng đã xóa và khóa bản ghi khi ghi. Các câu SQL và query builder tùy biến cần tự giới hạn phạm vi.",
       "file": "repo",
       "focus": [
         4
       ],
       "lines": [
-        11,
-        16,
-        21,
-        31,
-        32
+        34,
+        42,
+        54,
+        55
       ]
     },
     {
@@ -114,17 +119,54 @@
         4
       ],
       "lines": [
-        41,
-        42,
-        45,
-        51,
-        52
+        62,
+        67,
+        72,
+        73
+      ]
+    },
+    {
+      "title": "Ghi theo phiên bản",
+      "ref": "nestjs/product-data.md#repository-trong-giao-dịch",
+      "text": "BaseRepository nhận ID số, lấy tenant từ context và yêu cầu ghi audit. Truyền cùng QueryRunner vào create, updateVersioned hoặc softDelete. Kiểm tra cả version lẫn tenant khi sửa.",
+      "focus": [
+        2
+      ],
+      "file": "repo",
+      "lines": [
+        13,
+        16,
+        18,
+        19,
+        78,
+        83,
+        84,
+        88
+      ]
+    },
+    {
+      "title": "Đối chiếu audit",
+      "ref": "nestjs/product-data.md#audit-product-với-core",
+      "text": "Dữ liệu cũ chưa rõ thời điểm giữ giá trị NULL. Tạo bảng lịch sử cho host mới. Host đã có bảng Core dùng migration nâng cấp để giữ lịch sử hiện hữu.",
+      "focus": [
+        0
+      ],
+      "file": "audit",
+      "lines": [
+        6,
+        7,
+        9,
+        11,
+        13,
+        14,
+        15,
+        17
       ]
     }
   ],
   "do": {
     "ref": "nestjs/product-data.md#repository-trong-giao-dịch",
-    "text": "Dùng cùng manager và lọc tenant khi truy vấn."
+    "text": "Truyền cùng QueryRunner cho ghi dữ liệu và lịch sử. Kiểm tra rollback khi audit thất bại."
   },
   "dont": {
     "ref": "nestjs/product-data.md#cấu-hình-typeorm",

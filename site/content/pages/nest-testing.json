@@ -36,7 +36,7 @@
     {
       "title": "Tranh chấp",
       "ref": "nestjs/testing.md#tranh-chấp-và-khôi-phục",
-      "text": "Hai đơn cùng cần 6 trong khi chỉ còn 9. Kiểm tra 200, 409 và còn 3. Thử rollback khi ghi audit hoặc outbox lỗi, rồi thử gửi lại khi bên nhận báo 503.",
+      "text": "Thử hai tenant trùng ID, hai lần sửa cùng phiên bản và nhập kho sau khi mở trang xóa. Gây lỗi ghi audit rồi lỗi biên nhận để kiểm tra rollback và gửi lại cùng khóa.",
       "focus": [
         1
       ]
@@ -53,7 +53,7 @@
     {
       "title": "Truy vết",
       "ref": "nestjs/testing.md#quan-sát-hệ-thống",
-      "text": "Đối chiếu X-Request-ID với log và sales_events. Đo thời gian chờ khóa và pool theo tải thực tế.",
+      "text": "Đối chiếu X-Request-ID với log, action-history của Product và sales_events. Sau luồng Angular → Next.js → Angular, kiểm ba thay đổi và các phiên bản 1, 2, 3.",
       "focus": [
         3
       ]

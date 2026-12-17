@@ -81,18 +81,21 @@ Khóa tạo có phạm vi tenant, actor và UUID. Bản ghi chống lặp lưu c
 
 Ghi thiếu phiên bản nhận 428. Khi nhận 412, giữ bản nháp và mở lại để đối chiếu. 409 báo xung đột mã, khóa tạo, phiên cũ hoặc còn hàng. Khóa theo tenant và ID trước khi cập nhật. Kiểm tra lại phiên sau khi chờ khóa. Đánh dấu yêu thích lưu theo actor và độc lập với version của sản phẩm.
 
+`runInTransaction` mở giao dịch một lần. Nếu trả lại biên nhận cũ, bỏ qua lệnh tạo và audit. Với cập nhật, dùng khóa để đối chiếu phiên và If-Match, sau đó `updateVersioned` sử dụng phiên bản đã kiểm tra ngay trong điều kiện ghi. Với xóa, giữ khóa đến khi kiểm tra tồn và gọi `softDelete`. Để TypeORM tăng `@VersionColumn` đúng một lần.
+
 <!-- example: src/modules/mdm/features/product/product.service.ts -->
 ```ts
 import { createHash } from 'node:crypto';
 import {
   ConflictException, ForbiddenException, Injectable, PreconditionFailedException,
 } from '@nestjs/common';
-import { DataSource, QueryFailedError, type EntityManager } from 'typeorm';
+import { runInTransaction } from '@sdcorejs/nestjs/core';
+import { DataSource, QueryFailedError, type QueryRunner } from 'typeorm';
 import { Identity, type Actor } from '../../../identity';
 import { Stock } from '../../../inventory';
 import type { ProductInput, ProductSearch } from './product.dto';
 import type { Product } from './product.entity';
-import { detail } from './product.mapper';
+import { actions, detail } from './product.mapper';
 import { ProductRepository } from './product.repository';
 
 @Injectable()
@@ -123,8 +126,11 @@ export class ProductService {
   async read(id: number) {
     const { actor, tenant, write } = this.viewer();
     const row = await this.repo.get(this.db.manager, tenant, id);
-    const starred = await this.repo.starred(this.db.manager, tenant, actor, id);
-    return { ...detail(row), starred, canArchive: write };
+    const [starred, stock] = await Promise.all([
+      this.repo.starred(this.db.manager, tenant, actor, id),
+      write ? this.stock.read(this.db.manager, tenant, [String(id)]) : undefined,
+    ]);
+    return { ...detail(row), starred, ...actions(write, stock?.[id]) };
   }
 
   async quantity(id: number, checkSession = false) {
@@ -142,7 +148,8 @@ export class ProductService {
     const keys: [string, string, string] = [user.tenant, user.actor, key];
     const digest = createHash('sha256').update(JSON.stringify(data)).digest('hex');
     try {
-      return await this.db.transaction(async tx => {
+      return await runInTransaction(this.db, async runner => {
+        const tx = runner.manager;
         await this.repo.lockIntent(tx, keys);
         await this.identity.lockSession(tx, user);
         const old = await this.repo.receipt(tx, keys);
@@ -151,7 +158,7 @@ export class ProductService {
           return { status: 200, data: old.response };
         }
         if (data.code?.toUpperCase().startsWith('AUTO-')) throw new ConflictException('CODE');
-        const saved = detail(await this.repo.create(tx, user.tenant, data));
+        const saved = detail(await this.repo.create(runner, data));
         await this.repo.remember(tx, keys, { digest, response: saved });
         return { status: 201, data: saved };
       });
@@ -164,43 +171,43 @@ export class ProductService {
   }
 
   private change<T>(scope: string | undefined, id: number, version: number | null,
-    save: (tx: EntityManager, row: Product, user: Actor) => Promise<T>) {
+    save: (runner: QueryRunner, row: Product, user: Actor) => Promise<T>) {
     const user = this.writer(scope);
-    return this.db.transaction(async tx => {
+    return runInTransaction(this.db, async runner => {
+      const tx = runner.manager;
       const row = await this.repo.get(tx, user.tenant, id, true);
       await this.identity.lockSession(tx, user);
       if (version !== null && row.version !== version) throw new PreconditionFailedException();
-      return save(tx, row, user);
+      return save(runner, row, user);
     });
   }
 
   update(scope: string | undefined, id: number, version: number, data: ProductInput) {
-    return this.change(scope, id, version, async (tx, row) => {
+    return this.change(scope, id, version, async (runner, row) => {
       if (data.code !== undefined && row.code !== data.code) throw new ConflictException('CODE');
-      row.name = data.name;
-      row.status = data.status ?? row.status;
-      row.version++;
-      return detail(await this.repo.save(tx, row));
+      return detail(await this.repo.update(runner, row, data));
     });
   }
 
   archive(scope: string | undefined, id: number, version: number) {
-    return this.change(scope, id, version, async (tx, row) => {
-      if (await this.stock.hasAvailable(tx, row.tenant, id)) throw new ConflictException('IN_STOCK');
-      row.archivedAt = new Date();
-      row.version++;
-      await this.repo.save(tx, row);
+    return this.change(scope, id, version, async (runner, row) => {
+      if (await this.stock.hasAvailable(runner.manager, row.tenant, id)) throw new ConflictException('IN_STOCK');
+      await this.repo.archive(runner, id);
     });
   }
 
   star(scope: string | undefined, id: number, starred: boolean) {
-    return this.change(scope, id, null, (tx, row, user) =>
-      this.repo.star(tx, row.tenant, user.actor, id, starred));
+    return this.change(scope, id, null, (runner, row, user) =>
+      this.repo.star(runner.manager, row.tenant, user.actor, id, starred));
   }
 }
 ```
 
 ## Endpoint và phân quyền
+
+`VerifiedPermissionGuard` yêu cầu các mã LIST cho danh sách, tìm kiếm và đếm, DETAIL cho chi tiết, tồn và SSE, CREATE cho tạo, UPDATE cho sửa và đánh dấu, DELETE cho xóa mềm. Service vẫn kiểm quyền trên bản ghi và điều kiện nghiệp vụ khi ghi.
+
+Dùng `can` + động từ cho quyền thao tác, chẳng hạn `canUpdate`, `canArchive`, `canStar`. `GET /products/:id` trả các cờ từ mapper đã định kiểu `ActionFlags`. `starred` mô tả trạng thái hiện có. Tên trạng thái mới nên dùng `is` hoặc `has`. Biên nhận và danh sách giữ nguyên cấu trúc. `canArchive` chỉ bật khi người dùng có quyền ghi và tồn khả dụng bằng 0. Cờ giúp UI chọn thao tác. Khi xóa, service kiểm tra lại tồn sau khi khóa vì số lượng có thể thay đổi từ lúc mở trang. DTO nghiêm ngặt từ chối cờ quyền do client gửi.
 
 Dùng response header khi SSR yêu cầu X-Include-View. Angular giữ scope gắn với lần tải quyền. Khi phát hiện thay đổi phiên, hủy UI cũ trước khi nạp lại. Trình duyệt gọi qua host cùng origin. Gateway kiểm tra origin và CSRF, chỉ chuyển tiếp những route và header cần dùng.
 
@@ -210,30 +217,37 @@ SSE gửi ảnh chụp tồn kho mới khi thay đổi, giới hạn 60 giây m�
 ```ts
 import {
   Body, Controller, Delete, Get, Headers, HttpCode, HttpException, Param,
-  Post, Put, Query, Res,
+  Post, Put, Query, Res, UseGuards,
 } from '@nestjs/common';
+import { HasPermission, VerifiedPermissionGuard } from '@sdcorejs/nestjs/auth';
 import type { Response } from 'express';
 import { setTimeout as pause } from 'node:timers/promises';
 import { favorite, identifier, intent, match, paging, parse, write } from './product.dto';
 import { ProductService } from './product.service';
 
 @Controller('products')
+@UseGuards(VerifiedPermissionGuard)
 export class ProductController {
   constructor(private readonly service: ProductService) {}
   private streams = 0;
 
+  @HasPermission('MDM_PRODUCT_C_LIST')
   @Get()
   list(@Query() request: unknown) { return this.service.list(paging(request, true)); }
 
+  @HasPermission('MDM_PRODUCT_C_LIST')
   @Post('search') @HttpCode(200)
   search(@Body() request: unknown) { return this.service.list(paging(request)); }
 
+  @HasPermission('MDM_PRODUCT_C_LIST')
   @Post('count') @HttpCode(200)
   count(@Body() request: unknown) { return this.service.list(paging(request), true); }
 
+  @HasPermission('MDM_PRODUCT_C_DETAIL')
   @Get(':id')
   read(@Param('id') id: string) { return this.service.read(parse(identifier, id)); }
 
+  @HasPermission('MDM_PRODUCT_C_CREATE')
   @Post()
   async create(@Headers('x-view-scope') scope: string | undefined, @Headers('idempotency-key') key: string,
     @Body() body: unknown, @Res({ passthrough: true }) res: Response) {
@@ -242,25 +256,30 @@ export class ProductController {
     return result.data;
   }
 
+  @HasPermission('MDM_PRODUCT_C_UPDATE')
   @Put(':id')
   update(@Headers('x-view-scope') scope: string, @Param('id') id: string,
     @Headers('if-match') version: string, @Body() body: unknown) {
     return this.service.update(scope, parse(identifier, id), match(version), parse(write, body));
   }
 
+  @HasPermission('MDM_PRODUCT_C_DELETE')
   @Delete(':id') @HttpCode(204)
   archive(@Headers('x-view-scope') scope: string, @Param('id') id: string, @Headers('if-match') version: string) {
     return this.service.archive(scope, parse(identifier, id), match(version));
   }
 
+  @HasPermission('MDM_PRODUCT_C_UPDATE')
   @Put(':id/star')
   star(@Headers('x-view-scope') scope: string, @Param('id') id: string, @Body() body: unknown) {
     return this.service.star(scope, parse(identifier, id), parse(favorite, body).starred);
   }
 
+  @HasPermission('MDM_PRODUCT_C_DETAIL')
   @Get(':id/stock')
   stock(@Param('id') id: string) { return this.service.quantity(parse(identifier, id)); }
 
+  @HasPermission('MDM_PRODUCT_C_DETAIL')
   @Get(':id/events')
   async events(@Param('id') raw: string, @Res() res: Response) {
     const id = parse(identifier, raw);

@@ -48,6 +48,14 @@ test('Angular creates → Next.js SSR edits → Angular finds by code and archiv
   await expect(page).toHaveURL(angular);
   await page.goto(next + '?q=Thanh');
   await expect(page.getByText('Không có sản phẩm')).toBeVisible();
+  const events = await api.db.query(`SELECT type,"userId","toData"->>'version' AS version
+    FROM "action-history" WHERE "tenantCode"='a' AND "table"='mdm_products' AND "tableId"=$1
+    ORDER BY ("toData"->>'version')::int`, [id]);
+  expect(events).toEqual([
+    { type: 'CREATE', userId: 'editor', version: '1' },
+    { type: 'UPDATE', userId: 'editor', version: '2' },
+    { type: 'SOFT_DELETE', userId: 'editor', version: '3' },
+  ]);
   expect((await api.call('a-editor', '/products/' + id)).status).toBe(404);
 });
 

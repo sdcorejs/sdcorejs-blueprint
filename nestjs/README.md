@@ -19,6 +19,12 @@ Một người lập đơn trên Next.js. Một người khác mở đơn bằng
 | Cưỡng chế hướng phụ thuộc và phạm vi cấu hình | [ESLint](conventions/eslint.md) |
 | Vận hành và kiểm chứng từ trình duyệt | [Kiểm thử](testing.md) |
 
+## Kết nối Core với dự án
+
+Mẫu dùng `@sdcorejs/nestjs@1.4.0` với TypeORM và PostgreSQL. Bắt đầu từ [host](architecture.md#ghép-host), rồi lần theo [phiên](identity.md), [repository](product-data.md) và [lệnh ghi](product.md). Đối chiếu [manifest](../validation/nestjs-consumer/package.json) và lockfile. Giữ đúng ba peer TypeORM, platform-express và BullMQ theo [hướng dẫn nâng cấp](https://github.com/sdcorejs/sdcorejs-nestjs/blob/v1.4.0/docs/migration-1.4.md). Kiểm tra `npm ls @sdcorejs/nestjs typeorm @nestjs/platform-express bullmq` sau khi cài. Một ứng dụng chỉ dùng một bản TypeORM cho entity, decorator và DI.
+
+Product minh họa quy trình xác minh quyền, ghi có điều kiện theo tenant và phiên bản, rồi lưu audit cùng giao dịch. Sales dùng chung phiên và giữ cách khóa theo từng lệnh nghiệp vụ. Nếu dự án dùng `BaseService`, chỉ bật `requireCanUpdate` sau khi mapper phía server tính quyền trên bản ghi đã khóa. Đối chiếu lại các cột `updatedAt`, `updatedBy`, `expiresAt` và cờ `can…` khi nâng từ phiên bản cũ.
+
 ## Chọn mức độ tách
 
 Mặc định dùng một ứng dụng Nest với module theo nghiệp vụ (modular monolith). Khi Sales và Inventory cần cùng cam kết một thay đổi, dùng chung giao dịch PostgreSQL giúp tránh trạng thái đơn đã duyệt nhưng kho chưa giữ. Tách service độc lập khi có yêu cầu triển khai, cô lập lỗi hoặc tải riêng đủ lớn để chấp nhận đồng bộ bất đồng bộ. Khi đó phải định nghĩa trạng thái chờ, giới hạn thời gian và cách bù trừ.

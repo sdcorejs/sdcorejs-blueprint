@@ -1,11 +1,12 @@
 # Kiểm chứng NestJS và PostgreSQL
 
-Dùng Node 24, tài khoản thường, Linux x64 hoặc môi trường có binary của embedded-postgres tương ứng. [Manifest](package.json) khóa NestJS, TypeScript, Core và PostgreSQL. Hai gói TypeORM và platform-express dùng bản backport đúng peer dependency của [@sdcorejs/nestjs](https://github.com/sdcorejs/sdcorejs-nestjs) theo commit cố định và integrity trong lockfile. Khi nâng Core phải kiểm lại peer, không bỏ kiểm tra dependency.
+Dùng Node 24, tài khoản thường, Linux x64 hoặc môi trường có binary của embedded-postgres tương ứng. [Manifest](package.json) khóa NestJS, TypeScript, Core và PostgreSQL. Ba gói TypeORM, platform-express và BullMQ dùng bản backport đúng peer dependency của [@sdcorejs/nestjs](https://github.com/sdcorejs/sdcorejs-nestjs) theo commit cố định và integrity trong lockfile. Khi nâng Core phải kiểm lại peer, không bỏ kiểm tra dependency.
 
 ## Chạy từ root
 
 ```sh
 npm ci --prefix validation/nestjs-consumer
+npm ls --prefix validation/nestjs-consumer @sdcorejs/nestjs typeorm @nestjs/platform-express bullmq
 npm --prefix validation/nestjs-consumer run check
 ```
 

@@ -17,6 +17,10 @@ Test dùng controller, guard, Core context, service, TypeORM và driver PostgreS
 
 | Tình huống | Kết quả cần thấy |
 | --- | --- |
+| Viewer gửi canUpdate và header giả, DTO không hợp lệ | 403 trước khi xử lý DTO. Cùng payload từ editor trả 400 |
+| Tenant B sửa sản phẩm có cùng ID với tenant A | Chỉ bản ghi B tăng version. Audit gắn B, đúng request ID và che giá |
+| Hai lần tạo, hai lần sửa cùng phiên bản, sau đó xóa mềm | Một CREATE, một UPDATE và một SOFT_DELETE, lần lượt ở version 1, 2, 3 |
+| Audit hoặc biên nhận Product không ghi được | Rollback cả ba bảng. Thử lại cùng khóa chỉ tạo một sản phẩm và một audit |
 | Mặt hàng mới chưa có dòng tồn | Danh mục vẫn mở được, tồn bằng 0 và gửi đơn nhận 409 |
 | Hai lần tạo cùng ID và cùng nội dung | Cùng bản ghi, không thêm phiên bản |
 | Hai lệnh duyệt giống nhau | Cùng kết quả, một lần giữ kho và một audit |
@@ -25,6 +29,7 @@ Test dùng controller, guard, Core context, service, TypeORM và driver PostgreS
 | Chờ khóa đơn trong khi phiên bị thu hồi | 401, không có bản ghi mới |
 | Ghi outbox thất bại khi duyệt | Đơn vẫn submitted, tồn và audit không đổi |
 | Bên nhận thông báo trả 503 | Hai worker tranh cùng một sự kiện, thử lại với cùng ID, dừng sau 5 lần |
+| Nhập kho sau khi trang đã bật canArchive | Xóa bị từ chối với 409, version giữ nguyên, tải lại thấy canArchive bằng false |
 | Tab khác sửa sản phẩm trước khi xóa | 412, người dùng đối chiếu rồi xác nhận lại |
 | Ghi audit thất bại | 500 kèm request ID, không lộ chi tiết DB, rollback rồi có thể thử lại |
 
@@ -49,6 +54,8 @@ Với Product, thử tạo từ Angular, mở bằng SSR, đổi tên trên Next
 Playwright cấp cookie phiên kiểm thử. Luồng chưa kiểm đăng nhập qua IdP, lưu tệp ngoài, cân bằng tải hoặc nhiều vùng triển khai. Gateway Angular chuyển tiếp Sales, quyền và Product trên hai mount được phép. Hai frontend vẫn có bộ Product độc lập. Worker dùng HTTP cục bộ giả lập bên nhận, không gọi dịch vụ ngoài.
 
 ## Quan sát hệ thống
+
+Với Product, đối chiếu `X-Request-ID` với `"action-history"."requestId"`, tenant, actor và version trước/sau thao tác. Lần gửi lại cùng khóa có request ID mới nhưng dùng biên nhận cũ. Trong luồng Angular tạo, Next.js sửa và Angular xóa, kiểm trực tiếp ba sự kiện trong PostgreSQL.
 
 Dùng X-Request-ID trong phản hồi để tìm log cùng status và thời gian xử lý. Với lệnh mới, đối chiếu sales_events.request_id và phiên bản. Replay tạo log mới nhưng không tạo thêm sự kiện. Chỉ cấp quyền đọc audit theo nhiệm vụ và có thời hạn lưu. Không log token, body, giá trị bind hoặc nội dung tệp.
 

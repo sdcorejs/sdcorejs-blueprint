@@ -41,11 +41,11 @@
       ],
       "file": "tree",
       "lines": [
-        13,
         14,
-        17,
-        30,
-        33
+        15,
+        18,
+        31,
+        34
       ]
     },
     {
@@ -62,6 +62,14 @@
       "text": "Kiểm [hai giao diện](testing.md) với phiên mô phỏng. Dùng HTTP loopback cho bên nhận sự kiện. Catalog công khai và SQLite vẫn có bộ thử riêng.",
       "focus": [
         3
+      ]
+    },
+    {
+      "title": "Kết nối Core",
+      "ref": "nestjs/README.md#kết-nối-core-với-dự-án",
+      "text": "Đối chiếu manifest, lockfile và ba peer dùng chung trước khi chạy. Theo một lần sửa Product từ phiên đã xác minh đến bản ghi audit và phiên bản mới. Sales điều phối khóa kho trong giao dịch riêng.",
+      "focus": [
+        1
       ]
     }
   ],

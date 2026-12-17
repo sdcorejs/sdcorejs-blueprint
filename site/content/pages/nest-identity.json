@@ -1,7 +1,7 @@
 {
-  "desc": "Lấy danh tính từ phiên hợp lệ, kiểm tra lại trước khi ghi.",
+  "desc": "Tra phiên, thiết lập quyền trong ContextService và kiểm tra lại trước khi ghi.",
   "tldr": [
-    "Guard áp dụng cho từng request",
+    "Xác minh phiên trước khi kiểm quyền",
     "Scope nhận biết tab cũ",
     "Quyền xem áp dụng cả lịch sử"
   ],
@@ -33,55 +33,64 @@
       ],
       "file": "identity",
       "lines": [
-        21,
         25,
         26,
-        29
+        28,
+        29,
+        30,
+        31
       ]
     },
     {
       "title": "Gắn danh tính",
       "ref": "nestjs/identity.md#guard-và-request-context",
-      "text": "Kiểm scope trước khi đưa danh tính đã xác minh vào ContextService của Core. Đọc lại trong cùng request.",
+      "text": "Kiểm scope, gắn verified-principal và quyền từ phiên vào ContextService. Dùng mã request do server sinh để nối log HTTP với audit.",
       "focus": [
         1
       ],
       "file": "identity",
       "lines": [
-        32,
+        33,
         34,
+        37,
         38,
-        39
+        39,
+        40,
+        41
       ]
     },
     {
       "title": "Khóa phiên",
       "ref": "nestjs/identity.md#quyền-trên-đơn-hàng",
-      "text": "Sau khi chờ khóa đơn, kiểm lại quyền trong giao dịch. Phiên đã thu hồi không được ghi.",
+      "text": "Khi đã giữ khóa sản phẩm hoặc đơn, kiểm lại phiên và quyền trong giao dịch để phát hiện thay đổi lúc chờ.",
       "focus": [
         2
       ],
       "file": "identity",
       "lines": [
-        51,
-        54,
-        55,
-        61
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
       ]
     },
     {
       "title": "Giới hạn dữ liệu",
       "ref": "nestjs/identity.md#guard-và-request-context",
-      "text": "Phiên Product có quyền đọc và ghi riêng. Angular nhận danh sách quyền và scope. Next.js nhận cờ quyền trong lần đọc SSR hoặc qua session.",
+      "text": "GET /permissions và VerifiedPermissionGuard dùng chung mã quyền do server tính. Angular nhận scope cùng danh sách quyền, Next.js đọc cờ khi SSR hoặc qua session.",
       "focus": [
         3
       ],
       "file": "identity",
       "lines": [
-        72,
-        74,
-        85,
-        98
+        79,
+        81,
+        84,
+        95,
+        107,
+        108
       ]
     }
   ],

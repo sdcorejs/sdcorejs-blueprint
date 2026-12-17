@@ -36,10 +36,10 @@
         2,
         3,
         4,
-        13,
-        18,
-        22,
-        33
+        14,
+        19,
+        23,
+        34
       ]
     },
     {
@@ -64,24 +64,30 @@
         0
       ],
       "lines": [
-        27,
-        29,
-        40,
+        28,
+        30,
         41,
-        42
+        42,
+        43
       ]
     },
     {
       "title": "Ghép module",
       "ref": "nestjs/architecture.md#ghép-host",
-      "text": "Host cấp Core, cấu hình pool và ghép Identity với Sales. Tắt synchronize.",
+      "text": "Gọi SdCoreModule.forRoot một lần. Host ghép các module và đối chiếu tenant của tài nguyên với phiên trước khi ghi audit. Truyền recorder trực tiếp vào repository Product.",
       "focus": [
         1
       ],
       "file": "host",
       "lines": [
         14,
-        15
+        15,
+        16,
+        17,
+        18,
+        20,
+        23,
+        24
       ]
     },
     {

@@ -16,6 +16,7 @@ src/
       initial.ts
       product.ts
       outbox.ts
+      product-audit.ts
   shared/filters/api-errors.filter.ts
   modules/
     identity/
@@ -154,7 +155,16 @@ export class AppModule {
     return {
       module: AppModule,
       imports: [
-        SdCoreModule.forRoot(), DatabaseModule.register(url),
+        SdCoreModule.forRoot({
+          actionHistory: {
+            registerAsHistoryRecorder: false,
+            resolveResourceTenant: ({ context, resourceScope }) =>
+              typeof resourceScope.tenant === 'string' && resourceScope.tenant === context.tenant
+                ? resourceScope.tenant : undefined,
+            redactFields: ['price'],
+          },
+        }),
+        DatabaseModule.register(url),
         IdentityModule, MdmModule, SalesModule,
       ],
     };
@@ -208,7 +218,16 @@ Xem [cấu hình và tác vụ nền](operations.md) cho `main.ts`, cấu hình 
 
 Đọc URL qua cấu hình đã kiểm tra của host, gọi `createApi(url, log)` rồi `app.listen`. Bật shutdown hooks cho tiến trình phục vụ lâu dài. Kiểm tra kết nối và trạng thái migration khi đánh giá readiness. Nếu dùng CLI TypeORM, chia sẻ danh sách migration và tách credential DDL khỏi tài khoản chạy ứng dụng. Chọn pool theo tổng số replica và hạn mức DB. Các timeout trong ví dụ cần điều chỉnh theo số đo.
 
-Phân biệt hai nhu cầu. CRUD đơn giản có thể dùng BaseRepository và cột @Scoped của Core khi đã cấu hình strategy. Lệnh nhiều bảng cần mô tả rõ khóa và phép chuyển trạng thái. Mẫu dùng SQL tham số hóa qua TypeORM, tự lọc tenant trên từng truy vấn. Core cung cấp request context. Không mặc định SQL viết tay nhận bộ lọc tenant của BaseRepository.
+Với `@sdcorejs/nestjs` 1.4, chọn cách tích hợp theo nghiệp vụ.
+
+| Nhu cầu | Phần Core dùng trong mẫu | Phần host chịu trách nhiệm |
+| --- | --- | --- |
+| Phiên đăng nhập và quyền Product | `ContextService`, `VerifiedPermissionGuard` | Tra phiên, gán quyền, đối chiếu scope và kiểm lại sau khi chờ khóa |
+| Ghi một sản phẩm | `BaseRepository`, `@Scoped`, `updateVersioned` | Chọn trường được sửa, so If-Match, kiểm tồn và mã |
+| Ghi nhiều bảng | `runInTransaction` và `AuditLogService` cho Product | Chia sẻ QueryRunner cho sản phẩm, biên nhận và audit. Sales giữ lệnh SQL, khóa kho, lịch sử và outbox trong một giao dịch riêng |
+| Truy vấn tùy biến | `ContextService` cung cấp tenant đã xác minh | Gắn tenant vào từng câu SQL, join, query builder và khóa. `@Scoped` chỉ có hiệu lực ở đường gọi qua repository của Core |
+
+Host truyền recorder trực tiếp vào repository cần audit. `resolveResourceTenant` so tenant trên bản ghi với phiên. Mẫu không mở API đọc audit Product. Muốn mở phải cấu hình `authorizeRead` theo tài nguyên và quyền người đọc, giới hạn trường trả về và thời gian lưu. Lịch sử chuyển trạng thái đơn hàng vẫn thuộc Sales.
 
 ## Nghiệm thu
 

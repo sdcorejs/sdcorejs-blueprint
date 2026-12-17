@@ -10,6 +10,8 @@ Không lấy vai trò hay tenant từ body hoặc header tự khai. Scope là m�
 
 Guard chung áp dụng cho mọi endpoint của ví dụ. Chỉ sau khi tìm thấy phiên mới gọi `ContextService.setIdentity`. Trích đúng phần đã xác minh cho các module khác. Mỗi HTTP request có context riêng. Job chạy ngoài HTTP phải có danh tính hệ thống và phạm vi công việc tường minh.
 
+Phiên là nguồn duy nhất cho cả `GET /permissions` và `VerifiedPermissionGuard`. Guard toàn cục kiểm token trước. Guard Product đối chiếu `@HasPermission` sau đó, trước khi controller xử lý DTO. Dùng ID do middleware gắn lên response để nối log HTTP với audit. Bỏ qua các header tự khai quyền, tenant và request ID.
+
 <!-- example: src/modules/identity/features/session/session.module.ts -->
 ```ts
 import { createHash } from 'node:crypto';
@@ -27,11 +29,16 @@ export type Actor = Readonly<{
   read: boolean; write: boolean;
 }>;
 
+function productPermissions({ read, write }: Actor) {
+  const grants = write ? ['LIST', 'DETAIL', 'CREATE', 'UPDATE', 'DELETE'] : read ? ['LIST', 'DETAIL'] : [];
+  return grants.map(action => 'MDM_PRODUCT_C_' + action);
+}
+
 @Injectable()
 export class Identity {
   constructor(private readonly context: ContextService, private readonly db: DataSource) {}
 
-  async authenticate(request: Request) {
+  async authenticate(request: Request, requestId: string) {
     const token = /^Bearer ([\w.-]{1,256})$/.exec(request.headers.authorization ?? '')?.[1];
     if (!token) throw new UnauthorizedException();
     const hash = createHash('sha256').update(token).digest('hex');
@@ -45,7 +52,9 @@ export class Identity {
     }
     this.context.setIdentity({
       userId: actor.actor, tenant: actor.tenant, roles: actor.role ? [actor.role] : [],
+      permissions: productPermissions(actor),
     }, 'verified-principal', Object.freeze(actor));
+    this.context.set('requestId', requestId);
   }
 
   current(): Actor {
@@ -82,10 +91,13 @@ class SessionGuard implements CanActivate {
   async canActivate(context: ExecutionContext) {
     const http = context.switchToHttp();
     const req = http.getRequest<Request>();
-    await this.identity.authenticate(req);
+    const response = http.getResponse<Response>();
+    const requestId = response.getHeader('X-Request-ID');
+    if (typeof requestId !== 'string') throw new Error('Missing server request ID');
+    await this.identity.authenticate(req, requestId);
     if (req.get('X-Include-View') === '1') {
       const { scope, write } = this.identity.current();
-      http.getResponse<Response>().set({ 'X-View-Scope': scope, 'X-Can-Write': write ? '1' : '0' });
+      response.set({ 'X-View-Scope': scope, 'X-Can-Write': write ? '1' : '0' });
     }
     return true;
   }
@@ -107,10 +119,9 @@ class PermissionsController {
 
   @Get()
   list(@Res({ passthrough: true }) res: Response) {
-    const { scope, read, write } = this.identity.current();
-    res.setHeader('X-View-Scope', scope);
-    const grants = write ? ['LIST', 'DETAIL', 'CREATE', 'UPDATE', 'DELETE'] : read ? ['LIST', 'DETAIL'] : [];
-    return grants.map(action => 'MDM_PRODUCT_C_' + action);
+    const actor = this.identity.current();
+    res.setHeader('X-View-Scope', actor.scope);
+    return productPermissions(actor);
   }
 }
 

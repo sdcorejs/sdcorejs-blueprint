@@ -1793,11 +1793,12 @@
       },
       "checklist": "nestjs/README.md#nghiệm-thu",
       "locks": {
-        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-5fb6ea6b70e42cfe",
-        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-875aa00f14ca1e8e",
-        "section:nestjs/README.md": "sha256-6bb45a9a57bced60",
+        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-38be108f3a015e38",
+        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-667f74b34fccecb7",
+        "section:nestjs/README.md": "sha256-b1ebed69998d4d51",
         "section:nestjs/README.md#bắt-đầu-từ-một-đơn-hàng": "sha256-2e3ea923e825f845",
         "section:nestjs/README.md#chọn-mức-độ-tách": "sha256-8f025fb5f51679c2",
+        "section:nestjs/README.md#kết-nối-core-với-dự-án": "sha256-21133c2c3041a9d1",
         "section:nestjs/README.md#kiểm-chứng": "sha256-674bb9a9ed838dcb",
         "section:nestjs/README.md#nghiệm-thu": "sha256-076750f92f05e7b5"
       }
@@ -1842,21 +1843,21 @@
       },
       "checklist": "nestjs/architecture.md#nghiệm-thu",
       "locks": {
-        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-5fb6ea6b70e42cfe",
+        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-38be108f3a015e38",
         "block:nestjs/architecture.md#thư-mục-cấp-dự-án[0]": "sha256-a794cab8dad1a307",
         "example:src/app.config.ts": "sha256-eef3cab009c639e6",
-        "example:src/app.module.ts": "sha256-d495820333d2534c",
+        "example:src/app.module.ts": "sha256-b6ac321959beaf67",
         "example:src/modules/identity/index.ts": "sha256-80495fa578cc35a6",
         "example:src/modules/inventory/index.ts": "sha256-42a2138a204cb40f",
         "example:src/modules/mdm/index.ts": "sha256-13a51665c71ec447",
         "example:src/modules/sales/index.ts": "sha256-67691d92c3b0b80d",
-        "section:nestjs/architecture.md": "sha256-be586b11092deb5f",
-        "section:nestjs/architecture.md#ghép-host": "sha256-17331b301b405a14",
+        "section:nestjs/architecture.md": "sha256-466b8a549b816b1a",
+        "section:nestjs/architecture.md#ghép-host": "sha256-94c771300a64832f",
         "section:nestjs/architecture.md#nghiệm-thu": "sha256-60c51574a38464bf",
-        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-875aa00f14ca1e8e",
+        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-667f74b34fccecb7",
         "section:nestjs/architecture.md#quy-ước-module-và-feature": "sha256-e2d3fabebb8d9602",
         "section:nestjs/architecture.md#thư-mục-cấp-dự-án": "sha256-454bc0f7ce702785",
-        "section:nestjs/architecture.md#tích-hợp-vào-dự-án": "sha256-3e7d6710a8b62803"
+        "section:nestjs/architecture.md#tích-hợp-vào-dự-án": "sha256-c55e0b84dab6f5ae"
       }
     },
     "nest-identity": {
@@ -1874,9 +1875,9 @@
       },
       "checklist": "nestjs/identity.md#nghiệm-thu",
       "locks": {
-        "example:src/modules/identity/features/session/session.module.ts": "sha256-8e0ce339e914c5fe",
-        "section:nestjs/identity.md": "sha256-78817e96c6acce4c",
-        "section:nestjs/identity.md#guard-và-request-context": "sha256-e1e8dde84d2e45f8",
+        "example:src/modules/identity/features/session/session.module.ts": "sha256-f03a83f22889f559",
+        "section:nestjs/identity.md": "sha256-6c7f08399a684240",
+        "section:nestjs/identity.md#guard-và-request-context": "sha256-cfbbce5bae18637f",
         "section:nestjs/identity.md#nghiệm-thu": "sha256-70f9651f69d2650e",
         "section:nestjs/identity.md#nguồn-danh-tính": "sha256-69803c0aa0d88764",
         "section:nestjs/identity.md#quyền-trên-đơn-hàng": "sha256-901c7c4d1f213df8"
@@ -2009,12 +2010,12 @@
       "locks": {
         "block:nestjs/testing.md#hai-giao-diện[0]": "sha256-2bdcdbbfb3831c96",
         "block:nestjs/testing.md#kiểm-tra-http[0]": "sha256-acacc4117216f0d8",
-        "section:nestjs/testing.md": "sha256-d5bc434d3833fdbc",
+        "section:nestjs/testing.md": "sha256-dbb933c633b7003b",
         "section:nestjs/testing.md#hai-giao-diện": "sha256-3c755961da17f0e2",
         "section:nestjs/testing.md#kiểm-tra-http": "sha256-13c075da74e05cfa",
         "section:nestjs/testing.md#nghiệm-thu": "sha256-9ce216161984b512",
-        "section:nestjs/testing.md#quan-sát-hệ-thống": "sha256-5522b1714d564379",
-        "section:nestjs/testing.md#tranh-chấp-và-khôi-phục": "sha256-241541df7e5d2206"
+        "section:nestjs/testing.md#quan-sát-hệ-thống": "sha256-1c53bd4c66d547ab",
+        "section:nestjs/testing.md#tranh-chấp-và-khôi-phục": "sha256-e7bf16fbafbf3bab"
       }
     },
     "bp-ai": {
@@ -2079,12 +2080,13 @@
       },
       "checklist": "nestjs/AGENTS.template.md#kiểm-tra-trước-bàn-giao",
       "locks": {
-        "section:nestjs/AGENTS.template.md": "sha256-58fb0180bdee3c90",
+        "section:nestjs/AGENTS.template.md": "sha256-ee7cbe6c1f3f7313",
         "section:nestjs/AGENTS.template.md#chọn-cấu-trúc": "sha256-44be7c558b310cad",
+        "section:nestjs/AGENTS.template.md#khi-triển-khai": "sha256-d960e5bc107d636c",
         "section:nestjs/AGENTS.template.md#kiểm-tra-trước-bàn-giao": "sha256-27c2f1ff0832411b",
         "section:nestjs/AGENTS.template.md#phạm-vi": "sha256-3d68e61f19530460",
         "section:nestjs/README.md#ai-review-và-áp-dụng": "sha256-8a1be310e65a3d00",
-        "template:nestjs/AGENTS.template.md": "sha256-7591625b0acf74d5"
+        "template:nestjs/AGENTS.template.md": "sha256-3cb15d0b1397b9ed"
       }
     },
     "nest-product-data": {
@@ -2110,21 +2112,26 @@
         },
         "repo": {
           "example": "src/modules/mdm/features/product/product.repository.ts"
+        },
+        "audit": {
+          "example": "src/database/migrations/product-audit.ts"
         }
       },
       "checklist": "nestjs/product-data.md#nghiệm-thu",
       "locks": {
-        "example:src/database/database.module.ts": "sha256-cb6b7bb6ddddaa10",
+        "example:src/database/database.module.ts": "sha256-50fbd22636318cc3",
+        "example:src/database/migrations/product-audit.ts": "sha256-a462226607ae7d5a",
         "example:src/database/migrations/product.ts": "sha256-ac9323b0855d5de3",
-        "example:src/modules/mdm/features/product/product.entity.ts": "sha256-b1207f76614351cc",
-        "example:src/modules/mdm/features/product/product.mapper.ts": "sha256-856e95def2610799",
-        "example:src/modules/mdm/features/product/product.repository.ts": "sha256-0a6a1c9629f47b98",
-        "section:nestjs/product-data.md": "sha256-b959cd675fd67213",
-        "section:nestjs/product-data.md#cấu-hình-typeorm": "sha256-81f30d4e7e5d968b",
+        "example:src/modules/mdm/features/product/product.entity.ts": "sha256-b2d2c63c3cd73a26",
+        "example:src/modules/mdm/features/product/product.mapper.ts": "sha256-6918f4f29f7b06f4",
+        "example:src/modules/mdm/features/product/product.repository.ts": "sha256-fd66f3412f7b420e",
+        "section:nestjs/product-data.md": "sha256-382a6a9debf43798",
+        "section:nestjs/product-data.md#audit-product-với-core": "sha256-eb5af6e39a07c92d",
+        "section:nestjs/product-data.md#cấu-hình-typeorm": "sha256-314be4522defe63d",
         "section:nestjs/product-data.md#chuyển-đổi-dữ-liệu-đang-có": "sha256-d8fe9e8e55ea9aaf",
-        "section:nestjs/product-data.md#entity-và-mapper": "sha256-e1b634c699864429",
-        "section:nestjs/product-data.md#nghiệm-thu": "sha256-9c7383aa0dae62c8",
-        "section:nestjs/product-data.md#repository-trong-giao-dịch": "sha256-f4da10030b4a95e5"
+        "section:nestjs/product-data.md#entity-và-mapper": "sha256-b4a127099f4f4fb7",
+        "section:nestjs/product-data.md#nghiệm-thu": "sha256-fb35952b0e3bd31e",
+        "section:nestjs/product-data.md#repository-trong-giao-dịch": "sha256-7656c16eb893a658"
       }
     },
     "nest-product": {
@@ -2154,18 +2161,18 @@
       },
       "checklist": "nestjs/product.md#nghiệm-thu",
       "locks": {
-        "example:src/modules/mdm/features/product/product.controller.ts": "sha256-94a2f5fca15dcfa2",
+        "example:src/modules/mdm/features/product/product.controller.ts": "sha256-3c84cfb7bfb82b92",
         "example:src/modules/mdm/features/product/product.dto.ts": "sha256-ea0538e6f0a83028",
         "example:src/modules/mdm/features/product/product.module.ts": "sha256-c7223b488f2f7577",
-        "example:src/modules/mdm/features/product/product.service.ts": "sha256-15805b8a6f6a7727",
+        "example:src/modules/mdm/features/product/product.service.ts": "sha256-3e389b1222f8d48d",
         "example:src/modules/mdm/mdm.module.ts": "sha256-8b31fb2d9bd5462d",
-        "section:nestjs/product.md": "sha256-bdf2df790d63fb18",
+        "section:nestjs/product.md": "sha256-360dd2a6165154a3",
         "section:nestjs/product.md#chuẩn-hóa-đầu-vào": "sha256-cc3a1d2222131a5c",
         "section:nestjs/product.md#đăng-ký-trong-module": "sha256-2114a22d5dfc245f",
-        "section:nestjs/product.md#endpoint-và-phân-quyền": "sha256-fada6b49b18008d2",
+        "section:nestjs/product.md#endpoint-và-phân-quyền": "sha256-b53bfd071f7564e7",
         "section:nestjs/product.md#hai-cách-gọi-một-hợp-đồng": "sha256-e6fa9d70b3ff620f",
         "section:nestjs/product.md#nghiệm-thu": "sha256-0cebf0614b006b3e",
-        "section:nestjs/product.md#tạo-sửa-và-xóa": "sha256-4b767fdef6d9394e"
+        "section:nestjs/product.md#tạo-sửa-và-xóa": "sha256-6cc33904e26463ab"
       }
     },
     "nest-operations": {
@@ -2204,10 +2211,11 @@
         "example:src/integrations/notification/notification.client.ts": "sha256-788c7eb26c00139a",
         "example:src/main.ts": "sha256-0c82db0a6a1f6935",
         "example:src/workers/outbox.worker.ts": "sha256-49e82c6ef8f08cfa",
-        "section:nestjs/operations.md": "sha256-569f9b0af8e567cf",
+        "section:nestjs/operations.md": "sha256-1a0f820a19b51d12",
         "section:nestjs/operations.md#khởi-động-an-toàn": "sha256-7437b9f616a4f21c",
         "section:nestjs/operations.md#nghiệm-thu": "sha256-b3c66199070ba122",
         "section:nestjs/operations.md#outbox-và-chủ-giao-dịch": "sha256-247686eff5c2cfdc",
+        "section:nestjs/operations.md#tác-vụ-và-tệp-trong-core": "sha256-2d18c18e1579d4c8",
         "section:nestjs/operations.md#tích-hợp-và-thử-lại": "sha256-019a8268a924a401",
         "section:nestjs/operations.md#worker-định-kỳ": "sha256-bf45f3ac41be1db2"
       }

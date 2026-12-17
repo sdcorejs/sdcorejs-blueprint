@@ -202,6 +202,14 @@ export async function deliver(outbox: Outbox, client: Pick<NotificationClient, '
 }
 ```
 
+## Tác vụ và tệp trong Core
+
+Mẫu Sales cần lưu thông báo cùng lúc duyệt đơn nên dùng outbox và gửi lại với cùng mã sự kiện. Khi bổ sung cron độc lập như dọn phiên hết hạn, dùng `JobRunService.runExclusive` với khóa theo tenant và kỳ chạy. Gia hạn lease cho việc dài, ngừng ghi khi mất lease, thiết kế thao tác có thể thử lại. Với hệ thống cũ, dừng worker, chờ các lần chạy RUNNING kết thúc rồi áp dụng `JobRunLease1797100000000` trong giao dịch trước khi khởi động worker mới.
+
+Mẫu Sales hiện chỉ lưu tham chiếu tệp theo hợp đồng của đơn. Khi bổ sung upload thực, dùng `FileStorageService` và `FileAttachment`. Kiểm quyền trên cả tài nguyên và tệp trước khi gắn, đọc hoặc tháo. Gắn liên kết cùng giao dịch lưu đơn và chỉ dọn tệp khi không còn liên kết. Phân biệt `uploadExpiresAt` và `urlExpiresAt`. Nếu đã dùng bảng uploaded_file, áp dụng `FileAttachments1797100000002` kể cả khi chưa bật chức năng gắn nhiều tệp.
+
+Hai module này tùy nhu cầu. Mẫu không bật lịch chạy hay lưu tệp thật. Xem [quy trình nâng cấp](https://github.com/sdcorejs/sdcorejs-nestjs/blob/v1.4.0/docs/migration-1.4.md) để chọn migration phù hợp và kiểm tra bản sao lưu.
+
 ## Nghiệm thu
 
 - [ ] Sai cấu hình chặn khởi động. Migration là job riêng, API không tự đồng bộ schema.

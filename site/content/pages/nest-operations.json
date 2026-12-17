@@ -122,6 +122,21 @@
         12,
         17
       ]
+    },
+    {
+      "title": "Chọn module Core",
+      "ref": "nestjs/operations.md#tác-vụ-và-tệp-trong-core",
+      "text": "Outbox lưu sự kiện cùng đơn. Khi có cron độc lập, dùng JobRunService với lease theo kỳ chạy. Khi có upload, kiểm quyền trên tài nguyên và tệp trước khi gắn FileAttachment. Chọn migration theo module đã dùng.",
+      "focus": [
+        3
+      ],
+      "file": "worker",
+      "lines": [
+        4,
+        7,
+        9,
+        17
+      ]
     }
   ],
   "do": {

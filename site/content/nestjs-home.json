@@ -1,7 +1,7 @@
 {
   "eyebrow": "NestJS · TypeORM · PostgreSQL",
   "title": "Xây dựng API với NestJS",
-  "lead": "Tạo sản phẩm từ Angular, sửa trong Next.js rồi thử xóa từ tab cũ. Theo dõi cách NestJS kiểm quyền, giữ kho và gửi thông báo sau khi duyệt đơn.",
+  "lead": "Tạo sản phẩm từ Angular, sửa trong Next.js rồi thử xóa từ tab cũ. Theo dõi cách Core kiểm quyền và ghi audit trong PostgreSQL. Với Sales, xem cách giữ kho và gửi thông báo sau khi duyệt đơn.",
   "tree": "nest-tree",
   "checks": "nest-testing",
   "jobs": [
@@ -15,7 +15,7 @@
     },
     {
       "title": "Bảo vệ API",
-      "text": "Đưa phiên vào request context, kiểm quyền và xác minh dữ liệu đầu vào.",
+      "text": "Từ phiên đã xác minh đến quyền cho từng endpoint và từng bản ghi.",
       "pages": [
         "nest-identity",
         "nest-http"
@@ -23,7 +23,7 @@
     },
     {
       "title": "Quản lý sản phẩm",
-      "text": "Nâng schema, tái sử dụng DTO và truy vấn cho Angular và Next.js.",
+      "text": "Nâng schema, giới hạn tenant và lưu audit cùng giao dịch cho Angular và Next.js.",
       "pages": [
         "nest-product-data",
         "nest-product"

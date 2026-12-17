@@ -19,6 +19,8 @@
 - Giữ endpoint và DTO có consumer. Nếu đổi contract, lập phương án tương thích và chuyển đổi trước khi sửa.
 - Tách module theo nghiệp vụ. Chỉ dùng phần công khai của module khác. Dùng cùng transaction manager cho các bước cần commit cùng nhau.
 - Dùng danh tính đã xác thực và kiểm tra lại quyền tại nơi truy cập dữ liệu. Không dùng fixture cho production.
+- Với Core, giữ thứ tự xác minh phiên rồi kiểm quyền. Kiểm tra tenant trên cả SQL viết tay. Dùng cùng QueryRunner cho lệnh ghi, audit và biên nhận.
+- Tính `canUpdate` và các cờ `can` theo hành động ở server. Dùng `createdAt`, `updatedAt`, `deletedAt` cho sự kiện và `expiresAt` cho thời hạn. Kiểm tra tên property và cột DB khi nâng phiên bản.
 - Đối chiếu paging, tên trường, scope, quyền, Idempotency-Key và If-Match với mọi frontend có dùng API. Thử xung đột phiên bản và thao tác từ tab cũ.
 - Khi cần gửi sự kiện sau commit, kiểm tra outbox, ID chống lặp và giới hạn retry. Dùng endpoint thử nghiệm biệt lập cho integration test.
 - Tôn trọng chính sách migration của dự án. Không ghi credential, nội dung tệp hoặc tham số nhạy cảm vào log.
