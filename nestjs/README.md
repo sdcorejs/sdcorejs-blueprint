@@ -18,10 +18,11 @@ Một người lập đơn trên Next.js. Một người khác mở đơn bằng
 | Cấu hình theo môi trường, gửi sự kiện duyệt và thử lại | [Tích hợp và worker](operations.md) |
 | Cưỡng chế hướng phụ thuộc và phạm vi cấu hình | [ESLint](conventions/eslint.md) |
 | Vận hành và kiểm chứng từ trình duyệt | [Kiểm thử](testing.md) |
+| Chuyển ứng dụng hiện hữu và diễn tập quay lui | [Hướng dẫn nâng cấp](migration.md) |
 
 ## Kết nối Core với dự án
 
-Mẫu dùng `@sdcorejs/nestjs@1.4.0` với TypeORM và PostgreSQL. Bắt đầu từ [host](architecture.md#ghép-host), rồi lần theo [phiên](identity.md), [repository](product-data.md) và [lệnh ghi](product.md). Đối chiếu [manifest](../validation/nestjs-consumer/package.json) và lockfile. Giữ đúng ba peer TypeORM, platform-express và BullMQ theo [hướng dẫn nâng cấp](https://github.com/sdcorejs/sdcorejs-nestjs/blob/v1.4.0/docs/migration-1.4.md). Kiểm tra `npm ls @sdcorejs/nestjs typeorm @nestjs/platform-express bullmq` sau khi cài. Một ứng dụng chỉ dùng một bản TypeORM cho entity, decorator và DI.
+Mẫu dùng `@sdcorejs/nestjs@1.4.1` với TypeORM và PostgreSQL. Bắt đầu từ [host](architecture.md#ghép-host), rồi lần theo [phiên](identity.md), [repository](product-data.md) và [lệnh ghi](product.md). Đối chiếu [manifest](../validation/nestjs-consumer/package.json) và lockfile. Giữ đúng ba peer TypeORM, platform-express và BullMQ theo [hướng dẫn nâng cấp](https://github.com/sdcorejs/sdcorejs-nestjs/blob/v1.4.1/docs/migration-1.4.md). Kiểm tra `npm ls @sdcorejs/nestjs typeorm @nestjs/platform-express bullmq` sau khi cài. Một ứng dụng chỉ dùng một bản TypeORM cho entity, decorator và DI.
 
 Product minh họa quy trình xác minh quyền, ghi có điều kiện theo tenant và phiên bản, rồi lưu audit cùng giao dịch. Sales dùng chung phiên và giữ cách khóa theo từng lệnh nghiệp vụ. Nếu dự án dùng `BaseService`, chỉ bật `requireCanUpdate` sau khi mapper phía server tính quyền trên bản ghi đã khóa. Đối chiếu lại các cột `updatedAt`, `updatedBy`, `expiresAt` và cờ `can…` khi nâng từ phiên bản cũ.
 

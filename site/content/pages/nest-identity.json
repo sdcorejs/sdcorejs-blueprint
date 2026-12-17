@@ -2,7 +2,7 @@
   "desc": "Tra phiên, thiết lập quyền trong ContextService và kiểm tra lại trước khi ghi.",
   "tldr": [
     "Xác minh phiên trước khi kiểm quyền",
-    "Scope nhận biết tab cũ",
+    "Tách quyền API và giao diện",
     "Quyền xem áp dụng cả lịch sử"
   ],
   "hero": {
@@ -33,12 +33,12 @@
       ],
       "file": "identity",
       "lines": [
-        25,
-        26,
-        28,
-        29,
-        30,
-        31
+        35,
+        36,
+        38,
+        39,
+        40,
+        41
       ]
     },
     {
@@ -50,13 +50,13 @@
       ],
       "file": "identity",
       "lines": [
-        33,
-        34,
-        37,
-        38,
-        39,
-        40,
-        41
+        43,
+        44,
+        47,
+        48,
+        49,
+        50,
+        51
       ]
     },
     {
@@ -68,29 +68,36 @@
       ],
       "file": "identity",
       "lines": [
-        58,
-        59,
-        60,
-        61,
-        62,
-        63
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
       ]
     },
     {
       "title": "Giới hạn dữ liệu",
-      "ref": "nestjs/identity.md#guard-và-request-context",
-      "text": "GET /permissions và VerifiedPermissionGuard dùng chung mã quyền do server tính. Angular nhận scope cùng danh sách quyền, Next.js đọc cờ khi SSR hoặc qua session.",
+      "ref": "nestjs/identity.md#mã-quyền-của-product",
+      "text": "Nhóm G khai báo từng quyền. VerifiedPermissionGuard kiểm mã A, Angular nhận mã C qua GET /permissions. Next.js đọc cờ của phiên.",
       "focus": [
         3
       ],
       "file": "identity",
       "lines": [
-        79,
-        81,
-        84,
-        95,
-        107,
-        108
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        28,
+        49,
+        118
       ]
     }
   ],

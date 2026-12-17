@@ -25,6 +25,10 @@
 - Khi cần gửi sự kiện sau commit, kiểm tra outbox, ID chống lặp và giới hạn retry. Dùng endpoint thử nghiệm biệt lập cho integration test.
 - Tôn trọng chính sách migration của dự án. Không ghi credential, nội dung tệp hoặc tham số nhạy cảm vào log.
 
+## Khi nâng Core
+
+Đọc `docs/blueprint/nestjs/migration.md`. Chạy `validation/nestjs-consumer/preflight.mjs` trong checkout Blueprint với đường dẫn thư mục API. Đối chiếu peer, lockfile, kiểu client và phiên bản đang chạy. Kiểm tra lệnh ghi, quyền và rollback trên database thử nghiệm trước khi đề xuất đổi schema.
+
 ## Kiểm tra trước bàn giao
 
 - [ ] Chạy lệnh thật của dự án. Kiểm HTTP, migration, cách ly tenant và ghi đồng thời trên database thử nghiệm phù hợp.

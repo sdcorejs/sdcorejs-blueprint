@@ -1,0 +1,84 @@
+{
+  "desc": "Nâng Core trong dự án đang chạy và kiểm chứng khả năng quay lại phiên bản trước.",
+  "tldr": [
+    "Đo trước khi đổi",
+    "Giữ hợp đồng với client",
+    "Kiểm chứng rollback"
+  ],
+  "hero": {
+    "type": "flow",
+    "label": "Nâng cấp ứng dụng",
+    "items": [
+      {
+        "t": "Phạm vi"
+      },
+      {
+        "t": "Kiểm tra"
+      },
+      {
+        "t": "Chuyển đổi"
+      },
+      {
+        "t": "Quay lui"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Chốt phạm vi",
+      "ref": "nestjs/migration.md#chốt-phạm-vi",
+      "text": "Ghi commit, công cụ, ứng dụng gọi API và kết quả test trước khi đổi. Chọn một lệnh đi qua guard, dữ liệu và audit.",
+      "focus": [
+        0
+      ]
+    },
+    {
+      "title": "Kiểm tra trước khi nâng",
+      "ref": "nestjs/migration.md#kiểm-tra-trước-khi-nâng",
+      "text": "Chạy từ thư mục gốc Blueprint. Kiểm phiên bản, URL peer và bản cài dùng chung cho DI. Công cụ chỉ đọc, trả 0 khi qua kiểm tra, 1 khi có vấn đề và 2 khi không thể chạy.",
+      "focus": [
+        1
+      ],
+      "file": "check"
+    },
+    {
+      "title": "Đọc báo cáo",
+      "ref": "nestjs/migration.md#kiểm-tra-trước-khi-nâng",
+      "text": "Xử lý problems, rà lại review và dùng clients để chuẩn bị các checkout cần thiết. Bổ sung đường dẫn động bằng đối số. Chạy lệnh kiểm tra contract thật của dự án.",
+      "focus": [
+        1
+      ]
+    },
+    {
+      "title": "Chuyển từng luồng",
+      "ref": "nestjs/migration.md#chuyển-từng-luồng",
+      "text": "Giữ quy ước phiên bản và mã HTTP của client. Sau khi chờ khóa, kiểm lại scope và quyền. Ghi dữ liệu, audit và outbox bằng cùng runner.",
+      "focus": [
+        2
+      ]
+    },
+    {
+      "title": "Diễn tập quay lui",
+      "ref": "nestjs/migration.md#diễn-tập-quay-lui",
+      "text": "Trên database thử nghiệm, tạo dữ liệu bằng bản cũ, đổi sang bản mới rồi thử xung đột và lỗi audit. Chỉ chạy lại bản cũ khi schema và sự kiện tương thích.",
+      "focus": [
+        3
+      ]
+    }
+  ],
+  "do": {
+    "ref": "nestjs/migration.md#diễn-tập-quay-lui",
+    "text": "Đối chiếu DTO, audit và migration trên cùng database thử nghiệm."
+  },
+  "dont": {
+    "ref": "nestjs/migration.md#kiểm-tra-trước-khi-nâng",
+    "quote": "Không bỏ qua lỗi peer.",
+    "text": "Bỏ qua lỗi peer để cài được bản mới."
+  },
+  "lint": [
+    {
+      "status": "external",
+      "note": "Chạy preflight.mjs và các lệnh kiểm tra của dự án."
+    }
+  ]
+}

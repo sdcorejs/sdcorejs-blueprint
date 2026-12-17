@@ -81,7 +81,11 @@ Khóa tạo có phạm vi tenant, actor và UUID. Bản ghi chống lặp lưu c
 
 Ghi thiếu phiên bản nhận 428. Khi nhận 412, giữ bản nháp và mở lại để đối chiếu. 409 báo xung đột mã, khóa tạo, phiên cũ hoặc còn hàng. Khóa theo tenant và ID trước khi cập nhật. Kiểm tra lại phiên sau khi chờ khóa. Đánh dấu yêu thích lưu theo actor và độc lập với version của sản phẩm.
 
-`runInTransaction` mở giao dịch một lần. Nếu trả lại biên nhận cũ, bỏ qua lệnh tạo và audit. Với cập nhật, dùng khóa để đối chiếu phiên và If-Match, sau đó `updateVersioned` sử dụng phiên bản đã kiểm tra ngay trong điều kiện ghi. Với xóa, giữ khóa đến khi kiểm tra tồn và gọi `softDelete`. Để TypeORM tăng `@VersionColumn` đúng một lần.
+`runInTransaction` mở giao dịch một lần. Truyền runner đang hoạt động của cùng DataSource làm tham số thứ ba để tham gia giao dịch sẵn có. Chỉ bên mở giao dịch được commit, rollback và release. Truyền lỗi ghi hoặc audit về bên mở. Không tự động thử lại khi chưa biết kết quả commit.
+
+Khi cần isolation cụ thể, có thể dùng `DataSource.transaction('REPEATABLE READ', ...)` và truyền runner của manager cho Core sau khi xác nhận có runner. Với PostgreSQL, nếu dùng `runInTransaction` để mở giao dịch, đặt `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY` trước truy vấn đầu tiên cho trang chỉ đọc cần cùng snapshot. Giữ nguyên mức isolation và thứ tự khóa của từng nghiệp vụ khi chuyển đổi.
+
+Nếu trả lại biên nhận cũ, bỏ qua lệnh tạo và audit. Với cập nhật, dùng khóa để đối chiếu phiên và If-Match, sau đó `updateVersioned` sử dụng phiên bản đã kiểm tra ngay trong điều kiện ghi. Với xóa, giữ khóa đến khi kiểm tra tồn và gọi `softDelete`. Để TypeORM tăng `@VersionColumn` đúng một lần.
 
 <!-- example: src/modules/mdm/features/product/product.service.ts -->
 ```ts
@@ -231,23 +235,23 @@ export class ProductController {
   constructor(private readonly service: ProductService) {}
   private streams = 0;
 
-  @HasPermission('MDM_PRODUCT_C_LIST')
+  @HasPermission('MDM_PRODUCT_A_LIST')
   @Get()
   list(@Query() request: unknown) { return this.service.list(paging(request, true)); }
 
-  @HasPermission('MDM_PRODUCT_C_LIST')
+  @HasPermission('MDM_PRODUCT_A_LIST')
   @Post('search') @HttpCode(200)
   search(@Body() request: unknown) { return this.service.list(paging(request)); }
 
-  @HasPermission('MDM_PRODUCT_C_LIST')
+  @HasPermission('MDM_PRODUCT_A_LIST')
   @Post('count') @HttpCode(200)
   count(@Body() request: unknown) { return this.service.list(paging(request), true); }
 
-  @HasPermission('MDM_PRODUCT_C_DETAIL')
+  @HasPermission('MDM_PRODUCT_A_DETAIL')
   @Get(':id')
   read(@Param('id') id: string) { return this.service.read(parse(identifier, id)); }
 
-  @HasPermission('MDM_PRODUCT_C_CREATE')
+  @HasPermission('MDM_PRODUCT_A_CREATE')
   @Post()
   async create(@Headers('x-view-scope') scope: string | undefined, @Headers('idempotency-key') key: string,
     @Body() body: unknown, @Res({ passthrough: true }) res: Response) {
@@ -256,30 +260,30 @@ export class ProductController {
     return result.data;
   }
 
-  @HasPermission('MDM_PRODUCT_C_UPDATE')
+  @HasPermission('MDM_PRODUCT_A_UPDATE')
   @Put(':id')
   update(@Headers('x-view-scope') scope: string, @Param('id') id: string,
     @Headers('if-match') version: string, @Body() body: unknown) {
     return this.service.update(scope, parse(identifier, id), match(version), parse(write, body));
   }
 
-  @HasPermission('MDM_PRODUCT_C_DELETE')
+  @HasPermission('MDM_PRODUCT_A_DELETE')
   @Delete(':id') @HttpCode(204)
   archive(@Headers('x-view-scope') scope: string, @Param('id') id: string, @Headers('if-match') version: string) {
     return this.service.archive(scope, parse(identifier, id), match(version));
   }
 
-  @HasPermission('MDM_PRODUCT_C_UPDATE')
+  @HasPermission('MDM_PRODUCT_A_UPDATE')
   @Put(':id/star')
   star(@Headers('x-view-scope') scope: string, @Param('id') id: string, @Body() body: unknown) {
     return this.service.star(scope, parse(identifier, id), parse(favorite, body).starred);
   }
 
-  @HasPermission('MDM_PRODUCT_C_DETAIL')
+  @HasPermission('MDM_PRODUCT_A_DETAIL')
   @Get(':id/stock')
   stock(@Param('id') id: string) { return this.service.quantity(parse(identifier, id)); }
 
-  @HasPermission('MDM_PRODUCT_C_DETAIL')
+  @HasPermission('MDM_PRODUCT_A_DETAIL')
   @Get(':id/events')
   async events(@Param('id') raw: string, @Res() res: Response) {
     const id = parse(identifier, raw);

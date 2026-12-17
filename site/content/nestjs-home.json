@@ -47,10 +47,11 @@
     },
     {
       "title": "Kiểm chứng tại dự án",
-      "text": "Chạy HTTP và E2E với PostgreSQL, tải mẫu hướng dẫn AI.",
+      "text": "Chạy HTTP và E2E, tải mẫu hướng dẫn AI và kiểm tra ứng dụng trước khi nâng Core.",
       "pages": [
         "nest-testing",
-        "nest-ai"
+        "nest-ai",
+        "nest-migration"
       ]
     }
   ],
