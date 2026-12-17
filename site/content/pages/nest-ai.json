@@ -61,6 +61,14 @@
       "focus": [
         2
       ]
+    },
+    {
+      "title": "Nâng Core",
+      "ref": "nestjs/AGENTS.template.md#khi-nâng-core",
+      "text": "Chạy preflight từ checkout Blueprint. Đọc kết quả, so sánh hợp đồng API rồi kiểm chứng rollback trên database thử nghiệm.",
+      "focus": [
+        2
+      ]
     }
   ],
   "do": {

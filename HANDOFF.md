@@ -2,6 +2,12 @@
 
 Cập nhật ngày 17/12/2026, Asia/Saigon.
 
+## Core NestJS 1.4.1 và ứng dụng hiện hữu
+
+- Consumer cài [1.4.1](https://github.com/sdcorejs/sdcorejs-nestjs/releases/tag/v1.4.1) từ npm, khớp commit `eaf00de`. Các nhóm Product khai báo riêng mã A cho API và C cho Angular. Next.js vẫn đọc cờ từ phiên.
+- Trang `#/nest-migration` và `nestjs/migration.md` cùng mô tả kiểm tra trước khi nâng, giữ contract, chủ giao dịch và diễn tập quay lui. Chạy `node validation/nestjs-consumer/preflight.mjs <thư-mục-api>` sau khi cài dependency. Công cụ chỉ phát hiện các mẫu tĩnh đã nêu trong tài liệu.
+- Đã chạy build, lint, 28 kiểm tra Node và 5 luồng trình duyệt trên PostgreSQL thử nghiệm, đồng bộ 53 trang và mở trang nâng cấp trong Playwright. Đối chiếu kết quả toàn bộ test site trên CI trước khi merge. Mỗi ứng dụng vẫn phải kiểm chứng riêng các kết nối bên ngoài.
+
 ## Core NestJS 1.4 và Blueprint
 
 Bản này tích hợp ba commit `63cfff5`, `4d0badd`, `125b49b` cùng phần nâng cấp dưới đây. Các mốc ngày 16/12 mô tả trạng thái trước tích hợp.

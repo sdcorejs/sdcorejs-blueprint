@@ -32,3 +32,7 @@ npm --prefix validation/nestjs-consumer run test:e2e
 [Playwright](e2e/order.spec.mjs) dùng bản build trên cổng 4317 và 4321, Nest trên 4330 và PostgreSQL trên cổng ngẫu nhiên. Chạy riêng với các suite frontend khác vì dùng chung cổng. Cookie phiên được tạo từ fixture. Angular dùng gateway cục bộ với cờ --sales-nest, Next.js dùng Server Component và Route Handler. Không chặn request Product hoặc Sales trong trình duyệt. Gateway chuyển tiếp quyền và Product cho cả hai mount. Chạy [Product](e2e/product.spec.mjs) và [Sales](e2e/order.spec.mjs) với PostgreSQL riêng. Xem [ma trận](../../nestjs/testing.md) để biết trường hợp đã kiểm và giới hạn. Bộ SQLite cho từng consumer vẫn chạy độc lập.
 
 Host thật phải cấu hình xác thực, TLS, giới hạn request và quyền DB, chạy migration riêng, triển khai giám sát và có quy trình phục hồi. Không xuất bản fixture hoặc dùng tài khoản test làm mặc định.
+
+## Kiểm tra ứng dụng hiện hữu
+
+Sau `npm ci` tại đây và ở API, chạy `node preflight.mjs /path/to/api`. Có thể truyền thêm file client bắt buộc, tính từ API. Xem [hướng dẫn nâng cấp](../../nestjs/migration.md) về phạm vi kiểm, mã thoát và diễn tập quay lui. Công cụ không chạy script của dự án được kiểm tra.

@@ -208,7 +208,7 @@ Mẫu Sales cần lưu thông báo cùng lúc duyệt đơn nên dùng outbox v�
 
 Mẫu Sales hiện chỉ lưu tham chiếu tệp theo hợp đồng của đơn. Khi bổ sung upload thực, dùng `FileStorageService` và `FileAttachment`. Kiểm quyền trên cả tài nguyên và tệp trước khi gắn, đọc hoặc tháo. Gắn liên kết cùng giao dịch lưu đơn và chỉ dọn tệp khi không còn liên kết. Phân biệt `uploadExpiresAt` và `urlExpiresAt`. Nếu đã dùng bảng uploaded_file, áp dụng `FileAttachments1797100000002` kể cả khi chưa bật chức năng gắn nhiều tệp.
 
-Hai module này tùy nhu cầu. Mẫu không bật lịch chạy hay lưu tệp thật. Xem [quy trình nâng cấp](https://github.com/sdcorejs/sdcorejs-nestjs/blob/v1.4.0/docs/migration-1.4.md) để chọn migration phù hợp và kiểm tra bản sao lưu.
+Hai module này tùy nhu cầu. Mẫu không bật lịch chạy hay lưu tệp thật. Xem [quy trình nâng cấp](https://github.com/sdcorejs/sdcorejs-nestjs/blob/v1.4.1/docs/migration-1.4.md) để chọn migration phù hợp và kiểm tra bản sao lưu.
 
 ## Nghiệm thu
 
