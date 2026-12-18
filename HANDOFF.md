@@ -2,6 +2,15 @@
 
 Cập nhật ngày 18/12/2026, Asia/Saigon.
 
+## Kiểm chứng image NestJS tối giản — 18/12/2026
+
+Nhánh `docs/minimal-runtime`. Trang N-09 và `nestjs/operations.md` bổ sung hai bước về Distroless, chạy ba tiến trình, kiểm kê và diễn tập bản phát hành. Ví dụ Dockerfile dùng chung cho trình xem mã và consumer. Dịch vụ cần binary riêng như OCR có tiêu chí đối chiếu dữ liệu. Không thêm phụ thuộc OCR vào NestJS.
+
+- `validation/nestjs-consumer` có lệnh `npm run check:image -- --scan`. Job `image` build trực tiếp từ block Markdown, kiểm tra UID và phiên bản Node, chạy migration, worker và API trên mạng nội bộ với PostgreSQL tạm. Trivy quét image theo ID. Xem artifact `nestjs-image-inventory` và trạng thái trong biên nhận trước khi đánh giá rủi ro.
+- Đã chạy `check` của consumer với 30 bài đạt. Site qua kiểm tra đồng bộ 53 trang và 101 ví dụ, 25 bài kiểm thử, build và Playwright trên desktop và mobile với 144 bài đạt và 10 lượt bỏ qua theo thiết bị.
+- Trên máy kiểm thử dùng VFS, đóng gói mã đã biên dịch và dependency production từ lockfile vào cùng nền Distroless bằng một bước sao chép. Đã thử migration, outbox rỗng, HTTP 401 từ container khác và Trivy với dữ liệu trong hạn. Biên nhận cục bộ ghi rõ cây làm việc có thay đổi. Dùng kết quả job `image` để kiểm tra đầy đủ Dockerfile nhiều giai đoạn và revision của PR.
+- Không đổi API hoặc hợp đồng giao diện. Giữ bài E2E giữa hai frontend và NestJS trong job `sales`. Khi thay digest, kiểm tra cả image, báo cáo quét và lệnh vận hành của consumer.
+
 ## Site: tiêu đề không còn bị đóng khung lúc mở trang — 18/12/2026
 
 Nhánh `fix/site-title-focus-ring`. Chỉ sửa site; Markdown không đổi.

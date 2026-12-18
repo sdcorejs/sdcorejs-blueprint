@@ -6,6 +6,27 @@ on:
 permissions:
   contents: read
 jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: validation/nestjs-consumer/package-lock.json
+      - run: npm ci --prefix validation/nestjs-consumer --ignore-scripts
+      - run: npm --prefix validation/nestjs-consumer run check:image -- --scan
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nestjs-image-inventory
+          path: validation/nestjs-consumer/test-results/trivy
+          if-no-files-found: error
+          retention-days: 7
   sales:
     runs-on: ubuntu-latest
     timeout-minutes: 20

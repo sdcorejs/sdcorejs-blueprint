@@ -7,6 +7,7 @@
   "scripts": {
     "build": "node extract.mjs && tsc -p tsconfig.json",
     "check": "npm run build && npm run lint && node --test test/*.test.mjs",
+    "check:image": "npm run build && bash check-image.sh",
     "test:e2e": "playwright test",
     "lint": "eslint --config generated/eslint.config.mjs generated/src --max-warnings=0",
     "start": "node dist/main.js",
