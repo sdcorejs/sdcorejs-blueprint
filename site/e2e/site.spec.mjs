@@ -294,6 +294,33 @@ test('trang chủ và trang không tồn tại', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('Không tìm thấy trang');
 });
 
+test('tiêu đề không bị đóng khung lúc mở trang, vẫn nhận focus khi chuyển trang', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const title = () => page.evaluate(() => {
+    const element = document.getElementById('page-title');
+    return { focused: document.activeElement === element, focusVisible: element.matches(':focus-visible'), outline: getComputedStyle(element).outlineStyle };
+  });
+  // Mở bằng deep link: không đặt focus vào tiêu đề.
+  await page.goto(`#/${docId}`);
+  await expect(page.locator('#page-title')).toBeVisible();
+  expect(await title()).toMatchObject({ focused: false });
+  // Chuyển trang bằng bàn phím: tiêu đề nhận focus (trình đọc màn hình đọc tên trang) nhưng không vẽ viền.
+  await page.locator('.crumbs a').first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#\/$/u);
+  await expect(page.locator('#page-title')).toBeFocused();
+  expect(await title()).toEqual({ focused: true, focusVisible: true, outline: 'none' });
+  await page.locator('#map-detail a.topic-card').first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page).not.toHaveURL(/#\/$/u);
+  await expect(page.locator('#page-title')).toBeFocused();
+  expect(await title()).toEqual({ focused: true, focusVisible: true, outline: 'none' });
+  // Tải lại trang: lại là lần mở đầu, không đặt focus.
+  await page.reload();
+  await expect(page.locator('#page-title')).toBeVisible();
+  expect(await title()).toMatchObject({ focused: false });
+});
+
 test('phím ← → đổi bước, bỏ qua khi đang gõ', async ({ page }) => {
   for (const id of [explorerId, docId]) {
     await page.goto(`#/${id}`);

@@ -2,6 +2,20 @@
 
 Cập nhật ngày 18/12/2026, Asia/Saigon.
 
+## Site: tiêu đề không còn bị đóng khung lúc mở trang — 18/12/2026
+
+Nhánh `fix/site-title-focus-ring`. Chỉ sửa site; Markdown không đổi.
+
+- Router đặt focus vào `#page-title` sau mỗi lần dựng trang, kể cả lần mở đầu. Khi thao tác gần nhất là phím (Enter ở thanh địa chỉ, F5), Chrome vẽ viền `:focus-visible` 3px quanh tiêu đề. Bản main trước redesign cũng vậy.
+- Nay lần mở đầu không đặt focus. Khi chuyển trang trong site vẫn đặt focus vào tiêu đề để trình đọc màn hình đọc tên trang mới, nhưng `#page-title:focus` không vẽ viền vì tiêu đề không bấm được.
+- E2E mới: mở deep link và tải lại thì tiêu đề không có focus. Chuyển trang bằng Enter trên breadcrumb và trên thẻ chủ đề thì tiêu đề có focus, `:focus-visible` khớp và `outline-style` là `none`.
+
+### Kiểm tra đã chạy
+
+- Trên Node 26.13.0 tại máy: `npm run check:sync` PASS với 53 trang, 32 thư mục, 46 Markdown và 100 block example. `npm test` đạt 25 test. `npm run build` PASS.
+- `npm run test:e2e` đạt 144 ca, bỏ qua 10 ca theo cấu hình viewport, không ca nào lỗi.
+- Bỏ phần sửa JS và CSS thì test mới lỗi ở bước mở trang. Bỏ riêng dòng CSS thì test lỗi vì viền là `solid`.
+
 ## Site: trang chủ one page theo cây thư mục — 18/12/2026
 
 Merge vào main qua [PR #12](https://github.com/sdcorejs/sdcorejs-blueprint/pull/12) tại `9a3977b` và đã xuất bản lên [GitHub Pages](https://sdcorejs.github.io/sdcorejs-blueprint/).
