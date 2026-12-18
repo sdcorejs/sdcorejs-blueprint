@@ -170,7 +170,7 @@ function setGithubLink(id) {
   app.querySelector('.gh-link').href = page ? page.githubHref : data.githubBlob + currentStack + '/README.md';
 }
 
-function route() {
+function route({ initial = false } = {}) {
   const { id: targetId, step, invalid } = parseHash();
   const home = homeFor(targetId);
   const id = home ? null : targetId;
@@ -208,11 +208,13 @@ function route() {
     controller = page.layout === 'explorer' ? mountExplorer(main, data, page, target) : mountDoc(main, data, page, target);
   }
   if (!controller) window.scrollTo(0, 0);
-  main.querySelector('#page-title')?.focus({ preventScroll: true });
+  // Chuyển trang trong site: đưa focus vào tiêu đề để trình đọc màn hình đọc tên trang mới.
+  // Lần mở đầu thì không: trang đã ở đầu, và Chrome sẽ vẽ viền focus lên tiêu đề nếu thao tác gần nhất là phím (Enter ở thanh địa chỉ, F5).
+  if (!initial) main.querySelector('#page-title')?.focus({ preventScroll: true });
 }
 
 shell();
 bindShell();
-window.addEventListener('hashchange', route);
-route();
+window.addEventListener('hashchange', () => route());
+route({ initial: true });
 app.removeAttribute('aria-busy');
