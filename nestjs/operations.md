@@ -210,8 +210,48 @@ Mẫu Sales hiện chỉ lưu tham chiếu tệp theo hợp đồng của đơn.
 
 Hai module này tùy nhu cầu. Mẫu không bật lịch chạy hay lưu tệp thật. Xem [quy trình nâng cấp](https://github.com/sdcorejs/sdcorejs-nestjs/blob/v1.4.1/docs/migration-1.4.md) để chọn migration phù hợp và kiểm tra bản sao lưu.
 
+## Image NestJS tối giản
+
+Dùng [Distroless Node.js](https://github.com/GoogleContainerTools/distroless) khi API, migration và worker có thể chạy trực tiếp bằng Node. Bản `nonroot` giảm số gói hệ điều hành cần bảo trì. Image không có shell, npm hay trình quản lý gói. Nếu đang dùng `sh -c`, `npm start`, `cat` hoặc `curl` trong lệnh chạy, probe hoặc rollback, chuyển sang lệnh dạng mảng gọi Node hoặc probe HTTP từ bên ngoài trước khi đổi image.
+
+Ví dụ dưới đây dùng thư mục `validation/nestjs-consumer` sau khi trích nguồn. Khóa phiên bản Node và digest ở cả hai giai đoạn. Chỉ đưa manifest, lockfile, cấu hình TypeScript và nguồn cần build vào build context. `--ignore-scripts` phù hợp với bộ phụ thuộc của ví dụ. Với module native, kiểm tra kiến trúc CPU, ABI của Node, libc và thư viện liên kết trên image cuối. Nếu cần binary ngoài, cân nhắc một dịch vụ riêng hoặc image slim có đủ thư viện và kế hoạch vá.
+
+<!-- example: Dockerfile -->
+```dockerfile
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS build
+WORKDIR /srv
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit
+COPY tsconfig.json ./
+COPY generated/src ./generated/src
+RUN ./node_modules/.bin/tsc -p tsconfig.json \
+    && npm prune --omit=dev --ignore-scripts --no-audit \
+    && chmod -R a=rX dist package.json node_modules
+
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:5fdb66b60fd1637afb585b529db7d4a3c58df77d6deecae93e6fb918844497fe
+WORKDIR /srv
+ENV NODE_ENV=production PATH="/nodejs/bin:${PATH}"
+COPY --from=build /srv/package.json ./
+COPY --from=build /srv/node_modules ./node_modules
+COPY --from=build /srv/dist ./dist
+USER 65532:65532
+ENTRYPOINT []
+CMD ["node", "dist/main.js"]
+```
+
+Distroless Node có sẵn entrypoint. Ví dụ xóa entrypoint và thêm Node vào `PATH` để dùng cùng lệnh `["node", "dist/main.js", "migrate"]` khi ghi đè CMD và khi chạy trực tiếp. Dùng cùng image theo digest cho `migrate`, `notify` và API. Cấp quyền cơ sở dữ liệu riêng theo tiến trình. Giữ thư mục ứng dụng chỉ đọc, cấp vùng ghi tạm có giới hạn khi cần. Kiểm tra quyền đi qua thư mục cha và đọc tệp bằng đúng UID chạy thật. Chỉ đặt `HOST=0.0.0.0` nếu cần nhận kết nối từ ngoài container và đã giới hạn mạng truy cập.
+
+## Kiểm tra image
+
+- Gắn revision lúc build. Quét image cuối theo ID với Trivy, giữ cả gói hệ điều hành và thư viện ứng dụng, kể cả lỗi chưa có bản vá. Lưu báo cáo gốc, phiên bản scanner, thời điểm cập nhật cơ sở dữ liệu và digest của image đã phát hành. Kiểm tra riêng phiên bản Node theo thông báo bảo mật của upstream. Nếu danh sách gói trống bất thường hoặc cơ sở dữ liệu đã cũ, chạy lại trước khi kết luận.
+- Đối chiếu theo mã lỗ hổng, gói nguồn và phiên bản. Phân biệt số lần xuất hiện trên các image với số mã riêng biệt. Kiểm tra bản vá theo đúng nhánh phân phối. Tách kết quả chạy scanner khỏi quyết định phát hành. Ghi người duyệt, phạm vi và hạn xem lại cho từng ngoại lệ. Khi có bản vá, cập nhật digest, build, quét và chạy lại E2E.
+- Chạy migration trên PostgreSQL tạm, chạy worker với outbox rỗng rồi thử API từ container khác. Trước khi phát hành, kiểm tra thêm nâng cấp từ bản đang chạy, luồng nghiệp vụ và rollback với dữ liệu thử.
+- Với dịch vụ OCR đi kèm, tách công cụ build và dữ liệu kiểm thử khỏi image cuối. Giữ thông tin gói nguồn và phiên bản khi tự biên dịch. Khóa checksum dữ liệu ngôn ngữ. Chạy với môi trường tối thiểu của tiến trình phân tích và đối chiếu văn bản, hướng trang, tọa độ trích dẫn trên cùng bộ mẫu mỗi lần đổi thư viện.
+
 ## Nghiệm thu
 
 - [ ] Sai cấu hình chặn khởi động. Migration là job riêng, API không tự đồng bộ schema.
 - [ ] Thất bại ghi outbox không để lại thay đổi kho, đơn hay audit.
 - [ ] Thử người nhận lỗi, hai worker cạnh tranh, lease hết hạn và ngưỡng dừng tự động.
+- [ ] Nếu đóng gói container, kiểm tra API, migration và worker trên cùng image với UID thật. Thử lệnh khởi động, probe và rollback khi không có shell.
+- [ ] Đối chiếu báo cáo quét với ID và revision của image. Xác nhận phạm vi kiểm kê, bản vá và quyết định xử lý các lỗi còn lại.

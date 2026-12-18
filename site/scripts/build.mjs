@@ -14,7 +14,7 @@ const examples = exampleIndex(docs);
 const { pageMap, contents, homes, maps } = loadSite();
 const baseline = versions();
 const githubBlob = `https://github.com/${pageMap.repo}/blob/${pageMap.branch}/`;
-const LANG_LABEL = { ts: 'TypeScript', tsx: 'TSX', sh: 'Shell', html: 'HTML', scss: 'SCSS', json: 'JSON', js: 'JavaScript', text: 'Plain Text' };
+const LANG_LABEL = { ts: 'TypeScript', tsx: 'TSX', sh: 'Shell', html: 'HTML', scss: 'SCSS', json: 'JSON', js: 'JavaScript', dockerfile: 'Dockerfile', text: 'Plain Text' };
 
 // ---- Liên kết: anchor Markdown → trang site nếu có, ngược lại → GitHub --------------------------------
 const anchorToPage = new Map();
@@ -52,7 +52,7 @@ function sourceInfo(ref) {
 // ---- Shiki ------------------------------------------------------------------------------------
 const highlighter = await createHighlighter({
   themes: ['dark-plus', 'light-plus'],
-  langs: ['ts', 'tsx', 'shellscript', 'html', 'scss', 'json', 'js'],
+  langs: ['ts', 'tsx', 'shellscript', 'html', 'scss', 'json', 'js', 'dockerfile'],
 });
 // Bảo đảm contrast ≥ 4.5:1 của màu token trên nền editor và nền dòng highlight (khớp --c-bg/--c-hl trong styles.css).
 // Màu dark-plus/light-plus giữ nguyên khi đã đạt; màu chưa đạt được làm đậm (Light+) hoặc sáng (Dark+) từng bước nhỏ.

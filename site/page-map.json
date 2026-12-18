@@ -2204,19 +2204,25 @@
         },
         "worker": {
           "example": "src/workers/outbox.worker.ts"
+        },
+        "image": {
+          "example": "Dockerfile"
         }
       },
       "checklist": "nestjs/operations.md#nghiệm-thu",
       "locks": {
+        "example:Dockerfile": "sha256-cb3ba850dce8755f",
         "example:src/configurations/environment.config.ts": "sha256-7fe5359d0380e060",
         "example:src/database/migrations/outbox.ts": "sha256-b90cbe3a38bf9c6d",
         "example:src/infrastructure/outbox/outbox.module.ts": "sha256-aed0493f554f824e",
         "example:src/integrations/notification/notification.client.ts": "sha256-788c7eb26c00139a",
         "example:src/main.ts": "sha256-0c82db0a6a1f6935",
         "example:src/workers/outbox.worker.ts": "sha256-49e82c6ef8f08cfa",
-        "section:nestjs/operations.md": "sha256-042ddcc681517c8b",
+        "section:nestjs/operations.md": "sha256-a87074ef7b559377",
+        "section:nestjs/operations.md#image-nestjs-tối-giản": "sha256-59dea4d7c383560b",
         "section:nestjs/operations.md#khởi-động-an-toàn": "sha256-7437b9f616a4f21c",
-        "section:nestjs/operations.md#nghiệm-thu": "sha256-b3c66199070ba122",
+        "section:nestjs/operations.md#kiểm-tra-image": "sha256-ac5d73e1d71403d5",
+        "section:nestjs/operations.md#nghiệm-thu": "sha256-24ae6a910a67b8b6",
         "section:nestjs/operations.md#outbox-và-chủ-giao-dịch": "sha256-247686eff5c2cfdc",
         "section:nestjs/operations.md#tác-vụ-và-tệp-trong-core": "sha256-88a7cd137c6cbaba",
         "section:nestjs/operations.md#tích-hợp-và-thử-lại": "sha256-019a8268a924a401",

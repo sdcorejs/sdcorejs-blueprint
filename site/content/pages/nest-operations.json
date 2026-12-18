@@ -137,6 +137,39 @@
         9,
         17
       ]
+    },
+    {
+      "title": "Đóng gói NestJS",
+      "ref": "nestjs/operations.md#image-nestjs-tối-giản",
+      "text": "Build từ lockfile và bỏ gói phát triển. Chọn Distroless khi có thể chạy các tiến trình và probe trực tiếp bằng Node. Xóa entrypoint mặc định để lệnh ghi đè dùng cùng cú pháp với CMD.",
+      "file": "image",
+      "focus": [
+        1
+      ],
+      "lines": [
+        4,
+        8,
+        11,
+        13,
+        18,
+        19
+      ]
+    },
+    {
+      "title": "Kiểm tra image",
+      "ref": "nestjs/operations.md#kiểm-tra-image",
+      "text": "Quét cả gói hệ điều hành và thư viện ứng dụng trên image cuối. Đối chiếu ID, revision và bản vá. Thử migration, worker và API với UID chạy thật, rồi diễn tập nâng cấp và rollback. Với OCR, đối chiếu văn bản và vị trí trích dẫn trên cùng bộ mẫu.",
+      "file": "image",
+      "focus": [
+        1
+      ],
+      "lines": [
+        14,
+        15,
+        16,
+        17,
+        19
+      ]
     }
   ],
   "do": {

@@ -2,6 +2,12 @@
 
 Dùng Node 24, tài khoản thường, Linux x64 hoặc môi trường có binary của embedded-postgres tương ứng. [Manifest](package.json) khóa NestJS, TypeScript, Core và PostgreSQL. Ba gói TypeORM, platform-express và BullMQ dùng bản backport đúng peer dependency của [@sdcorejs/nestjs](https://github.com/sdcorejs/sdcorejs-nestjs) theo commit cố định và integrity trong lockfile. Khi nâng Core phải kiểm lại peer, không bỏ kiểm tra dependency.
 
+## Kiểm chứng image từ Markdown
+
+Từ root, sau khi cài dependency, chạy `npm --prefix validation/nestjs-consumer run check:image` trên Linux với Docker và Bash. Lệnh trích [Dockerfile](../../nestjs/operations.md#image-nestjs-tối-giản), build image và kiểm tra Node, UID, thành phần runtime, migration, worker với outbox rỗng và HTTP 401 khi gọi API thiếu phiên. PostgreSQL chỉ dùng dữ liệu tạm trong mạng nội bộ của bài kiểm thử. Các tiến trình dùng chung tài khoản cho fixture này. Khi triển khai thật, tách tài khoản, quét image phát hành và kiểm tra luồng nâng cấp riêng.
+
+Thêm `-- --scan` để quét cùng image theo ID như job `image` trong CI. Cần Linux x64, Docker socket mặc định, curl, tar và sha256sum. Script đối chiếu checksum Trivy, kiểm tra thời điểm cập nhật dữ liệu trong vòng 24 giờ, revision, gói Debian và hai gói NestJS. Lưu báo cáo JSON, metadata scanner và biên nhận ở `test-results/trivy/`. CI lưu artifact trong 7 ngày. Hậu tố `-dirty` báo có thay đổi cục bộ. `REVIEW_REQUIRED` cần xem xét cả khi chưa có bản vá. CI thành công chỉ xác nhận đã kiểm chứng image và kiểm kê hợp lệ.
+
 ## Chạy từ root
 
 ```sh
