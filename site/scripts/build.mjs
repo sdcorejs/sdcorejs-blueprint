@@ -11,7 +11,7 @@ import {
 const dist = path.join(siteDir, 'dist');
 const docs = loadDocs();
 const examples = exampleIndex(docs);
-const { pageMap, contents, homes } = loadSite();
+const { pageMap, contents, homes, maps } = loadSite();
 const baseline = versions();
 const githubBlob = `https://github.com/${pageMap.repo}/blob/${pageMap.branch}/`;
 const LANG_LABEL = { ts: 'TypeScript', tsx: 'TSX', sh: 'Shell', html: 'HTML', scss: 'SCSS', json: 'JSON', js: 'JavaScript', text: 'Plain Text' };
@@ -111,6 +111,28 @@ if (draft) {
 const order = pageMap.groups.flatMap(group => group.pages);
 const groupOf = id => pageMap.groups.find(group => group.pages.includes(id));
 const pages = {};
+// File code đã có trên một trang: sơ đồ thư mục dùng lại thay vì lưu bản thứ hai trong data.js.
+const pageFileIndex = new Map();
+
+/** Dữ liệu một file code (trang hoặc sơ đồ thư mục) sau khi resolve từ Markdown. */
+function fileData(key, resolved) {
+  return {
+    key,
+    kind: resolved.kind,
+    name: resolved.name,
+    path: resolved.path,
+    note: resolved.note,
+    lang: resolved.lang,
+    langLabel: LANG_LABEL[resolved.lang] ?? resolved.lang,
+    code: resolved.code,
+    lines: resolved.code === null ? null : highlight(resolved.code, resolved.lang),
+    role: resolved.role ? inline(resolved.role) : null,
+    owner: resolved.owner ?? null,
+    source: resolved.source ? (resolved.kind === 'illustrative' ? { file: resolved.source, href: githubBlob + resolved.source } : sourceInfo(resolved.source)) : null,
+    sourceLine: resolved.sourceLine ?? null,
+    illustrative: resolved.kind === 'illustrative',
+  };
+}
 
 for (const id of order) {
   const page = pageMap.pages[id];
@@ -121,22 +143,11 @@ for (const id of order) {
   for (const [key, entry] of Object.entries(page.files ?? {})) {
     const resolved = resolveFile(docs, examples, entry, stack);
     if (resolved.error) throw new Error(`${page.no} ${id} files.${key}: ${resolved.error} — chạy npm run check:sync`);
-    files[key] = {
-      key,
-      kind: resolved.kind,
-      name: resolved.name,
-      path: resolved.path,
-      note: resolved.note,
-      lang: resolved.lang,
-      langLabel: LANG_LABEL[resolved.lang] ?? resolved.lang,
-      code: resolved.code,
-      lines: resolved.code === null ? null : highlight(resolved.code, resolved.lang),
-      role: resolved.role ? inline(resolved.role) : null,
-      owner: resolved.owner ?? null,
-      source: resolved.source ? (resolved.kind === 'illustrative' ? { file: resolved.source, href: githubBlob + resolved.source } : sourceInfo(resolved.source)) : null,
-      sourceLine: resolved.sourceLine ?? null,
-      illustrative: resolved.kind === 'illustrative',
-    };
+    files[key] = fileData(key, resolved);
+    if (resolved.lockKey && !groupOf(id).archived) {
+      const identity = `${stack}|${resolved.lockKey}|${resolved.name}`;
+      if (!pageFileIndex.has(identity)) pageFileIndex.set(identity, { page: id, key });
+    }
   }
   const checklist = page.checklist ? (() => {
     const { doc, heading } = resolveAnchor(docs, page.checklist);
@@ -233,6 +244,69 @@ function buildHome(home) {
   };
 }
 
+// ---- Sơ đồ thư mục (trang chủ one page) -------------------------------------------------------
+// Mỗi node: vai trò tóm tắt từ một mục Markdown (ref), code trích từ block Markdown, các trang chi tiết.
+function buildMap(stack, map) {
+  if (!map) throw new Error(`Thiếu site/content/map/${stack}.json — chạy npm run check:sync`);
+  const visible = id => pages[id] && !pages[id].archived;
+  // Node trỏ tới file của một trang ({ page, key }) nếu trang đã có đúng block đó;
+  // nếu chưa, block được tô màu một lần trong files của sơ đồ ({ key }).
+  const files = {};
+  const keyOf = new Map();
+  const fileRef = node => {
+    const resolved = resolveFile(docs, examples, node.code, stack);
+    if (resolved.error) throw new Error(`map ${stack} ${node.id}: ${resolved.error} — chạy npm run check:sync`);
+    const identity = `${stack}|${resolved.lockKey}|${resolved.name}`;
+    if (pageFileIndex.has(identity)) return pageFileIndex.get(identity);
+    if (!keyOf.has(identity)) {
+      const key = 'f' + (keyOf.size + 1);
+      keyOf.set(identity, key);
+      files[key] = fileData(key, resolved);
+    }
+    return { key: keyOf.get(identity) };
+  };
+  // Đường dẫn đầy đủ của node = nối path của các node cha (depth nhỏ hơn) đứng trước nó.
+  const trail = [];
+  const fullPath = node => {
+    trail.length = node.depth;
+    trail.push(node.path);
+    return trail.join('');
+  };
+  return {
+    start: map.start,
+    layers: map.layers,
+    layersSource: sourceInfo(map.layersRef),
+    nodes: map.nodes.map(node => ({
+        id: node.id,
+        path: node.path,
+        fullPath: fullPath(node),
+        depth: node.depth,
+        isFile: Boolean(node.file),
+        layer: node.layer ?? null,
+        title: node.title,
+        note: node.note,
+        textHtml: inline(node.text, splitRef(node.ref).file),
+        text: fillVersions(node.text),
+        source: sourceInfo(node.ref),
+        file: fileRef(node),
+        range: node.code.range ?? null,
+        pages: node.pages.filter(visible),
+    })),
+    common: map.common.filter(visible),
+    files,
+  };
+}
+
+const mapData = Object.fromEntries(Object.keys(homes).map(stack => [stack, buildMap(stack, maps[stack])]));
+// Vị trí của mỗi trang trên sơ đồ: breadcrumb của trang chi tiết dẫn về đúng thư mục.
+// Ưu tiên node liệt kê trang đó đầu tiên (chủ đề chính của thư mục), sau đó tới node đầu tiên có trang.
+for (const [stack, map] of Object.entries(mapData)) {
+  const placeOf = node => ({ stack, node: node.id, path: node.fullPath, title: node.title });
+  for (const node of map.nodes) if (node.pages.length) pages[node.pages[0]].place ??= placeOf(node);
+  for (const node of map.nodes) for (const id of node.pages) pages[id].place ??= placeOf(node);
+  for (const id of map.common) pages[id].place ??= { stack, node: null, path: null, title: 'Áp dụng cho mọi thư mục' };
+}
+
 const images = Object.fromEntries(Object.entries(pageMap.images ?? {}).map(([src, meta]) => [src, meta]));
 const data = {
   generatedFrom: { repo: pageMap.repo, branch: pageMap.branch, comparedAt: pageMap.comparedAt },
@@ -241,6 +315,7 @@ const data = {
   groups: pageMap.groups.map(group => ({ ...group, pages: group.pages.map(id => ({ id, no: pages[id].no, title: pages[id].title })) })),
   order,
   homes: Object.fromEntries(Object.entries(homes).map(([key, home]) => [key, buildHome(home)])),
+  maps: mapData,
   pages,
   images,
 };

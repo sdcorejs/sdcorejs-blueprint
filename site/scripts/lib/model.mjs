@@ -153,7 +153,32 @@ export function loadSite() {
   const homes = Object.fromEntries(docsRoots.map(stack => [
     stack, readJson(path.join(contentDir, stack === 'angular' ? 'home.json' : stack + '-home.json')),
   ]));
-  return { pageMap, contents, homes };
+  // Sơ đồ thư mục của trang chủ từng framework: site/content/map/<stack>.json.
+  const maps = Object.fromEntries(docsRoots.map(stack => [stack, fs.existsSync(mapFile(stack)) ? readJson(mapFile(stack)) : null]));
+  return { pageMap, contents, homes, maps };
+}
+
+export const mapFile = stack => path.join(contentDir, 'map', stack + '.json');
+
+/** Every Markdown reference the folder map of one stack depends on (same lock format as pages). */
+export function mapDependencies(docs, examples, stack, map) {
+  const refs = new Set([map.layersRef, ...(map.nodes ?? []).map(node => node.ref)].filter(Boolean));
+  const locks = {};
+  const origins = {};
+  for (const ref of [...refs].sort()) {
+    const text = anchorText(docs, ref);
+    if (text === null) continue;
+    locks['section:' + ref] = hash(text);
+    origins['section:' + ref] = ref;
+  }
+  for (const node of map.nodes ?? []) {
+    if (!node.code) continue;
+    const resolved = resolveFile(docs, examples, node.code, stack);
+    if (!resolved.lockKey) continue;
+    locks[resolved.lockKey] = hash(resolved.code);
+    origins[resolved.lockKey] = `${resolved.source.split('#')[0]}:${resolved.sourceLine} (${resolved.lockKey.replace(/^\w+:/u, '')})`;
+  }
+  return { locks: Object.fromEntries(Object.entries(locks).sort(([a], [b]) => a.localeCompare(b))), origins };
 }
 
 /** Every Markdown reference a page depends on, with the text that is locked. */

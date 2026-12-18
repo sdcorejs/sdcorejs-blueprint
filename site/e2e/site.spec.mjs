@@ -61,6 +61,32 @@ async function contrastFailures(page, scope = 'body') {
   }, scope);
 }
 
+/** Trang hiển thị (không lưu trữ) của một framework, theo thứ tự id. */
+const stackPages = stack => data.order.filter(id => data.pages[id].stack === stack && !data.pages[id].archived).sort();
+
+/**
+ * Bấm lần lượt mọi thư mục trên sơ đồ và gom các trang đi tới được (panel chi tiết + “Áp dụng cho mọi thư mục”).
+ * Thay cho danh sách “Tất cả trang” cũ: mọi trang phải tới được từ sơ đồ.
+ */
+async function mapReachable(page) {
+  const ids = new Set();
+  const nodes = page.locator('[data-node]');
+  const count = await nodes.count();
+  for (let index = 0; index < count; index++) {
+    await nodes.nth(index).click();
+    await expect(nodes.nth(index)).toHaveAttribute('aria-current', 'true');
+    for (const id of await page.locator('#map-detail [data-page]').evaluateAll(links => links.map(link => link.dataset.page))) ids.add(id);
+  }
+  for (const id of await page.locator('.map-common [data-page]').evaluateAll(links => links.map(link => link.dataset.page))) ids.add(id);
+  return [...ids].sort();
+}
+
+/** Mở ô tìm: trên mobile ô tìm nằm sau nút kính lúp. */
+async function openSearch(page, testInfo) {
+  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Tìm trang' }).click();
+  await expect(page.locator('#page-search')).toBeVisible();
+}
+
 async function noHorizontalScroll(page) {
   return page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
 }
@@ -195,10 +221,18 @@ async function horizontalOverflow(page) {
 }
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720 }, { width: 1100, height: 720 }, { width: 960, height: 720 }, { width: 390, height: 844 }]) {
-  test(`không cuộn ngang trong cột bước, rail, sidebar ở mọi bước (${viewport.width}px)`, async ({ page }, testInfo) => {
+  test(`không cuộn ngang trên sơ đồ thư mục, cột bước, rail ở mọi bước (${viewport.width}px)`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'đã đặt viewport trong test');
     test.setTimeout(240_000);
     await page.setViewportSize(viewport);
+    for (const [stack, hash] of [['angular', '#/'], ['react', '#/nextjs'], ['nestjs', '#/nestjs']]) {
+      await page.goto(hash);
+      for (const node of data.maps[stack].nodes) {
+        await page.locator(`[data-node="${node.id}"]`).click();
+        await expect(page.locator('#map-detail-title')).toHaveText(node.title);
+        expect(await horizontalOverflow(page), `sơ đồ ${stack} · ${node.id}`).toEqual([]);
+      }
+    }
     for (const id of data.order) {
       for (let n = 1; n <= data.pages[id].steps.length; n++) {
         await page.goto(`#/${id}/buoc-${n}`);
@@ -244,11 +278,18 @@ test('font tự host: Be Vietnam Pro cho chữ, JetBrains Mono cho code, có sub
 });
 
 test('trang chủ và trang không tồn tại', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('#/');
   await expect(page.locator('h1')).toContainText('Angular');
-  await expect(page.locator('.all-pages a')).toHaveCount(data.order.filter(id => data.pages[id].stack === 'angular').length);
+  expect(await mapReachable(page)).toEqual(stackPages('angular'));
   expect(await noHorizontalScroll(page)).toBe(true);
   expect(await contrastFailures(page)).toEqual([]);
+  // “Bỏ qua tới nội dung” chuyển focus vào main, không đổi route.
+  await page.locator('.skip-link').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+  await expect(page).toHaveURL(/#\/$/u);
+  await expect(page.locator('h1')).toContainText('Angular');
   await page.goto('#/khong-co');
   await expect(page.locator('h1')).toHaveText('Không tìm thấy trang');
 });
@@ -315,13 +356,90 @@ test('checklist và theme code được lưu', async ({ page }) => {
 
 test('tìm trang không cần gõ dấu', async ({ page }, testInfo) => {
   await page.goto('#/');
-  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Mở danh sách trang' }).click();
+  await openSearch(page, testInfo);
   await page.locator('#page-search').fill('phan quyen');
-  const visible = page.locator('.nav-list li:not([hidden])');
+  const visible = page.locator('.search-results li');
   await expect(visible.filter({ hasText: 'Phân quyền: G/C/A' })).toHaveCount(1);
   expect(await visible.count()).toBeLessThan(data.order.length);
+  // Kết quả kèm thư mục chứa trang trên sơ đồ.
+  await expect(visible.filter({ hasText: 'Phân quyền: G/C/A' })).toContainText(data.pages['bp-permission'].place.path);
   await page.locator('#page-search').fill('khong co trang nay');
-  await expect(page.locator('.nav-empty')).toBeVisible();
+  await expect(page.locator('.search-empty')).toBeVisible();
+  // ↓ vào kết quả, Escape đóng danh sách và trả focus về ô tìm.
+  await page.locator('#page-search').fill('phan quyen');
+  await page.locator('#page-search').press('ArrowDown');
+  await expect(page.locator('.search-results a').first()).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.search-panel')).toBeHidden();
+  await expect(page.locator('#page-search')).toBeFocused();
+  // Enter mở kết quả đầu tiên và đóng ô tìm.
+  await page.locator('#page-search').fill('phan quyen');
+  const first = await page.locator('.search-results a').first().getAttribute('data-nav');
+  await page.locator('#page-search').press('Enter');
+  // Trang Explorer tự thêm /buoc-1 vào URL khi mở.
+  await expect(page).toHaveURL(new RegExp(`#/${first}(/buoc-1)?$`));
+  await expect(page.locator('#page-search')).toHaveValue('');
+});
+
+test('sơ đồ thư mục: bấm thư mục, chọn công việc, đọc chủ đề rồi quay về đúng thư mục', async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('#/');
+  const map = data.maps.angular;
+  // Mở trang chủ: thư mục bắt đầu được chọn sẵn.
+  await expect(page.locator(`[data-node="${map.start}"]`)).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('[data-node][aria-current]')).toHaveCount(1);
+  const node = map.nodes.find(item => item.id !== map.start && item.pages.length > 1);
+  await page.locator(`[data-node="${node.id}"]`).click();
+  await expect(page.locator('#map-detail-title')).toHaveText(node.title);
+  await expect(page.locator('#map-detail .map-detail-path code')).toHaveText(node.fullPath);
+  expect(await page.locator('#map-detail [data-page]').evaluateAll(links => links.map(link => link.dataset.page))).toEqual(node.pages);
+  await expect(page.locator('#map-detail .codeblock')).toHaveCount(1);
+  await expect(page.locator('#map-detail .source-link a')).toHaveAttribute('href', node.source.href);
+  if (testInfo.project.name === 'mobile') {
+    // Panel nằm dưới cây: bấm xong phải thấy ngay tiêu đề chi tiết.
+    await expect.poll(() => fullyVisible(page.locator('#map-detail-title'))).toBe(true);
+  }
+  // Công việc thay panel bằng danh sách chủ đề theo thứ tự, bỏ chọn thư mục.
+  const job = data.homes.angular.jobs[0];
+  await page.locator('[data-job="0"]').click();
+  await expect(page.locator('[data-job="0"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-node][aria-current]')).toHaveCount(0);
+  await expect(page.locator('#map-detail-title')).toHaveText(job.title);
+  expect(await page.locator('#map-detail [data-page]').evaluateAll(links => links.map(link => link.dataset.page))).toEqual(job.pages);
+  // ↑ ↓ di chuyển giữa các thư mục.
+  await page.locator('[data-node]').first().focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('[data-node]').nth(1)).toBeFocused();
+  await page.keyboard.press('End');
+  await expect(page.locator('[data-node]').last()).toBeFocused();
+  // Đọc một chủ đề: breadcrumb chỉ thư mục; quay về sơ đồ chọn lại đúng thư mục đó.
+  const target = node.pages.find(id => data.pages[id].place.node === node.id);
+  await page.locator(`[data-node="${node.id}"]`).click();
+  await page.locator(`#map-detail [data-page="${target}"]`).click();
+  await expect(page).toHaveURL(new RegExp(`#/${target}(/buoc-1)?$`));
+  await expect(page.locator('.doc-header .crumb-path')).toHaveText(node.fullPath);
+  await page.locator('.doc-header').getByRole('link', { name: '← Sơ đồ thư mục' }).click();
+  await expect(page).toHaveURL(/#\/$/u);
+  await expect(page.locator(`[data-node="${node.id}"]`)).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('#map-detail-title')).toHaveText(node.title);
+});
+
+test('sơ đồ thư mục: chữ lấy từ Markdown, code của thư mục khớp block nguồn', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const [stack, hash] of [['angular', '#/'], ['react', '#/nextjs'], ['nestjs', '#/nestjs']]) {
+    await page.goto(hash);
+    for (const node of data.maps[stack].nodes) {
+      await page.locator(`[data-node="${node.id}"]`).click();
+      const file = node.file.page ? data.pages[node.file.page].files[node.file.key] : data.maps[stack].files[node.file.key];
+      const [from, to] = node.range ?? [1, file.code.split('\n').length];
+      // Đúng đoạn dòng của block, số dòng giữ theo block gốc.
+      await expect(page.locator('#map-detail .code-line').first()).toHaveAttribute('data-line', String(from));
+      await expect(page.locator('#map-detail .code-line').last()).toHaveAttribute('data-line', String(to));
+      await expect(page.locator('#map-detail .code-note')).toContainText(file.source.file);
+      expect(node.source.file.startsWith(stack + '/'), `${stack} · ${node.id}: nguồn sai framework`).toBe(true);
+    }
+  }
 });
 
 test('Next.js home, search, legacy URL, TSX and Markdown links', async ({ page }, testInfo) => {
@@ -330,16 +448,21 @@ test('Next.js home, search, legacy URL, TSX and Markdown links', async ({ page }
   await reactTab.click();
   await expect(page).toHaveURL(/#\/nextjs$/);
   await expect(page.locator('h1')).toContainText('Xây dựng ứng dụng Next.js');
-  await expect(page.locator('[data-nav="react-spa"]')).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('#/react');
   await expect(page.locator('h1')).toContainText('Xây dựng ứng dụng Next.js');
   await expect(reactTab).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.version-chips')).toContainText('Next.js ' + data.versions.next);
-  await expect(page.locator('.all-pages a')).toHaveCount(data.order.filter(id => data.pages[id].stack === 'react' && !data.pages[id].archived).length);
-  await expect(page.locator('.all-pages a[href*="bp-"]')).toHaveCount(0);
+  // Sơ đồ Next.js dẫn tới đúng các trang Next.js đang hiển thị: không có SPA đã lưu trữ, không có trang Angular.
+  const reachable = await mapReachable(page);
+  expect(reachable).toEqual(stackPages('react'));
+  expect(reachable).not.toContain('react-spa');
+  expect(reachable.filter(id => id.startsWith('bp-'))).toEqual([]);
   expect(await noHorizontalScroll(page)).toBe(true);
   expect(await contrastFailures(page)).toEqual([]);
-  if (testInfo.project.name === 'mobile') await page.locator('.menu-button').click();
+  await openSearch(page, testInfo);
+  await page.locator('#page-search').fill('vite react router');
+  await expect(page.locator('.search-results [data-nav="react-spa"]')).toHaveCount(0);
   await page.locator('#page-search').fill('hydration');
   await page.locator('[data-nav="next-rendering"]').click();
   await expect(page.locator('.gh-link')).toHaveAttribute('href', /react\/nextjs\/rendering\.md$/);
@@ -349,7 +472,14 @@ test('Next.js home, search, legacy URL, TSX and Markdown links', async ({ page }
   await page.getByRole('link', { name: 'Angular', exact: true }).click();
   await expect(page.locator('h1')).toContainText('Angular');
   await expect(page.locator('#page-search')).toHaveValue('');
-  await expect(page.locator('.nav-link')).toHaveCount(data.order.filter(id => data.pages[id].stack === 'angular').length);
+  await expect(page.locator('[data-node]')).toHaveCount(data.maps.angular.nodes.length);
+  // Đổi framework thì tìm kiếm chỉ trả trang của framework đó.
+  await openSearch(page, testInfo);
+  await page.locator('#page-search').fill('route');
+  await expect(page.locator('.search-results a').first()).toBeVisible();
+  for (const id of await page.locator('.search-results a').evaluateAll(links => links.map(link => link.dataset.nav))) {
+    expect(data.pages[id].stack, id).toBe('angular');
+  }
   await page.goto('#/next-actions/buoc-2');
   await expect(reactTab).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('.ex-code')).toContainText('initialName');
@@ -376,10 +506,11 @@ test('NestJS has its own sources, runtime versions, search and consumer', async 
   await expect(page.locator('.gh-link')).toHaveAttribute('href', /nestjs\/README\.md$/);
   await expect(page.locator('.version-chips')).toContainText('NestJS ' + data.versions.nest);
   await expect(page.locator('.version-chips')).toContainText('PostgreSQL ' + data.versions.postgres);
-  await expect(page.locator('.all-pages a')).toHaveCount(data.order.filter(id => data.pages[id].stack === 'nestjs').length);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(await mapReachable(page)).toEqual(stackPages('nestjs'));
   expect(await noHorizontalScroll(page)).toBe(true);
   expect(await contrastFailures(page)).toEqual([]);
-  if (testInfo.project.name === 'mobile') await page.locator('.menu-button').click();
+  await openSearch(page, testInfo);
   await page.locator('#page-search').fill('duyet don');
   await page.locator('[data-nav="nest-sales"]').click();
   await expect(page.locator('.ex-code')).toContainText('sales_orders');

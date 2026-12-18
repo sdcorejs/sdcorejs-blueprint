@@ -13,12 +13,18 @@ npm run check:sync   # 10 quy tắc đồng bộ Markdown ↔ UI
 npm test             # unit test của bộ đọc Markdown và check:sync
 npm run build        # xuất dist/ (tĩnh, không gọi CDN lúc chạy)
 npm run serve        # xem dist/ tại http://localhost:4173
-npm run test:e2e     # Playwright: deep link, bàn phím, 390px, contrast
+npm run test:e2e     # Playwright: sơ đồ thư mục, deep link, bàn phím, 390px, contrast
 ```
+
+## Trang chủ: sơ đồ thư mục
+
+Site không có sidebar. Trang chủ của mỗi nhóm là một trang duy nhất: cây thư mục bên trái, panel chi tiết bên phải. Bấm một thư mục để xem vai trò (tóm tắt từ Markdown, kèm nguồn), các chủ đề nên đọc và code mẫu trích từ block Markdown. Hàng “Bạn đang cần” chọn chủ đề theo công việc. Trang dùng chung cho mọi thư mục, như ESLint hay AGENTS.md, nằm ở “Áp dụng cho mọi thư mục”. Ô tìm trên header tìm theo tên, mô tả và thư mục, không cần gõ dấu.
+
+Mỗi trang chi tiết có breadcrumb `← Sơ đồ thư mục / <thư mục> / <mã trang>`. Bấm breadcrumb, Back hoặc “Về sơ đồ thư mục” cuối trang sẽ chọn lại đúng thư mục chứa trang vừa đọc. Mọi trang đang hiển thị phải có chỗ trên sơ đồ; `check:sync` báo lỗi nếu thiếu.
 
 ## Chuyển nhóm Blueprint
 
-`#/` mở Angular. `#/nextjs` mở Next.js. `#/react` vẫn trỏ tới cùng nhóm. `#/nestjs` mở NestJS. Deep link dùng ID trang duy nhất, ví dụ `#/next-rendering/buoc-2`. URL Angular cũ giữ nguyên. Xem thêm `#/next-public`, `#/next-interactions`, `#/next-operations` và `#/react-spa`. Trang SPA cũ giữ deep link và runner Vite, đã ẩn khỏi điều hướng chính qua `archived`. Header, tìm kiếm, mục lục, trước/sau và liên kết nguồn theo nhóm hiện tại.
+`#/` mở Angular. `#/nextjs` mở Next.js. `#/react` vẫn trỏ tới cùng nhóm. `#/nestjs` mở NestJS. Deep link dùng ID trang duy nhất, ví dụ `#/next-rendering/buoc-2`. URL Angular cũ giữ nguyên. Xem thêm `#/next-public`, `#/next-interactions`, `#/next-operations` và `#/react-spa`. Trang SPA cũ giữ deep link và runner Vite, đã ẩn khỏi điều hướng chính qua `archived`. Header, tìm kiếm, sơ đồ thư mục, mục lục, trước/sau và liên kết nguồn theo nhóm hiện tại.
 
 Nhóm NestJS dùng `stack` bằng `nestjs`. Xem `#/nest-tree` cho cây thư mục, `#/nest-product-data` và `#/nest-product` cho CRUD hai frontend, `#/nest-operations` cho worker, `#/nest-lint` cho ESLint. Từ `#/nest-testing` có thể xem lệnh kiểm chứng PostgreSQL, Product và Sales. Mẫu AGENTS.md ở `#/bp-ai`, `#/next-ai` và `#/nest-ai`. Mỗi mục `template` trỏ tới một AGENTS.template.md của track. Build dùng cùng nguồn để hiển thị, sao chép và tạo file tải về trong `dist/templates/<id>/AGENTS.md`. Không lưu bản tải về trong source.
 
@@ -31,7 +37,8 @@ Trong `page-map.json`, khai báo `"stack": "react"` trên cả group và page c�
 | Đường dẫn | Vai trò |
 | --- | --- |
 | `page-map.json` | Bản đồ trang → `file#heading` nguồn, file code, file minh họa, ảnh và dấu đồng bộ |
-| `content/home.json`, `content/react-home.json`, `content/nestjs-home.json` | Trang chủ: thẻ “Đọc theo công việc”; quy tắc chung đọc trực tiếp từ Markdown |
+| `content/home.json`, `content/react-home.json`, `content/nestjs-home.json` | Trang chủ: tiêu đề, công việc “Bạn đang cần”; quy tắc chung và kiểm chứng đọc trực tiếp từ Markdown |
+| `content/map/<stack>.json` | Sơ đồ thư mục của trang chủ: thư mục, vai trò kèm `ref`, code lấy từ Markdown, trang chi tiết và dấu đồng bộ |
 | `content/pages/<id>.json` | Nội dung trình bày của từng trang (tóm tắt, hình chính, bước, callout, Đúng/Sai, lint) |
 | `content/illustrative/<id>/` | File minh họa chưa có block trong Markdown; luôn hiển thị nhãn “Minh họa” |
 | `assets/img/` | Ảnh chụp; nguồn và ngày chụp khai báo trong `page-map.json → images` |
@@ -104,11 +111,36 @@ node scripts/outline.mjs angular/project-structure/routes.md
 
 Hero: `flow` (items `{t, s}`), `tree` (items `{t}` mỗi dòng), `shot` (`img`, `ratio`, `alt`, items `{t, x, y}` là pin), `stack` (items `{t, s}` xếp chồng), `compare` (items `{role, ok, bad}`). Phiên bản Angular/TypeScript/Core viết bằng `{angular}`, `{typescript}`, `{core}`. React, Next.js và TypeScript của React dùng `{react}`, `{next}`, `{reactTypescript}`. Build thay biến bằng phiên bản trong `validation/`.
 
+## content/map/&lt;stack&gt;.json
+
+```jsonc
+{
+  "start": "product",                              // thư mục được chọn khi mở trang chủ
+  "layersRef": "angular/project-structure/README.md#quyền-sở-hữu",
+  "layers": [{ "key": "app", "tag": "Application", "text": "Bố cục, navigation, auth, cấu hình triển khai" }],
+  "nodes": [{
+    "id": "product-routes",
+    "path": "routes.ts", "depth": 2, "file": true,  // depth tăng tối đa 1; đường dẫn đầy đủ = nối path của các cấp trên
+    "layer": "feature",                             // tùy chọn, phải có trong layers
+    "title": "Routes của feature",
+    "note": "'' · create · :id · :id/update",       // một dòng dưới tên thư mục
+    "text": "Diễn đạt lại câu trong ref; hỗ trợ `code`.",
+    "ref": "angular/project-structure/routes.md#contract-vào-route-có-id",  // bắt buộc, đúng framework
+    "code": { "example": "src/modules/mdm/features/product/routes.ts" },   // hoặc { "block", "index", "name", "range": [a, b] }
+    "pages": ["bp-routes", "bp-permission"]         // trang đầu tiên là chủ đề chính: breadcrumb của trang đó trỏ về đây
+  }],
+  "common": ["bp-naming", "bp-lint"],              // “Áp dụng cho mọi thư mục”
+  "locks": { "…": "sha256-…" }                      // do npm run sync:accept ghi, không sửa tay
+}
+```
+
+`check:sync` kiểm cho sơ đồ: `ref` tồn tại và đúng framework, code chỉ lấy từ block `example` hoặc block Markdown (không dùng file minh họa), `range` nằm trong block, trang tồn tại cùng framework và không thuộc nhóm lưu trữ, mọi trang đang hiển thị có chỗ trên sơ đồ, không viết cứng phiên bản và dấu đồng bộ của từng mục nguồn. Sơ đồ không dùng badge MUST/Tránh; quy tắc bắt buộc nằm trong trang chi tiết.
+
 ## Khi đổi Markdown
 
 1. Sửa Markdown.
-2. `npm run check:sync` báo trang nào phụ thuộc phần vừa đổi (file, heading, block).
-3. Rà và sửa trang đó trong cùng PR; chạy lại `npm run check:sync`.
+2. `npm run check:sync` báo trang và sơ đồ thư mục nào phụ thuộc phần vừa đổi (file, heading, block).
+3. Rà và sửa trang hoặc `content/map/<stack>.json` trong cùng PR; chạy lại `npm run check:sync`.
 4. Khi trang đã khớp, `npm run sync:accept` ghi lại dấu đồng bộ.
 
 `--no-locks` và `--page=<id>` chỉ dùng khi đang soạn; CI luôn chạy đủ.

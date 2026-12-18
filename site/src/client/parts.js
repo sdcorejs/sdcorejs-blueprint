@@ -37,8 +37,10 @@ export function pageHeader(page, { compact = false } = {}) {
     `<span class="chip">${page.steps.length} bước</span>`,
     page.movedFrom ? `<span class="chip warn">Từ portal-template ${esc(page.movedFrom)}</span>` : '',
   ].join('');
+  // Breadcrumb dẫn về sơ đồ thư mục; trang chủ chọn lại đúng thư mục chứa trang này.
+  const where = page.place?.path ? `<code class="crumb-path">${esc(page.place.path)}</code>` : esc(page.place?.title ?? page.group.name);
   return `<header class="doc-header">
-    <p class="eyebrow"><a href="${stackInfo(page.stack).href}">Blueprint</a> / ${esc(page.group.name)} / ${esc(page.no)}</p>
+    <p class="eyebrow crumbs"><a href="${stackInfo(page.stack).href}">← Sơ đồ thư mục</a> <span aria-hidden="true">/</span> ${where} <span aria-hidden="true">/</span> ${esc(page.no)}</p>
     <h1 class="page-title" id="page-title" tabindex="-1">${esc(page.title)}</h1>
     <p class="page-desc">${page.descHtml}</p>
     <div class="chips">${chips}</div>
@@ -212,7 +214,8 @@ function pager(data, page) {
   return `<nav class="pager" aria-label="Trang trước và sau">
     ${previous ? `<a href="#/${previous.id}"><span class="dir">← Trước · ${esc(previous.no)}</span>${esc(previous.title)}</a>` : '<span></span>'}
     ${next ? `<a class="next" href="#/${next.id}"><span class="dir">Sau · ${esc(next.no)} →</span>${esc(next.title)}</a>` : ''}
-  </nav>`;
+  </nav>
+  <p class="back-map"><a href="${stackInfo(page.stack).href}">← Về sơ đồ thư mục</a></p>`;
 }
 
 export function endSections(data, page, { dodont: withDodont = true, lint = true } = {}) {

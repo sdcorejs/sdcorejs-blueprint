@@ -1,79 +1,138 @@
-// Khởi động site: header, sidebar, router hash (#/<id>, #/<id>/buoc-<n>), phím ← →.
+// Khởi động site: header (framework, tìm trang), router hash (#/<id>, #/<id>/buoc-<n>), phím ← →.
+// Không có sidebar: trang chủ của mỗi framework là sơ đồ thư mục, mọi trang chi tiết đi từ đó.
 import { homeFor, stacks, stackInfo } from './stacks.js';
 import { bindCodeActions } from './code.js';
 import { mountDoc, renderDoc } from './doc.js';
 import { mountExplorer, renderExplorer } from './explorer.js';
-import { renderHome } from './home.js';
+import { mountHome, renderHome } from './home.js';
 import { bindChecklist } from './parts.js';
-import { arrowsBelongToFocus, esc, fold } from './util.js';
+import { announce, arrowsBelongToFocus, esc, fold } from './util.js';
 
 const data = window.BP_DATA;
 const app = document.getElementById('app');
+const SEARCH_LIMIT = 12;
+const SEARCH_ICON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 let controller = null;
 let currentId = null;
 let currentStack = null;
+// Trang vừa đọc: khi quay về sơ đồ, chọn lại thư mục chứa trang đó.
+let lastPage = null;
+let searchIndex = [];
+let announceTimer = 0;
 
 function shell() {
   app.innerHTML = `<header class="topbar">
-      <button type="button" class="menu-button" aria-label="Mở danh sách trang" aria-expanded="false" aria-controls="sidebar">☰</button>
       <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">BP</span><span class="brand-name">SDCoreJS Blueprint</span></a>
       <ul class="stack-tabs" aria-label="Nhóm Blueprint">
         ${stacks.map(item => `<li><a class="stack-tab" data-stack="${item.id}" href="${item.href}">${item.title}</a></li>`).join('')}
       </ul>
       <span class="topbar-spacer"></span>
+      <button type="button" class="search-toggle" aria-label="Tìm trang" aria-expanded="false" aria-controls="topbar-search">${SEARCH_ICON}</button>
+      <div class="topbar-search" id="topbar-search" role="search">
+        <label class="visually-hidden" for="page-search">Tìm trang</label>
+        <span class="search-icon">${SEARCH_ICON}</span>
+        <input id="page-search" type="search" placeholder="Tìm trang, ví dụ: phân quyền" autocomplete="off" aria-describedby="search-hint">
+        <span class="visually-hidden" id="search-hint">Kết quả hiện ngay bên dưới; mũi tên xuống để chọn.</span>
+        <div class="search-panel" hidden>
+          <ul class="search-results" aria-label="Kết quả tìm trang"></ul>
+          <p class="search-empty" hidden>Không có trang phù hợp.</p>
+        </div>
+      </div>
       <a class="gh-link" href="${esc(data.githubBlob)}angular/README.md">Markdown trên GitHub ↗</a>
     </header>
-    <div class="shell">
-      <nav class="sidebar" id="sidebar" aria-label="Danh sách trang">
-        <div class="search"><label class="visually-hidden" for="page-search">Tìm trang</label><input id="page-search" type="search" placeholder="Tìm trang…" autocomplete="off"></div>
-        <a class="nav-home" href="#/">Trang chủ</a>
-        <div class="nav-groups"></div>
-        <p class="nav-empty" hidden>Không có trang phù hợp.</p>
-      </nav>
-      <div class="backdrop"></div>
-      <main class="main" id="main" tabindex="-1"></main>
-    </div>`;
+    <main class="main" id="main" tabindex="-1"></main>`;
 }
 
-function setDrawer(open) {
-  const sidebar = document.getElementById('sidebar');
-  const button = app.querySelector('.menu-button');
-  sidebar.classList.toggle('open', open);
-  app.querySelector('.backdrop').classList.toggle('open', open);
-  button.setAttribute('aria-expanded', String(open));
-  button.setAttribute('aria-label', open ? 'Đóng danh sách trang' : 'Mở danh sách trang');
-  if (open) document.getElementById('page-search').focus();
+// ---- Tìm trang (không cần gõ dấu) ---------------------------------------------------------------
+const searchBox = () => document.getElementById('topbar-search');
+const searchInput = () => document.getElementById('page-search');
+const searchPanel = () => app.querySelector('.search-panel');
+const resultLinks = () => [...app.querySelectorAll('.search-results a')];
+
+function setSearchOpen(open, { focus = false } = {}) {
+  searchBox().classList.toggle('open', open);
+  app.querySelector('.search-toggle').setAttribute('aria-expanded', String(open));
+  if (open && focus) searchInput().focus();
+  if (!open) searchPanel().hidden = true;
 }
 
-function bindShell() {
-  app.querySelector('.menu-button').addEventListener('click', () => setDrawer(!document.getElementById('sidebar').classList.contains('open')));
-  app.querySelector('.backdrop').addEventListener('click', () => setDrawer(false));
+function clearSearch() {
+  searchInput().value = '';
+  searchPanel().hidden = true;
+  setSearchOpen(false);
+}
+
+function runSearch() {
+  const terms = fold(searchInput().value).split(/\s+/).filter(Boolean);
+  if (!terms.length) {
+    searchPanel().hidden = true;
+    return;
+  }
+  const hits = searchIndex.filter(item => terms.every(term => item.text.includes(term)));
+  app.querySelector('.search-results').innerHTML = hits.slice(0, SEARCH_LIMIT).map(item => `<li><a class="search-result" href="#/${esc(item.id)}" data-nav="${esc(item.id)}">
+      <span class="no">${esc(item.no)}</span><span class="t">${esc(item.title)}</span><span class="where">${esc(item.where)}</span>
+    </a></li>`).join('');
+  app.querySelector('.search-empty').hidden = hits.length > 0;
+  searchPanel().hidden = false;
+  window.clearTimeout(announceTimer);
+  announceTimer = window.setTimeout(() => announce(hits.length ? `${hits.length} trang phù hợp` : 'Không có trang phù hợp'), 500);
+}
+
+function bindSearch() {
+  const input = searchInput();
+  input.addEventListener('input', runSearch);
+  // Bấm lại vào ô đã có chữ thì mở lại kết quả (không dùng focus: Escape trả focus về ô mà không mở lại).
+  input.addEventListener('click', () => { if (input.value.trim() && searchPanel().hidden) runSearch(); });
+  input.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' && resultLinks().length) {
+      event.preventDefault();
+      resultLinks()[0].focus();
+    } else if (event.key === 'Enter' && resultLinks().length) {
+      event.preventDefault();
+      resultLinks()[0].click();
+    }
+  });
+  app.querySelector('.search-results').addEventListener('keydown', event => {
+    const links = resultLinks();
+    const index = links.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown' && index < links.length - 1) { event.preventDefault(); links[index + 1].focus(); }
+    if (event.key === 'ArrowUp') { event.preventDefault(); (index > 0 ? links[index - 1] : input).focus(); }
+  });
+  app.querySelector('.search-toggle').addEventListener('click', () => setSearchOpen(!searchBox().classList.contains('open'), { focus: true }));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && document.getElementById('sidebar').classList.contains('open')) {
-      setDrawer(false);
-      app.querySelector('.menu-button').focus();
+    if (event.key !== 'Escape' || !searchBox().contains(document.activeElement)) return;
+    if (!searchPanel().hidden) {
+      searchPanel().hidden = true;
+      input.focus();
+    } else if (searchBox().classList.contains('open')) {
+      setSearchOpen(false);
+      app.querySelector('.search-toggle').focus();
     }
   });
-  document.getElementById('sidebar').addEventListener('click', event => {
-    if (event.target.closest('a')) setDrawer(false);
+  document.addEventListener('click', event => {
+    if (!searchBox().contains(event.target) && !event.target.closest('.search-toggle')) searchPanel().hidden = true;
   });
-  const search = document.getElementById('page-search');
-  search.addEventListener('input', () => {
-    const terms = fold(search.value).split(/\s+/).filter(Boolean);
-    let shown = 0;
-    for (const group of app.querySelectorAll('.nav-group')) {
-      let groupShown = 0;
-      for (const item of group.querySelectorAll('[data-search]')) {
-        const match = terms.every(term => item.dataset.search.includes(term));
-        item.hidden = !match;
-        if (match) groupShown++;
-      }
-      group.hidden = groupShown === 0;
-      shown += groupShown;
-    }
-    app.querySelector('.nav-empty').hidden = shown > 0;
-  });
+}
+
+function buildSearchIndex(stack) {
+  const map = data.maps[stack];
+  return data.groups.filter(group => !group.archived && (group.stack ?? 'angular') === stack).flatMap(group => group.pages.map(({ id }) => {
+    const page = data.pages[id];
+    const where = page.place?.path ?? page.place?.title ?? group.name;
+    const nodeText = map.nodes.filter(node => node.pages.includes(id)).map(node => `${node.fullPath} ${node.title}`);
+    return { id, no: page.no, title: page.title, where, text: fold([page.no, page.title, page.desc, ...page.tldrText, ...nodeText].join(' ')) };
+  }));
+}
+
+// ---- Khung và router ------------------------------------------------------------------------------
+function bindShell() {
+  bindSearch();
   const main = document.getElementById('main');
+  // Link “Bỏ qua tới nội dung” chỉ chuyển focus; không đổi hash (#main không phải route).
+  document.querySelector('.skip-link')?.addEventListener('click', event => {
+    event.preventDefault();
+    main.focus();
+  });
   bindCodeActions(main, data);
   bindChecklist(main);
 
@@ -97,32 +156,16 @@ function parseHash() {
 function selectStack(stack) {
   if (stack === currentStack) return;
   currentStack = stack;
-  setDrawer(false);
   for (const link of app.querySelectorAll('[data-stack]')) {
     if (link.dataset.stack === stack) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  const homeHash = stackInfo(stack).href;
-  app.querySelector('.nav-home').href = homeHash;
-  app.querySelector('.brand').href = homeHash;
-  document.getElementById('page-search').value = '';
-  app.querySelector('.nav-empty').hidden = true;
-  const groups = data.groups.filter(group => !group.archived && (group.stack ?? 'angular') === stack);
-  app.querySelector('.nav-groups').innerHTML = groups.map(group => `<div class="nav-group" data-group="${esc(group.id)}">
-          <p class="nav-group-title">${esc(group.no)} ${esc(group.name)}</p>
-          <ul class="nav-list">${group.pages.map(page => `<li data-search="${esc(fold([page.no, page.title, data.pages[page.id].desc, ...data.pages[page.id].tldrText].join(' ')))}"><a class="nav-link" href="#/${page.id}" data-nav="${page.id}"><span class="no">${esc(page.no)}</span><span>${esc(page.title)}</span></a></li>`).join('')}</ul>
-        </div>`).join('');
-  document.getElementById('sidebar').scrollTop = 0;
+  app.querySelector('.brand').href = stackInfo(stack).href;
+  searchIndex = buildSearchIndex(stack);
+  clearSearch();
 }
 
-function setActiveNav(id) {
-  for (const link of app.querySelectorAll('[data-nav]')) {
-    if (link.dataset.nav === id) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  }
-  const home = app.querySelector('.nav-home');
-  if (!id) home.setAttribute('aria-current', 'page');
-  else home.removeAttribute('aria-current');
+function setGithubLink(id) {
   const page = id ? data.pages[id] : null;
   app.querySelector('.gh-link').href = page ? page.githubHref : data.githubBlob + currentStack + '/README.md';
 }
@@ -143,15 +186,20 @@ function route() {
   // Dừng smooth scroll của trang trước (← → trên layout Doc) để không kéo lệch trang mới.
   window.scrollTo({ top: window.scrollY, behavior: 'instant' });
   currentId = id;
-  setActiveNav(id);
+  // Đã chọn một kết quả tìm kiếm hoặc đổi trang: đóng ô tìm.
+  if (searchBox().contains(document.activeElement)) document.activeElement.blur();
+  clearSearch();
+  setGithubLink(id);
   if (invalid || (id && !data.pages[id])) {
     document.title = 'Không tìm thấy · SDCoreJS Blueprint';
-    main.innerHTML = `<div class="notfound"><h1 id="page-title" tabindex="-1">Không tìm thấy trang</h1><p style="margin-top:8px">Đường dẫn <code>${esc(location.hash)}</code> không khớp trang nào. <a href="#/">Về trang chủ</a>.</p></div>`;
+    main.innerHTML = `<div class="notfound"><h1 id="page-title" tabindex="-1">Không tìm thấy trang</h1><p style="margin-top:8px">Đường dẫn <code>${esc(location.hash)}</code> không khớp trang nào. <a href="#/">Về sơ đồ thư mục</a>.</p></div>`;
   } else if (!id) {
     document.title = 'SDCoreJS Blueprint · ' + stackInfo(stack).title;
     main.innerHTML = renderHome(data, stack);
+    mountHome(main, data, stack, { from: lastPage });
   } else {
     const page = data.pages[id];
+    lastPage = id;
     document.title = `${page.no} ${page.title} · SDCoreJS Blueprint`;
     const target = step ? Math.min(Math.max(step, 1), page.steps.length) : null;
     main.innerHTML = page.layout === 'explorer' ? renderExplorer(data, page) : renderDoc(data, page);

@@ -80,13 +80,17 @@ export function sourceNote(file) {
   return `<div class="code-note">${fileBadges(file)}<span>Trích từ <a href="${esc(file.source.href)}">${esc(where)}</a></span></div>`;
 }
 
-/** Khối code một file cho layout Doc. */
+/**
+ * Khối code một file (layout Doc, panel sơ đồ thư mục).
+ * owner: id trang, hoặc `map-<stack>` cho file riêng của sơ đồ. options.copyRange: Sao chép chỉ đoạn range đang hiện.
+ */
 export function codeBlock(pageId, file, options = {}) {
+  const copyRange = options.copyRange && options.range ? ` data-copy-range="${options.range[0]}-${options.range[1]}"` : '';
   return `<div class="code-theme codeblock" data-code-theme="${codeTheme()}">
     <div class="code-tabbar">
       <span class="code-tab">${fileIcon(file.lang)}${esc(file.name)}</span>
       <span class="code-tabbar-spacer"></span>
-      <span class="code-tools">${themeToggle()}<button type="button" class="copy-button" data-copy="${esc(pageId)}:${esc(file.key)}">Sao chép</button></span>
+      <span class="code-tools">${themeToggle()}<button type="button" class="copy-button" data-copy="${esc(pageId)}:${esc(file.key)}"${copyRange}>Sao chép</button></span>
     </div>
     <div class="code-crumbs" aria-label="Đường dẫn">${crumbs(file)}</div>
     <div class="code-scroll">${codeLines(file, options)}</div>
@@ -103,10 +107,12 @@ export function bindCodeActions(root, data) {
     }
     const copyButton = event.target.closest('[data-copy]');
     if (copyButton) {
-      const [pageId, key] = copyButton.dataset.copy.split(':');
-      const file = data.pages[pageId]?.files[key];
+      const [owner, key] = copyButton.dataset.copy.split(':');
+      const file = owner.startsWith('map-') ? data.maps[owner.slice(4)]?.files[key] : data.pages[owner]?.files[key];
       if (!file?.code) return;
-      copyText(file.code).then(() => {
+      const [from, to] = (copyButton.dataset.copyRange ?? '').split('-').map(Number);
+      const code = from && to ? file.code.split('\n').slice(from - 1, to).join('\n') : file.code;
+      copyText(code).then(() => {
         const label = copyButton.textContent;
         copyButton.textContent = 'Đã chép';
         announce(`Đã sao chép ${file.name}`);
