@@ -5,7 +5,7 @@ import path from 'node:path';
 import { normaliseProse, sectionListItems } from './lib/markdown.mjs';
 import {
   CALLOUT_KINDS, CHECKLIST_HEADINGS, HERO_TYPES, LAYOUTS, LINT_STATUS,
-  anchorText, contentDir, docsRoots, exampleKey, exampleIndex, versions, loadDocs, loadSite, pageDependencies, pageMapFile,
+  anchorText, contentDir, docsRoots, exampleKey, exampleIndex, versions, loadDocs, loadSite, mapDependencies, mapFile, pageDependencies, pageMapFile,
   resolveAnchor, resolveFile, siteDir, splitRef,
 } from './lib/model.mjs';
 
@@ -14,7 +14,7 @@ const skipLocks = process.argv.includes('--no-locks');
 const onlyPage = process.argv.find(arg => arg.startsWith('--page='))?.slice('--page='.length) ?? null;
 const docs = loadDocs();
 const examples = exampleIndex(docs);
-const { pageMap, contents, homes } = loadSite();
+const { pageMap, contents, homes, maps } = loadSite();
 versions();
 const errors = [];
 const label = id => {
@@ -233,6 +233,84 @@ for (const [stack, home] of Object.entries(homes)) {
   }
 }
 
+// ---- Sơ đồ thư mục của trang chủ (site/content/map/<stack>.json) ------------------------------------
+// Mọi chữ trên sơ đồ tóm tắt một mục Markdown (ref), code lấy từ block Markdown, mỗi trang đang hiển thị
+// có ít nhất một chỗ trên sơ đồ để người đọc đi từ cây thư mục tới mọi chủ đề.
+const archivedPages = new Set(pageMap.groups.filter(group => group.archived).flatMap(group => group.pages));
+for (const stack of Object.keys(homes)) {
+  const where = `site/content/map/${stack}.json`;
+  const map = maps[stack];
+  if (!map) { fail(where, 'file', 'thiếu sơ đồ thư mục cho trang chủ'); continue; }
+  const checkMapRef = (at, ref) => {
+    if (!ref) return fail(where, at, 'thiếu `ref` tới file#heading trong Markdown (quy tắc 3)');
+    if (!ref.startsWith(stack + '/')) fail(where, at, 'nguồn sai framework: ' + ref);
+    const resolved = resolveAnchor(docs, ref);
+    if (resolved.error) fail(where, at, `${ref}: ${resolved.error} (quy tắc 4)`);
+  };
+  const checkPage = (at, id) => {
+    const page = pageMap.pages[id];
+    if (!page || (page.stack ?? 'angular') !== stack) fail(where, at, 'trang không hợp lệ: ' + id);
+    else if (archivedPages.has(id)) fail(where, at, 'trang lưu trữ không đưa vào sơ đồ: ' + id);
+  };
+  checkMapRef('layersRef', map.layersRef);
+  const layerKeys = new Set();
+  for (const layer of map.layers ?? []) {
+    if (!layer.key || !layer.tag || !layer.text) fail(where, 'layers', 'mỗi tầng cần key, tag và text');
+    if (layerKeys.has(layer.key)) fail(where, 'layers', 'trùng key ' + layer.key);
+    layerKeys.add(layer.key);
+  }
+  const ids = new Set();
+  let previousDepth = -1;
+  for (const node of map.nodes ?? []) {
+    const at = `node ${node.id ?? '?'}`;
+    if (!node.id || ids.has(node.id)) fail(where, at, 'node cần id duy nhất');
+    ids.add(node.id);
+    for (const key of ['path', 'title', 'note', 'text']) if (!node[key]) fail(where, at, 'thiếu ' + key);
+    if (!Number.isInteger(node.depth) || node.depth < 0 || node.depth > previousDepth + 1) fail(where, at, 'depth phải là số nguyên, tăng tối đa 1 so với node trước');
+    previousDepth = node.depth ?? previousDepth;
+    if (node.layer && !layerKeys.has(node.layer)) fail(where, at, 'layer không có trong layers: ' + node.layer);
+    checkMapRef(at, node.ref);
+    if (!node.code) fail(where, at, 'node cần code lấy từ Markdown (quy tắc 5)');
+    else if (node.code.illustrative || node.code.role || node.code.template) fail(where, at, 'code của sơ đồ chỉ lấy từ block example hoặc block Markdown (quy tắc 5)');
+    else {
+      const resolved = resolveFile(docs, examples, node.code, stack);
+      if (resolved.error) fail(where, at, resolved.error + ' (quy tắc 5)');
+      else if (node.code.range) {
+        const count = resolved.code.split('\n').length;
+        const [from, to] = node.code.range;
+        if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to < from || to > count) fail(where, at, `range ${from}–${to} nằm ngoài block (${count} dòng) — code Markdown đã đổi?`);
+      }
+    }
+    if (!node.pages?.length) fail(where, at, 'node cần ít nhất một trang chi tiết');
+    for (const id of node.pages ?? []) checkPage(at, id);
+  }
+  if (!ids.has(map.start)) fail(where, 'start', 'node mở đầu không có trong nodes: ' + map.start);
+  for (const id of map.common ?? []) checkPage('common', id);
+  const placed = new Set([...(map.nodes ?? []).flatMap(node => node.pages ?? []), ...(map.common ?? [])]);
+  for (const id of pageMap.groups.filter(group => !group.archived && (group.stack ?? 'angular') === stack).flatMap(group => group.pages)) {
+    if (!placed.has(id)) fail(where, label(id), 'trang chưa có chỗ trên sơ đồ thư mục: thêm vào pages của một node hoặc common');
+  }
+  walkStrings(map, (text, trail) => {
+    if (VERSION_LITERAL.test(text)) fail(where, trail, `phiên bản viết cứng “${text.match(VERSION_LITERAL)[0]}” (quy tắc 10)`);
+  });
+  // Quy tắc 1: Markdown đổi thì sơ đồ phải được rà lại cùng PR.
+  const { locks: current, origins } = mapDependencies(docs, examples, stack, map);
+  if (skipLocks) {
+    // Chỉ dùng khi đang soạn.
+  } else if (!accept) {
+    const stored = map.locks ?? {};
+    for (const [key, value] of Object.entries(current)) {
+      if (!stored[key]) fail(where, origins[key], 'nguồn mới chưa được ghi dấu; rà sơ đồ rồi chạy npm run sync:accept (quy tắc 1)');
+      else if (stored[key] !== value) {
+        fail(where, origins[key], `${key.startsWith('section:') ? 'nội dung Markdown' : 'code mẫu'} đã đổi so với lần đồng bộ trước; cập nhật sơ đồ rồi chạy npm run sync:accept (quy tắc 1)`);
+      }
+    }
+    for (const key of Object.keys(stored)) if (!(key in current)) fail(where, key, 'dấu thừa; chạy npm run sync:accept');
+  } else {
+    map.locks = current;
+  }
+}
+
 if (accept) {
   const lockErrors = errors.filter(error => !/quy tắc 1\)$/u.test(error.message));
   if (lockErrors.length) {
@@ -241,7 +319,8 @@ if (accept) {
     process.exit(1);
   }
   fs.writeFileSync(pageMapFile, JSON.stringify(pageMap, null, 2) + '\n');
-  console.log(`Đã ghi dấu đồng bộ cho ${Object.keys(pageMap.pages).length} trang vào site/page-map.json.`);
+  for (const [stack, map] of Object.entries(maps)) if (map) fs.writeFileSync(mapFile(stack), JSON.stringify(map, null, 2) + '\n');
+  console.log(`Đã ghi dấu đồng bộ cho ${Object.keys(pageMap.pages).length} trang vào site/page-map.json và sơ đồ thư mục vào site/content/map/.`);
   process.exit(0);
 }
 
@@ -264,4 +343,5 @@ if (errors.length) {
   process.exit(1);
 }
 const pageCount = Object.keys(pageMap.pages).length;
-console.log(`check:sync PASS — ${pageCount} trang, ${docs.size} file Markdown, ${examples.size} block example.`);
+const nodeCount = Object.values(maps).reduce((sum, map) => sum + (map?.nodes?.length ?? 0), 0);
+console.log(`check:sync PASS — ${pageCount} trang, ${nodeCount} thư mục trên sơ đồ, ${docs.size} file Markdown, ${examples.size} block example.`);

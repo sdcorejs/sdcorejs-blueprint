@@ -183,3 +183,56 @@ test('the NestJS explorer includes every runnable file outside hidden documents'
   assert.ok(expected.length > 0);
   for (const key of expected) assert.ok(shown.has(key), 'Missing NestJS example ' + key);
 });
+
+// ---- Sơ đồ thư mục (site/content/map/<stack>.json) -----------------------------------------------
+function editJson(root, file, change) {
+  const target = path.join(root, file);
+  const value = JSON.parse(fs.readFileSync(target, 'utf8'));
+  change(value);
+  fs.writeFileSync(target, JSON.stringify(value, null, 2) + '\n');
+}
+
+test('sơ đồ thư mục: trang hiển thị chưa có chỗ trên sơ đồ → FAIL', () => {
+  const root = copyRepo();
+  editJson(root, 'site/content/map/angular.json', map => { map.common = map.common.filter(id => id !== 'bp-a11y'); });
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /✗ site\/content\/map\/angular\.json/u);
+  assert.match(output, /BP-19 bp-a11y \(#\/bp-a11y\): trang chưa có chỗ trên sơ đồ thư mục/u);
+});
+
+test('sơ đồ thư mục: trang lưu trữ, trang khác framework và node mở đầu sai → FAIL', () => {
+  const root = copyRepo();
+  editJson(root, 'site/content/map/react.json', map => { map.common.push('react-spa', 'bp-tree'); map.start = 'khong-co'; });
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /trang lưu trữ không đưa vào sơ đồ: react-spa/u);
+  assert.match(output, /trang không hợp lệ: bp-tree/u);
+  assert.match(output, /node mở đầu không có trong nodes: khong-co/u);
+});
+
+test('sơ đồ thư mục: chữ phải có nguồn đúng framework, code chỉ lấy từ Markdown, range nằm trong block → FAIL', () => {
+  const root = copyRepo();
+  editJson(root, 'site/content/map/nestjs.json', map => {
+    map.nodes[0].ref = 'angular/project-structure/README.md#quyền-sở-hữu';
+    map.nodes[1].code = { illustrative: 'illustrative/khong-co.ts' };
+    map.nodes.find(node => node.code?.range).code.range = [1, 999];
+    map.nodes[2].text = 'Dùng NestJS 11.0 cho host';
+  });
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /node host: nguồn sai framework: angular\//u);
+  assert.match(output, /code của sơ đồ chỉ lấy từ block example hoặc block Markdown/u);
+  assert.match(output, /range 1–999 nằm ngoài block/u);
+  assert.match(output, /phiên bản viết cứng “NestJS 11\.0”/u);
+});
+
+test('sơ đồ thư mục: đổi cây thư mục hoặc mục nguồn trong Markdown → FAIL cho sơ đồ', () => {
+  const root = copyRepo();
+  edit(root, 'angular/project-structure/README.md', '# Tên module ví dụ', '# Tên module mẫu');
+  edit(root, 'nestjs/identity.md', 'Không lấy vai trò hay tenant từ body hoặc header tự khai.', 'Không đọc vai trò hay tenant từ body hoặc header tự khai.');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /✗ site\/content\/map\/angular\.json\n {2}- angular\/project-structure\/README\.md:\d+ \(angular\/project-structure\/README\.md#cấu-trúc-tổng-thể\[0\]\): code mẫu đã đổi/u);
+  assert.match(output, /✗ site\/content\/map\/nestjs\.json[\s\S]*nestjs\/identity\.md#nguồn-danh-tính: nội dung Markdown đã đổi/u);
+});

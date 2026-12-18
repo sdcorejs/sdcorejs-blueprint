@@ -1,0 +1,333 @@
+{
+  "start": "product",
+  "layersRef": "angular/project-structure/README.md#quyền-sở-hữu",
+  "layers": [
+    {
+      "key": "app",
+      "tag": "Application",
+      "text": "Bố cục, navigation, auth, cấu hình triển khai"
+    },
+    {
+      "key": "module",
+      "tag": "Module",
+      "text": "Nghiệp vụ, tài nguyên, public entry, routes"
+    },
+    {
+      "key": "feature",
+      "tag": "Feature",
+      "text": "Một entity hoặc nhóm tác vụ nghiệp vụ"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "app",
+      "path": "src/app/",
+      "depth": 0,
+      "layer": "app",
+      "title": "Application",
+      "note": "Bố cục chính, navigation, auth, cấu hình triển khai",
+      "text": "Application sở hữu bố cục chính, navigation, auth integration và cấu hình triển khai. Header hoặc phiên đăng nhập ưu tiên đặt ở `app/components/` hoặc `app/services/`. Không tạo sẵn `shared/` và `core/`; module nghiệp vụ không import hai thư mục này của Application.",
+      "ref": "angular/project-structure/README.md#quyền-sở-hữu",
+      "code": {
+        "block": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
+        "index": 0,
+        "name": "src/app/",
+        "range": [
+          20,
+          43
+        ]
+      },
+      "pages": [
+        "bp-overview",
+        "bp-integration"
+      ]
+    },
+    {
+      "id": "app-routes",
+      "path": "app.routes.ts · app.config.ts",
+      "depth": 1,
+      "file": true,
+      "title": "Route và provider của host",
+      "note": "Ghép lazy route, cấp configuration cho module",
+      "text": "Host chỉ import public entry của module. Factory cấu hình được gọi trong callback lazy loading, tránh static import phần cài đặt của module vào host chỉ để đăng ký config.",
+      "ref": "angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary",
+      "code": {
+        "example": "src/app/app.routes.ts"
+      },
+      "pages": [
+        "bp-integration",
+        "bp-config"
+      ]
+    },
+    {
+      "id": "mdm",
+      "path": "src/modules/mdm/",
+      "depth": 0,
+      "layer": "module",
+      "title": "Module nghiệp vụ",
+      "note": "Nghiệp vụ, tài nguyên, public entry, routes và test",
+      "text": "Module sở hữu nghiệp vụ, tài nguyên, public entry, configuration và routes. Chọn phạm vi nhỏ nhất sở hữu hành vi; số lần import không tự quyết định vị trí. MDM chỉ là tên minh họa.",
+      "ref": "angular/project-structure/README.md#quyền-sở-hữu",
+      "code": {
+        "block": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
+        "index": 0,
+        "name": "src/modules/mdm/",
+        "range": [
+          45,
+          93
+        ]
+      },
+      "pages": [
+        "bp-tree",
+        "bp-config"
+      ]
+    },
+    {
+      "id": "mdm-entry",
+      "path": "index.ts · routes.ts",
+      "depth": 1,
+      "file": true,
+      "title": "Public entry của module",
+      "note": "Phần duy nhất Application được import",
+      "text": "`index.ts` của module công bố routes, `provideMdmConfiguration` và kiểu cấu hình cần cho tích hợp. Không re-export mọi feature, không export page nội bộ hoặc tạo entry rỗng.",
+      "ref": "angular/project-structure/README.md#public-api-và-configuration",
+      "code": {
+        "example": "src/modules/mdm/index.ts"
+      },
+      "pages": [
+        "bp-integration",
+        "bp-routes"
+      ]
+    },
+    {
+      "id": "mdm-config",
+      "path": "configurations/",
+      "depth": 1,
+      "title": "Configuration của module",
+      "note": "Token, kiểu cấu hình và provider công khai",
+      "text": "Token và kiểu cấu hình nằm trong `mdm.configuration.ts`; `provideMdmConfiguration` nằm ở file riêng cạnh đó. Module không đọc environment của Application, Application cấp giá trị qua configuration.",
+      "ref": "angular/project-structure/README.md#public-api-và-configuration",
+      "code": {
+        "example": "src/modules/mdm/configurations/provide-mdm-configuration.ts"
+      },
+      "pages": [
+        "bp-config"
+      ]
+    },
+    {
+      "id": "mdm-shared",
+      "path": "services/ · components/",
+      "depth": 1,
+      "title": "Phần dùng chung trong module",
+      "note": "Service, model và UI dùng chung giữa các feature",
+      "text": "Bộ lọc bản ghi chung của Product và Customer đặt UI tại `modules/mdm/components/record-filter/`, service và model tại `modules/mdm/services/`. Không tạo `mdm/shared/` hay `mdm/core/`.",
+      "ref": "angular/project-structure/README.md#quyền-sở-hữu",
+      "code": {
+        "block": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
+        "index": 0,
+        "name": "src/modules/mdm/",
+        "range": [
+          54,
+          61
+        ]
+      },
+      "pages": [
+        "bp-tree",
+        "bp-services"
+      ]
+    },
+    {
+      "id": "mdm-assets",
+      "path": "assets/",
+      "depth": 1,
+      "title": "Assets và style",
+      "note": "Ảnh, icon, font, style có namespace",
+      "text": "Module và feature đều có thể có assets; chỉ tạo nhóm có tài nguyên thực. Ưu tiên utility Core, chỉ tạo SCSS khi utility chưa đáp ứng.",
+      "ref": "angular/project-structure/README.md#assets-và-style",
+      "code": {
+        "block": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
+        "index": 0,
+        "name": "src/modules/mdm/",
+        "range": [
+          81,
+          91
+        ]
+      },
+      "pages": [
+        "bp-assets"
+      ]
+    },
+    {
+      "id": "mdm-test",
+      "path": "testing/ · e2e/",
+      "depth": 1,
+      "title": "Test theo owner",
+      "note": "Test support và E2E phối hợp nhiều feature",
+      "text": "Spec nằm cạnh source. Kịch bản phối hợp nhiều phần đặt trong `testing/integration` của owner gần nhất; E2E nằm trong `e2e/specs` của feature, module hoặc Application sở hữu flow.",
+      "ref": "angular/project-structure/README.md#test-và-test-support",
+      "code": {
+        "block": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
+        "index": 0,
+        "name": "src/modules/mdm/",
+        "range": [
+          68,
+          80
+        ]
+      },
+      "pages": [
+        "bp-testing"
+      ]
+    },
+    {
+      "id": "product",
+      "path": "features/product/",
+      "depth": 1,
+      "layer": "feature",
+      "title": "Feature product",
+      "note": "Một entity: route, page, component, service",
+      "text": "Feature là một entity hoặc nhóm tác vụ nghiệp vụ, không bắt buộc tương ứng một bảng database. `pages` là container có route; `components` chứa drawer và các phần form/view thuộc feature.",
+      "ref": "angular/project-structure/README.md#quyền-sở-hữu",
+      "code": {
+        "block": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
+        "index": 0,
+        "name": "src/modules/mdm/features/product/",
+        "range": [
+          93,
+          129
+        ]
+      },
+      "pages": [
+        "bp-ui-naming",
+        "bp-routes",
+        "bp-services",
+        "bp-tree"
+      ]
+    },
+    {
+      "id": "product-routes",
+      "path": "routes.ts",
+      "depth": 2,
+      "file": true,
+      "title": "Routes của feature",
+      "note": "'' · create · :id · :id/update",
+      "text": "Route có ID chạy guard quyền trước resolver và tải entity trước khi kích hoạt page. Bị từ chối hoặc tải lỗi thì chuyển tới flow/trang lỗi tương ứng, không kích hoạt page đích.",
+      "ref": "angular/project-structure/routes.md#contract-vào-route-có-id",
+      "code": {
+        "example": "src/modules/mdm/features/product/routes.ts"
+      },
+      "pages": [
+        "bp-routes",
+        "bp-permission"
+      ]
+    },
+    {
+      "id": "product-pages",
+      "path": "pages/list · detail · create · update/",
+      "depth": 2,
+      "title": "Các page của feature",
+      "note": "Container có route của từng tác vụ",
+      "text": "Page tách list, detail, create, update. Page điều phối tải, lưu và điều hướng; create/update có thể dùng chung component `-form`, không copy toàn bộ form.",
+      "ref": "angular/project-structure/README.md#tên-và-trách-nhiệm-ui",
+      "code": {
+        "block": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
+        "index": 0,
+        "name": "src/modules/mdm/features/product/",
+        "range": [
+          97,
+          109
+        ]
+      },
+      "pages": [
+        "bp-ui-common",
+        "bp-list",
+        "bp-detail",
+        "bp-create-update"
+      ]
+    },
+    {
+      "id": "product-components",
+      "path": "components/",
+      "depth": 2,
+      "title": "Component của feature",
+      "note": "Drawer, -form, -view, -select",
+      "text": "Drawer tách `detail-side-drawer`, `create-side-drawer`, `update-side-drawer`. Component nhập/sửa có hậu tố `-form`, component chỉ đọc có hậu tố `-view`.",
+      "ref": "angular/project-structure/README.md#tên-và-trách-nhiệm-ui",
+      "code": {
+        "block": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
+        "index": 0,
+        "name": "src/modules/mdm/features/product/",
+        "range": [
+          110,
+          123
+        ]
+      },
+      "pages": [
+        "bp-drawer",
+        "bp-ui-naming",
+        "bp-entity"
+      ]
+    },
+    {
+      "id": "product-pipes",
+      "path": "pipes/",
+      "depth": 2,
+      "title": "Pipe detail của entity",
+      "note": "productDetail cho view và feature khác",
+      "text": "Pipe `<entity>Detail` nhận ID, trả object detail có kiểu của entity và gọi service của đúng entity. ID rỗng không gọi API.",
+      "ref": "angular/project-structure/README.md#pipe-detail-của-entity",
+      "code": {
+        "block": "angular/project-structure/README.md#cấu-trúc-tổng-thể",
+        "index": 0,
+        "name": "src/modules/mdm/features/product/",
+        "range": [
+          128,
+          129
+        ]
+      },
+      "pages": [
+        "bp-entity"
+      ]
+    },
+    {
+      "id": "product-services",
+      "path": "services/",
+      "depth": 2,
+      "title": "Service và model",
+      "note": "product.model.ts · product.service.ts",
+      "text": "Mặc định đặt service và model trong `features/<feature>/services/`, tên theo entity như `product.service.ts` và `product.model.ts`. Hàm dùng list/detail/create/update/delete, thêm approve/reject khi có.",
+      "ref": "angular/project-structure/README.md#service-và-model",
+      "code": {
+        "example": "src/modules/mdm/features/product/services/product.service.ts"
+      },
+      "pages": [
+        "bp-services"
+      ]
+    }
+  ],
+  "common": [
+    "bp-naming",
+    "bp-signals",
+    "bp-permission",
+    "bp-a11y",
+    "bp-lint",
+    "bp-order",
+    "bp-ai"
+  ],
+  "locks": {
+    "block:angular/project-structure/README.md#cấu-trúc-tổng-thể[0]": "sha256-4f718d73fabc2566",
+    "example:src/app/app.routes.ts": "sha256-84494e346ec35207",
+    "example:src/modules/mdm/configurations/provide-mdm-configuration.ts": "sha256-ce3fea1253cad935",
+    "example:src/modules/mdm/features/product/routes.ts": "sha256-4213a80ea3d7f062",
+    "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-0037b6daa5dc0862",
+    "example:src/modules/mdm/index.ts": "sha256-944499216e1cf233",
+    "section:angular/project-structure/README.md#assets-và-style": "sha256-c85c794f24c27eca",
+    "section:angular/project-structure/README.md#pipe-detail-của-entity": "sha256-a9fb2c05d951c898",
+    "section:angular/project-structure/README.md#public-api-và-configuration": "sha256-d43d1f1d34d203c4",
+    "section:angular/project-structure/README.md#quyền-sở-hữu": "sha256-aa1e4f0f16802685",
+    "section:angular/project-structure/README.md#service-và-model": "sha256-5e3c2b595343e776",
+    "section:angular/project-structure/README.md#tên-và-trách-nhiệm-ui": "sha256-51bb0c487008b96a",
+    "section:angular/project-structure/README.md#test-và-test-support": "sha256-5933a567227de0f7",
+    "section:angular/project-structure/routes.md#contract-vào-route-có-id": "sha256-873509b02e9882be",
+    "section:angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary": "sha256-1956382d2bf30eb9"
+  }
+}

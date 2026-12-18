@@ -1,0 +1,206 @@
+{
+  "start": "feature",
+  "layersRef": "react/README.md#quy-tắc-chung",
+  "layers": [
+    {
+      "key": "app",
+      "tag": "Application",
+      "text": "Ghép route, phiên và cấu hình"
+    },
+    {
+      "key": "module",
+      "tag": "Module",
+      "text": "Sở hữu nghiệp vụ"
+    },
+    {
+      "key": "feature",
+      "tag": "Feature",
+      "text": "Công bố đúng phần consumer cần"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "app",
+      "path": "src/app/",
+      "depth": 0,
+      "layer": "app",
+      "title": "App Router",
+      "note": "URL, layout, loading và lỗi",
+      "text": "`app/` sở hữu segment URL: `page.tsx` là điểm vào giao diện, `layout.tsx` giữ khung chung, `route.ts` phục vụ HTTP ở đường dẫn riêng. Không đặt page và route handler cùng một URL.",
+      "ref": "react/nextjs/app-router.md#cây-route",
+      "code": {
+        "block": "react/project-structure/README.md#application-module-và-feature",
+        "index": 0,
+        "name": "src/",
+        "range": [
+          2,
+          8
+        ]
+      },
+      "pages": [
+        "next-router",
+        "next-cache",
+        "next-public"
+      ]
+    },
+    {
+      "id": "app-product",
+      "path": "mdm/product/",
+      "depth": 1,
+      "title": "Trang Product",
+      "note": "page.tsx · create · [id] · [id]/update",
+      "text": "Page ít logic có thể ghép trực tiếp trong `app/`. Khi màn hình đủ lớn, đưa nội dung nghiệp vụ vào `features/product/pages/`. Route chỉ đọc tham số và ghép dependency.",
+      "ref": "react/project-structure/README.md#application-module-và-feature",
+      "code": {
+        "example": "src/app/mdm/product/page.tsx"
+      },
+      "pages": [
+        "next-rendering",
+        "next-actions",
+        "next-interactions"
+      ]
+    },
+    {
+      "id": "app-api",
+      "path": "api/product/[id]/stock/route.ts",
+      "depth": 1,
+      "file": true,
+      "title": "Route Handler",
+      "note": "HTTP cùng origin cho phần tải sau tương tác",
+      "text": "Mỗi request kiểm tra cookie và quyền đọc rồi tải đúng ID qua service. Handler có thể được gọi độc lập với UI, không nhận URL upstream từ query.",
+      "ref": "react/nextjs/client-data.md#biên-http",
+      "code": {
+        "example": "src/app/api/product/[id]/stock/route.ts"
+      },
+      "pages": [
+        "next-client",
+        "next-operations"
+      ]
+    },
+    {
+      "id": "server",
+      "path": "src/server/",
+      "depth": 0,
+      "layer": "app",
+      "title": "Server của host",
+      "note": "Ghép cấu hình riêng và phiên của host",
+      "text": "`server/` ghép cấu hình riêng và phiên của host. Route chỉ đọc tham số và ghép dependency; nội dung nghiệp vụ nằm trong feature.",
+      "ref": "react/project-structure/README.md#application-module-và-feature",
+      "code": {
+        "example": "src/server/products.ts"
+      },
+      "pages": [
+        "next-auth",
+        "next-cache"
+      ]
+    },
+    {
+      "id": "sales",
+      "path": "src/modules/sales/",
+      "depth": 0,
+      "layer": "module",
+      "title": "Module Sales",
+      "note": "Bản nháp đơn, form và drawer",
+      "text": "Sales sở hữu bản nháp. MDM công bố dữ liệu tra cứu qua entry riêng, Inventory trả số lượng khả dụng theo mã. Không import trang hay service private của module khác.",
+      "ref": "react/project-structure/order-editor.md#chọn-khách-hàng-và-sản-phẩm",
+      "code": {
+        "example": "src/modules/sales/order.ts"
+      },
+      "pages": [
+        "react-order",
+        "next-sales"
+      ]
+    },
+    {
+      "id": "feature",
+      "path": "src/modules/mdm/features/product/",
+      "depth": 0,
+      "layer": "feature",
+      "title": "Feature product",
+      "note": "Contract, component, service của một entity",
+      "text": "Đặt code ở phạm vi nhỏ nhất quyết định hành vi. Chỉ công bố component cùng kiểu cần thiết; không đưa nghiệp vụ vào shared chỉ vì có hai nơi dùng.",
+      "ref": "react/project-structure/README.md#application-module-và-feature",
+      "code": {
+        "block": "react/project-structure/README.md#application-module-và-feature",
+        "index": 0,
+        "name": "src/",
+        "range": [
+          10,
+          18
+        ]
+      },
+      "pages": [
+        "react-tree",
+        "react-overview"
+      ]
+    },
+    {
+      "id": "feature-entry",
+      "path": "index.ts · client.ts",
+      "depth": 1,
+      "file": true,
+      "title": "Public API của feature",
+      "note": "Contract dùng chung và điểm vào UI tương tác",
+      "text": "Consumer ngoài feature dùng tên đã công bố; trong feature ưu tiên import tương đối trực tiếp. Tách entry tương tác khỏi code server để tránh kéo dependency sai môi trường.",
+      "ref": "react/project-structure/README.md#public-api",
+      "code": {
+        "example": "src/modules/mdm/features/product/index.ts"
+      },
+      "pages": [
+        "react-overview"
+      ]
+    },
+    {
+      "id": "feature-components",
+      "path": "components/",
+      "depth": 1,
+      "title": "Component của feature",
+      "note": "product-form.tsx · stock-check.tsx",
+      "text": "Mỗi dữ liệu có một chủ sở hữu: trang và sort ở URL, tên đang nhập ở form, tồn kho theo yêu cầu ở component tra cứu. Tính giá trị suy ra khi render, không chép props sang state để đồng bộ bằng Effect.",
+      "ref": "react/project-structure/state-management.md#chọn-chủ-sở-hữu",
+      "code": {
+        "example": "src/modules/mdm/features/product/components/stock-check.tsx"
+      },
+      "pages": [
+        "react-state"
+      ]
+    },
+    {
+      "id": "feature-services",
+      "path": "services/",
+      "depth": 1,
+      "title": "Service và model",
+      "note": "product.model.ts · product.service.ts",
+      "text": "Danh sách dùng `PagingReq` và `PagingRes` từ `@sdcorejs/utils/models`. Trang trong URL bắt đầu từ 1, `pageNumber` của API mẫu bắt đầu từ 0; chỉ đổi chỉ số tại biên.",
+      "ref": "react/project-structure/services.md#hợp-đồng-danh-sách",
+      "code": {
+        "example": "src/modules/mdm/features/product/services/product.service.ts"
+      },
+      "pages": [
+        "react-services"
+      ]
+    }
+  ],
+  "common": [
+    "react-testing",
+    "next-ai"
+  ],
+  "locks": {
+    "block:react/project-structure/README.md#application-module-và-feature[0]": "sha256-9ded5272ad03d760",
+    "example:src/app/api/product/[id]/stock/route.ts": "sha256-c67c18bb22c35814",
+    "example:src/app/mdm/product/page.tsx": "sha256-b734568c270c9279",
+    "example:src/modules/mdm/features/product/components/stock-check.tsx": "sha256-53ef65e90be9bc09",
+    "example:src/modules/mdm/features/product/index.ts": "sha256-ce26ddc252c37618",
+    "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-a67f3c951ee1fc0a",
+    "example:src/modules/sales/order.ts": "sha256-dd28bdad8e4994c5",
+    "example:src/server/products.ts": "sha256-edb1d90e0603982c",
+    "section:react/nextjs/app-router.md#cây-route": "sha256-fac52852a8886b90",
+    "section:react/nextjs/client-data.md#biên-http": "sha256-81a7b85bdfdd680f",
+    "section:react/project-structure/order-editor.md#chọn-khách-hàng-và-sản-phẩm": "sha256-d285910d2435eb25",
+    "section:react/project-structure/README.md#application-module-và-feature": "sha256-d388b2c72d7c3e8b",
+    "section:react/project-structure/README.md#public-api": "sha256-333c3cbfadc4bab0",
+    "section:react/project-structure/services.md#hợp-đồng-danh-sách": "sha256-9e8e34daad0b4dc3",
+    "section:react/project-structure/state-management.md#chọn-chủ-sở-hữu": "sha256-d615f0c48f53562a",
+    "section:react/README.md#quy-tắc-chung": "sha256-c13af0869846874e"
+  }
+}

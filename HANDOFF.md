@@ -1,6 +1,30 @@
 # Handoff — SDCoreJS Blueprint
 
-Cập nhật ngày 17/12/2026, Asia/Saigon.
+Cập nhật ngày 18/12/2026, Asia/Saigon.
+
+## Site: trang chủ one page theo cây thư mục — 18/12/2026
+
+Nhánh cục bộ `feat/site-one-page-map` tách từ `84176a7` của main. Chưa commit, push hay xuất bản site.
+
+- Bỏ sidebar. `#/`, `#/nextjs` và `#/nestjs` là sơ đồ thư mục: cây bên trái, panel chi tiết bên phải. Bấm một thư mục để xem vai trò tóm tắt từ Markdown kèm nguồn, các chủ đề nên đọc và code mẫu trích từ block. Hàng “Bạn đang cần” dùng lại công việc trong home JSON. Trang dùng chung nằm ở “Áp dụng cho mọi thư mục”. Quy tắc chung và Kiểm chứng giữ ở cuối trang.
+- Dữ liệu ở `site/content/map/<stack>.json`: 14 thư mục Angular, 9 Next.js, 9 NestJS. Build dùng lại file code của trang khi trùng block nên `data.js` tăng từ 3438 lên 3560 KB.
+- Ô tìm chuyển lên header, vẫn không cần gõ dấu, có ↓, Enter, Escape. Trên màn hẹp mở bằng nút kính lúp. Trang chi tiết có breadcrumb `← Sơ đồ thư mục / <thư mục> / <mã trang>`; quay về sơ đồ chọn lại đúng thư mục. Deep link, alias `#/react` và trang SPA lưu trữ giữ nguyên.
+- `check:sync` kiểm thêm sơ đồ: `ref` tồn tại và đúng framework, code chỉ lấy từ block Markdown, `range` nằm trong block, trang tồn tại và không thuộc nhóm lưu trữ, mọi trang đang hiển thị có chỗ trên sơ đồ, không viết cứng phiên bản và dấu đồng bộ cho từng nguồn. `sync:accept` ghi dấu vào file sơ đồ.
+- E2E thay danh sách “Tất cả trang” và sidebar bằng kiểm tra bấm mọi thư mục phải tới đủ trang của framework. Thêm test sơ đồ (chọn thư mục, công việc, quay về từ breadcrumb, bàn phím), test code của thư mục khớp đúng đoạn block nguồn, kiểm tra cuộn ngang của sơ đồ ở 5 kích thước và test ô tìm.
+- Sửa thêm: ghi chú nguồn dưới khối code xuống dòng với đường dẫn dài (tràn 74px ở 390px), chữ phụ trong kết quả tìm đủ contrast khi hover. Link “Bỏ qua tới nội dung” trước đây đổi hash thành `#main` và hiện “Không tìm thấy trang”; nay chỉ chuyển focus vào nội dung, có e2e kiểm tra.
+
+### Kiểm tra đã chạy (Node 26.13.0 trên máy; `.node-version` 24.19.0 chưa thử)
+
+- Trước khi sửa, trên `84176a7`: `check:sync` PASS, 21 unit test, build PASS, Playwright 135 đạt và 3 lỗi deep link trên mobile khi đang build lại `dist/` song song. Chạy riêng 3 ca đó trên bản main sạch thì đạt.
+- Sau khi sửa: `npm run check:sync` PASS với 53 trang, 32 thư mục trên sơ đồ, 46 Markdown và 100 block example. `npm test` đạt 25 test, gồm 4 test mới cho sơ đồ. `npm run build` PASS.
+- `npm run test:e2e` đạt 142 ca Playwright, bỏ qua 10 ca theo cấu hình viewport, không ca nào lỗi.
+- Đã mở site trong trình duyệt ở 1440px và 390px: chọn thư mục, công việc, tìm `phan quyen` và `duyet don`, vào `#/bp-routes` rồi quay về sơ đồ.
+
+### Còn mở
+
+- Chưa chạy trên Node 24 và GitHub Actions. Maintainer cần rà 32 đoạn tóm tắt trên sơ đồ theo Markdown nguồn.
+- Quy tắc 4 trong `AGENTS.md` mới nói tới `page-map.json`; cách khai báo sơ đồ chỉ nằm trong `site/README.md`. Maintainer quyết định có ghi thêm vào `AGENTS.md` hay không.
+- Nội dung Markdown không đổi trong nhánh này.
 
 ## Core NestJS 1.4.1 và ứng dụng hiện hữu
 

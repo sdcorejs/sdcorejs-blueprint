@@ -1,0 +1,203 @@
+{
+  "start": "product",
+  "layersRef": "nestjs/architecture.md#quy-ước-module-và-feature",
+  "layers": [
+    {
+      "key": "app",
+      "tag": "Host",
+      "text": "Router và vòng đời của framework"
+    },
+    {
+      "key": "module",
+      "tag": "Module",
+      "text": "Ranh giới quyền sở hữu dữ liệu"
+    },
+    {
+      "key": "feature",
+      "tag": "Feature",
+      "text": "Những file thường sửa cùng nhau"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "host",
+      "path": "src/",
+      "depth": 0,
+      "layer": "app",
+      "title": "Host",
+      "note": "main.ts · app.module.ts · app.config.ts",
+      "text": "Dùng `SdCoreModule.forRoot` một lần, đặt `ContextService` trong vòng đời request của Core. Không lưu tenant hiện tại trong biến cấp module. Dùng DataSource của host và đăng ký migration tường minh.",
+      "ref": "nestjs/architecture.md#ghép-host",
+      "code": {
+        "example": "src/app.module.ts"
+      },
+      "pages": [
+        "nest-overview",
+        "nest-tree"
+      ]
+    },
+    {
+      "id": "database",
+      "path": "database/",
+      "depth": 1,
+      "title": "Database và migration",
+      "note": "DatabaseModule và migration theo thứ tự",
+      "text": "Mỗi bảng nghiệp vụ có tenant trong khóa chính; khóa ngoại gồm tenant và ID liên quan để tránh ghép chéo dữ liệu. Không chạy synchronize trên dữ liệu nghiệp vụ.",
+      "ref": "nestjs/persistence.md#migration-và-khóa",
+      "code": {
+        "example": "src/database/database.module.ts"
+      },
+      "pages": [
+        "nest-persistence",
+        "nest-product-data"
+      ]
+    },
+    {
+      "id": "shared",
+      "path": "shared/filters/",
+      "depth": 1,
+      "title": "Phần dùng chung",
+      "note": "Chỉ tiện ích độc lập nghiệp vụ",
+      "text": "Chỉ đưa tiện ích độc lập nghiệp vụ vào `shared/`. Không kéo worker hoặc adapter tích hợp vào controller.",
+      "ref": "nestjs/architecture.md#quy-ước-module-và-feature",
+      "code": {
+        "example": "src/shared/filters/api-errors.filter.ts"
+      },
+      "pages": [
+        "nest-http"
+      ]
+    },
+    {
+      "id": "modules",
+      "path": "modules/",
+      "depth": 1,
+      "layer": "module",
+      "title": "Các module nghiệp vụ",
+      "note": "Identity · MDM · Inventory · Sales",
+      "text": "Identity giữ phiên, MDM giữ Product và tra cứu, Inventory giữ số lượng, Sales giữ vòng đời đơn. Giữ phụ thuộc một chiều từ Sales đến MDM và Inventory.",
+      "ref": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+      "code": {
+        "block": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+        "index": 0,
+        "name": "src/",
+        "range": [
+          14,
+          43
+        ]
+      },
+      "pages": [
+        "nest-tree",
+        "nest-overview"
+      ]
+    },
+    {
+      "id": "identity",
+      "path": "identity/",
+      "depth": 2,
+      "title": "Identity",
+      "note": "Phiên, tenant và vai trò",
+      "text": "Backend tra hash của mã phiên, thời hạn, tenant, vai trò và tài khoản. Không lấy vai trò hay tenant từ body hoặc header tự khai.",
+      "ref": "nestjs/identity.md#nguồn-danh-tính",
+      "code": {
+        "example": "src/modules/identity/features/session/session.module.ts"
+      },
+      "pages": [
+        "nest-identity"
+      ]
+    },
+    {
+      "id": "product",
+      "path": "mdm/features/product/",
+      "depth": 2,
+      "layer": "feature",
+      "title": "Feature product",
+      "note": "Entity, mapper, repository, service, controller",
+      "text": "Product ở mức Standard: entity, mapper, repository và service đặt cạnh nhau. MDM công bố tra cứu cho Sales và giữ repository Product bên trong.",
+      "ref": "nestjs/architecture.md#quy-ước-module-và-feature",
+      "code": {
+        "block": "nestjs/architecture.md#phân-chia-theo-nghiệp-vụ",
+        "index": 0,
+        "name": "src/",
+        "range": [
+          18,
+          30
+        ]
+      },
+      "pages": [
+        "nest-product",
+        "nest-product-data",
+        "nest-http"
+      ]
+    },
+    {
+      "id": "inventory",
+      "path": "inventory/",
+      "depth": 2,
+      "title": "Inventory",
+      "note": "Xem và giữ số lượng",
+      "text": "Tới lúc duyệt, khóa các SKU theo thứ tự mã cố định trước khi cập nhật theo lô; câu ghi chỉ trừ nếu đủ. Không ghi số tồn tuyệt đối do trình duyệt tính.",
+      "ref": "nestjs/persistence.md#giữ-kho-theo-lô",
+      "code": {
+        "example": "src/modules/inventory/features/stock/stock.module.ts"
+      },
+      "pages": [
+        "nest-persistence"
+      ]
+    },
+    {
+      "id": "sales",
+      "path": "sales/features/order/",
+      "depth": 2,
+      "layer": "feature",
+      "title": "Feature order",
+      "note": "Policy, query, use case, repository",
+      "text": "Sales xác minh vai trò, tính lại tổng từ bảng giá, rồi khóa đơn, kiểm lại phiên và giữ kho trong một giao dịch. Không gửi email hoặc gọi HTTP khi đang giữ khóa DB.",
+      "ref": "nestjs/sales.md#một-chủ-giao-dịch",
+      "code": {
+        "example": "src/modules/sales/features/order/change-order.use-case.ts"
+      },
+      "pages": [
+        "nest-sales"
+      ]
+    },
+    {
+      "id": "outbox",
+      "path": "infrastructure/ · integrations/ · workers/",
+      "depth": 1,
+      "title": "Outbox và worker",
+      "note": "Chuyển phát sau commit",
+      "text": "Khi duyệt, Sales ghi lệnh chuyển phát cùng giao dịch với kho, đơn và audit. Ràng buộc duy nhất chặn sự kiện trùng; không dùng bảng audit làm hàng đợi.",
+      "ref": "nestjs/operations.md#outbox-và-chủ-giao-dịch",
+      "code": {
+        "example": "src/workers/outbox.worker.ts"
+      },
+      "pages": [
+        "nest-operations"
+      ]
+    }
+  ],
+  "common": [
+    "nest-lint",
+    "nest-testing",
+    "nest-migration",
+    "nest-ai"
+  ],
+  "locks": {
+    "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-38be108f3a015e38",
+    "example:src/app.module.ts": "sha256-b6ac321959beaf67",
+    "example:src/database/database.module.ts": "sha256-50fbd22636318cc3",
+    "example:src/modules/identity/features/session/session.module.ts": "sha256-644b1aa10289520c",
+    "example:src/modules/inventory/features/stock/stock.module.ts": "sha256-2cad5a002a6a56ef",
+    "example:src/modules/sales/features/order/change-order.use-case.ts": "sha256-7d83da318cbc705a",
+    "example:src/shared/filters/api-errors.filter.ts": "sha256-fc8aac9e18b9ca89",
+    "example:src/workers/outbox.worker.ts": "sha256-49e82c6ef8f08cfa",
+    "section:nestjs/architecture.md#ghép-host": "sha256-94c771300a64832f",
+    "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-667f74b34fccecb7",
+    "section:nestjs/architecture.md#quy-ước-module-và-feature": "sha256-e2d3fabebb8d9602",
+    "section:nestjs/identity.md#nguồn-danh-tính": "sha256-69803c0aa0d88764",
+    "section:nestjs/operations.md#outbox-và-chủ-giao-dịch": "sha256-247686eff5c2cfdc",
+    "section:nestjs/persistence.md#giữ-kho-theo-lô": "sha256-1b8483ebc7bd78b5",
+    "section:nestjs/persistence.md#migration-và-khóa": "sha256-6de55515d1be19f7",
+    "section:nestjs/sales.md#một-chủ-giao-dịch": "sha256-e8f01c1f4c0047be"
+  }
+}
