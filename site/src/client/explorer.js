@@ -1,6 +1,7 @@
-// Layout Explorer (bản 2a): bước bên trái, cây thư mục + tab + editor kiểu VS Code bên phải.
-import { codeLines, codeTheme, crumbs, fileBadges, fileIcon, sourceNote, themeToggle } from './code.js';
-import { callouts, endSections, lintList, pageHeader, stepBadges, stepHash, tldr } from './parts.js';
+// Layout Explorer (bản 2a): bước bên trái; bên phải là sơ đồ luồng, cây thư mục, tab và editor kiểu VS Code.
+// Sơ đồ luồng lấy từ `hero` của trang; phần tử trong `focus` của bước đang xem sáng lên.
+import { codeLines, codeTheme, codeWrap, crumbs, fileBadges, fileIcon, sourceNote, themeToggle, wrapToggle } from './code.js';
+import { callouts, endSections, lintList, pageHeader, setHeroFocus, stepBadges, stepHash, tldr } from './parts.js';
 import { esc } from './util.js';
 
 const LOOSE = 'Trích từ Markdown';
@@ -82,12 +83,21 @@ function stepItem(page, step) {
   </li>`;
 }
 
+/** Sơ đồ luồng của trang. Trang có hero dạng cây thì cây file bên dưới đã thể hiện, không lặp lại. */
+function flowStrip(page) {
+  if (page.hero?.type !== 'flow') return '';
+  return `<figure class="ex-flow"><figcaption class="visually-hidden">Sơ đồ: ${esc(page.hero.label)}</figcaption>
+    <ol>${page.hero.items.map((item, index) => `<li data-hero-index="${index}"><b>${esc(item.t)}</b>${item.s ? `<span>${esc(item.s)}</span>` : ''}</li>`).join('')}</ol></figure>`;
+}
+
 export function renderExplorer(data, page) {
   const tree = buildTree(page);
+  // Trang chỉ có một file: cây thư mục không thêm thông tin, nhường chỗ cho code.
+  const single = page.fileOrder.length === 1;
   return `<article data-layout="explorer">
     <div class="ex">
       <div class="ex-left">
-        ${pageHeader(page)}
+        ${pageHeader(data, page)}
         ${tldr(page, { compact: true })}
         <section style="margin-top:20px" aria-labelledby="ex-steps-${page.id}">
           <h2 class="section-label" id="ex-steps-${page.id}">Các bước</h2>
@@ -97,28 +107,32 @@ export function renderExplorer(data, page) {
           <section aria-labelledby="dodont-${page.id}">
             <h2 id="dodont-${page.id}" class="section-label">Đúng / Sai</h2>
             <div class="dodont" style="grid-template-columns:1fr">
-              <div class="do"><p class="dodont-label">✓ ĐÚNG</p><p class="dodont-text">${page.doHtml ?? ''}</p></div>
-              <div class="dont"><p class="dodont-label">✕ SAI</p><p class="dodont-text">${page.dontHtml ?? ''}</p>${page.dontRule ? `<p class="blocked-by">Bị chặn bởi: <code>${esc(page.dontRule)}</code></p>` : ''}</div>
+              <div class="do"><p class="dodont-label">Đúng</p><p class="dodont-text">${page.doHtml ?? ''}</p></div>
+              <div class="dont"><p class="dodont-label">Sai</p><p class="dodont-text">${page.dontHtml ?? ''}</p>${page.dontRule ? `<p class="blocked-by">Bị chặn bởi: <code>${esc(page.dontRule)}</code></p>` : ''}</div>
             </div>
           </section>
           <section aria-labelledby="lint-${page.id}"><h2 id="lint-${page.id}" class="section-label">ESLint / Review</h2>${lintList(page)}</section>
         </div>
       </div>
-      <div class="ex-right code-theme" data-code-theme="${codeTheme()}">
+      <div class="ex-right code-theme${single ? ' single' : ''}" data-code-theme="${codeTheme()}" data-code-wrap="${codeWrap()}">
+        ${flowStrip(page)}
         <div class="ex-tree-pane">
-          <div class="ex-tree-head"><span id="ex-tree-label-${page.id}">EXPLORER</span>${themeToggle()}</div>
+          <div class="ex-tree-head" id="ex-tree-label-${page.id}">File trong trang</div>
           <ul class="tree" role="tree" aria-labelledby="ex-tree-label-${page.id}">${treeHtml(page, tree, 1, { next: 0 })}</ul>
           <label class="ex-file-select">File
             <select data-file-select>${page.fileOrder.map(key => `<option value="${esc(key)}">${esc(page.files[key].path ?? page.files[key].name)}</option>`).join('')}</select>
           </label>
-          <div class="ex-mobile-theme">${themeToggle()}</div>
         </div>
         <div class="ex-editor">
-          <div class="ex-tabs" role="tablist" aria-label="File đang mở"></div>
+          <div class="ex-tabbar"><div class="ex-tabs" role="tablist" aria-label="File đang mở"></div><div class="code-tools">${wrapToggle()}${themeToggle()}</div></div>
           <div class="ex-crumbs"></div>
           <div class="ex-code" role="tabpanel" id="ex-panel-${page.id}" tabindex="-1"></div>
         </div>
-        <div class="ex-status" aria-live="polite"></div>
+        <div class="ex-status">
+          <button type="button" data-step-nav="-1">Bước trước</button>
+          <span class="ex-status-step" aria-live="polite"></span>
+          <button type="button" data-step-nav="1">Bước sau</button>
+        </div>
       </div>
     </div>
     <div class="ex-after">${endSections(data, page, { dodont: false, lint: false })}</div>
@@ -131,7 +145,8 @@ export function mountExplorer(root, data, page, initialStep) {
   const tabsEl = root.querySelector('.ex-tabs');
   const crumbsEl = root.querySelector('.ex-crumbs');
   const codeEl = root.querySelector('.ex-code');
-  const statusEl = root.querySelector('.ex-status');
+  const statusEl = root.querySelector('.ex-status-step');
+  const navButtons = [...root.querySelectorAll('[data-step-nav]')];
   const selectEl = root.querySelector('[data-file-select]');
 
   function currentStep() { return page.steps[state.step - 1] ?? null; }
@@ -164,14 +179,17 @@ export function mountExplorer(root, data, page, initialStep) {
         codeEl.innerHTML = `<div class="role-card"><h3>${esc(file.path ?? file.name)}</h3><p>${file.role}</p>${file.owner ? `<p style="margin-top:6px"><strong>Owner:</strong> ${esc(file.owner)}</p>` : ''}${file.source ? `<p style="margin-top:6px">Nguồn: <a href="${esc(file.source.href)}">${esc(file.source.file)}${file.source.heading ? ` · ${esc(file.source.heading)}` : ''}</a></p>` : ''}</div>`;
       }
       if (scroll) {
-        const first = onStep && step.lines.length ? codeEl.querySelector(`[data-line="${Math.min(...step.lines)}"]`) : null;
-        codeEl.scrollTop = first ? Math.max(0, first.offsetTop - 60) : 0;
+        // Đo theo khung code, không theo offsetTop: khung không phải offsetParent nên offsetTop tính cả phần trang phía trên.
+        const first = onStep && step.lines.length ? codeEl.querySelector('.code-lens') : null;
+        codeEl.scrollLeft = 0;
+        codeEl.scrollTop = first ? codeEl.scrollTop + first.getBoundingClientRect().top - codeEl.getBoundingClientRect().top - 24 : 0;
       }
     }
     for (const item of treeEl.querySelectorAll('[data-file]')) item.setAttribute('aria-selected', String(item.dataset.file === state.active));
     if (selectEl && state.active) selectEl.value = state.active;
-    const line = onStep && step.lines.length ? Math.min(...step.lines) : 1;
-    statusEl.innerHTML = `<span class="grow">${step ? `Bước ${step.n}/${page.steps.length} · ${esc(step.title)}` : ''}</span>${file?.lines ? `<span>Ln ${line}, Col 1</span><span>${esc(file.langLabel)}</span>` : ''}`;
+    statusEl.textContent = step ? `Bước ${step.n}/${page.steps.length}: ${step.title}` : '';
+    // aria-disabled thay cho disabled: nút vừa bấm ở bước đầu hoặc cuối vẫn giữ focus.
+    for (const button of navButtons) button.setAttribute('aria-disabled', String(!page.steps[state.step - 1 + Number(button.dataset.stepNav)]));
   }
 
   function openFile(key, { focusTab = false } = {}) {
@@ -223,6 +241,7 @@ export function mountExplorer(root, data, page, initialStep) {
       item.querySelector('.ex-step-head').setAttribute('aria-expanded', String(active));
       item.querySelector('.ex-step-body').hidden = !active;
     }
+    setHeroFocus(root, step.focus);
     if (step.file) openFile(step.file);
     else renderEditor();
     history.replaceState(null, '', stepHash(page.id, n));
@@ -235,6 +254,8 @@ export function mountExplorer(root, data, page, initialStep) {
     const head = event.target.closest('.ex-step-head');
     if (head) goStep(Number(head.closest('.ex-step').dataset.step));
   });
+
+  for (const button of navButtons) button.addEventListener('click', () => goStep(state.step + Number(button.dataset.stepNav)));
 
   // ---- Tab ----
   tabsEl.addEventListener('click', event => {

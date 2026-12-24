@@ -18,9 +18,24 @@ npm run test:e2e     # Playwright: sơ đồ thư mục, deep link, bàn phím, 
 
 ## Trang chủ: sơ đồ thư mục
 
-Site không có sidebar. Trang chủ của mỗi nhóm là một trang duy nhất: cây thư mục bên trái, panel chi tiết bên phải. Bấm một thư mục để xem vai trò (tóm tắt từ Markdown, kèm nguồn), các chủ đề nên đọc và code mẫu trích từ block Markdown. Hàng “Bạn đang cần” chọn chủ đề theo công việc. Trang dùng chung cho mọi thư mục, như ESLint hay AGENTS.md, nằm ở “Áp dụng cho mọi thư mục”. Ô tìm trên header tìm theo tên, mô tả và thư mục, không cần gõ dấu.
+Site không có sidebar. Trang chủ của mỗi nhóm là một trang duy nhất: cây thư mục bên trái, panel chi tiết bên phải. Bấm một thư mục để xem vai trò (tóm tắt từ Markdown, kèm nguồn), các chủ đề nên đọc và code mẫu trích từ block Markdown. Danh sách “Bạn đang cần” cạnh tiêu đề chọn chủ đề theo công việc. Trang dùng chung cho mọi thư mục, như ESLint hay AGENTS.md, nằm ở “Áp dụng cho mọi thư mục”. Ô tìm trên header tìm theo tên, mô tả và thư mục, không cần gõ dấu.
 
-Mỗi trang chi tiết có breadcrumb `← Sơ đồ thư mục / <thư mục> / <mã trang>`. Bấm breadcrumb, Back hoặc “Về sơ đồ thư mục” cuối trang sẽ chọn lại đúng thư mục chứa trang vừa đọc. Mọi trang đang hiển thị phải có chỗ trên sơ đồ; `check:sync` báo lỗi nếu thiếu.
+Ba màu Application (Host ở NestJS), Module và Feature dùng thống nhất cho đường nối của cây, nhãn thư mục và breadcrumb. Chú giải nằm dưới cây. Tầng của một thư mục lấy từ `layers` và cấp `depth` trong `content/map/<stack>.json`.
+
+Mỗi trang chi tiết có breadcrumb `← Sơ đồ thư mục / <thư mục>`; mã trang, số phút đọc và số bước nằm dưới mô tả. Bấm breadcrumb, Back hoặc “Về sơ đồ thư mục” cuối trang sẽ chọn lại đúng thư mục chứa trang vừa đọc. Mọi trang đang hiển thị phải có chỗ trên sơ đồ; `check:sync` báo lỗi nếu thiếu.
+
+## Trang chi tiết
+
+Trang Explorer đặt các bước bên trái và code bên phải.
+
+- Khi `hero` có `type` là `flow`, sơ đồ luồng nằm ngay trên code. `focus` của bước đang xem quyết định chặng nào sáng.
+- Dưới code có “Bước trước” và “Bước sau”. Phím ← → vẫn dùng được.
+- Trang chỉ có một file thì không hiện cây file.
+- Dưới 1100px, thứ tự là các bước, sơ đồ và code, rồi tới Đúng/Sai và kiểm tra tự động.
+
+Ở trang dạng bài đọc, hình loại `shot`, `compare` và `tree` nằm trong cột chính để đọc được chữ. Loại `flow` và `stack` nằm ở cột phụ cùng mục lục. Dưới 1200px, mục lục thu vào phần mở rộng đầu trang.
+
+Khối code có nút “Ngắt dòng”. Lựa chọn này và theme code được nhớ trong trình duyệt. Code hiển thị không dùng ligature để `===` và `=>` giống file nguồn.
 
 ## Chuyển nhóm Blueprint
 

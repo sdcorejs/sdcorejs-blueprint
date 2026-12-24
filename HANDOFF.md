@@ -1,6 +1,36 @@
 # Handoff — SDCoreJS Blueprint
 
-Cập nhật ngày 18/12/2026, Asia/Saigon.
+Cập nhật ngày 24/12/2026, Asia/Saigon.
+
+## Site: trình bày lại trang chủ, Explorer và trang bài đọc — 24/12/2026
+
+Nhánh `feat/site-presentation`, tách từ `main` tại `470802f`, chưa mở PR. Chỉ đổi `site/`; Markdown trong `angular/`, `react/` và `nestjs/` không đổi, nội dung trang và `page-map.json` cũng giữ nguyên.
+
+- Explorer hiện sơ đồ luồng của trang ngay trên code và làm sáng chặng của bước đang xem. Dữ liệu `hero` và `focus` đã có sẵn cho các trang này nhưng trước đây không được hiển thị. Ba trang `bp-tree`, `bp-assets`, `bp-testing` dùng `hero` loại `tree` nên vẫn chưa hiện trong Explorer.
+- Thêm “Bước trước”, “Bước sau” và nút “Ngắt dòng”. Trang có một file thì ẩn cây file. Trên mobile, code nằm ngay dưới các bước.
+- Trang chủ đặt “Bạn đang cần” cạnh tiêu đề để cây thư mục lên cao hơn. Ba màu Application (Host ở NestJS), Module và Feature dùng chung cho cây, nhãn và breadcrumb.
+- Ảnh chụp, bảng Đúng/Sai và cây ASCII nằm trong cột chính thay cho cột phụ 250px.
+- Sửa lỗi: nhãn bước bị cắt khi mở trang, số trong chú thích ảnh không đọc được, ligature làm `===` khác file nguồn.
+
+### Kiểm tra đã chạy
+
+Chạy trong bản sao tạm trên Windows, Node 26.13.0, máy đang tải 100% CPU.
+
+- Site: `check:sync` PASS với 53 trang, 32 thư mục, 46 Markdown và 101 block example. Unit 25/25. Build PASS. Playwright 149 ca đạt, 10 ca bỏ qua theo viewport, 5 ca hết 30 giây; chạy lại riêng 5 ca đó đều đạt. Không bớt hay nới bài kiểm tra cũ; thêm 5 bài mới.
+- Angular: foundation PASS, 14 unit, build AOT và 56 E2E đạt, trong đó 2 ca đạt ở lần chạy lại.
+- React: foundation 10/10, Next.js build và 33 E2E đạt, trong đó 1 ca đạt ở lần chạy lại. SPA build và 6 E2E đạt. API dùng chung 4/4.
+- NestJS: build và lint đạt. Trong 30 bài, 2 bài `preflight` trượt vì máy dùng Node 26. `architecture.test.mjs` trượt khi Markdown checkout ở dạng CRLF và đạt khi đổi sang LF. Một bài API trượt lần đầu với HTTP 500 rồi đạt khi chạy lại. E2E đạt 4/5; ca còn lại trượt lúc xóa thư mục PostgreSQL tạm trên Windows (`EBUSY`).
+- Chưa chạy: `check:image` vì máy không có Docker, và `check:e2e-types` của Angular.
+
+### Kết quả review còn chờ quyết định
+
+Review ba nhóm tại `470802f` không sửa Markdown. Các lỗi sau đã tái hiện bằng cách chạy:
+
+- Next.js `PrivateView` ở `react/nextjs/caching.md` ẩn form mỗi lần quay lại tab, làm mất focus. Khi kiểm phiên lỗi tạm thời, cách thử lại duy nhất trên màn hình là tải lại trang và làm mất đơn chưa lưu.
+- Sales không có đường thoát khi giá đổi sau lúc gửi duyệt: duyệt trả 422 `PRICE`, người lập sửa trả 409 `STATE`.
+- NestJS không ghi lại nguyên nhân của lỗi 500 và lỗi khởi động, trái với câu “báo tên trường sai” ở `nestjs/operations.md`.
+- Cấu hình trong `angular/conventions/eslint.md` báo lỗi trên chính code mẫu của Blueprint.
+- `sd-button` gắn `routerLink` nhận Tab hai lần và không có vai trò link.
 
 ## Kiểm chứng image NestJS tối giản — 18/12/2026
 

@@ -1,6 +1,7 @@
-// Layout Doc (bản 1a + badge/callout): các bước liền nhau, rail phải ≥ 1200px có sơ đồ ghim, mục lục, tự động kiểm tra.
+// Layout Doc (bản 1a + badge/callout): các bước liền nhau, rail phải ≥ 1200px có mục lục và sơ đồ ghim.
+// Ảnh chụp, bảng Đúng/Sai và cây ASCII cần bề ngang nên luôn nằm trong cột chính, không thu vào rail.
 import { codeBlock } from './code.js';
-import { callouts, endSections, hero, imageCaption, lintList, pageHeader, setHeroFocus, stepBadges, stepHash, tldr } from './parts.js';
+import { callouts, endSections, hero, imageCaption, pageHeader, setHeroFocus, stepBadges, stepHash, tldr } from './parts.js';
 import { esc, reducedMotion } from './util.js';
 
 function stepSection(data, page, step) {
@@ -19,6 +20,8 @@ function stepSection(data, page, step) {
   </section>`;
 }
 
+const WIDE_HEROES = ['shot', 'compare', 'tree'];
+
 export function renderDoc(data, page) {
   const tocEnd = [
     page.doHtml ? ['dodont', 'Đúng / Sai'] : null,
@@ -27,25 +30,26 @@ export function renderDoc(data, page) {
     ['verify', 'Kiểm chứng'],
     ['src', 'Nguồn Markdown'],
   ].filter(Boolean);
+  const focus = page.steps[0]?.focus ?? [];
+  const wide = WIDE_HEROES.includes(page.hero?.type);
+  const toc = `<ol class="toc">${page.steps.map(step => `<li><a href="${stepHash(page.id, step.n)}" data-toc="${step.n}">${step.n}. ${esc(step.title)}</a></li>`).join('')}
+          ${tocEnd.map(([key, label], index) => `<li${index === 0 ? ' class="toc-end"' : ''}><a href="#/${page.id}" data-anchor="${key}-${page.id}">${label}</a></li>`).join('')}</ol>`;
   return `<article class="doc" data-layout="doc">
     <div class="doc-main">
-      ${pageHeader(page)}
+      ${pageHeader(data, page)}
       ${tldr(page)}
-      <div class="doc-section doc-hero-inline">${hero(data, page, page.steps[0]?.focus ?? [])}</div>
+      <details class="doc-toc-inline"><summary>Trong trang này</summary><nav aria-label="Mục lục trang">${toc}</nav></details>
+      ${page.hero ? `<div class="doc-section doc-hero-inline${wide ? ' wide' : ''}">${hero(data, page, focus)}</div>` : ''}
       <section class="doc-section" aria-labelledby="steps-${page.id}">
         <h2 class="section-label" id="steps-${page.id}">Các bước</h2>
         ${page.steps.map(step => stepSection(data, page, step)).join('')}
       </section>
       ${endSections(data, page)}
     </div>
-    <aside class="doc-rail" aria-label="Sơ đồ và mục lục">
+    <aside class="doc-rail" aria-label="Mục lục và sơ đồ">
       <div class="doc-rail-inner">
-        ${page.hero ? `<div class="rail-box rail-hero">${hero(data, page, page.steps[0]?.focus ?? [], { mini: true })}</div>` : ''}
-        <nav class="rail-box" aria-label="Mục lục trang"><p class="section-label">Mục lục</p>
-          <ol class="toc">${page.steps.map(step => `<li><a href="${stepHash(page.id, step.n)}" data-toc="${step.n}">${step.n}. ${esc(step.title)}</a></li>`).join('')}
-          ${tocEnd.map(([key, label]) => `<li><a href="#/${page.id}" data-anchor="${key}-${page.id}">${label}</a></li>`).join('')}</ol>
-        </nav>
-        <div class="rail-box"><p class="section-label">Tự động kiểm tra</p>${lintList(page)}</div>
+        <nav aria-label="Mục lục trang"><p class="section-label">Trong trang này</p>${toc}</nav>
+        ${page.hero && !wide ? `<div class="rail-hero">${hero(data, page, focus)}</div>` : ''}
       </div>
     </aside>
   </article>`;
@@ -56,7 +60,6 @@ export function mountDoc(root, data, page, initialStep) {
   // Khi đang cuộn tới bước được chọn (deep link, ← →), không để scroll spy ghi đè bước hiện tại.
   let lockUntil = 0;
   const sections = [...root.querySelectorAll('.doc-step')];
-  const rail = root.querySelector('.doc-rail');
 
   function mark(n) {
     if (n === current) return;
@@ -67,7 +70,7 @@ export function mountDoc(root, data, page, initialStep) {
       else link.removeAttribute('aria-current');
     }
     const step = page.steps[n - 1];
-    if (step && rail) setHeroFocus(rail, step.focus);
+    if (step) setHeroFocus(root, step.focus);
   }
 
   const observer = new IntersectionObserver(entries => {

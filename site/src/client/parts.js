@@ -1,6 +1,6 @@
 // Thành phần dùng chung giữa layout Doc và Explorer.
 import { stackInfo } from './stacks.js';
-import { esc, storage } from './util.js';
+import { esc, layerTag, layersOf, storage } from './util.js';
 
 const CALLOUT = {
   tip: { label: 'Mẹo', icon: '✓' },
@@ -20,7 +20,7 @@ export function callouts(list) {
   if (!list?.length) return '';
   return `<div class="callouts">${list.map(callout => {
     const meta = CALLOUT[callout.kind];
-    return `<div class="callout ${callout.kind}"><span class="callout-icon" aria-hidden="true">${meta.icon}</span><p><strong>${meta.label}.</strong>${callout.html}</p></div>`;
+    return `<div class="callout ${callout.kind}"><span class="callout-icon" aria-hidden="true">${meta.icon}</span><p><strong>${meta.label}<span class="visually-hidden">:</span></strong><span>${callout.html}</span></p></div>`;
   }).join('')}</div>`;
 }
 
@@ -31,20 +31,21 @@ export function stepBadges(step) {
   ].join('');
 }
 
-export function pageHeader(page, { compact = false } = {}) {
-  const chips = [
-    page.minutes ? `<span class="chip">${page.minutes} phút đọc</span>` : '',
-    `<span class="chip">${page.steps.length} bước</span>`,
-    page.movedFrom ? `<span class="chip warn">Từ portal-template ${esc(page.movedFrom)}</span>` : '',
-  ].join('');
+export function pageHeader(data, page) {
+  const meta = [
+    esc(page.no),
+    page.minutes ? `${page.minutes} phút đọc` : '',
+    `${page.steps.length} bước`,
+  ].filter(Boolean).join(', ');
+  const map = data.maps[page.stack];
+  const layer = page.place?.node ? layersOf(map).get(page.place.node)?.nearest : null;
   // Breadcrumb dẫn về sơ đồ thư mục; trang chủ chọn lại đúng thư mục chứa trang này.
   const where = page.place?.path ? `<code class="crumb-path">${esc(page.place.path)}</code>` : esc(page.place?.title ?? page.group.name);
   return `<header class="doc-header">
-    <p class="eyebrow crumbs"><a href="${stackInfo(page.stack).href}">← Sơ đồ thư mục</a> <span aria-hidden="true">/</span> ${where} <span aria-hidden="true">/</span> ${esc(page.no)}</p>
+    <p class="eyebrow crumbs"><a href="${stackInfo(page.stack).href}">← Sơ đồ thư mục</a> <span aria-hidden="true">/</span> ${layer ? layerTag(map, layer) : ''}${where}</p>
     <h1 class="page-title" id="page-title" tabindex="-1">${esc(page.title)}</h1>
     <p class="page-desc">${page.descHtml}</p>
-    <div class="chips">${chips}</div>
-    ${compact ? '' : ''}
+    <p class="page-meta">${meta}</p>
   </header>`;
 }
 
@@ -62,7 +63,7 @@ export function imageCaption(data, src) {
 }
 
 /** Hình chính: flow, tree, shot, stack, compare. `focus` = các index đang sáng. */
-export function hero(data, page, focus = [], { mini = false } = {}) {
+export function hero(data, page, focus = []) {
   const model = page.hero;
   if (!model) return '';
   const on = index => focus.includes(index) ? ' on' : '';
@@ -75,14 +76,7 @@ export function hero(data, page, focus = [], { mini = false } = {}) {
   } else if (model.type === 'compare') {
     // Mỗi giá trị “a · b · c” tách thành token không bẻ giữa từ; chỉ xuống dòng giữa các token.
     const tokens = value => String(value ?? '').split(/\s+·\s+/u).map(token => `<span class="cmp-token">${esc(token)}</span>`).join('<span class="cmp-sep" aria-hidden="true"> · </span>');
-    body = mini
-      // Rail hẹp (280px): xếp dọc thay vì bảng 3 cột.
-      ? `<ul class="hero-compare-list">${items.map((item, index) => `<li class="${on(index).trim()}" data-hero-index="${index}">
-          <b>${esc(item.role)}</b>
-          <p class="ok"><span aria-hidden="true">✓</span><span class="visually-hidden">Đúng:</span> ${tokens(item.ok)}</p>
-          <p class="bad"><span aria-hidden="true">✕</span><span class="visually-hidden">Sai:</span> ${tokens(item.bad)}</p>
-        </li>`).join('')}</ul>`
-      : `<div class="hero-compare-scroll"><table class="hero-compare">
+    body = `<div class="hero-compare-scroll"><table class="hero-compare">
           <thead><tr><th scope="col">Loại</th><th scope="col">✓ Đúng</th><th scope="col">✕ Sai</th></tr></thead>
           <tbody>${items.map((item, index) => `<tr class="${on(index).trim()}" data-hero-index="${index}"><th scope="row">${esc(item.role)}</th><td class="ok">${tokens(item.ok)}</td><td class="bad">${tokens(item.bad)}</td></tr>`).join('')}</tbody>
         </table></div>`;
@@ -92,9 +86,9 @@ export function hero(data, page, focus = [], { mini = false } = {}) {
         ${items.map((item, index) => `<span class="pin${on(index)}" data-hero-index="${index}" style="left:${esc(item.x)};top:${esc(item.y)}" aria-hidden="true">${index + 1}</span>`).join('')}
       </div>
       <ol class="pin-legend">${items.map((item, index) => `<li class="${on(index).trim()}" data-hero-index="${index}"><span class="n" aria-hidden="true">${index + 1}</span><span>${esc(item.t)}</span></li>`).join('')}</ol>
-      ${mini ? '' : imageCaption(data, model.img)}`;
+      ${imageCaption(data, model.img)}`;
   }
-  return `<figure class="hero hero-kind-${model.type}"><figcaption class="hero-label">${mini ? 'Sơ đồ' : 'Hình chính'} · ${esc(model.label)}</figcaption>${body}</figure>`;
+  return `<figure class="hero hero-kind-${model.type}"><figcaption class="hero-label">${esc(model.label)}</figcaption>${body}</figure>`;
 }
 
 export function setHeroFocus(root, focus) {
@@ -109,8 +103,8 @@ function dodont(page) {
   return `<section aria-labelledby="dodont-${page.id}">
     <h2 id="dodont-${page.id}">Đúng / Sai</h2>
     <div class="dodont">
-      <div class="do"><p class="dodont-label">✓ ĐÚNG</p><p class="dodont-text">${page.doHtml ?? ''}</p></div>
-      <div class="dont"><p class="dodont-label">✕ SAI</p><p class="dodont-text">${page.dontHtml ?? ''}</p>${page.dontRule ? `<p class="blocked-by">Bị chặn bởi: <code>${esc(page.dontRule)}</code></p>` : ''}</div>
+      <div class="do"><p class="dodont-label">Đúng</p><p class="dodont-text">${page.doHtml ?? ''}</p></div>
+      <div class="dont"><p class="dodont-label">Sai</p><p class="dodont-text">${page.dontHtml ?? ''}</p>${page.dontRule ? `<p class="blocked-by">Bị chặn bởi: <code>${esc(page.dontRule)}</code></p>` : ''}</div>
     </div>
   </section>`;
 }
@@ -202,7 +196,7 @@ function verification(data, page) {
 function sources(page) {
   return `<section aria-labelledby="src-${page.id}"><h2 id="src-${page.id}">Nguồn Markdown</h2>
     <ul class="sources">${page.sources.map(source => `<li><a href="${esc(source.href)}">${esc(source.file)}${source.heading ? `#${esc(source.heading)}` : ''}</a></li>`).join('')}</ul>
-    <p class="source-link" style="margin-top:6px">Markdown là nguồn quy tắc; trang này chỉ trình bày lại.</p>
+    <p class="source-link" style="margin-top:6px">Markdown là nguồn quy tắc; trang này chỉ trình bày lại.${page.movedFrom ? ` Nội dung chuyển từ portal-template ${esc(page.movedFrom)}.` : ''}</p>
   </section>`;
 }
 
@@ -212,8 +206,8 @@ function pager(data, page) {
   const previous = data.pages[order[index - 1]];
   const next = data.pages[order[index + 1]];
   return `<nav class="pager" aria-label="Trang trước và sau">
-    ${previous ? `<a href="#/${previous.id}"><span class="dir">← Trước · ${esc(previous.no)}</span>${esc(previous.title)}</a>` : '<span></span>'}
-    ${next ? `<a class="next" href="#/${next.id}"><span class="dir">Sau · ${esc(next.no)} →</span>${esc(next.title)}</a>` : ''}
+    ${previous ? `<a href="#/${previous.id}"><span class="dir">Trang trước, ${esc(previous.no)}</span>${esc(previous.title)}</a>` : '<span></span>'}
+    ${next ? `<a class="next" href="#/${next.id}"><span class="dir">Trang sau, ${esc(next.no)}</span>${esc(next.title)}</a>` : ''}
   </nav>
   <p class="back-map"><a href="${stackInfo(page.stack).href}">← Về sơ đồ thư mục</a></p>`;
 }
