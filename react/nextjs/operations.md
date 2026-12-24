@@ -41,7 +41,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
 
 ## Trạng thái kết nối
 
-Mỗi lần kết nối nhận snapshot mới. Không cộng dồn delta khi nhận lại sự kiện. Phân biệt 0, đang chờ và mất kết nối. EventSource có thể nối lại khi luồng bị ngắt. Với lỗi đóng hẳn, cho người dùng bật lại. Ứng dụng thật chỉ hiển thị một giá trị có hiệu lực tại một thời điểm.
+Mỗi lần kết nối nhận snapshot mới. Không cộng dồn delta khi nhận lại sự kiện. Phân biệt 0, đang chờ và mất kết nối. EventSource tự nối lại khi luồng bị ngắt. Server chủ động đóng luồng sau 60 giây nên chỉ báo mất kết nối khi quá 5 giây chưa nhận được snapshot mới. Với lỗi đóng hẳn, cho người dùng bật lại. Ứng dụng thật chỉ hiển thị một giá trị có hiệu lực tại một thời điểm.
 
 <!-- example: src/app/mdm/product/live-stock.tsx -->
 ```tsx
@@ -54,7 +54,10 @@ export function LiveStock({ id, scope, children }: { id: string; scope: string; 
   useEffect(() => {
     if (!active) return;
     const stream = new EventSource('/api/product/' + id + '/live?scope=' + encodeURIComponent(scope));
+    let lost: ReturnType<typeof setTimeout> | undefined;
     stream.onmessage = event => {
+      clearTimeout(lost);
+      lost = undefined;
       try {
         const { quantity } = JSON.parse(event.data);
         if (!Number.isSafeInteger(quantity) || quantity < 0) throw new Error();
@@ -62,10 +65,11 @@ export function LiveStock({ id, scope, children }: { id: string; scope: string; 
       } catch { setMessage('Dữ liệu không hợp lệ'); }
     };
     stream.onerror = () => {
-      setMessage('Mất kết nối tồn kho');
-      if (stream.readyState === EventSource.CLOSED) setActive(false);
+      const report = () => setMessage('Mất kết nối tồn kho');
+      if (stream.readyState === EventSource.CLOSED) { report(); setActive(false); }
+      else lost ??= setTimeout(report, 5000);
     };
-    return () => stream.close();
+    return () => { clearTimeout(lost); stream.close(); };
   }, [active, id, scope]);
 
   return <>

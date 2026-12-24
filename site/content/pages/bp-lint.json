@@ -12,7 +12,7 @@
     "label": "Từ Markdown đến bằng chứng",
     "items": [
       { "t": "Block code", "s": "nhãn đường dẫn" },
-      { "t": "angular-foundation", "s": "trích block · type-check · DI/HTTP" },
+      { "t": "angular-foundation", "s": "trích block · type-check · DI/HTTP · lint" },
       { "t": "angular-consumer", "s": "Core UI · AOT · Playwright" },
       { "t": "ESLint", "s": "consumer ghép vào eslint.config.js" }
     ]
@@ -59,9 +59,9 @@
     {
       "title": "Rule cho consumer",
       "ref": "angular/conventions/eslint.md#eslint-cho-quy-ước-blueprint",
-      "text": "Blueprint liệt kê rule; consumer ghép vào `eslint.config.js` của mình. Rule mới bật ở mức `warn`, sửa code hiện có cho sạch rồi mới nâng `error`.",
+      "text": "Blueprint công bố hai file ở gốc dự án; consumer nối `eslint.blueprint.mjs` vào cuối `eslint.config.js` của mình. Rule mới bật ở mức `warn`, sửa code hiện có cho sạch rồi mới nâng `error`.",
       "file": "eslint-config",
-      "lines": [6, 20, 23, 33, 34],
+      "lines": [4, 16, 21, 39, 43],
       "focus": [3],
       "result": "Rule mới chỉ cảnh báo cho tới khi code hiện có sạch."
     },
@@ -69,20 +69,20 @@
       "title": "Type-aware và custom rule",
       "ref": "angular/conventions/eslint.md#lưu-ý",
       "text": "Rule naming-convention cho boolean/array và `no-floating-promises` cần lint type-aware; đo thời gian `npm run lint` trước và sau khi bật. `naming-convention` chỉ thấy kiểu `WritableSignal<boolean>`, không thấy boolean bên trong; custom rule `local/signal-boolean-prefix` bù phần này.",
-      "file": "eslint-config",
-      "range": [1, 5],
-      "lines": [3, 4],
+      "file": "eslint-rules",
+      "range": [7, 35],
+      "lines": [11, 22, 32],
       "focus": [3],
       "result": "Thời gian lint được đo; phần boolean trong signal vẫn được kiểm.",
       "callouts": [
         {
           "kind": "tip",
-          "text": "Custom rule có test bằng RuleTester, đặt cùng `eslint-rules/`."
+          "text": "`angular-foundation` chạy cấu hình này. Mẫu Angular phải sạch, còn các ví dụ sai phải bị bắt đúng rule.", "ref": "angular/conventions/eslint.md#kiểm-chứng"
         },
         {
           "kind": "warn",
-          "text": "Danh sách động từ cho tên hàm là danh sách mở; bổ sung khi gặp trường hợp hợp lệ, không tắt rule.",
-          "quote": "Danh sách động từ cho tên hàm là danh sách mở; bổ sung khi gặp trường hợp hợp lệ, không tắt rule."
+          "text": "Danh sách động từ cho tên hàm là danh sách mở. Bổ sung vào `verbs` khi gặp trường hợp hợp lệ, không tắt rule.",
+          "quote": "Danh sách động từ cho tên hàm là danh sách mở. Bổ sung vào verbs khi gặp trường hợp hợp lệ, không tắt rule."
         }
       ]
     },
@@ -91,8 +91,8 @@
       "ref": "angular/conventions/eslint.md#lưu-ý",
       "text": "Chỉ `no-restricted-*` cho đổi message. Custom rule đặt `meta.docs.url` trỏ về trang Blueprint tương ứng.",
       "file": "eslint-config",
-      "range": [25, 32],
-      "lines": [27, 29, 31],
+      "range": [43, 53],
+      "lines": [46, 48, 51],
       "focus": [3],
       "result": "Cảnh báo lint chỉ tới đúng tài liệu quy ước."
     }
@@ -111,13 +111,13 @@
     { "rule": "@typescript-eslint/no-explicit-any", "status": "on", "note": "Không dùng any · có trong recommended" },
     { "rule": "template/alt-text · click-events-have-key-events · table-scope", "status": "on", "note": "Ảnh có alt, không div (click), th scope · có trong templateAccessibility" },
     { "rule": "@typescript-eslint/naming-convention", "status": "config", "note": "Hàm bắt đầu bằng động từ; boolean, array, Type/Enum · type-aware" },
-    { "rule": "id-denylist", "status": "config", "note": "Không data, info, item, obj" },
+    { "rule": "@typescript-eslint/naming-convention", "status": "config", "note": "Biến và tham số không tên data, info, item, obj" },
     { "rule": "no-restricted-syntax", "status": "config", "note": "Private member dùng #" },
     { "rule": "@typescript-eslint/no-floating-promises", "status": "config", "note": "Promise phải được xử lý · type-aware" },
     { "rule": "no-restricted-imports", "status": "config", "note": "Host tích hợp qua entry của module. Module tránh environments, @app, app/shared và app/core." },
     { "rule": "@angular-eslint/prefer-inject · no-restricted-syntax", "status": "config", "note": "inject() thay constructor; không new …Service()" },
     { "rule": "@angular-eslint/prefer-signals · prefer-output-readonly", "status": "config", "note": "Signal input/query; output readonly" },
-    { "rule": "no-restricted-syntax", "status": "config", "note": "Mã quyền MODULE_ENTITY_[C/A/G]_ACTION" },
+    { "rule": "no-restricted-syntax", "status": "config", "note": "Mã quyền MODULE_ENTITY_C_ACTION" },
     { "rule": "template/button-has-type", "status": "config", "note": "button có type" },
     { "rule": "local/signal-boolean-prefix", "status": "custom", "note": "Boolean trong signal/computed/input có tiền tố" },
     { "rule": "local/no-set-in-effect", "status": "custom", "note": "Không .set() trong effect()" },

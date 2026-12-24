@@ -118,6 +118,8 @@ Không đặt prefix mdm lặp lại trong module routes. Default product là v�
 import type { Routes } from '@angular/router';
 import { ProductService } from './services/product.service';
 
+// This sample covers paths, lazy loading and providers only. Before release, add
+// canActivateChild, data.permission, resolve and canDeactivate as described above.
 export const routes: Routes = [
   {
     path: '',
@@ -204,14 +206,15 @@ Mẫu bỏ qua shell/auth/not-found của host để tập trung vào boundary. 
 ```ts
 import { bootstrapApplication } from '@angular/platform-browser';
 import { provideHttpClient } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withRouterConfig } from '@angular/router';
 import { AppComponent } from './app/app.component';
 import { appRoutes } from './app/app.routes';
 
 bootstrapApplication(AppComponent, {
   providers: [
     provideHttpClient(),
-    provideRouter(appRoutes),
+    // Restores the browser history when a guard cancels Back/Forward to protect a draft.
+    provideRouter(appRoutes, withRouterConfig({ canceledNavigationResolution: 'computed' })),
   ],
 }).catch((error: unknown) => console.error(error));
 ```

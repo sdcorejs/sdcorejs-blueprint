@@ -77,19 +77,21 @@
     {
       "title": "Webhook",
       "ref": "react/nextjs/public-catalog.md#làm-mới-sau-xuất-bản",
-      "text": "Xác thực CMS và kiểm tra cả slug cũ lẫn mới. Làm mới chi tiết, danh sách ngôn ngữ và sitemap.",
+      "text": "Xác thực CMS bằng `timingSafeEqual` và kiểm tra cả slug cũ lẫn mới. Làm mới chi tiết, danh sách ngôn ngữ và sitemap.",
       "file": "source-4",
       "focus": [
         3
       ],
       "lines": [
-        5,
         6,
         10,
-        14,
+        11,
         15,
-        18,
-        20
+        19,
+        20,
+        21,
+        24,
+        26
       ]
     },
     {

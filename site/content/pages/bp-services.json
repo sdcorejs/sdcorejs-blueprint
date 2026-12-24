@@ -62,7 +62,7 @@
     {
       "title": "Service entity",
       "ref": "angular/project-structure/services.md#convention-tên-file-class-và-hàm",
-      "text": "`ProductService` nằm trong `features/product/services`, hàm CRUD là `list(req)`, `detail(id)`, `create(req, intent)`, `update(id, req, version)`, `delete(idOrIds)`. Tác vụ nghiệp vụ như `approve`/`reject` chỉ thêm khi consumer thực sự có.",
+      "text": "`ProductService` nằm trong `features/product/services`, hàm CRUD là `list(req)`, `detail(id)`, `create(req, intent)`, `update(id, req, version)`, `delete(idOrIds)`. Khi API kiểm phiên bản lúc xóa, truyền cả phiên bản. Tác vụ nghiệp vụ như `approve`/`reject` chỉ thêm khi consumer thực sự có.",
       "file": "p-service",
       "lines": [
         13,

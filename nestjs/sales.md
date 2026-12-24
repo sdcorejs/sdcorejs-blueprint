@@ -7,6 +7,9 @@
 | save | Người lập | Chưa có hoặc draft | draft | Không giữ |
 | submit | Người lập | Chưa có hoặc draft | submitted | Kiểm tra hiện tại |
 | approve | Người duyệt khác người lập | submitted | approved | Giữ toàn bộ |
+| reject | Người duyệt khác người lập | submitted | draft | Không giữ |
+
+Đơn đã gửi có thể không duyệt được nữa khi giá niêm yết đổi, mặt hàng ngừng bán hoặc thiếu tồn. Người lập cũng không sửa được đơn đang chờ duyệt. Vì vậy cần lệnh `reject` để trả đơn về nháp. Lệnh này không kiểm lại giá và tồn, giữ nguyên nội dung đã gửi và ghi vào lịch sử. Người lập mở lại đơn, sửa rồi gửi lần mới. Nếu cần lý do trả lại, thêm trường có giới hạn độ dài vào lệnh và sự kiện.
 
 Mã đơn do ứng dụng sinh trước lần ghi đầu. Phiên bản gửi lên bắt đầu từ 0. Người lập chỉ đọc được đơn của mình. Người duyệt chưa thấy draft. Lịch sử dùng cùng điều kiện đọc, chỉ công bố phiên bản, hành động và thời điểm. Không trả actor, hash, tenant hay mã phiên nội bộ.
 
@@ -32,17 +35,21 @@ export function project(row: Row) {
   return { id, version, status, customerId, lines, attachment, total };
 }
 
+const results = { save: 'draft', submit: 'submitted', approve: 'approved', reject: 'draft' } as const;
+
 @Injectable()
 export class OrderRepository {
   async lock(tx: EntityManager, tenant: string, id: string) {
     await tx.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [JSON.stringify([tenant, id])]);
   }
 
-  async find(tx: EntityManager, user: Actor, id: string, allowNew = false) {
+  async find(tx: EntityManager, user: Actor, id: string, allowNew = false, replay?: string) {
     const [row] = await tx.query<Row[]>(`SELECT id, author, version, status, snapshot, digest
       FROM sales_orders WHERE tenant=$1 AND id=$2`, [user.tenant, id]);
     if (!row && allowNew) return undefined;
-    if (!row || (user.role === 'author' ? row.author !== user.actor : row.status === 'draft')) {
+    // A rejected order is a draft again. Only the caller who repeats that exact command still sees it.
+    if (!row || (user.role === 'author' ? row.author !== user.actor
+      : row.status === 'draft' && row.digest !== replay)) {
       throw new NotFoundException();
     }
     return row;
@@ -57,7 +64,6 @@ export class OrderRepository {
 
   async save(tx: EntityManager, user: Actor, id: string, command: Command,
     snapshot: Snapshot, digest: string, requestId: string) {
-    const status = command.command === 'approve' ? 'approved' : command.command === 'submit' ? 'submitted' : 'draft';
     const [row] = await tx.query<Row[]>(`
       INSERT INTO sales_orders (tenant,id,author,version,status,snapshot,digest)
       VALUES ($1,$2,$3,$4,$5,$6,$7)
@@ -65,7 +71,7 @@ export class OrderRepository {
         version=EXCLUDED.version, status=EXCLUDED.status, snapshot=EXCLUDED.snapshot, digest=EXCLUDED.digest
       WHERE sales_orders.version=EXCLUDED.version-1
       RETURNING id, author, version, status, snapshot, digest`,
-      [user.tenant, id, user.actor, command.version + 1, status, snapshot, digest]);
+      [user.tenant, id, user.actor, command.version + 1, results[command.command], snapshot, digest]);
     if (!row) throw new PreconditionFailedException();
     await tx.query(`INSERT INTO sales_events (tenant,order_id,version,actor,action,request_id)
       VALUES ($1,$2,$3,$4,$5,$6)`, [user.tenant, id, row.version, user.actor, command.command, requestId]);
@@ -111,10 +117,14 @@ export class ChangeOrder {
     return this.db.transaction('READ COMMITTED', async tx => {
       await this.orders.lock(tx, tenant, id);
       await this.identity.lockSession(tx, user);
-      const previous = await this.orders.find(tx, user, id, !approve);
+      const previous = await this.orders.find(tx, user, id, user.role === 'author', digest);
       this.policy.checkOwner(user, input, previous);
       if (previous?.digest === digest) return project(previous);
       this.policy.transition(input, previous);
+      // Prices and stock may have changed since submission. Rejecting must still work.
+      if (input.command === 'reject') {
+        return this.orders.save(tx, user, id, input, previous!.snapshot, digest, requestId);
+      }
       const source = approve ? previous!.snapshot : input.order;
       const { customerId, attachment, lines } = source;
       const prices = await this.catalog.prices(tx, tenant, customerId, lines.map(line => line.id));
@@ -145,20 +155,21 @@ import type { Actor } from '../../../identity';
 import type { Command } from './order.command';
 
 type Current = { author: string; version: number; status: 'draft' | 'submitted' | 'approved' };
+const decides = (input: Command) => input.command === 'approve' || input.command === 'reject';
 
 @Injectable()
 export class OrderPolicy {
   requireRole(user: Actor, input: Command) {
-    if (user.role !== (input.command === 'approve' ? 'approver' : 'author')) throw new ForbiddenException();
+    if (user.role !== (decides(input) ? 'approver' : 'author')) throw new ForbiddenException();
   }
 
   checkOwner(user: Actor, input: Command, current?: Current) {
-    if (input.command === 'approve' && current?.author === user.actor) throw new ForbiddenException();
+    if (decides(input) && current?.author === user.actor) throw new ForbiddenException();
   }
 
   transition(input: Command, current?: Current) {
     if ((current?.version ?? 0) !== input.version) throw new PreconditionFailedException();
-    if (input.command === 'approve' ? current?.status !== 'submitted' : current && current.status !== 'draft') {
+    if (decides(input) ? current?.status !== 'submitted' : current && current.status !== 'draft') {
       throw new ConflictException('STATE');
     }
   }
@@ -213,3 +224,4 @@ Khi cần phát sự kiện tin cậy, ghi outbox trong cùng transaction. Worke
 - [ ] Retry sau mất phản hồi giữ đúng một phiên bản, một sự kiện và một lần giữ kho.
 - [ ] Kiểm tra hai lệnh cạnh tranh và rollback khi một dòng thiếu hàng.
 - [ ] Giữ nguyên người lập khi người khác duyệt, kiểm tra scope và phiên bản cũ.
+- [ ] Đổi giá sau khi gửi rồi trả đơn. Người lập sửa giá, gửi lại và người duyệt duyệt được.

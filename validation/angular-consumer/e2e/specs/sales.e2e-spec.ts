@@ -45,3 +45,32 @@ test('direct Sales entry saves lines and attachment, another session approves', 
   await expect(approval.getByText('Đã duyệt và giữ kho.')).toBeVisible();
   await checker.close();
 });
+
+test('an approver returns an order and its author edits it again', async ({ browser, baseURL, page }) => {
+  const session = (value: string) => [{ name: 'session', value, url: baseURL!, httpOnly: true }];
+  await page.context().addCookies(session('a-author'));
+  await page.goto('/sales/order');
+  await page.getByLabel('Khách hàng').selectOption('1');
+  await page.getByRole('button', { name: 'Thêm sản phẩm' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: /Táo/ }).click();
+  await page.getByRole('button', { name: 'Kiểm tra đơn' }).click();
+  await page.getByRole('button', { name: 'Gửi duyệt' }).click();
+  await expect(page.getByText('Đã gửi duyệt.')).toBeVisible();
+  await page.getByText('Mở đơn đã lưu').click();
+  await expect(page).toHaveURL(/order=/);
+
+  const checker = await browser.newContext();
+  await checker.addCookies(session('a-approver'));
+  const approval = await checker.newPage();
+  await approval.goto(page.url());
+  await approval.getByRole('button', { name: 'Trả lại đơn' }).click();
+  await expect(approval.getByText('Đã trả đơn về nháp.')).toBeVisible();
+  await expect(approval.getByRole('button', { name: 'Duyệt đơn' })).toHaveCount(0);
+  await checker.close();
+
+  await page.reload();
+  await page.getByLabel('Số lượng Táo').fill('2');
+  await page.getByRole('button', { name: 'Kiểm tra đơn' }).click();
+  await page.getByRole('button', { name: 'Gửi duyệt' }).click();
+  await expect(page.getByText('Đã gửi duyệt.')).toBeVisible();
+});

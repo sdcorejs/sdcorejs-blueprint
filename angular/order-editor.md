@@ -43,11 +43,14 @@ import type { OrderEditor } from './order';
             }
           </select>
         </label>
-        <button (click)="drawer.showModal()">Thêm sản phẩm</button>
+        <button type="button" (click)="drawer.showModal()">Thêm sản phẩm</button>
       }
       <div class="lines"><table>
         <caption>Dòng hàng</caption>
-        <thead><tr><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th>Giảm %</th><th></th></tr></thead>
+        <thead><tr>
+          <th scope="col">Sản phẩm</th><th scope="col">Đơn giá</th><th scope="col">Số lượng</th>
+          <th scope="col">Giảm %</th><th scope="col"></th>
+        </tr></thead>
         <tbody>
           @for (line of order.lines; track line.id) {
             <tr>
@@ -61,7 +64,7 @@ import type { OrderEditor } from './order';
                 <td><input #discount type="number" min="0" max="30" [value]="line.discount"
                   [attr.aria-label]="'Giảm % ' + e.product(line.id)"
                   (input)="e.edit(line.id, 'discount', discount.valueAsNumber)"></td>
-                <td><button (click)="e.remove(line.id)">Xóa dòng</button></td>
+                <td><button type="button" (click)="e.remove(line.id)">Xóa dòng</button></td>
               }
             </tr>
           }
@@ -74,31 +77,32 @@ import type { OrderEditor } from './order';
       }
       @if (order.attachment; as file) {
         <details><summary>{{ file.name }}</summary><pre>{{ file.text }}</pre>
-          @if (!s.review) { <button (click)="e.change({ attachment: null })">Xóa tệp</button> }
+          @if (!s.review) { <button type="button" (click)="e.change({ attachment: null })">Xóa tệp</button> }
         </details>
       }
       @if (e.editable) {
         @if (s.review) {
-          <button (click)="e.review(false)">Sửa đơn</button>
-          <button (click)="e.send('submit')">Gửi duyệt</button>
+          <button type="button" (click)="e.review(false)">Sửa đơn</button>
+          <button type="button" (click)="e.send('submit')">Gửi duyệt</button>
         } @else {
-          <button (click)="e.send('save')">Lưu nháp</button>
-          <button (click)="e.review(true)">Kiểm tra đơn</button>
+          <button type="button" (click)="e.send('save')">Lưu nháp</button>
+          <button type="button" (click)="e.review(true)">Kiểm tra đơn</button>
         }
       }
       @if (e.catalog.role === 'approver' && order.status === 'submitted') {
-        <button (click)="e.send('approve')">Duyệt đơn</button>
+        <button type="button" (click)="e.send('approve')">Duyệt đơn</button>
+        <button type="button" (click)="e.send('reject')">Trả lại đơn</button>
       }
     </fieldset>
     @if (s.error) { <p role="alert">{{ s.error }}</p> }
     <p role="status">{{ s.notice }}</p>
-    @if (order.version > 0) { <a [href]="path() + '?order=' + order.id">Mở đơn đã lưu</a> }
+    @if (e.reopenable) { <a [href]="path() + '?order=' + order.id">Mở đơn đã lưu</a> }
     <dialog #drawer aria-label="Chọn sản phẩm">
-      <button (click)="drawer.close()">Đóng</button>
+      <button type="button" (click)="drawer.close()">Đóng</button>
       <label>Tìm sản phẩm <input #search (input)="term.set(search.value)"></label>
       <ul>
         @for (item of e.search(term()); track item.id) {
-          <li><button [disabled]="e.contains(item.id)" (click)="e.add(item); drawer.close()">
+          <li><button type="button" [disabled]="e.contains(item.id)" (click)="e.add(item); drawer.close()">
             {{ item.name }} · Còn {{ e.catalog.stock[item.id] }}
           </button></li>
         }
@@ -119,7 +123,7 @@ export class OrderFormComponent {
 
 ## Bước xác nhận
 
-Giữ nguyên editor khi quay lại bước nhập. Khóa toàn bộ fieldset trong lúc đọc tệp hoặc lưu. Kiểm tra bản ghi và phiên bản phản hồi trước khi đánh dấu sạch. Chỉ người duyệt có quyền mới thấy thao tác duyệt trên đơn đã gửi. Backend quyết định quyền cuối cùng.
+Giữ nguyên editor khi quay lại bước nhập. Khóa toàn bộ fieldset trong lúc đọc tệp hoặc lưu. Kiểm tra bản ghi và phiên bản phản hồi trước khi đánh dấu sạch. Chỉ người duyệt có quyền mới thấy thao tác duyệt và trả lại trên đơn đã gửi. Khi giá hoặc tồn đã đổi, người duyệt trả đơn về nháp để người lập sửa. Backend quyết định quyền cuối cùng.
 
 ## Mở đơn trực tiếp
 
@@ -152,11 +156,11 @@ export class OrderPageComponent {
   protected readonly path = inject(DOCUMENT).location.pathname;
   protected readonly editor = signal<OrderEditor | null>(null);
   protected readonly error = signal('');
-  readonly #dirty = signal(false);
+  readonly #isDirty = signal(false);
 
   constructor() {
     const controller = new AbortController();
-    const unregister = inject(REGISTER_ORDER)(this.#dirty);
+    const unregister = inject(REGISTER_ORDER)(this.#isDirty);
     const ids = inject(ActivatedRoute).snapshot.queryParamMap.getAll('order');
     const destroy = inject(DestroyRef);
     let unsubscribe: (() => void) | undefined;
@@ -177,7 +181,7 @@ export class OrderPageComponent {
       const initial = id ? readOrder(await load(id, catalog.scope), id) : blankOrder(crypto.randomUUID());
       if (destroy.destroyed) return;
       const editor = new OrderEditor(catalog, initial, persistOrder(catalog.scope));
-      unsubscribe = editor.subscribe(() => this.#dirty.set(editor.dirty));
+      unsubscribe = editor.subscribe(() => this.#isDirty.set(editor.dirty));
       this.editor.set(editor);
     };
     void open().catch(() => {

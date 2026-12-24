@@ -22,9 +22,9 @@ Resolver phụ thuộc service của đúng entity, ví dụ ProductService/Cust
 - Model request dùng hậu tố Req, response dùng Res: ProductListReq, ProductListRes, ProductSaveReq. DTO entity vẫn là ProductDto; không bắt buộc tạo thêm kiểu Res nếu response chính là DTO hoặc không có body.
 - Mặc định gom const, enum, type/interface, DTO và Req/Res liên quan của entity vào cùng file `<entity>.model.ts`. Với feature có ít model, một file là đủ; có thể nhóm các khai báo liên quan trong file để dễ đọc.
 - Có thể tách file khi nội dung lớn hoặc một nhóm có trách nhiệm/phạm vi sử dụng riêng rõ ràng. Tách theo nhóm liên quan, không mặc định tạo một file cho mỗi model/const/enum hay thêm các thư mục constants/enums/models riêng.
-- Hàm CRUD gồm list(req), detail(id), create(req, intent), update(id, req, version) và delete(idOrIds) khi có. Tham số intent và version áp dụng cho API hỗ trợ chống trùng và kiểm tra xung đột. Trang detail dùng URL `:id`. HTTP client vẫn gửi GET.
+- Hàm CRUD gồm list(req), detail(id), create(req, intent), update(id, req, version) và delete(idOrIds) khi có. Tham số intent và version áp dụng cho API hỗ trợ chống trùng và kiểm tra xung đột. Khi API kiểm phiên bản lúc xóa, truyền cả phiên bản, ví dụ archive(id, version) trong mẫu bên dưới. Trang detail dùng URL `:id`. HTTP client vẫn gửi GET.
 - Hàm tác vụ đặt lowerCamelCase theo nghiệp vụ: approve(reqOrReqs), reject(reqOrReqs). Chỉ thêm tác vụ mà consumer thực sự có.
-- delete nhận một ID hoặc mảng ID; approve/reject nhận một Req hoặc mảng Req. Dữ liệu riêng của từng bản ghi nằm trong Req tương ứng, không buộc cả lô dùng chung một payload.
+- delete nhận một ID hoặc mảng ID. Nếu API kiểm phiên bản, mỗi phần tử gồm ID và phiên bản đã xem; approve/reject nhận một Req hoặc mảng Req. Dữ liệu riêng của từng bản ghi nằm trong Req tương ứng, không buộc cả lô dùng chung một payload.
 
 ## Helper dùng chung trong module
 

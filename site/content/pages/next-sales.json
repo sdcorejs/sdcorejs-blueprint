@@ -77,7 +77,7 @@
     {
       "title": "Duyệt",
       "ref": "react/nextjs/sales.md#phê-duyệt",
-      "text": "Kiểm tra origin và dữ liệu. Backend duyệt bản đã lưu và giữ kho cho tất cả dòng trong một giao dịch. Dùng X-Request-ID để tra audit.",
+      "text": "Kiểm tra origin và dữ liệu. Backend duyệt bản đã lưu và giữ kho cho tất cả dòng trong một giao dịch. Khi giá hoặc tồn đã đổi, người duyệt trả đơn về nháp bằng lệnh `reject`. Dùng X-Request-ID để tra audit.",
       "file": "source-4",
       "focus": [
         3

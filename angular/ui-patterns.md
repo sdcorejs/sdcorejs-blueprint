@@ -44,6 +44,7 @@ Chỉ tạo page/drawer mà đặc tả thực sự cần. Không mặc định 
 
 - Ưu tiên component, mặc định và utility Core; chỉ tạo `*.component.scss`/`styleUrl` khi có nhu cầu mà Core chưa đáp ứng. Quy tắc áp dụng cho list, detail, create/update, drawer và wrapper, không chỉ list. Không tạo class riêng chỉ để bọc layout/spacing có utility tương đương; không dùng `overflow-hidden` che lỗi bố cục.
 - Button thông thường dùng size `sm`. `SdButton` ở Core 22.3.1 mặc định đã là `sm`, nên bỏ thuộc tính này khi giữ mặc định; chỉ gán khi cần ghi đè cấu hình/version consumer. Không khai báo hàng loạt default để làm đầy mẫu.
+- Điều hướng dùng thẻ `<a>` với `routerLink`, thao tác dùng `sd-button`. Không gắn `routerLink` lên `sd-button`. Core 22.3.1 render `<button>` bên trong, nên trình đọc màn hình không thấy liên kết, phím Tab dừng hai lần và người dùng không mở được ở tab mới. Khi điều hướng cần dáng nút như `Tạo mới` hoặc `Cập nhật`, dùng `<a mat-flat-button>` của Angular Material, thư viện mà Core đã dùng sẵn. Material mặc định cao 40px. Host đặt `mat.button-overrides((filled-container-height: 32px))` trong style toàn cục để bằng size `sm`.
 - Các vùng như **Thông tin chung**, **Liên hệ và ghi chú**, **Thông tin phê duyệt** dùng `sd-section`. Section sở hữu header/body của nhóm; bên trong chọn `sd-view`, `sd-section-item`, form hoặc table tùy nội dung. Không thay section bằng heading và đường kẻ tự dựng.
 - Permission UI dùng `*sdPermission` với chuỗi quyền của consumer. Điều kiện trạng thái nghiệp vụ được chuẩn bị trong TS bằng state/computed; template không gọi `permission.hasPermission(...)` hoặc hàm lookup/format tùy ý. Signal và event handler vẫn dùng theo Angular.
 - Một action chính nổi bật; action phụ dùng kiểu nhẹ hơn. List/detail có tối đa **ba mục tác vụ cấp ngoài** trong mỗi vùng cùng scope; khi có hơn ba tác vụ, giữ hai tác vụ ưu tiên và gom từ tác vụ thứ ba vào nhóm như quy tắc dưới đây.
@@ -239,14 +240,12 @@ export class ListComponent {
 ```html
 <sd-page title="Danh sách sản phẩm">
   <div headerRight class="d-flex align-items-center gap-8 flex-wrap">
-    <sd-button
+    <a
       *sdPermission="'MDM_PRODUCT_C_CREATE'"
-      title="Tạo mới"
-      prefixIcon="add"
-      type="fill"
+      mat-flat-button
       color="primary"
       [routerLink]="['create']"
-    />
+    >Tạo mới</a>
   </div>
 
   <div class="h-full p-8">
@@ -270,7 +269,7 @@ Mã sản phẩm chính là hyperlink; khi thiếu quyền detail chỉ hiện m
 ### Header có nhiều action và menu
 
 - Dùng một wrapper `headerRight`, bên trong là các button; utility `d-flex align-items-center gap-8 flex-wrap` quản lý khoảng cách/xuống dòng.
-- Một action chính dùng `type="fill"`, đặt ngoài cùng bên phải; action phụ dùng kiểu nhẹ hơn và giữ thứ tự nhất quán.
+- Một action chính dùng `type="fill"`, hoặc `mat-flat-button` khi là liên kết, đặt ngoài cùng bên phải; action phụ dùng kiểu nhẹ hơn và giữ thứ tự nhất quán.
 - Ba button ngắn như Nhập dữ liệu, Xuất dữ liệu, Tạo mới có thể hiển thị trực tiếp. Khi có hơn ba tác vụ, bắt buộc giữ hai tác vụ ưu tiên và gom từ tác vụ thứ ba bằng `SdButtonItem`; không dùng xuống dòng để giữ hơn ba mục cấp ngoài. Có thể gom sớm khi thiếu không gian.
 - Menu có permission riêng do consumer quy định. Không suy quyền hiển thị menu bằng OR các quyền con. Mỗi action bên trong vẫn áp dụng permission nghiệp vụ tương ứng.
 - Dùng `*sdPermission` cho cả menu và action. Các mã quyền dưới đây là ví dụ theo convention, không phải quyền có sẵn của Core.
@@ -296,14 +295,12 @@ Fragment thay cho vùng `headerRight`, minh họa gom sớm Nhập/Xuất khi m�
     >Xuất dữ liệu</sd-button-item>
   </sd-button>
 
-  <sd-button
+  <a
     *sdPermission="'MDM_PRODUCT_C_CREATE'"
-    title="Tạo mới"
-    prefixIcon="add"
-    type="fill"
+    mat-flat-button
     color="primary"
     [routerLink]="['create']"
-  />
+  >Tạo mới</a>
 </div>
 ```
 
@@ -353,14 +350,14 @@ Ví dụ detail có bốn tác vụ đã được phép: Cập nhật, Xuất, I
 <div headerRight class="d-flex align-items-center gap-8 flex-wrap">
   <sd-button *sdPermission="'MDM_PRODUCT_C_MENU'" title="Thao tác khác" prefixIcon="more_horiz">
     <sd-button-item *sdPermission="'MDM_PRODUCT_C_PRINT'" (click)="onPrint()">In</sd-button-item>
-    <sd-button-item *sdPermission="'MDM_PRODUCT_C_ARCHIVE'" (click)="onArchive()">Lưu trữ</sd-button-item>
+    <sd-button-item *sdPermission="'MDM_PRODUCT_C_DELETE'" (click)="onArchive()">Lưu trữ</sd-button-item>
   </sd-button>
   <sd-button *sdPermission="'MDM_PRODUCT_C_EXPORT'" title="Xuất dữ liệu" (click)="onExport()" />
-  <sd-button *sdPermission="'MDM_PRODUCT_C_UPDATE'" title="Cập nhật" [routerLink]="['update']" type="fill" color="primary" />
+  <a *sdPermission="'MDM_PRODUCT_C_UPDATE'" mat-flat-button color="primary" [routerLink]="['update']">Cập nhật</a>
 </div>
 ```
 
-Import `SdButton` và `SdButtonItem` từ `@sdcorejs/angular/components/button`, cùng `RouterLink` và `SdPermissionDirective`. Không gắn handler tác vụ cho nút `Thao tác khác`; nó chỉ mở popover. Nếu tập quyền/trạng thái làm thay đổi số tác vụ, consumer chuẩn bị lại nhóm theo ngưỡng trên và không render trigger khi không còn item được phép.
+Import `SdButton` và `SdButtonItem` từ `@sdcorejs/angular/components/button`, cùng `MatButtonModule`, `RouterLink` và `SdPermissionDirective`. Không gắn handler tác vụ cho nút `Thao tác khác`; nó chỉ mở popover. Nếu tập quyền/trạng thái làm thay đổi số tác vụ, consumer chuẩn bị lại nhóm theo ngưỡng trên và không render trigger khi không còn item được phép.
 
 ### Các bố cục đã chốt
 

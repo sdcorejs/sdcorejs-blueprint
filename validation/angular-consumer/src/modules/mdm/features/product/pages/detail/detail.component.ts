@@ -4,6 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { ProductService } from '../../services/product.service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SdPageComponent } from '@sdcorejs/angular/modules/layout';
+import { MatButtonModule } from '@angular/material/button';
 import { SdButton } from '@sdcorejs/angular/components/button';
 import { SdSection, SdSectionItem } from '@sdcorejs/angular/components/section';
 import { SdView } from '@sdcorejs/angular/components/view';
@@ -12,14 +13,14 @@ import type { ProductDetailDto } from '../../services/product.model';
 
 @Component({
   selector: 'detail', changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, SdPageComponent, SdButton, SdSection, SdSectionItem, SdView, SdPermissionDirective],
+  imports: [RouterLink, SdPageComponent, MatButtonModule, SdButton, SdSection, SdSectionItem, SdView, SdPermissionDirective],
   template: `
     <sd-page [title]="title()">
       <div headerLeft class="d-flex align-items-center gap-8">
-        <sd-button title="Quay lại" [routerLink]="['..']" queryParamsHandling="preserve" />
+        <a [routerLink]="['..']" queryParamsHandling="preserve">Quay lại</a>
         <span class="T20M">{{ title() }}</span>
       </div>
-      <div headerRight><sd-button *sdPermission="'MDM_PRODUCT_C_UPDATE'" title="Cập nhật" [routerLink]="['update']" type="fill" color="primary" /></div>
+      <div headerRight><a *sdPermission="'MDM_PRODUCT_C_UPDATE'" mat-flat-button color="primary" [routerLink]="['update']">Cập nhật</a></div>
       <div class="p-16">
         <sd-section title="Thông tin chung"><div class="d-flex flex-column gap-16 p-16">
           <sd-view label="Tên sản phẩm" [display]="entity().name" />

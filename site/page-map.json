@@ -341,8 +341,8 @@
         "block:angular/project-structure/testing.md#e2e-theo-owner[0]": "sha256-dfc043352b0893c5",
         "example:src/app/app.routes.ts": "sha256-84494e346ec35207",
         "example:src/modules/mdm/configurations/mdm.configuration.ts": "sha256-35a7cfc091d8d0a9",
-        "example:src/modules/mdm/configurations/provide-mdm-configuration.ts": "sha256-ce3fea1253cad935",
-        "example:src/modules/mdm/features/product/routes.ts": "sha256-4213a80ea3d7f062",
+        "example:src/modules/mdm/configurations/provide-mdm-configuration.ts": "sha256-71f6941e00f7250b",
+        "example:src/modules/mdm/features/product/routes.ts": "sha256-d9d20dbc8d487882",
         "example:src/modules/mdm/features/product/services/product.model.ts": "sha256-73aa9cdefc3b3a4e",
         "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-0037b6daa5dc0862",
         "example:src/modules/mdm/index.ts": "sha256-944499216e1cf233",
@@ -426,23 +426,23 @@
       "locks": {
         "example:src/app/app.routes.ts": "sha256-84494e346ec35207",
         "example:src/environments/environment.ts": "sha256-58db70fafeb968b3",
-        "example:src/main.ts": "sha256-08c6edd55fd7bf39",
+        "example:src/main.ts": "sha256-48a5e47ada00aa00",
         "example:src/modules/mdm/configurations/mdm.configuration.ts": "sha256-35a7cfc091d8d0a9",
-        "example:src/modules/mdm/configurations/provide-mdm-configuration.ts": "sha256-ce3fea1253cad935",
-        "example:src/modules/mdm/features/product/routes.ts": "sha256-4213a80ea3d7f062",
+        "example:src/modules/mdm/configurations/provide-mdm-configuration.ts": "sha256-71f6941e00f7250b",
+        "example:src/modules/mdm/features/product/routes.ts": "sha256-d9d20dbc8d487882",
         "example:src/modules/mdm/index.ts": "sha256-944499216e1cf233",
         "example:src/modules/mdm/services/asset.service.ts": "sha256-96780d47407e4adc",
         "example:src/modules/mdm/services/base-api.service.ts": "sha256-48cda26aab516c96",
-        "section:angular/project-structure/configuration.md": "sha256-5bd10a46f9edcf8e",
-        "section:angular/project-structure/configuration.md#contract": "sha256-1cc2231bd2915e47",
+        "section:angular/project-structure/configuration.md": "sha256-6d935e8adcbdcefb",
+        "section:angular/project-structure/configuration.md#contract": "sha256-04936950fe580c58",
         "section:angular/project-structure/configuration.md#provider-scope": "sha256-6d59244d59caf50a",
         "section:angular/project-structure/configuration.md#srcmodulesmdmconfigurationsmdmconfigurationts": "sha256-a0499f5c85630a49",
-        "section:angular/project-structure/configuration.md#srcmodulesmdmconfigurationsprovide-mdm-configurationts": "sha256-6b3dca457048e486",
+        "section:angular/project-structure/configuration.md#srcmodulesmdmconfigurationsprovide-mdm-configurationts": "sha256-c5e564d166fe8aa7",
         "section:angular/project-structure/configuration.md#srcmodulesmdmindexts": "sha256-b1f7d985a7a0d66f",
         "section:angular/project-structure/configuration.md#tích-hợp": "sha256-4d97b8555779ec82",
         "section:angular/project-structure/README.md#kiểm-tra-trước-bàn-giao": "sha256-d23614b0aa015907",
         "section:angular/project-structure/README.md#public-api-và-configuration": "sha256-d43d1f1d34d203c4",
-        "section:angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary": "sha256-1956382d2bf30eb9"
+        "section:angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary": "sha256-ca86a8d548024ec0"
       }
     },
     "bp-routes": {
@@ -491,15 +491,15 @@
       "locks": {
         "block:angular/project-structure/routes.md#permission-theo-consumer[0]": "sha256-14394b2547203eb1",
         "block:angular/project-structure/routes.md#permission-theo-consumer[1]": "sha256-6626267c090a714a",
-        "example:src/modules/mdm/features/product/routes.ts": "sha256-4213a80ea3d7f062",
+        "example:src/modules/mdm/features/product/routes.ts": "sha256-d9d20dbc8d487882",
         "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-0037b6daa5dc0862",
         "example:src/modules/mdm/index.ts": "sha256-944499216e1cf233",
         "example:src/modules/mdm/routes.ts": "sha256-6e3b879bb65ea10a",
         "section:angular/project-structure/README.md#kiểm-tra-trước-bàn-giao": "sha256-d23614b0aa015907",
-        "section:angular/project-structure/routes.md": "sha256-080ff841dcd37688",
+        "section:angular/project-structure/routes.md": "sha256-86092ca7f084d4f1",
         "section:angular/project-structure/routes.md#bàn-giao-entity-cho-page": "sha256-0fad715924748e6a",
         "section:angular/project-structure/routes.md#contract-vào-route-có-id": "sha256-873509b02e9882be",
-        "section:angular/project-structure/routes.md#feature-routes": "sha256-d61c994c11f7846b",
+        "section:angular/project-structure/routes.md#feature-routes": "sha256-ee80eea8ce8d2d83",
         "section:angular/project-structure/routes.md#lỗi-trước-activation": "sha256-1b6cfb44ab00a827",
         "section:angular/project-structure/routes.md#permission-theo-consumer": "sha256-54b1db7a9148da1f",
         "section:angular/project-structure/routes.md#quy-tắc": "sha256-e6e86694c8d45148"
@@ -541,14 +541,14 @@
       "locks": {
         "example:src/app/app.routes.ts": "sha256-84494e346ec35207",
         "example:src/environments/environment.ts": "sha256-58db70fafeb968b3",
-        "example:src/main.ts": "sha256-08c6edd55fd7bf39",
-        "example:src/modules/mdm/configurations/provide-mdm-configuration.ts": "sha256-ce3fea1253cad935",
-        "example:src/modules/mdm/features/product/routes.ts": "sha256-4213a80ea3d7f062",
+        "example:src/main.ts": "sha256-48a5e47ada00aa00",
+        "example:src/modules/mdm/configurations/provide-mdm-configuration.ts": "sha256-71f6941e00f7250b",
+        "example:src/modules/mdm/features/product/routes.ts": "sha256-d9d20dbc8d487882",
         "example:src/modules/mdm/index.ts": "sha256-944499216e1cf233",
         "example:src/modules/mdm/routes.ts": "sha256-6e3b879bb65ea10a",
         "section:angular/project-structure/configuration.md#tích-hợp": "sha256-4d97b8555779ec82",
         "section:angular/project-structure/README.md#kiểm-tra-trước-bàn-giao": "sha256-d23614b0aa015907",
-        "section:angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary": "sha256-1956382d2bf30eb9",
+        "section:angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary": "sha256-ca86a8d548024ec0",
         "section:angular/project-structure/routes.md#module-routes": "sha256-258f0b0e9c341172",
         "section:angular/project-structure/routes.md#url-và-hành-vi": "sha256-f6e44267832156cd"
       }
@@ -602,9 +602,9 @@
         "example:src/modules/mdm/services/base-api.service.ts": "sha256-48cda26aab516c96",
         "example:src/modules/mdm/utils/resource-url.ts": "sha256-c6cd1413b632fcfa",
         "section:angular/project-structure/README.md#service-và-model": "sha256-5e3c2b595343e776",
-        "section:angular/project-structure/services.md": "sha256-77a55f89c423291a",
+        "section:angular/project-structure/services.md": "sha256-5c5f52a41cc76a7e",
         "section:angular/project-structure/services.md#base-api-service": "sha256-9d14d84952f119cc",
-        "section:angular/project-structure/services.md#convention-tên-file-class-và-hàm": "sha256-3533faca120ce318",
+        "section:angular/project-structure/services.md#convention-tên-file-class-và-hàm": "sha256-cf90c3fd20ba8dc5",
         "section:angular/project-structure/services.md#core-filters--pagingreq--http-request": "sha256-98fb7dfe3cf2836c",
         "section:angular/project-structure/services.md#delete-approve-và-reject-cho-một-hoặc-nhiều-bản-ghi": "sha256-9c0dadbd34292aff",
         "section:angular/project-structure/services.md#feature-api-service": "sha256-e28c01b879a0fe58",
@@ -728,7 +728,7 @@
         "example:src/modules/mdm/assets/styles/_mixins.scss": "sha256-67bf1e50dc54d760",
         "example:src/modules/mdm/assets/styles/_variables.scss": "sha256-6e2d48ba185a2f71",
         "example:src/modules/mdm/services/asset.service.ts": "sha256-96780d47407e4adc",
-        "section:angular/conventions/eslint.md#trạng-thái-rule": "sha256-f5e61d45671dcbb9",
+        "section:angular/conventions/eslint.md#trạng-thái-rule": "sha256-fa4c0c1e8196fbd5",
         "section:angular/project-structure/assets.md": "sha256-22f23e4c4591c6ea",
         "section:angular/project-structure/assets.md#build-copy--đoạn-ghép-vào-angularjson": "sha256-736930a06f108d8e",
         "section:angular/project-structure/assets.md#cấu-trúc": "sha256-ba662dcfaa5557cb",
@@ -857,12 +857,12 @@
       "illustrative": [],
       "locks": {
         "block:angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail[0]": "sha256-72a8a3efa193a856",
-        "block:angular/ui-patterns.md#header[0]": "sha256-930890e65a965a53",
+        "block:angular/ui-patterns.md#header[0]": "sha256-75a9a61350998d75",
         "section:angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail": "sha256-826a67706359894e",
-        "section:angular/ui-patterns.md#header": "sha256-664175db5f4fb690",
+        "section:angular/ui-patterns.md#header": "sha256-18eb1de53a02697b",
         "section:angular/ui-patterns.md#header-section-và-hướng-dẫn": "sha256-206d7dbd63b17976",
         "section:angular/ui-patterns.md#phạm-vi-và-bố-cục": "sha256-f4d11fd213be323d",
-        "section:angular/ui-patterns.md#quy-tắc-ui-dùng-chung": "sha256-10d968822c4e35f6"
+        "section:angular/ui-patterns.md#quy-tắc-ui-dùng-chung": "sha256-f37110db89fb11c3"
       }
     },
     "bp-list": {
@@ -903,16 +903,16 @@
       },
       "illustrative": [],
       "locks": {
-        "block:angular/ui-patterns.md#header-có-nhiều-action-và-menu[0]": "sha256-58830cf81e95d362",
+        "block:angular/ui-patterns.md#header-có-nhiều-action-và-menu[0]": "sha256-bb614f2860aea902",
         "block:angular/ui-patterns.md#list--bố-cục-chuẩn[0]": "sha256-92b45261404bff82",
         "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[1]": "sha256-58dac1e471465d3b",
-        "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[2]": "sha256-45d716cabb40c6e9",
+        "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[2]": "sha256-1f4ff8379ebe84f8",
         "section:angular/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll": "sha256-5f41580a8d6a764b",
         "section:angular/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo": "sha256-7e9924e48f4a0df9",
         "section:angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail": "sha256-826a67706359894e",
-        "section:angular/ui-patterns.md#header-có-nhiều-action-và-menu": "sha256-8f471e58c133ebc6",
-        "section:angular/ui-patterns.md#list--bố-cục-chuẩn": "sha256-3fd037948d7e7aaa",
-        "section:angular/ui-patterns.md#list-đơn-giản--ts-và-html": "sha256-f8e9458ca5f005b8",
+        "section:angular/ui-patterns.md#header-có-nhiều-action-và-menu": "sha256-ef39fbc7a6040407",
+        "section:angular/ui-patterns.md#list--bố-cục-chuẩn": "sha256-c758313b483841ca",
+        "section:angular/ui-patterns.md#list-đơn-giản--ts-và-html": "sha256-e6e858a4527e9c9e",
         "section:angular/ui-patterns.md#search-và-filter": "sha256-44e4b1aedef52b20"
       }
     },
@@ -956,13 +956,13 @@
       "locks": {
         "block:angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core[0]": "sha256-64b9675a715f6e31",
         "block:angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core[1]": "sha256-89211b140f29b9ff",
-        "block:angular/ui-patterns.md#header[0]": "sha256-930890e65a965a53",
+        "block:angular/ui-patterns.md#header[0]": "sha256-75a9a61350998d75",
         "block:angular/ui-patterns.md#value-thường-gặp[0]": "sha256-589470995a869f9e",
         "section:angular/ui-patterns.md#các-bố-cục-đã-chốt": "sha256-ba503f6588576fd8",
-        "section:angular/ui-patterns.md#detail--bố-cục-header-và-action": "sha256-fd524d8229b48965",
+        "section:angular/ui-patterns.md#detail--bố-cục-header-và-action": "sha256-7aedca35eb638b90",
         "section:angular/ui-patterns.md#detail--dữ-liệu-relation-và-giá-trị-rỗng": "sha256-bd18928f74ffb9cf",
         "section:angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core": "sha256-099460a7180d4f68",
-        "section:angular/ui-patterns.md#header": "sha256-664175db5f4fb690",
+        "section:angular/ui-patterns.md#header": "sha256-18eb1de53a02697b",
         "section:angular/ui-patterns.md#relation-dùng-pipe-entitydetail": "sha256-9ab94664f1da6dbb"
       }
     },
@@ -1046,15 +1046,15 @@
       "locks": {
         "block:angular/conventions/naming.md#type-model-và-enum[0]": "sha256-258dad0c82280bc0",
         "block:angular/conventions/naming.md#type-model-và-enum[1]": "sha256-c5b9e0a942bbe13b",
-        "section:angular/conventions/eslint.md#lưu-ý": "sha256-e2f746d5f5c4b7bb",
-        "section:angular/conventions/naming.md": "sha256-f6196e525ad589b4",
+        "section:angular/conventions/eslint.md#lưu-ý": "sha256-e32d3634fb4c3c9e",
+        "section:angular/conventions/naming.md": "sha256-70e4b8f6a3636348",
         "section:angular/conventions/naming.md#array-và-object": "sha256-3ec1dbc6e59e8e0b",
         "section:angular/conventions/naming.md#boolean": "sha256-fe8ba485ed608101",
-        "section:angular/conventions/naming.md#hàm-và-method": "sha256-c3365d871d640434",
-        "section:angular/conventions/naming.md#kiểm-tra-tự-động": "sha256-f3eb30fd8769013c",
-        "section:angular/conventions/naming.md#nghiệm-thu": "sha256-15311c775750c35a",
+        "section:angular/conventions/naming.md#hàm-và-method": "sha256-f92f55a5b5ad6e7f",
+        "section:angular/conventions/naming.md#kiểm-tra-tự-động": "sha256-2f200f302c9fb0d2",
+        "section:angular/conventions/naming.md#nghiệm-thu": "sha256-cb807165f6747324",
         "section:angular/conventions/naming.md#number-và-string": "sha256-bce8405ac2939e94",
-        "section:angular/conventions/naming.md#quy-tắc": "sha256-af6e51752f17ef34",
+        "section:angular/conventions/naming.md#quy-tắc": "sha256-0d2eb03aa0e67d46",
         "section:angular/conventions/naming.md#type-model-và-enum": "sha256-dbf68395191c6071",
         "section:angular/project-structure/README.md#service-và-model": "sha256-5e3c2b595343e776"
       }
@@ -1078,20 +1078,16 @@
           "note": "Mẫu trong signals.md"
         },
         "eslint-config": {
-          "block": "angular/conventions/eslint.md#phần-bổ-sung-cho-eslintconfigjs",
-          "index": 0,
-          "name": "eslint.config.js",
-          "path": "eslint.config.js",
-          "note": "Phần bổ sung trong eslint.md"
+          "example": "eslint.blueprint.mjs"
         }
       },
       "illustrative": [],
       "locks": {
-        "block:angular/conventions/eslint.md#phần-bổ-sung-cho-eslintconfigjs[0]": "sha256-92d3509ade1c7813",
         "block:angular/conventions/signals.md#mẫu[1]": "sha256-8b8320f4796eb7bf",
+        "example:eslint.blueprint.mjs": "sha256-684526f1201ab599",
         "example:src/modules/mdm/features/order/components/order-line/order-line.component.ts": "sha256-b21b3eed92b0093c",
-        "section:angular/conventions/eslint.md#eslint-cho-quy-ước-blueprint": "sha256-a8f15efd6b74c7af",
-        "section:angular/conventions/naming.md#quy-tắc": "sha256-af6e51752f17ef34",
+        "section:angular/conventions/eslint.md#eslint-cho-quy-ước-blueprint": "sha256-3775221115fccca4",
+        "section:angular/conventions/naming.md#quy-tắc": "sha256-0d2eb03aa0e67d46",
         "section:angular/conventions/signals.md": "sha256-88116045c4a59f27",
         "section:angular/conventions/signals.md#đúng--sai": "sha256-d6c4116bbd7a4e72",
         "section:angular/conventions/signals.md#kiểm-tra-tự-động": "sha256-becc3cd68f0bd7fc",
@@ -1132,13 +1128,13 @@
       "illustrative": [],
       "locks": {
         "block:angular/conventions/permission.md#mã-quyền[0]": "sha256-c973e44500b2a17f",
-        "block:angular/conventions/permission.md#phạm-vi-dữ-liệu[0]": "sha256-5090753cf00acba6",
+        "block:angular/conventions/permission.md#phạm-vi-dữ-liệu[0]": "sha256-d5ce0dc2f3305168",
         "block:angular/project-structure/routes.md#permission-theo-consumer[0]": "sha256-14394b2547203eb1",
-        "section:angular/conventions/permission.md": "sha256-2dd2dc6f3286ee04",
-        "section:angular/conventions/permission.md#kiểm-tra-tự-động": "sha256-610f085e2ec337d6",
+        "section:angular/conventions/permission.md": "sha256-df767c151c46f0ce",
+        "section:angular/conventions/permission.md#kiểm-tra-tự-động": "sha256-5b79e54cdf19b561",
         "section:angular/conventions/permission.md#mã-quyền": "sha256-8f38d8fa2b2095fd",
         "section:angular/conventions/permission.md#nghiệm-thu": "sha256-451ae177a0b9a58a",
-        "section:angular/conventions/permission.md#phạm-vi-dữ-liệu": "sha256-760cd1485b94695c",
+        "section:angular/conventions/permission.md#phạm-vi-dữ-liệu": "sha256-b9271b6b19665bcc",
         "section:angular/conventions/permission.md#quy-tắc": "sha256-16f6c0e327065561",
         "section:angular/project-structure/routes.md#permission-theo-consumer": "sha256-54b1db7a9148da1f"
       }
@@ -1162,11 +1158,11 @@
       "illustrative": [],
       "locks": {
         "block:angular/conventions/accessibility.md#mẫu[0]": "sha256-707e683ba03ff8be",
-        "section:angular/conventions/accessibility.md": "sha256-6891db6b2e849ad7",
+        "section:angular/conventions/accessibility.md": "sha256-3853db9620f095e8",
         "section:angular/conventions/accessibility.md#kiểm-tra-tự-động": "sha256-24484b05e58ab3b3",
         "section:angular/conventions/accessibility.md#mẫu": "sha256-5be3ad3e7894ca06",
-        "section:angular/conventions/accessibility.md#nghiệm-thu": "sha256-95b9ae11ad81b9e6",
-        "section:angular/conventions/accessibility.md#quy-tắc": "sha256-3999864ccc5ee661"
+        "section:angular/conventions/accessibility.md#nghiệm-thu": "sha256-8ce25b0c5e30385c",
+        "section:angular/conventions/accessibility.md#quy-tắc": "sha256-110631001e872621"
       }
     },
     "bp-lint": {
@@ -1180,19 +1176,20 @@
       "checklist": null,
       "files": {
         "eslint-config": {
-          "block": "angular/conventions/eslint.md#phần-bổ-sung-cho-eslintconfigjs",
-          "index": 0,
-          "name": "eslint.config.js",
-          "note": "Phần bổ sung trong eslint.md"
+          "example": "eslint.blueprint.mjs"
+        },
+        "eslint-rules": {
+          "example": "eslint-rules/index.mjs"
         }
       },
       "illustrative": [],
       "locks": {
-        "block:angular/conventions/eslint.md#phần-bổ-sung-cho-eslintconfigjs[0]": "sha256-92d3509ade1c7813",
-        "section:angular/conventions/eslint.md": "sha256-a8f15efd6b74c7af",
-        "section:angular/conventions/eslint.md#eslint-cho-quy-ước-blueprint": "sha256-a8f15efd6b74c7af",
-        "section:angular/conventions/eslint.md#kiểm-chứng": "sha256-219a6de44a1a82ce",
-        "section:angular/conventions/eslint.md#lưu-ý": "sha256-e2f746d5f5c4b7bb",
+        "example:eslint-rules/index.mjs": "sha256-b7ba2da7f2ca5d58",
+        "example:eslint.blueprint.mjs": "sha256-684526f1201ab599",
+        "section:angular/conventions/eslint.md": "sha256-3775221115fccca4",
+        "section:angular/conventions/eslint.md#eslint-cho-quy-ước-blueprint": "sha256-3775221115fccca4",
+        "section:angular/conventions/eslint.md#kiểm-chứng": "sha256-dbced9d519f67501",
+        "section:angular/conventions/eslint.md#lưu-ý": "sha256-e32d3634fb4c3c9e",
         "section:angular/README.md#code-mẫu-và-kiểm-chứng": "sha256-25b856e9295aa152"
       }
     },
@@ -1499,14 +1496,14 @@
       "locks": {
         "example:src/app/api/session/route.ts": "sha256-ebc68c2c6369d02e",
         "example:src/app/mdm/product/actions.ts": "sha256-2b06ba749f357e55",
-        "example:src/app/private-view.tsx": "sha256-6afb5bbad8b08b24",
+        "example:src/app/private-view.tsx": "sha256-3a512b7fb1e17c64",
         "section:react/nextjs/actions.md#kiểm-tra-lại-khi-ghi": "sha256-6a75f07f971c97e2",
-        "section:react/nextjs/caching.md": "sha256-746b8db8f64b19ad",
+        "section:react/nextjs/caching.md": "sha256-cfdc2551ecedeed8",
         "section:react/nextjs/caching.md#dữ-liệu-công-khai": "sha256-cdd6eaebd924efe5",
         "section:react/nextjs/caching.md#dữ-liệu-theo-phiên": "sha256-f0c4bd5b2f54e88b",
         "section:react/nextjs/caching.md#làm-mới-sau-ghi": "sha256-d35241194a915aae",
-        "section:react/nextjs/caching.md#nghiệm-thu": "sha256-0a0d5c25bba30475",
-        "section:react/nextjs/caching.md#vòng-đời-phiên": "sha256-518533806ef67a41"
+        "section:react/nextjs/caching.md#nghiệm-thu": "sha256-1b5083bff5e3fc61",
+        "section:react/nextjs/caching.md#vòng-đời-phiên": "sha256-68386af72c9d2db0"
       }
     },
     "react-testing": {
@@ -1564,13 +1561,13 @@
       "locks": {
         "example:src/app/[locale]/catalog/[slug]/page.tsx": "sha256-3124f2ae3c970f02",
         "example:src/app/[locale]/catalog/page.tsx": "sha256-4e696aa2ad000ebf",
-        "example:src/app/api/catalog/revalidate/route.ts": "sha256-9df582a2e13f216d",
+        "example:src/app/api/catalog/revalidate/route.ts": "sha256-f185d540bd6face3",
         "example:src/app/sitemap.ts": "sha256-bfb059cf75f74871",
         "example:src/server/catalog.ts": "sha256-562491e9aa37c3ed",
-        "section:react/nextjs/public-catalog.md": "sha256-b887ac8ad6847d5b",
+        "section:react/nextjs/public-catalog.md": "sha256-fced95ff306c7c59",
         "section:react/nextjs/public-catalog.md#chi-tiết-dựng-theo-nhu-cầu": "sha256-0674fa8abcddd5e8",
         "section:react/nextjs/public-catalog.md#dữ-liệu-công-khai": "sha256-2aac618ca5c6c96b",
-        "section:react/nextjs/public-catalog.md#làm-mới-sau-xuất-bản": "sha256-71d1139cc5496d36",
+        "section:react/nextjs/public-catalog.md#làm-mới-sau-xuất-bản": "sha256-f34207fc10ae5269",
         "section:react/nextjs/public-catalog.md#nghiệm-thu": "sha256-ea9656c9d24308eb",
         "section:react/nextjs/public-catalog.md#sitemap-và-đổi-slug": "sha256-426a8c04fd0949ae",
         "section:react/nextjs/public-catalog.md#trang-tĩnh-theo-ngôn-ngữ": "sha256-0e22da08ef3f6117"
@@ -1634,15 +1631,15 @@
       },
       "locks": {
         "example:src/app/api/product/[id]/live/route.ts": "sha256-e71b42b09a549816",
-        "example:src/app/mdm/product/live-stock.tsx": "sha256-c58134cd934bfc2e",
+        "example:src/app/mdm/product/live-stock.tsx": "sha256-d04d631b125f6b12",
         "example:src/server/products.ts": "sha256-edb1d90e0603982c",
-        "section:react/nextjs/operations.md": "sha256-167820fdf4cfa189",
+        "section:react/nextjs/operations.md": "sha256-7d7ccbc809f10c01",
         "section:react/nextjs/operations.md#cách-ly-tenant": "sha256-c294a00dbfb21358",
         "section:react/nextjs/operations.md#đối-chiếu-backend": "sha256-03deaa99aa97ea0a",
         "section:react/nextjs/operations.md#hai-tiến-trình-và-audit": "sha256-45a06c09b6edd0f3",
         "section:react/nextjs/operations.md#kênh-một-chiều": "sha256-1684a6a290ec8cfa",
         "section:react/nextjs/operations.md#nghiệm-thu": "sha256-45c5f84f6f23da18",
-        "section:react/nextjs/operations.md#trạng-thái-kết-nối": "sha256-c28919c339dc9dc1"
+        "section:react/nextjs/operations.md#trạng-thái-kết-nối": "sha256-a6f86fcf8bbabfc1"
       }
     },
     "react-spa": {
@@ -1693,13 +1690,13 @@
         }
       },
       "locks": {
-        "example:src/modules/sales/order-form.component.ts": "sha256-ff04fb539506c595",
-        "example:src/modules/sales/order-page.component.ts": "sha256-5171bb818c50acc8",
-        "section:angular/order-editor.md": "sha256-98f9b34af55c09e9",
-        "section:angular/order-editor.md#bảng-và-drawer": "sha256-e2b7bb09ff483fb9",
-        "section:angular/order-editor.md#bước-xác-nhận": "sha256-a8947b83f790c5ff",
+        "example:src/modules/sales/order-form.component.ts": "sha256-d0c7efce7b16acb1",
+        "example:src/modules/sales/order-page.component.ts": "sha256-0027d87cf706b71d",
+        "section:angular/order-editor.md": "sha256-e6a4c85ff36c8b3d",
+        "section:angular/order-editor.md#bảng-và-drawer": "sha256-7296dd7c0918cfcc",
+        "section:angular/order-editor.md#bước-xác-nhận": "sha256-27cd47dee52ada6c",
         "section:angular/order-editor.md#kiểm-tra-vận-hành": "sha256-c048c46e8fdc133d",
-        "section:angular/order-editor.md#mở-đơn-trực-tiếp": "sha256-68d1943338692092",
+        "section:angular/order-editor.md#mở-đơn-trực-tiếp": "sha256-1ba9a9e8ea274c11",
         "section:angular/order-editor.md#nghiệm-thu": "sha256-0699687781517c37",
         "section:angular/order-editor.md#quyền-sở-hữu": "sha256-66fc7987d31cfdf9"
       }
@@ -1730,14 +1727,14 @@
       "locks": {
         "example:src/modules/inventory/index.ts": "sha256-209d5b485a0d3bc1",
         "example:src/modules/mdm/lookups/index.ts": "sha256-47433d6c7fdcd8cd",
-        "example:src/modules/sales/order-form.tsx": "sha256-dca545abdee760f2",
-        "example:src/modules/sales/order.ts": "sha256-dd28bdad8e4994c5",
-        "section:react/project-structure/order-editor.md": "sha256-887addcc853bfd78",
-        "section:react/project-structure/order-editor.md#bản-nháp-và-dòng-hàng": "sha256-297786c5e072c6bb",
+        "example:src/modules/sales/order-form.tsx": "sha256-20763f4837714ae8",
+        "example:src/modules/sales/order.ts": "sha256-87fd35a9447baedb",
+        "section:react/project-structure/order-editor.md": "sha256-eccc57769eb1b6b8",
+        "section:react/project-structure/order-editor.md#bản-nháp-và-dòng-hàng": "sha256-8636f68d60b2dfba",
         "section:react/project-structure/order-editor.md#chọn-khách-hàng-và-sản-phẩm": "sha256-d285910d2435eb25",
-        "section:react/project-structure/order-editor.md#form-và-drawer": "sha256-e71d535aa43af066",
+        "section:react/project-structure/order-editor.md#form-và-drawer": "sha256-e784f0f0cc751bfa",
         "section:react/project-structure/order-editor.md#kiểm-tra-tồn-kho": "sha256-e8ef512557692c36",
-        "section:react/project-structure/order-editor.md#nghiệm-thu": "sha256-1d855c219712560b"
+        "section:react/project-structure/order-editor.md#nghiệm-thu": "sha256-e5cab6d2ee52991e"
       }
     },
     "next-sales": {
@@ -1766,13 +1763,13 @@
       "locks": {
         "example:src/app/api/sales/[id]/route.ts": "sha256-eb8aa39c53490d50",
         "example:src/app/sales/order/editor.tsx": "sha256-f79cccbe008f5ff9",
-        "example:src/app/sales/order/page.tsx": "sha256-9c5647f29171b49d",
+        "example:src/app/sales/order/page.tsx": "sha256-6fa4deb0c9887d9c",
         "example:src/server/sales.ts": "sha256-682b2eb9f7724df6",
-        "section:react/nextjs/sales.md": "sha256-f098cd1e55b3f38d",
+        "section:react/nextjs/sales.md": "sha256-261d16b2ecef0503",
         "section:react/nextjs/sales.md#đổi-bước-và-lưu": "sha256-c74e41519161c7cb",
-        "section:react/nextjs/sales.md#dữ-liệu-chính-và-lịch-sử": "sha256-9af6647ddc3e37fb",
+        "section:react/nextjs/sales.md#dữ-liệu-chính-và-lịch-sử": "sha256-97e27675a3ed774e",
         "section:react/nextjs/sales.md#nghiệm-thu": "sha256-3a0360fd26db93f1",
-        "section:react/nextjs/sales.md#phê-duyệt": "sha256-ae55f6d87c890feb",
+        "section:react/nextjs/sales.md#phê-duyệt": "sha256-25b72c4893de70ac",
         "section:react/nextjs/sales.md#ranh-giới-ứng-dụng": "sha256-b47a8471103516d2"
       }
     },
@@ -1794,8 +1791,8 @@
       },
       "checklist": "nestjs/README.md#nghiệm-thu",
       "locks": {
-        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-38be108f3a015e38",
-        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-667f74b34fccecb7",
+        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-71b52bccfd89bbc3",
+        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-3c5e34e749f7d898",
         "section:nestjs/README.md": "sha256-1454c5f0bc477d81",
         "section:nestjs/README.md#bắt-đầu-từ-một-đơn-hàng": "sha256-2f39f1b2ea1b264b",
         "section:nestjs/README.md#chọn-mức-độ-tách": "sha256-8f025fb5f51679c2",
@@ -1844,18 +1841,18 @@
       },
       "checklist": "nestjs/architecture.md#nghiệm-thu",
       "locks": {
-        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-38be108f3a015e38",
+        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-71b52bccfd89bbc3",
         "block:nestjs/architecture.md#thư-mục-cấp-dự-án[0]": "sha256-a794cab8dad1a307",
-        "example:src/app.config.ts": "sha256-eef3cab009c639e6",
+        "example:src/app.config.ts": "sha256-fe8f1f5cf84e6395",
         "example:src/app.module.ts": "sha256-b6ac321959beaf67",
         "example:src/modules/identity/index.ts": "sha256-80495fa578cc35a6",
         "example:src/modules/inventory/index.ts": "sha256-42a2138a204cb40f",
         "example:src/modules/mdm/index.ts": "sha256-13a51665c71ec447",
         "example:src/modules/sales/index.ts": "sha256-67691d92c3b0b80d",
-        "section:nestjs/architecture.md": "sha256-466b8a549b816b1a",
-        "section:nestjs/architecture.md#ghép-host": "sha256-94c771300a64832f",
+        "section:nestjs/architecture.md": "sha256-68142c57c16a5602",
+        "section:nestjs/architecture.md#ghép-host": "sha256-42da77769c7c36d6",
         "section:nestjs/architecture.md#nghiệm-thu": "sha256-60c51574a38464bf",
-        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-667f74b34fccecb7",
+        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-3c5e34e749f7d898",
         "section:nestjs/architecture.md#quy-ước-module-và-feature": "sha256-e2d3fabebb8d9602",
         "section:nestjs/architecture.md#thư-mục-cấp-dự-án": "sha256-454bc0f7ce702785",
         "section:nestjs/architecture.md#tích-hợp-vào-dự-án": "sha256-c55e0b84dab6f5ae"
@@ -1903,21 +1900,25 @@
         "errors": {
           "example": "src/shared/filters/api-errors.filter.ts"
         },
+        "failure": {
+          "example": "src/shared/diagnostics/failure.ts"
+        },
         "module": {
           "example": "src/modules/sales/features/order/order.module.ts"
         }
       },
       "checklist": "nestjs/http.md#nghiệm-thu",
       "locks": {
-        "example:src/modules/sales/features/order/order.command.ts": "sha256-d148151b75748736",
+        "example:src/modules/sales/features/order/order.command.ts": "sha256-9e92146492294741",
         "example:src/modules/sales/features/order/order.controller.ts": "sha256-cff9756c8a50e191",
         "example:src/modules/sales/features/order/order.module.ts": "sha256-f872c6716d63e139",
-        "example:src/shared/filters/api-errors.filter.ts": "sha256-fc8aac9e18b9ca89",
-        "section:nestjs/http.md": "sha256-95faf990eff7f6c8",
-        "section:nestjs/http.md#controller-và-phản-hồi": "sha256-e7098834f6c382f3",
-        "section:nestjs/http.md#dữ-liệu-vào": "sha256-7bc64fbbe4fceaf4",
-        "section:nestjs/http.md#mã-lỗi-và-cách-phục-hồi": "sha256-d941960f4ed116e1",
-        "section:nestjs/http.md#nghiệm-thu": "sha256-e91acb3220a427e8"
+        "example:src/shared/diagnostics/failure.ts": "sha256-568e7414bb828b9f",
+        "example:src/shared/filters/api-errors.filter.ts": "sha256-793277ef62b94f82",
+        "section:nestjs/http.md": "sha256-d433a880c304ba2a",
+        "section:nestjs/http.md#controller-và-phản-hồi": "sha256-b71afdfcd77d295e",
+        "section:nestjs/http.md#dữ-liệu-vào": "sha256-ff33a9bee9237c93",
+        "section:nestjs/http.md#mã-lỗi-và-cách-phục-hồi": "sha256-ef2ee86d74b3eb09",
+        "section:nestjs/http.md#nghiệm-thu": "sha256-9ed1b7414ec57a97"
       }
     },
     "nest-persistence": {
@@ -1932,6 +1933,9 @@
         "schema": {
           "example": "src/database/migrations/initial.ts"
         },
+        "reject": {
+          "example": "src/database/migrations/sales-reject.ts"
+        },
         "mdm": {
           "example": "src/modules/mdm/features/directory/directory.service.ts"
         },
@@ -1942,11 +1946,12 @@
       "checklist": "nestjs/persistence.md#nghiệm-thu",
       "locks": {
         "example:src/database/migrations/initial.ts": "sha256-fd76800000ecfd5f",
+        "example:src/database/migrations/sales-reject.ts": "sha256-b243ce228564003e",
         "example:src/modules/inventory/features/stock/stock.module.ts": "sha256-2cad5a002a6a56ef",
         "example:src/modules/mdm/features/directory/directory.service.ts": "sha256-e01cd97a31385bf6",
-        "section:nestjs/persistence.md": "sha256-d1df16efe3dbc2ed",
+        "section:nestjs/persistence.md": "sha256-102c35e0f9dcc8b3",
         "section:nestjs/persistence.md#giữ-kho-theo-lô": "sha256-1b8483ebc7bd78b5",
-        "section:nestjs/persistence.md#migration-và-khóa": "sha256-6de55515d1be19f7",
+        "section:nestjs/persistence.md#migration-và-khóa": "sha256-c5befdc9b83de6df",
         "section:nestjs/persistence.md#nghiệm-thu": "sha256-a3a49ef98eea19c5",
         "section:nestjs/persistence.md#tra-cứu-mdm": "sha256-b15dda0b3eef2ab3"
       }
@@ -1975,17 +1980,17 @@
       },
       "checklist": "nestjs/sales.md#nghiệm-thu",
       "locks": {
-        "example:src/modules/sales/features/order/change-order.use-case.ts": "sha256-7d83da318cbc705a",
+        "example:src/modules/sales/features/order/change-order.use-case.ts": "sha256-dc9691d13c7c136d",
         "example:src/modules/sales/features/order/order-query.service.ts": "sha256-0cf59b657811ab78",
-        "example:src/modules/sales/features/order/order.policy.ts": "sha256-9aab02f8c8cbfa60",
-        "example:src/modules/sales/features/order/order.repository.ts": "sha256-82c92bef54362341",
-        "section:nestjs/sales.md": "sha256-2ef33f68c40c41de",
-        "section:nestjs/sales.md#lưu-trữ-và-chống-lặp": "sha256-0f095be312f7f4f1",
-        "section:nestjs/sales.md#một-chủ-giao-dịch": "sha256-e8f01c1f4c0047be",
-        "section:nestjs/sales.md#nghiệm-thu": "sha256-1fcb041112efc5c9",
-        "section:nestjs/sales.md#policy-và-truy-vấn": "sha256-624a2ee2d34317ba",
+        "example:src/modules/sales/features/order/order.policy.ts": "sha256-d24c8e651e780e9f",
+        "example:src/modules/sales/features/order/order.repository.ts": "sha256-f373806c291079a5",
+        "section:nestjs/sales.md": "sha256-eeba0927f61ea055",
+        "section:nestjs/sales.md#lưu-trữ-và-chống-lặp": "sha256-486f47c2c059fbe2",
+        "section:nestjs/sales.md#một-chủ-giao-dịch": "sha256-91030f600e7c30dc",
+        "section:nestjs/sales.md#nghiệm-thu": "sha256-85d20ee883465fd0",
+        "section:nestjs/sales.md#policy-và-truy-vấn": "sha256-8811c67171cbf4c4",
         "section:nestjs/sales.md#sau-commit": "sha256-8c4b1ff8555acb1e",
-        "section:nestjs/sales.md#trạng-thái-và-quyền": "sha256-08f57602af9ababb"
+        "section:nestjs/sales.md#trạng-thái-và-quyền": "sha256-169bc01b9aed585f"
       }
     },
     "nest-testing": {
@@ -2122,15 +2127,15 @@
       },
       "checklist": "nestjs/product-data.md#nghiệm-thu",
       "locks": {
-        "example:src/database/database.module.ts": "sha256-50fbd22636318cc3",
+        "example:src/database/database.module.ts": "sha256-aeb5b3bc04a3a099",
         "example:src/database/migrations/product-audit.ts": "sha256-a462226607ae7d5a",
         "example:src/database/migrations/product.ts": "sha256-ac9323b0855d5de3",
         "example:src/modules/mdm/features/product/product.entity.ts": "sha256-b2d2c63c3cd73a26",
         "example:src/modules/mdm/features/product/product.mapper.ts": "sha256-6918f4f29f7b06f4",
         "example:src/modules/mdm/features/product/product.repository.ts": "sha256-fd66f3412f7b420e",
-        "section:nestjs/product-data.md": "sha256-382a6a9debf43798",
+        "section:nestjs/product-data.md": "sha256-871b638011595eb9",
         "section:nestjs/product-data.md#audit-product-với-core": "sha256-eb5af6e39a07c92d",
-        "section:nestjs/product-data.md#cấu-hình-typeorm": "sha256-314be4522defe63d",
+        "section:nestjs/product-data.md#cấu-hình-typeorm": "sha256-f14c2a9857caec51",
         "section:nestjs/product-data.md#chuyển-đổi-dữ-liệu-đang-có": "sha256-d8fe9e8e55ea9aaf",
         "section:nestjs/product-data.md#entity-và-mapper": "sha256-b4a127099f4f4fb7",
         "section:nestjs/product-data.md#nghiệm-thu": "sha256-fb35952b0e3bd31e",
@@ -2212,17 +2217,17 @@
       "checklist": "nestjs/operations.md#nghiệm-thu",
       "locks": {
         "example:Dockerfile": "sha256-cb3ba850dce8755f",
-        "example:src/configurations/environment.config.ts": "sha256-7fe5359d0380e060",
+        "example:src/configurations/environment.config.ts": "sha256-2f74d52bb84c1408",
         "example:src/database/migrations/outbox.ts": "sha256-b90cbe3a38bf9c6d",
         "example:src/infrastructure/outbox/outbox.module.ts": "sha256-aed0493f554f824e",
         "example:src/integrations/notification/notification.client.ts": "sha256-788c7eb26c00139a",
-        "example:src/main.ts": "sha256-0c82db0a6a1f6935",
+        "example:src/main.ts": "sha256-1c8a220add450b90",
         "example:src/workers/outbox.worker.ts": "sha256-49e82c6ef8f08cfa",
-        "section:nestjs/operations.md": "sha256-a87074ef7b559377",
+        "section:nestjs/operations.md": "sha256-9d452531e85d4b99",
         "section:nestjs/operations.md#image-nestjs-tối-giản": "sha256-59dea4d7c383560b",
-        "section:nestjs/operations.md#khởi-động-an-toàn": "sha256-7437b9f616a4f21c",
+        "section:nestjs/operations.md#khởi-động-an-toàn": "sha256-9236586696997ffd",
         "section:nestjs/operations.md#kiểm-tra-image": "sha256-ac5d73e1d71403d5",
-        "section:nestjs/operations.md#nghiệm-thu": "sha256-24ae6a910a67b8b6",
+        "section:nestjs/operations.md#nghiệm-thu": "sha256-bfadafd7180619b1",
         "section:nestjs/operations.md#outbox-và-chủ-giao-dịch": "sha256-247686eff5c2cfdc",
         "section:nestjs/operations.md#tác-vụ-và-tệp-trong-core": "sha256-88a7cd137c6cbaba",
         "section:nestjs/operations.md#tích-hợp-và-thử-lại": "sha256-019a8268a924a401",

@@ -316,8 +316,8 @@
   "locks": {
     "block:angular/project-structure/README.md#cấu-trúc-tổng-thể[0]": "sha256-4f718d73fabc2566",
     "example:src/app/app.routes.ts": "sha256-84494e346ec35207",
-    "example:src/modules/mdm/configurations/provide-mdm-configuration.ts": "sha256-ce3fea1253cad935",
-    "example:src/modules/mdm/features/product/routes.ts": "sha256-4213a80ea3d7f062",
+    "example:src/modules/mdm/configurations/provide-mdm-configuration.ts": "sha256-71f6941e00f7250b",
+    "example:src/modules/mdm/features/product/routes.ts": "sha256-d9d20dbc8d487882",
     "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-0037b6daa5dc0862",
     "example:src/modules/mdm/index.ts": "sha256-944499216e1cf233",
     "section:angular/project-structure/README.md#assets-và-style": "sha256-c85c794f24c27eca",
@@ -328,6 +328,6 @@
     "section:angular/project-structure/README.md#tên-và-trách-nhiệm-ui": "sha256-51bb0c487008b96a",
     "section:angular/project-structure/README.md#test-và-test-support": "sha256-5933a567227de0f7",
     "section:angular/project-structure/routes.md#contract-vào-route-có-id": "sha256-873509b02e9882be",
-    "section:angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary": "sha256-1956382d2bf30eb9"
+    "section:angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary": "sha256-ca86a8d548024ec0"
   }
 }

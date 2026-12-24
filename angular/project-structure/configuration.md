@@ -52,8 +52,8 @@ export function provideMdmConfiguration(
 
 function normalizeBaseUrl(value: string, field: keyof MdmConfiguration): string {
   const trimmed = value.trim();
-  const rootRelative = trimmed.startsWith('/') && !trimmed.startsWith('//');
-  if (!rootRelative && !/^https?:\/\//iu.test(trimmed)) {
+  const isRootRelative = trimmed.startsWith('/') && !trimmed.startsWith('//');
+  if (!isRootRelative && !/^https?:\/\//iu.test(trimmed)) {
     throw new Error('MDM configuration: ' + field + ' must be a root-relative or HTTP(S) base URL.');
   }
 

@@ -19,6 +19,7 @@ Dùng Node theo engines trong package.json. Dependency được pin và có pack
 5. Kiểm tra hai scope module có cấu hình độc lập, feature service không rò ra root.
 6. Kiểm tra HTTP URL/query/body: `PagingReq` của `@sdcorejs/utils` giữ pageNumber, filters, orders, fields qua base mapping; giữ lỗi HTTP và asset URL theo configuration.
 7. Resolve callback lazy route/public entry với provider boundary thực.
+8. Chạy hai file ESLint công bố trong [quy ước ESLint](../../angular/conventions/eslint.md). Các mẫu TypeScript của Angular phải sạch. Từng ví dụ sai phải bị bắt đúng rule. Ba file mô hình đơn hàng dùng chung với React không áp rule đặt tên Angular.
 
 generated và dist chỉ là dữ liệu sinh ra, được ignore. Không sửa bản sinh để làm kiểm tra xanh; sửa block code nguồn trong Markdown.
 

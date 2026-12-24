@@ -2,7 +2,7 @@
 
 ## Khởi động an toàn
 
-Đọc môi trường tại điểm khởi động, báo tên trường sai và dừng trước khi listen. Secret lấy từ môi trường của host, không ghi URL, token hoặc body vào log. Dùng tài khoản triển khai khi gọi `node dist/main.js migrate`. Sau khi migration hoàn tất, chạy `node dist/main.js` với tài khoản API và `node dist/main.js notify` với tài khoản worker. Mẫu dùng CommonJS trên Node 24, mặc định bind loopback. Đặt TLS và giới hạn lưu lượng tại gateway.
+Đọc môi trường tại điểm khởi động, báo tên trường sai và dừng trước khi listen. Secret lấy từ môi trường của host, không ghi URL, token hoặc body vào log. Khi dừng, in thông báo của `StartupError` vì chỉ chứa tên trường. Với lỗi khác, ghi tên, mã lỗi và vị trí theo [quy tắc log lỗi](http.md#mã-lỗi-và-cách-phục-hồi), ví dụ `ECONNREFUSED` khi không kết nối được PostgreSQL. Dùng tài khoản triển khai khi gọi `node dist/main.js migrate`. Sau khi migration hoàn tất, chạy `node dist/main.js` với tài khoản API và `node dist/main.js notify` với tài khoản worker. Mẫu dùng CommonJS trên Node 24, mặc định bind loopback. Đặt TLS và giới hạn lưu lượng tại gateway.
 
 <!-- example: src/configurations/environment.config.ts -->
 ```ts
@@ -14,10 +14,13 @@ const schema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
 });
 
+// Messages of this class are printed. Put field names in them, never values.
+export class StartupError extends Error { override name = 'StartupError'; }
+
 export function environment(env: NodeJS.ProcessEnv) {
   const result = schema.safeParse(env);
   if (!result.success) {
-    throw new Error('Invalid configuration: ' + result.error.issues.map(issue => issue.path[0]).join(', '));
+    throw new StartupError('Invalid configuration: ' + result.error.issues.map(issue => issue.path[0]).join(', '));
   }
   return result.data;
 }
@@ -28,10 +31,11 @@ export function environment(env: NodeJS.ProcessEnv) {
 import 'reflect-metadata';
 import { DataSource } from 'typeorm';
 import { createApi } from './app.config';
-import { environment } from './configurations/environment.config';
+import { StartupError, environment } from './configurations/environment.config';
 import { migrations } from './database/database.module';
 import { Outbox } from './infrastructure/outbox/outbox.module';
 import { NotificationClient } from './integrations/notification/notification.client';
+import { failure } from './shared/diagnostics/failure';
 import { deliver } from './workers/outbox.worker';
 
 export async function main(env: NodeJS.ProcessEnv, mode = 'serve') {
@@ -43,7 +47,7 @@ export async function main(env: NodeJS.ProcessEnv, mode = 'serve') {
     catch (error) { await app.close(); throw error; }
     return app;
   }
-  if (mode !== 'migrate' && mode !== 'notify') throw new Error('Unknown command');
+  if (mode !== 'migrate' && mode !== 'notify') throw new StartupError('Unknown command');
   const db = await new DataSource({ type: 'postgres', url, migrations, synchronize: false,
     extra: { max: 2, connectionTimeoutMillis: 3000, statement_timeout: mode === 'notify' ? 5000 : 60000 },
   }).initialize();
@@ -53,14 +57,15 @@ export async function main(env: NodeJS.ProcessEnv, mode = 'serve') {
       const client = new NotificationClient(new URL(env.NOTIFICATION_URL ?? ''), env.NOTIFICATION_TOKEN ?? '');
       const result = await deliver(new Outbox(db), client);
       console.info(JSON.stringify(result));
-      if (result.failed) throw new Error('Notification delivery incomplete');
+      if (result.failed) throw new StartupError('Notification delivery incomplete');
     }
   } finally { await db.destroy(); }
 }
 
 if (require.main === module) {
-  main(process.env, process.argv[2]).catch(() => {
-    console.error('Startup or job failed. Check configuration and deployment logs.');
+  main(process.env, process.argv[2]).catch((error: unknown) => {
+    const message = error instanceof StartupError ? error.message : undefined;
+    console.error(JSON.stringify({ event: 'process_failed', message, ...failure(error) }));
     process.exitCode = 1;
   });
 }
@@ -250,7 +255,8 @@ Distroless Node có sẵn entrypoint. Ví dụ xóa entrypoint và thêm Node v�
 
 ## Nghiệm thu
 
-- [ ] Sai cấu hình chặn khởi động. Migration là job riêng, API không tự đồng bộ schema.
+- [ ] Sai cấu hình chặn khởi động và log nêu đúng tên trường. Mất kết nối PostgreSQL để lại mã lỗi.
+- [ ] Migration là job riêng, API không tự đồng bộ schema.
 - [ ] Thất bại ghi outbox không để lại thay đổi kho, đơn hay audit.
 - [ ] Thử người nhận lỗi, hai worker cạnh tranh, lease hết hạn và ngưỡng dừng tự động.
 - [ ] Nếu đóng gói container, kiểm tra API, migration và worker trên cùng image với UID thật. Thử lệnh khởi động, probe và rollback khi không có shell.

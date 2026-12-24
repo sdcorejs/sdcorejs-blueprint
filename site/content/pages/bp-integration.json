@@ -62,7 +62,7 @@
     {
       "title": "Ghép vào host hiện có",
       "ref": "angular/project-structure/routes.md#host-cấp-configuration-trong-lazy-module-boundary",
-      "text": "Mẫu bỏ qua shell/auth/not-found của host để tập trung vào boundary. AppComponent/router outlet và HTTP interceptors dùng implementation host.",
+      "text": "Mẫu bỏ qua shell/auth/not-found của host để tập trung vào boundary. AppComponent/router outlet và HTTP interceptors dùng implementation host. Mẫu dùng `canceledNavigationResolution: 'computed'` để lịch sử trình duyệt đúng khi guard hủy Back/Forward.",
       "file": "main",
       "lines": [9, 10],
       "focus": [2],

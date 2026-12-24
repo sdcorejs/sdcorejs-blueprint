@@ -134,6 +134,48 @@ test('changed price and shortage on line two roll back stock, order and audit', 
   assert.equal((await (await status(200, author, p + '/history')).json()).length, 1);
 });
 
+test('an order blocked by a new price is returned, corrected and approved', async () => {
+  const p = path();
+  const reject = { version: 1, command: 'reject' };
+  await status(200, author, p, submit);
+  await api.db.query("UPDATE mdm_products SET price=20100 WHERE id=102 AND tenant='a'");
+  try {
+    await status(422, reviewer, p, approve);
+    await status(409, author, p, { ...save, version: 1 });
+    for (const token of [author, 'self']) await status(403, token, p, reject);
+    await status(422, reviewer, p, { ...reject, order: draft });
+    const replies = [];
+    for (let i = 0; i < 2; i++) replies.push(await (await status(200, reviewer, p, reject)).json());
+    assert.deepEqual(replies[1], replies[0]);
+    assert.deepEqual([replies[0].status, replies[0].version, replies[0].total], ['draft', 2, 81600]);
+    assert.deepEqual(await stock(), { 101: 9, 102: 6 });
+    await status(404, reviewer, p);
+    await status(404, reviewer, p, { ...reject, version: 2 });
+    await status(422, author, p, { ...submit, version: 2 });
+    const fixed = { ...draft, lines: [item, { ...other, price: 20100 }] };
+    await status(200, author, p, { command: 'submit', version: 2, order: fixed });
+    await status(200, reviewer, p, { ...approve, version: 3 });
+    await status(409, reviewer, p, { ...reject, version: 4 });
+  } finally { await api.db.query("UPDATE mdm_products SET price=20000 WHERE id=102 AND tenant='a'"); }
+  assert.deepEqual(await stock(), { 101: 7, 102: 3 });
+  const history = await (await status(200, author, p + '/history')).json();
+  assert.deepEqual(history.map(e => e.action), ['submit', 'reject', 'submit', 'approve']);
+  const events = await api.db.query('SELECT version FROM approval_outbox WHERE order_id=$1', [p.slice(7)]);
+  assert.deepEqual(events, [{ version: 4 }]);
+});
+
+test('approve and reject on the same version have exactly one winner', async () => {
+  const p = path();
+  await status(200, author, p, submit);
+  const results = await Promise.all([approve, { version: 1, command: 'reject' }].map(data => api.call(reviewer, p, data)));
+  const [first, second] = results.map(r => r.status).sort();
+  assert.equal(first, 200);
+  assert([404, 412].includes(second));
+  const saved = await (await status(200, author, p)).json();
+  assert.equal(saved.version, 2);
+  assert.deepEqual(await stock(), saved.status === 'approved' ? { 101: 7, 102: 3 } : { 101: 9, 102: 6 });
+});
+
 test('two different orders compete for the same stock with reverse input order', async () => {
   const paths = [path(), path()];
   const lines = [{ ...item, quantity: 6 }, other];
@@ -175,7 +217,16 @@ test('an audit failure rolls back stock and returns only a safe reference', asyn
   await api.db.query("ALTER TABLE sales_events ADD CONSTRAINT simulate_outage CHECK(action <> 'approve') NOT VALID");
   try {
     const r = await status(500, reviewer, p, approve);
-    assert.deepEqual(await r.json(), { code: 'INTERNAL', requestId: r.headers.get('x-request-id') });
+    const requestId = r.headers.get('x-request-id');
+    assert.deepEqual(await r.json(), { code: 'INTERNAL', requestId });
+    const entry = api.logs.find(row => row.requestId === requestId);
+    const { at, ...cause } = entry.error;
+    assert.deepEqual(cause, {
+      name: 'QueryFailedError', code: '23514', table: 'sales_events', constraint: 'simulate_outage',
+    });
+    assert(at.length > 0 && at.every(line => /^at .+:\d+:\d+\)?$/.test(line)));
+    assert.equal(entry.route, '/sales/:id');
+    for (const value of [p.slice(7), 'Giao sáng', reviewer]) assert(!JSON.stringify(entry).includes(value));
     assert.equal((await (await status(200, author, p)).json()).version, 1);
     assert.deepEqual(await stock(), { 101: 9, 102: 6 });
   } finally {

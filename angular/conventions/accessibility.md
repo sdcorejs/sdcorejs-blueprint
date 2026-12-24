@@ -5,6 +5,7 @@ Trạng thái: bản nháp, chờ review. Áp dụng cho template của page, dr
 ## Quy tắc
 
 - `button` cho hành động, `a` cho điều hướng; không dùng `div (click)` làm nút.
+- Không gắn `routerLink` lên `sd-button`. Dùng `<a mat-flat-button>` khi liên kết cần dáng nút.
 - `button` luôn có `type`.
 - Ảnh thông tin có `alt` mô tả nội dung; ảnh trang trí dùng `alt=""`. Quyết định theo ý nghĩa của ảnh, không theo nơi dữ liệu ảnh được trả về.
 - `iframe` có `title`.
@@ -39,6 +40,7 @@ Demo markup trước/sau nằm ở portal-template: `/instruction/coding-convent
 ## Nghiệm thu
 
 - [ ] Thao tác được bằng bàn phím; focus thấy rõ.
+- [ ] Mỗi liên kết điều hướng chỉ nhận Tab một lần, có role link và mở được ở tab mới.
 - [ ] Ảnh và iframe có tên phù hợp.
 - [ ] Table có caption và headers.
 - [ ] Loading/error được thông báo.

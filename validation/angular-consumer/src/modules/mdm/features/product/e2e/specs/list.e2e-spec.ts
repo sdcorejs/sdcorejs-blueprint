@@ -29,7 +29,23 @@ test('list-only permission retains plain identifiers without detail links or cre
   await expect(page.locator('sd-table')).toContainText('ALPHA-one');
   await expect(page.locator('sd-table').getByRole('link')).toHaveCount(0);
   await expect(page.locator('sd-table').getByText('ALPHA-one', { exact: true })).toHaveCount(1);
-  await expect(page.getByRole('button', { name: 'Tạo mới', exact: true })).toHaveCount(0);
+  await expect(page.getByText('Tạo mới', { exact: true })).toHaveCount(0);
+});
+
+test('create is a single link: one tab stop and a real address', async ({ page, api }) => {
+  api.permissions = ['MDM_PRODUCT_C_LIST', 'MDM_PRODUCT_C_CREATE'];
+  await page.goto('/alpha/product');
+  const create = page.getByRole('link', { name: 'Tạo mới', exact: true });
+  await expect(create).toHaveAttribute('href', '/alpha/product/create');
+  await create.focus();
+  await page.keyboard.press('Tab');
+  expect(await page.evaluate(() => document.activeElement?.textContent)).not.toContain('Tạo mới');
+  await page.keyboard.press('Shift+Tab');
+  await expect(create).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  expect(await page.evaluate(() => document.activeElement?.textContent)).not.toContain('Tạo mới');
+  await create.press('Enter');
+  await expect(page).toHaveURL(/\/alpha\/product\/create$/);
 });
 
 test('empty search is an empty result, not a failed request', async ({ page, api }) => {
@@ -126,7 +142,7 @@ test('Back restores the last table request within the current mount', async ({ p
   await expect(rows).toHaveText(['ALPHA-29']);
   await expect(search).toHaveValue('29');
   expect(latestListQuery(api)?.get('orders')).toContain('ASC');
-  await page.getByRole('button', { name: 'Beta', exact: true }).click();
+  await page.getByRole('link', { name: 'Beta', exact: true }).click();
   await expect(rows.first()).toHaveText('BETA-one');
   await expect(search).toHaveValue('');
 });

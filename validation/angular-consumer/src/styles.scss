@@ -1,5 +1,9 @@
+@use '@angular/material' as mat;
+
 // why: the host must supply a bounded viewport for sd-page and sd-table scroll ownership.
 html, body, app-root { height: 100%; }
 app-root { display: flex; flex-direction: column; }
 // why: routed pages share the remaining host height; router-outlet itself has no layout box.
 app-root > router-outlet + * { flex: 1; min-height: 0; }
+// why: navigation links styled as buttons match the 32px height of SdButton size sm.
+html body { @include mat.button-overrides((filled-container-height: 32px)); }

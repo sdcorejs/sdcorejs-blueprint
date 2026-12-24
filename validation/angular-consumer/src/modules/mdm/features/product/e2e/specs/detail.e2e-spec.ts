@@ -21,7 +21,7 @@ test('detail permission does not grant update and denied routes never load entit
   api.permissions = ['MDM_PRODUCT_C_DETAIL'];
   await page.goto('/alpha/product/one');
   await expect(page.locator('detail')).toContainText('alpha product one');
-  await expect(page.getByRole('button', { name: 'Cập nhật', exact: true })).toHaveCount(0);
+  await expect(page.getByText('Cập nhật', { exact: true })).toHaveCount(0);
   await page.goto('/alpha/product/two/update');
   await expect(page).toHaveURL(/\/error\/forbidden$/);
   expect(api.requests.filter(request => request.url.pathname.endsWith('/products/two'))).toHaveLength(0);
@@ -67,7 +67,7 @@ test('cancelled slow navigation cannot overwrite a later mount', async ({ page, 
   api.detail = async (route, id, mount) => { await pending; await route.fulfill({ json: product(id, mount) }).catch(() => {}); };
   await page.goto('/alpha/product/slow');
   await expect.poll(() => api.requests.some(request => request.url.pathname.endsWith('/products/slow'))).toBe(true);
-  await page.getByRole('button', { name: 'Beta', exact: true }).click();
+  await page.getByRole('link', { name: 'Beta', exact: true }).click();
   await expect(page).toHaveURL(/\/beta\/product$/);
   release();
   await expect(page.locator('sd-table')).toContainText('BETA-one');
@@ -77,7 +77,7 @@ test('cancelled slow navigation cannot overwrite a later mount', async ({ page, 
 test('list navigation and browser history display the correct ID without duplicate GETs', async ({ page, api }) => {
   await page.goto('/alpha/product/one');
   await expect(page.locator('detail')).toContainText('alpha product one');
-  await page.getByRole('button', { name: 'Quay lại', exact: true }).click();
+  await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
   await page.locator('sd-table').getByRole('link', { name: 'ALPHA-2', exact: true }).click();
   await expect(page.locator('detail')).toContainText('alpha product 2');
   await page.goBack();

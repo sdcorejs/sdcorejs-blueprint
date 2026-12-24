@@ -36,7 +36,7 @@ Role: Nhân viên kinh doanh
 Có quyền action không đồng nghĩa xem được mọi bản ghi. Server kiểm cả quyền action và quan hệ giữa user với bản ghi cho list lẫn detail.
 
 ```text
-allowed = hasPermission(user, 'MDM_PRODUCT_A_VIEW')
+allowed = hasPermission(user, 'MDM_PRODUCT_A_DETAIL')
   && (record.ownerId === user.id || hasActiveAssignment(user.id, record.id))
 ```
 
@@ -50,7 +50,7 @@ Quy tắc phạm vi cụ thể do domain quyết định; đoạn trên là mã 
 
 ## Kiểm tra tự động
 
-`no-restricted-syntax` kiểm chuỗi trong `permission:` khớp `MODULE_ENTITY_[C|A|G]_ACTION`; custom rule `local/no-permission-call-in-template` chặn `hasPermission()` trong template. Kiểm tra A thuộc backend. Xem [ESLint](eslint.md).
+`no-restricted-syntax` kiểm chuỗi trong `permission:` khớp `MODULE_ENTITY_C_ACTION`, gồm cả tên entity nhiều từ như `MDM_PRODUCT_CATEGORY_C_LIST`; custom rule `local/no-permission-call-in-template` chặn `hasPermission()` trong template. Kiểm tra A thuộc backend. Xem [ESLint](eslint.md).
 
 ## Nghiệm thu
 

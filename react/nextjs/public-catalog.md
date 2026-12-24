@@ -134,20 +134,25 @@ export default async function CatalogDetail({ params }: Props) {
 
 ## Làm mới sau xuất bản
 
-Sau khi CMS đã ghi thành công, webhook POST mang Bearer secret riêng. Xác thực CMS, kiểm tra locale và slug. Làm mất hiệu lực tag ngay và đánh dấu URL để tạo lại khi đọc. Giữ khóa ở server. Không cho caller truyền đường dẫn hay tag tùy ý. Với nhiều instance, đồng bộ cache và giới hạn tần suất webhook ở gateway.
+Sau khi CMS đã ghi thành công, webhook POST mang Bearer secret riêng. Xác thực CMS, kiểm tra locale và slug. Làm mất hiệu lực tag ngay và đánh dấu URL để tạo lại khi đọc. Giữ khóa ở server và so sánh bằng `timingSafeEqual`. Không cho caller truyền đường dẫn hay tag tùy ý. Với nhiều instance, đồng bộ cache và giới hạn tần suất webhook ở gateway.
 
 <!-- example: src/app/api/catalog/revalidate/route.ts -->
 ```ts
+import { createHash, timingSafeEqual } from 'node:crypto';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { language } from '@/server/catalog';
 
+// Equal-length digests: the comparison time says nothing about the secret.
+const digest = (text: string) => createHash('sha256').update(text).digest();
+
 export async function POST(request: Request) {
   const secret = process.env.CATALOG_WEBHOOK_SECRET;
-  if (!secret || request.headers.get('authorization') !== 'Bearer ' + secret) {
+  const sent = request.headers.get('authorization') ?? '';
+  if (!secret || !timingSafeEqual(digest(sent), digest('Bearer ' + secret))) {
     return new Response(null, { status: 401 });
   }
   const body = await request.json().catch(() => null);
-  if (typeof body?.slug !== 'string' || !language(body?.locale) || typeof body?.slug !== 'string' || !/^[a-z0-9-]{1,64}$/.test(body.slug)) {
+  if (typeof body?.slug !== 'string' || !language(body?.locale) || !/^[a-z0-9-]{1,64}$/.test(body.slug)) {
     return new Response(null, { status: 400 });
   }
   if (body.previousSlug !== undefined && (typeof body.previousSlug !== 'string' ||

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, afterRenderEffect, inject, viewChild, viewChildren } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { SdButton } from '@sdcorejs/angular/components/button';
+import { MatButtonModule } from '@angular/material/button';
 import { SdTable, SdTableCellDefDirective, type SdTableOption } from '@sdcorejs/angular/components/table';
 import { SdPageComponent } from '@sdcorejs/angular/modules/layout';
 import { SdPermissionDirective, SdPermissionService } from '@sdcorejs/angular/modules/permission';
@@ -12,7 +12,7 @@ import { AssetService } from '../../../../services/asset.service';
 
 @Component({
   selector: 'list', templateUrl: './list.component.html', changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, SdPageComponent, SdButton, SdTable, SdTableCellDefDirective, SdPermissionDirective],
+  imports: [RouterLink, SdPageComponent, MatButtonModule, SdTable, SdTableCellDefDirective, SdPermissionDirective],
 })
 export class ListComponent {
   readonly #service = inject(ProductService);

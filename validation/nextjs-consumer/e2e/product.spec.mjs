@@ -218,6 +218,60 @@ test('Back after identity switch rechecks the active session and discards stale 
   expect(await page.evaluate(() => Object.keys(sessionStorage).filter(k => k.startsWith('product:')))).toEqual([]);
 });
 
+test('returning to the tab rechecks the session without taking focus or the draft', async ({ page }) => {
+  await page.goto(list + '/1/update');
+  const name = page.getByLabel('Tên sản phẩm');
+  await expect(name).toHaveValue('Cam');
+  const returnToTab = () => page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  const checks = [];
+  let answer = async route => route.continue();
+  await page.route('**/api/session', route => { checks.push(route); return answer(route); });
+
+  // The answer is slow: the form stays usable while the check is pending.
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  answer = async route => { await held; await route.continue(); };
+  await name.focus();
+  await returnToTab();
+  await expect.poll(() => checks.length).toBe(1);
+  await page.keyboard.press('End');
+  await page.keyboard.type(' sành');
+  await expect(name).toHaveValue('Cam sành');
+  await expect(name).toBeFocused();
+  release();
+
+  // The check fails: keep the draft, then retry in place instead of reloading the document.
+  answer = route => route.abort();
+  await returnToTab();
+  const retry = page.getByRole('button', { name: 'Kiểm tra lại phiên' });
+  await expect(retry).toBeVisible();
+  await expect(name).toHaveValue('Cam sành');
+  await page.evaluate(() => { window.sameDocument = true; });
+  answer = route => route.continue();
+  await retry.click();
+  await expect(retry).toHaveCount(0);
+  await expect(name).toHaveValue('Cam sành');
+  expect(await page.evaluate(() => window.sameDocument)).toBe(true);
+});
+
+test('a restored route stays covered until the session is confirmed', async ({ page, context }) => {
+  await page.goto(list + '/1');
+  await page.getByText('Cập nhật').click();
+  await expect(page.getByLabel('Tên sản phẩm')).toBeVisible();
+  await session(context, 'reader');
+  let down = true;
+  await page.route('**/api/session', route => down ? route.abort() : route.continue());
+  await page.goBack();
+  const retry = page.getByRole('button', { name: 'Kiểm tra lại phiên' });
+  await expect(retry).toBeVisible();
+  // The cached route belongs to the previous account, so nothing private may show yet.
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(0);
+  await expect(page.getByText('Đăng xuất')).toBeHidden();
+  down = false;
+  await retry.click();
+  await expect(heading(page)).toHaveText('B · Cam');
+});
+
 test('logout revokes the session in other tabs', async ({ page, context }) => {
   const other = await context.newPage();
   await Promise.all([page, other].map(p => p.goto(list + '/1')));
@@ -322,6 +376,27 @@ test('live stock isolates tenant streams, closes subscriptions and rejects stale
   expect((await setStock('editor', 8)).status()).toBe(200);
   await page.getByText('Theo dõi tồn kho').click();
   await expect(live).toContainText('Tồn kho trực tiếp: 8');
+});
+
+test('a stream that ends on schedule reconnects silently, a lost one is reported', async ({ page }) => {
+  let up = true;
+  let opened = 0;
+  await page.route('**/api/product/1/live?*', route => {
+    opened++;
+    return up ? route.fulfill({ contentType: 'text/event-stream', body: 'retry: 100\ndata: {"quantity":7}\n\n' }) : route.abort();
+  });
+  await page.goto(list + '/1');
+  const live = page.getByLabel('Tồn kho trực tiếp');
+  const seen = [];
+  await page.exposeFunction('recordText', text => seen.push(text));
+  await live.evaluate(area => new MutationObserver(() => window.recordText(area.textContent))
+    .observe(area, { childList: true, subtree: true, characterData: true }));
+  await page.getByText('Theo dõi tồn kho').click();
+  await expect(live).toContainText('Tồn kho trực tiếp: 7');
+  await expect.poll(() => opened).toBeGreaterThan(3);
+  expect(seen.join(' ')).not.toContain('Mất kết nối');
+  up = false;
+  await expect(live).toContainText('Mất kết nối tồn kho', { timeout: 10000 });
 });
 
 test('resolve dirty draft before logout, with no prompt after revocation', async ({ page, context }) => {

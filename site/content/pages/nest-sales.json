@@ -30,19 +30,20 @@
     {
       "title": "Phạm vi đọc",
       "ref": "nestjs/sales.md#trạng-thái-và-quyền",
-      "text": "Người lập chỉ xem đơn của mình. Người duyệt cùng tenant không thấy draft. Lịch sử áp dụng cùng quyền.",
+      "text": "Người lập chỉ xem đơn của mình. Người duyệt cùng tenant không thấy draft. Đơn bị trả lại là draft, nên chỉ người vừa gửi đúng lệnh đó nhận lại được kết quả. Lịch sử áp dụng cùng quyền.",
       "focus": [
         0
       ],
       "file": "store",
       "lines": [
-        24,
-        25,
+        26,
         27,
-        28,
-        34,
-        36,
-        37
+        30,
+        31,
+        32,
+        38,
+        40,
+        41
       ]
     },
     {
@@ -54,9 +55,9 @@
       ],
       "file": "store",
       "lines": [
-        19,
-        20,
-        25
+        21,
+        22,
+        31
       ]
     },
     {
@@ -84,10 +85,25 @@
         2
       ],
       "lines": [
-        10,
-        14,
-        18,
-        19
+        6,
+        11,
+        15,
+        19,
+        20
+      ]
+    },
+    {
+      "title": "Trả lại đơn",
+      "ref": "nestjs/sales.md#trạng-thái-và-quyền",
+      "text": "Giá, mặt hàng hoặc tồn có thể đổi sau khi gửi. Người duyệt dùng `reject` để trả đơn về nháp. Lệnh này không kiểm lại giá và tồn, giữ nguyên nội dung đã gửi và ghi vào lịch sử.",
+      "focus": [
+        2
+      ],
+      "file": "service",
+      "lines": [
+        36,
+        37,
+        38
       ]
     },
     {
@@ -99,12 +115,12 @@
       ],
       "file": "service",
       "lines": [
-        36,
-        38,
-        43,
-        45,
+        40,
+        42,
         47,
-        48
+        49,
+        51,
+        52
       ]
     },
     {
@@ -116,10 +132,10 @@
       ],
       "file": "store",
       "lines": [
-        44,
-        48,
-        52,
-        53
+        47,
+        51,
+        55,
+        56
       ]
     },
     {

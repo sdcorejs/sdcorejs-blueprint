@@ -2,21 +2,20 @@ import { ChangeDetectionStrategy, Component, DestroyRef, afterRenderEffect, inje
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationStart, NavigationEnd, NavigationCancel, NavigationError, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { SdButton } from '@sdcorejs/angular/components/button';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, SdButton],
+  imports: [RouterOutlet, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (expired()) {
       <p role="status">Phiên đã thay đổi. <a href="/">Tải lại</a></p>
     } @else {
       <nav aria-label="Consumer mounts" class="d-flex gap-8 p-8 flex-wrap">
-        <sd-button title="Home" routerLink="/" />
-        <sd-button title="Alpha" routerLink="/alpha/product" />
+        <a routerLink="/">Home</a>
+        <a routerLink="/alpha/product">Alpha</a>
         <a href="/sales/order">Đơn hàng</a>
-        <sd-button title="Beta" routerLink="/beta/product" />
+        <a routerLink="/beta/product">Beta</a>
       </nav>
       @if (navigating()) { <div role="status">Đang tải trang</div> }
       <router-outlet />

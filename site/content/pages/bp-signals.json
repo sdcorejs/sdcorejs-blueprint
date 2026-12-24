@@ -89,7 +89,7 @@
       "ref": "angular/conventions/signals.md#kiểm-tra-tự-động",
       "text": "`@angular-eslint/prefer-signals`, `@angular-eslint/prefer-output-readonly` và custom rule `local/no-set-in-effect` (warn).",
       "file": "eslint-config",
-      "lines": [23, 24, 34],
+      "lines": [41, 42, 54],
       "result": "`.set()` trong `effect()` bị cảnh báo khi lint.",
       "callouts": [
         {

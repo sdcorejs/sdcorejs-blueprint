@@ -50,6 +50,23 @@ export class InitialSales1780000000000 implements MigrationInterface {
 
 Migration khởi tạo dành cho schema mới. Với hệ thống đang chạy, thêm cột tương thích trước, ghi song song khi cần, backfill theo lô và kiểm tra sai lệch trước khi siết ràng buộc. Giữ bản cũ đọc được cho đến khi hết cửa sổ rollback. Kiểm thử khôi phục từ bản sao. Không tự xóa bảng khi ứng dụng khởi động.
 
+Không sửa migration đã chạy. Khi thêm lệnh Sales mới, mở rộng ràng buộc bằng một migration riêng và chạy trước khi phát hành bản ứng dụng ghi giá trị mới. Bản cũ vẫn ghi được vì các giá trị trước đó còn hợp lệ. Với bảng lớn, thêm ràng buộc bằng `NOT VALID` rồi `VALIDATE CONSTRAINT` ở bước sau để rút ngắn thời gian khóa.
+
+<!-- example: src/database/migrations/sales-reject.ts -->
+```ts
+import type { MigrationInterface, QueryRunner } from 'typeorm';
+
+export class SalesReject1780000004000 implements MigrationInterface {
+  async up(runner: QueryRunner) {
+    await runner.query(`ALTER TABLE sales_events
+      DROP CONSTRAINT sales_events_action_check,
+      ADD CONSTRAINT sales_events_action_check CHECK (action IN ('save','submit','approve','reject'))`);
+  }
+
+  async down() { throw new Error('Forward-only migration. Recorded reject events must stay readable.'); }
+}
+```
+
 ## Tra cứu MDM
 
 Sau [migration Product](product-data.md), chỉ trả mặt hàng còn hoạt động, chưa xóa và có giá niêm yết. Cùng điều kiện áp dụng khi gửi và duyệt. Đọc danh mục theo tenant, giới hạn 500 khách hàng và 500 mặt hàng cho ví dụ. Khi danh mục lớn, dùng tìm kiếm theo trang và đọc lại các mã đã chọn khi mở đơn. Giữ giá trong snapshot của đơn. Ví dụ yêu cầu giá còn hiệu lực lúc duyệt. Dự án cam kết giá lúc gửi cần thêm chính sách báo giá và thời hạn riêng.

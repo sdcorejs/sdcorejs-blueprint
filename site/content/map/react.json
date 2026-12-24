@@ -192,7 +192,7 @@
     "example:src/modules/mdm/features/product/components/stock-check.tsx": "sha256-53ef65e90be9bc09",
     "example:src/modules/mdm/features/product/index.ts": "sha256-ce26ddc252c37618",
     "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-a67f3c951ee1fc0a",
-    "example:src/modules/sales/order.ts": "sha256-dd28bdad8e4994c5",
+    "example:src/modules/sales/order.ts": "sha256-87fd35a9447baedb",
     "example:src/server/products.ts": "sha256-edb1d90e0603982c",
     "section:react/nextjs/app-router.md#cây-route": "sha256-fac52852a8886b90",
     "section:react/nextjs/client-data.md#biên-http": "sha256-81a7b85bdfdd680f",

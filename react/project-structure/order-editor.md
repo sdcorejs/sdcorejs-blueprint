@@ -34,6 +34,8 @@ export function available(stock: Availability, id: string, quantity: number) {
 
 Mỗi SKU có một dòng ổn định. Có thể sửa số lượng, chiết khấu từ 0 đến 30 phần trăm và xóa dòng. Làm tròn từng dòng tới VND rồi mới cộng. Bản nháp hợp lệ được lưu riêng tư ở server. Kiểm lại tồn khi chuyển bước. Với đơn vượt giới hạn mẫu 500 dòng, tách lô tải và kiểm tra trên server.
 
+Giá hoặc tồn có thể đổi sau khi đơn đã gửi. Khi đó người duyệt trả đơn về nháp bằng lệnh `reject`. Lệnh này không kiểm giá và tồn ở client. Người lập mở lại đơn, xóa dòng sai giá rồi thêm lại để lấy giá mới.
+
 <!-- example: src/modules/sales/order.ts -->
 ```ts
 import { matches, type Directory, type Item } from '../mdm/lookups';
@@ -46,7 +48,13 @@ export type Order = {
   id: string; version: number; status: 'draft' | 'submitted' | 'approved';
   customerId: string; lines: Line[]; attachment: Attachment | null;
 };
-export type Command = 'save' | 'submit' | 'approve';
+export type Command = 'save' | 'submit' | 'approve' | 'reject';
+const results = {
+  save: { status: 'draft', notice: 'Đã lưu bản nháp.' },
+  submit: { status: 'submitted', notice: 'Đã gửi duyệt.' },
+  approve: { status: 'approved', notice: 'Đã duyệt và giữ kho.' },
+  reject: { status: 'draft', notice: 'Đã trả đơn về nháp.' },
+} as const;
 export type Persist = (order: Order, command: Command) => Promise<Order>;
 export function blankOrder(id: string): Order {
   return { id, version: 0, status: 'draft', customerId: '', lines: [], attachment: null };
@@ -60,7 +68,8 @@ export function issue(order: Order, catalog: Catalog) {
   const items = new Map(catalog.items.map(row => [row.id, row.price]));
   const seen = new Set<string>();
   for (const line of order.lines) {
-    if (seen.has(line.id) || !items.has(line.id) || items.get(line.id) !== line.price) return 'Kiểm tra mã và giá.';
+    if (seen.has(line.id) || !items.has(line.id)) return 'Kiểm tra mã sản phẩm.';
+    if (items.get(line.id) !== line.price) return 'Giá đã đổi. Xóa dòng rồi thêm lại để lấy giá mới.';
     seen.add(line.id);
     if (!available(catalog.stock, line.id, line.quantity) || line.quantity > 10000) return 'Kiểm tra số lượng và tồn kho.';
     if (!Number.isInteger(line.discount) || line.discount < 0 || line.discount > 30) return 'Chiết khấu từ 0 đến 30%.';
@@ -100,6 +109,11 @@ export class OrderEditor {
       }));
   }
   get editable() { return this.catalog.role === 'author' && this.state.order.status === 'draft'; }
+  /** The server hides drafts from approvers, so a returned order has no link for them. */
+  get reopenable() {
+    const { version, status } = this.state.order;
+    return version > 0 && (this.catalog.role === 'author' || status !== 'draft');
+  }
   get customer() { return this.catalog.customers.find(item => item.id === this.state.order.customerId)?.name; }
   get total() {
     const total = this.state.order.lines.reduce((sum, line) => sum + amount(line), 0);
@@ -144,19 +158,23 @@ export class OrderEditor {
   }
   async send(command: Command) {
     const { order, busy, review } = this.state;
-    if (busy || (command === 'approve'
+    const decision = command === 'approve' || command === 'reject';
+    if (busy || (decision
       ? this.catalog.role !== 'approver' || order.status !== 'submitted'
       : !this.editable || (command === 'submit' && !review))) return;
-    const error = issue(order, this.catalog);
-    if (error) { this.#set({ error }); return; }
+    // An order that can no longer be approved must still be returnable.
+    const error = command === 'reject' ? '' : issue(order, this.catalog);
+    if (error) {
+      this.#set({ error: decision ? 'Giá hoặc tồn kho đã đổi. Trả lại đơn để người lập sửa.' : error });
+      return;
+    }
     this.#set({ busy: true, error: '', notice: '' });
     try {
       const saved = await this.persist(order, command);
-      const status = command === 'save' ? 'draft' : command === 'submit' ? 'submitted' : 'approved';
+      const { status, notice } = results[command];
       if (saved.id !== order.id || saved.version !== order.version + 1 || saved.status !== status) throw new Error();
       this.#saved = saved;
-      this.#set({ order: saved, review: status !== 'draft', notice: command === 'save'
-        ? 'Đã lưu bản nháp.' : command === 'submit' ? 'Đã gửi duyệt.' : 'Đã duyệt và giữ kho.' });
+      this.#set({ order: saved, review: command !== 'save', notice });
     } catch (e) {
       this.#set({ error: e instanceof OrderError ? e.message : 'Chưa xác nhận được kết quả. Thử lại cùng thao tác.' });
     } finally { this.#set({ busy: false }); }
@@ -204,7 +222,8 @@ export function persistOrder(scope: string): Persist {
     const response = await fetch('/api/sales/' + order.id, {
       method: 'PUT', redirect: 'error', signal: AbortSignal.timeout(10000),
       headers: { 'Content-Type': 'application/json', 'X-View-Scope': scope },
-      body: JSON.stringify({ command, version, order: command === 'approve' ? undefined : { customerId, lines, attachment } }),
+      body: JSON.stringify({ command, version,
+        order: command === 'save' || command === 'submit' ? { customerId, lines, attachment } : undefined }),
     });
     if (response.status === 412) throw new OrderError('Đơn đã thay đổi. Sao chép nội dung trước khi mở lại.');
     if (response.status === 409) throw new OrderError('Kiểm tra lại phiên, trạng thái hoặc tồn kho.');
@@ -254,7 +273,7 @@ export function OrderForm({ catalog, initial, persist }: { catalog: Catalog; ini
         <div style={{ overflowX: 'auto' }}>
           <table>
             <caption>Dòng hàng</caption>
-            <thead><tr>{['Sản phẩm', 'Đơn giá', 'Số lượng', 'Giảm %', ''].map(label => <th key={label}>{label}</th>)}</tr></thead>
+            <thead><tr>{['Sản phẩm', 'Đơn giá', 'Số lượng', 'Giảm %', ''].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
             <tbody>{order.lines.map(row => <tr key={row.id}>
               <th scope="row">{editor.product(row.id)}</th><td>{row.price}</td>
               {(['quantity', 'discount'] as const).map(field => <td key={field}>
@@ -282,13 +301,15 @@ export function OrderForm({ catalog, initial, persist }: { catalog: Catalog; ini
           <button type="button" onClick={() => editor.send('save')}>Lưu nháp</button>
           <button type="button" onClick={() => editor.review(true)}>Kiểm tra đơn</button>
         </>)}
-        {catalog.role === 'approver' && order.status === 'submitted' &&
-          <button type="button" onClick={() => editor.send('approve')}>Duyệt đơn</button>}
+        {catalog.role === 'approver' && order.status === 'submitted' && <>
+          <button type="button" onClick={() => editor.send('approve')}>Duyệt đơn</button>
+          <button type="button" onClick={() => editor.send('reject')}>Trả lại đơn</button>
+        </>}
       </fieldset>
     </form>
     {error && <p role="alert">{error}</p>}
     <p role="status">{notice}</p>
-    {order.version > 0 && <a href={'?order=' + order.id}>Mở đơn đã lưu</a>}
+    {editor.reopenable && <a href={'?order=' + order.id}>Mở đơn đã lưu</a>}
     <dialog ref={drawer} aria-label="Chọn sản phẩm" style={{ marginRight: 0, height: '100%' }}>
       <button onClick={() => drawer.current?.close()}>Đóng</button>
       <label>Tìm sản phẩm <input value={term} onChange={e => setTerm(e.target.value)} /></label>
@@ -307,4 +328,5 @@ export function OrderForm({ catalog, initial, persist }: { catalog: Catalog; ini
 
 - [ ] Mở picker bằng bàn phím rồi Escape. Quay lại bước trước vẫn giữ chiết khấu và tệp.
 - [ ] Kiểm tra rỗng, vượt tồn, sai giá, trùng dòng và đơn có 500 dòng.
+- [ ] Đơn đã gửi mà giá đổi vẫn trả lại được. Người lập sửa và gửi lại từ liên kết cũ.
 - [ ] Đang ghi thì khóa thao tác. Lỗi giữ draft, chỉ đánh dấu đã lưu sau đúng phản hồi.

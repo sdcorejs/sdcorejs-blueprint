@@ -6,6 +6,25 @@ test.beforeEach(async ({ request }) => {
   await request.post(api + '/sales-seed');
 });
 
+test('unsaved order lines survive a failed session check', async ({ page, baseURL }) => {
+  await page.context().addCookies([{ name: 'session', value: 'a-author', httpOnly: true, url: baseURL }]);
+  await page.goto('/sales/order');
+  await page.getByText('Thêm sản phẩm').click();
+  await page.getByRole('dialog').getByRole('button', { name: /Táo/ }).click();
+  const quantity = page.getByLabel('Số lượng Táo');
+  await quantity.fill('3');
+  let down = true;
+  await page.route('**/api/session', route => down ? route.abort() : route.continue());
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  const retry = page.getByRole('button', { name: 'Kiểm tra lại phiên' });
+  await expect(retry).toBeVisible();
+  await expect(quantity).toHaveValue('3');
+  down = false;
+  await retry.click();
+  await expect(retry).toHaveCount(0);
+  await expect(quantity).toHaveValue('3');
+});
+
 test('order survives reload, is submitted, and reserved once by another user', async ({ browser, page, baseURL, request }) => {
   const session = value => [{ name: 'session', value, httpOnly: true, url: baseURL }];
   await page.context().addCookies(session('a-author'));
@@ -66,4 +85,36 @@ test('order survives reload, is submitted, and reserved once by another user', a
   await expect(approver.getByText('Chưa tải được lịch sử.')).toBeVisible();
   await expect(approver.getByText('Tổng cộng · 41600 VND')).toBeVisible();
   await other.close();
+});
+
+test('a returned order is a draft again for its author', async ({ browser, page, baseURL }) => {
+  const session = value => [{ name: 'session', value, httpOnly: true, url: baseURL }];
+  await page.context().addCookies(session('a-author'));
+  await page.goto('/sales/order');
+  await page.getByLabel('Khách hàng').selectOption('1');
+  await page.getByText('Thêm sản phẩm').click();
+  await page.getByRole('dialog').getByRole('button', { name: /Táo/ }).click();
+  await page.getByRole('button', { name: 'Kiểm tra đơn' }).click();
+  await page.getByRole('button', { name: 'Gửi duyệt' }).click();
+  await expect(page.getByText('Đã gửi duyệt.')).toBeVisible();
+  await page.getByText('Mở đơn đã lưu').click();
+  await expect(page).toHaveURL(/order\?order=/);
+
+  const other = await browser.newContext();
+  await other.addCookies(session('a-approver'));
+  const approver = await other.newPage();
+  await approver.goto(page.url());
+  await approver.getByRole('button', { name: 'Trả lại đơn' }).click();
+  await expect(approver.getByText('Đã trả đơn về nháp.')).toBeVisible();
+  await expect(approver.getByRole('button', { name: 'Duyệt đơn' })).toHaveCount(0);
+  // A draft belongs to its author, so the approver gets no link that would end in 404.
+  await expect(approver.getByText('Mở đơn đã lưu')).toHaveCount(0);
+  await other.close();
+
+  await page.reload();
+  await expect(page.getByRole('list', { name: 'Lịch sử' })).toContainText('v2 · Trả lại đơn');
+  await page.getByLabel('Số lượng Táo').fill('2');
+  await page.getByRole('button', { name: 'Kiểm tra đơn' }).click();
+  await page.getByRole('button', { name: 'Gửi duyệt' }).click();
+  await expect(page.getByText('Đã gửi duyệt.')).toBeVisible();
 });

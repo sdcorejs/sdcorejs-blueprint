@@ -90,7 +90,7 @@
       "ref": "angular/project-structure/README.md#quyền-sở-hữu",
       "text": "`pages` là container có route, điều phối ID, tải/lưu và navigation; `components` trong feature chứa drawer và các phần form/view. Lịch sử giá chỉ dùng trong Detail nằm ở `pages/detail/components/`. Khi các page Product cùng dùng, chuyển lên `product/components/`.",
       "file": "p-routes",
-      "lines": [13, 18, 23, 28],
+      "lines": [15, 20, 25, 30],
       "focus": [7, 8],
       "result": "Mỗi page là một route lazy load của feature.",
       "callouts": [

@@ -5,14 +5,14 @@ Trạng thái: bản nháp, chờ review. Bổ sung cho [Service và model](../p
 ## Quy tắc
 
 - Tên thể hiện vai trò: dữ liệu, sự kiện, hành động hay trạng thái.
-- Không dùng tên chung chung `data`, `info`, `item`, `obj`, kể cả biến lặp.
+- Không đặt biến, tham số hoặc biến lặp tên chung chung `data`, `info`, `item`, `obj`. Khóa do API nhận quyết định như `data` trong route thì giữ nguyên.
 - Type, Interface, Enum dùng PascalCase; không thêm tiền tố `I` hoặc `T`.
 - Private field/method dùng cú pháp `#`.
 - Kiểu khai báo ở API boundary; không dùng `any`.
 
 ## Hàm và method
 
-Hàm đại diện cho một hành động, nên bắt đầu bằng động từ.
+Hàm đại diện cho một hành động, nên bắt đầu bằng động từ. Hàm chỉ dựng địa chỉ có thể đặt theo kết quả với hậu tố `Url` hoặc `Path`, ví dụ `resourceUrl()`.
 
 | Loại | Bắt đầu bằng | Ví dụ |
 | --- | --- | --- |
@@ -87,12 +87,12 @@ enum UserRole {
 
 ## Kiểm tra tự động
 
-Các quy tắc máy kiểm được nằm ở [ESLint](eslint.md): `@typescript-eslint/naming-convention`, `id-denylist`, `no-restricted-syntax` (private → `#`), `@angular-eslint/no-output-on-prefix`, `@typescript-eslint/no-explicit-any` và custom rule `local/signal-boolean-prefix`. Khi review, kiểm tra ý nghĩa của tên (Count, Index, At, Url…) và cách đặt tên nhóm hằng dùng như enum.
+Các quy tắc máy kiểm được nằm ở [ESLint](eslint.md): `@typescript-eslint/naming-convention`, `no-restricted-syntax` (private → `#`), `@angular-eslint/no-output-on-prefix`, `@typescript-eslint/no-explicit-any` và custom rule `local/signal-boolean-prefix`. Khi review, kiểm tra ý nghĩa của tên (Count, Index, At, Url…) và cách đặt tên nhóm hằng dùng như enum.
 
 ## Nghiệm thu
 
 - [ ] Hàm bắt đầu bằng động từ; service entity dùng list/detail/create/update/delete.
 - [ ] Boolean có tiền tố is/has/should/can, trừ từ đơn toàn cục.
 - [ ] Array dùng số nhiều, List hoặc Ids.
-- [ ] Không dùng data, info, item, obj, kể cả biến lặp.
+- [ ] Biến, tham số và biến lặp không tên data, info, item, obj.
 - [ ] Type/Interface/Enum PascalCase, không tiền tố I/T.

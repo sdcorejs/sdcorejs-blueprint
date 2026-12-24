@@ -12,6 +12,13 @@ async function signIn(page, host, token) {
   await page.context().addCookies([{ name: 'session', value: token, httpOnly: true, url: host, sameSite: 'Lax' }]);
 }
 
+// The tests share one database and some end by logging out, which revokes the session.
+async function renewSessions(tenant) {
+  await api.db.query('DELETE FROM app_sessions WHERE tenant=$1 AND role IS NOT NULL', [tenant]);
+  await api.grant(tenant + '-author', tenant, 'writer', 'author');
+  await api.grant(tenant + '-approver', tenant, 'reviewer', 'approver');
+}
+
 for (const [creator, checker, tenant] of [[next, angular, 'a'], [angular, next, 'b']]) {
   test((creator === next ? 'Next.js → Angular' : 'Angular → Next.js') + ' → NestJS → PostgreSQL', async ({ browser, page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -87,5 +94,58 @@ for (const [creator, checker, tenant] of [[next, angular, 'a'], [angular, next, 
       const token = tenant + (checker === next ? '-approver' : '-author');
       expect((await api.call(token, '/sales/' + id)).status).toBe(401);
     } finally { await context.close(); }
+  });
+}
+
+for (const [creator, checker, tenant] of [[next, angular, 'a'], [angular, next, 'b']]) {
+  test('a price change after submission is resolved by returning the order: ' +
+    (creator === next ? 'Next.js → Angular' : 'Angular → Next.js'), async ({ browser, page }) => {
+    const setPrice = price => api.db.query('UPDATE mdm_products SET price=$2 WHERE tenant=$1 AND id=101', [tenant, price]);
+    const [{ price }] = await api.db.query('SELECT price FROM mdm_products WHERE tenant=$1 AND id=101', [tenant]);
+    const stock = () => api.db.query('SELECT id, quantity FROM inventory_stock WHERE tenant=$1 ORDER BY id', [tenant]);
+    const before = await stock();
+    const add = async () => {
+      await page.getByRole('button', { name: 'Thêm sản phẩm' }).click();
+      await page.getByRole('dialog').getByRole('button', { name: /Táo/ }).click();
+    };
+    const submit = async () => {
+      await page.getByRole('button', { name: 'Kiểm tra đơn' }).click();
+      await page.getByRole('button', { name: 'Gửi duyệt' }).click();
+    };
+    const context = await browser.newContext();
+    try {
+      await renewSessions(tenant);
+      await signIn(page, creator, tenant + '-author');
+      await page.goto(creator + sales);
+      await page.getByLabel('Khách hàng').selectOption('1');
+      await add();
+      await submit();
+      await expect(page.getByText('Đã gửi duyệt.')).toBeVisible();
+      const link = await page.getByText('Mở đơn đã lưu').getAttribute('href');
+      const id = new URL(link, page.url()).searchParams.get('order');
+      await setPrice(price + 1000);
+
+      const other = await context.newPage();
+      await signIn(other, checker, tenant + '-approver');
+      await other.goto(checker + sales + '?order=' + id);
+      await other.getByRole('button', { name: 'Duyệt đơn' }).click();
+      await expect(other.getByText('Giá hoặc tồn kho đã đổi. Trả lại đơn để người lập sửa.')).toBeVisible();
+      await other.getByRole('button', { name: 'Trả lại đơn' }).click();
+      await expect(other.getByText('Đã trả đơn về nháp.')).toBeVisible();
+
+      await page.goto(creator + sales + '?order=' + id);
+      await page.getByRole('button', { name: 'Kiểm tra đơn' }).click();
+      await expect(page.getByText('Giá đã đổi. Xóa dòng rồi thêm lại để lấy giá mới.')).toBeVisible();
+      await page.getByRole('button', { name: 'Xóa dòng' }).click();
+      await add();
+      await submit();
+      await expect(page.getByText('Đã gửi duyệt.')).toBeVisible();
+      const events = await api.db.query('SELECT action FROM sales_events WHERE tenant=$1 AND order_id=$2 ORDER BY version', [tenant, id]);
+      expect(events.map(e => e.action)).toEqual(['submit', 'reject', 'submit']);
+      expect(await stock()).toEqual(before);
+    } finally {
+      await setPrice(price);
+      await context.close();
+    }
   });
 }

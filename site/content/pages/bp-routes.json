@@ -23,10 +23,15 @@
       "ref": "angular/project-structure/routes.md#quy-tắc",
       "text": "List ở path rỗng, create không có ID, detail/update có `:id`. `ProductService` đăng ký ở route cha; page lazy load. Đặt `create` trước `:id`. Giữ tên `pages/detail/` và cân nhắc redirect URL cũ nếu đã phát hành.",
       "file": "p-routes",
-      "lines": [7, 10, 16, 21, 26],
+      "lines": [9, 12, 18, 23, 28],
       "focus": [0],
       "result": "Mỗi tác vụ có một URL mở trực tiếp được.",
       "callouts": [
+        {
+          "kind": "info",
+          "text": "Mẫu này chỉ gồm đường dẫn, lazy load và provider. Trước khi phát hành, thêm `canActivateChild`, `data.permission`, `resolve` và `canDeactivate`.",
+          "ref": "angular/project-structure/routes.md#feature-routes"
+        },
         {
           "kind": "tip",
           "text": "Đăng ký service ở parent của các route để page và descendants dùng chung provider của feature.",

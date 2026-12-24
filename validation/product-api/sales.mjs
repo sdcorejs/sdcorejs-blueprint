@@ -70,20 +70,26 @@ export function salesApi(db) {
       attachment: attachment && { name: attachment.name, text: attachment.text } };
   }
 
+  const decides = command => command === 'approve' || command === 'reject';
+  const commandHash = ({ actor }, { command, version, order }) =>
+    digest([actor, command, version, decides(command) ? null : order]);
+
   function change(user, role, id, input, requestId, previous) {
     const { tenant, actor } = user;
     const { command, version } = input;
-    if (!['save', 'submit', 'approve'].includes(command) || !Number.isSafeInteger(version) || version < 0) return reply(400);
+    if (!['save', 'submit', 'approve', 'reject'].includes(command) || !Number.isSafeInteger(version) || version < 0) return reply(400);
     const approve = command === 'approve';
-    if (role !== (approve ? 'approver' : 'author') || (approve && previous?.author === actor)) return reply(403);
-    const hash = digest([actor, command, version, approve ? null : input.order]);
+    const decision = decides(command);
+    if (role !== (decision ? 'approver' : 'author') || (decision && previous?.author === actor)) return reply(403);
+    const hash = commandHash(user, input);
     if (previous?.lastDigest === hash) return reply(200, JSON.parse(previous.payload));
     if ((previous?.version ?? 0) !== version) return reply(412);
-    if (approve ? previous?.status !== 'submitted' : previous && previous.status !== 'draft') return reply(409);
-    const source = approve ? JSON.parse(previous.payload) : input.order;
-    const data = source && normalize(source, tenant);
+    if (decision ? previous?.status !== 'submitted' : previous && previous.status !== 'draft') return reply(409);
+    const source = decision ? JSON.parse(previous.payload) : input.order;
+    // A returned order keeps what was submitted, even when its prices are no longer valid.
+    const data = command === 'reject' ? source : source && normalize(source, tenant);
     if (!data) return reply(422);
-    if (command !== 'save') {
+    if (approve || command === 'submit') {
       for (const line of data.lines) {
         if (approve) {
           const changed = run('UPDATE products SET quantity=quantity-? WHERE tenant=? AND id=? AND quantity>=?',
@@ -94,8 +100,8 @@ export function salesApi(db) {
         }
       }
     }
-    const status = approve ? 'approved' : command === 'save' ? 'draft' : 'submitted';
-    const order = { id, version: version + 1, status, ...data };
+    const status = approve ? 'approved' : command === 'submit' ? 'submitted' : 'draft';
+    const order = { ...data, id, version: version + 1, status };
     run(`INSERT INTO sales_orders VALUES(?,?,?,?,?,?,?)
       ON CONFLICT(tenant,id) DO UPDATE SET version=excluded.version,status=excluded.status,
       payload=excluded.payload,lastDigest=excluded.lastDigest`,
@@ -133,7 +139,8 @@ export function salesApi(db) {
         return reply(401);
       }
       const row = read();
-      const result = hidden(row) ? reply(404) : change(user, role, id, input, requestId, row);
+      const repeated = row?.lastDigest === commandHash(user, input);
+      const result = hidden(row) && !repeated ? reply(404) : change(user, role, id, input, requestId, row);
       db.exec(result.status === 200 ? 'COMMIT' : 'ROLLBACK');
       return result;
     } catch (error) {

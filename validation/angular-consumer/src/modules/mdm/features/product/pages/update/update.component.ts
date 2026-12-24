@@ -16,12 +16,12 @@ import { GeneralInformationFormComponent } from '../../components/general-inform
   selector: 'update', changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [SdPageComponent, SdButton, RouterLink, GeneralInformationFormComponent],
   template: `<sd-page [title]="title()">
-    <div headerLeft class="d-flex align-items-center gap-8">@if (!saved()) { <sd-button title="Quay lại" [routerLink]="['..']" /> }<span class="T20M">{{ title() }}</span></div>
+    <div headerLeft class="d-flex align-items-center gap-8">@if (!saved()) { <a [routerLink]="['..']">Quay lại</a> }<span class="T20M">{{ title() }}</span></div>
+    <div headerRight>@if (!saved()) { <sd-button title="Lưu" type="fill" color="primary" [loading]="saving()" [disabled]="saving() || conflict()" (click)="save()" /> }</div>
     @if (saved()) {
       <p role="status" class="p-16">Đã lưu sản phẩm.</p>
       @if (canList) { <a [routerLink]="['../..']">Về danh sách</a> }
     } @else {
-      <sd-button headerRight title="Lưu" type="fill" color="primary" [loading]="saving()" [disabled]="saving() || conflict()" (click)="save()" />
       <div class="p-16"><general-information-form [locked]="saving()" [form]="form" [seed]="seed()" [editing]="true" />
         @if (error()) { <p role="alert">{{ error() }}</p> }
         @if (latest(); as current) {

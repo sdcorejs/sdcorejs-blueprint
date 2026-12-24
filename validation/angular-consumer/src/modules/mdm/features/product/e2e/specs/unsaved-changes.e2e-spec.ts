@@ -9,11 +9,13 @@ const editors = [
 async function enterEditor(page: Page, mode: 'create' | 'update'): Promise<void> {
   await page.goto('/alpha/product');
   if (mode === 'create') {
-    await page.getByRole('button', { name: 'Tạo mới', exact: true }).click();
+    await page.getByRole('link', { name: 'Tạo mới', exact: true }).click();
   } else {
     await page.getByRole('link', { name: 'ALPHA-one', exact: true }).click();
-    await page.getByRole('button', { name: 'Cập nhật', exact: true }).click();
+    await page.getByRole('link', { name: 'Cập nhật', exact: true }).click();
   }
+  // The detail page also has a "Quay lại" link; wait until the editor has replaced it.
+  await expect(page.getByRole('button', { name: 'Lưu', exact: true })).toBeVisible();
 }
 
 async function expectUnloadProtection(page: Page, dirty: boolean): Promise<void> {
@@ -32,14 +34,14 @@ for (const editor of editors) {
     await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Unsaved draft');
     const dialogs: string[] = [];
     const cancelled = page.waitForEvent('dialog').then(async dialog => { dialogs.push(dialog.type()); await dialog.dismiss(); });
-    await page.getByRole('button', { name: 'Quay lại', exact: true }).click();
+    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
     await cancelled;
     await expect(page).toHaveURL(editor.url);
     await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Unsaved draft');
     await expect(page.getByRole('status').filter({ hasText: 'Đang tải trang' })).toHaveCount(0);
     await page.clock.runFor(301);
     const discarded = page.waitForEvent('dialog').then(async dialog => { dialogs.push(dialog.type()); await dialog.accept(); });
-    await page.getByRole('button', { name: 'Quay lại', exact: true }).click();
+    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
     await discarded;
     await expect(page).toHaveURL(editor.backUrl);
     expect(dialogs).toEqual(['confirm', 'confirm']);
@@ -71,25 +73,25 @@ for (const editor of editors) {
     await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Alpha draft');
     const dialogs: string[] = [];
     const cancelled = page.waitForEvent('dialog').then(async dialog => { dialogs.push(dialog.type()); await dialog.dismiss(); });
-    await page.getByRole('button', { name: 'Beta', exact: true }).click();
+    await page.getByRole('link', { name: 'Beta', exact: true }).click();
     await cancelled;
     await expect(page).toHaveURL(editor.url);
     await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Alpha draft');
     await expect(page.getByRole('status').filter({ hasText: 'Đang tải trang' })).toHaveCount(0);
     await page.clock.runFor(301);
     const discarded = page.waitForEvent('dialog').then(async dialog => { dialogs.push(dialog.type()); await dialog.accept(); });
-    await page.getByRole('button', { name: 'Beta', exact: true }).click();
+    await page.getByRole('link', { name: 'Beta', exact: true }).click();
     await discarded;
     await expect(page).toHaveURL('/beta/product');
     if (editor.mode === 'create') {
-      await page.getByRole('button', { name: 'Tạo mới', exact: true }).click();
+      await page.getByRole('link', { name: 'Tạo mới', exact: true }).click();
     } else {
       await page.getByRole('link', { name: 'BETA-one', exact: true }).click();
-      await page.getByRole('button', { name: 'Cập nhật', exact: true }).click();
+      await page.getByRole('link', { name: 'Cập nhật', exact: true }).click();
     }
     await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Beta draft');
     const betaCancelled = page.waitForEvent('dialog').then(async dialog => { dialogs.push(dialog.type()); await dialog.dismiss(); });
-    await page.getByRole('button', { name: 'Quay lại', exact: true }).click();
+    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
     await betaCancelled;
     await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Beta draft');
     expect(dialogs).toEqual(['confirm', 'confirm', 'confirm']);
@@ -98,7 +100,7 @@ for (const editor of editors) {
 
   test(editor.mode + ': browser Forward cancellation restores the history position', async ({ page, api }) => {
     await enterEditor(page, editor.mode);
-    await page.getByRole('button', { name: 'Home', exact: true }).click();
+    await page.getByRole('link', { name: 'Home', exact: true }).click();
     await expect(page).toHaveURL('/');
     await page.goBack();
     await expect(page).toHaveURL(editor.url);
@@ -125,7 +127,7 @@ for (const editor of editors) {
     await page.getByRole('button', { name: 'Lưu', exact: true }).click();
     await expect(page.getByRole('alert').filter({ hasText: 'Không thể lưu' })).toBeVisible();
     const dialog = page.waitForEvent('dialog');
-    const back = page.getByRole('button', { name: 'Quay lại', exact: true }).click();
+    const back = page.getByRole('link', { name: 'Quay lại', exact: true }).click();
     const confirmation = await dialog;
     expect(confirmation.type()).toBe('confirm');
     await confirmation.dismiss();
@@ -183,7 +185,7 @@ for (const editor of editors) {
     const dialogs: string[] = [];
     page.on('dialog', async dialog => { dialogs.push(dialog.type()); await dialog.accept(); });
     await enterEditor(page, editor.mode);
-    await page.getByRole('button', { name: 'Quay lại', exact: true }).click();
+    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
     await expect(page).toHaveURL(editor.backUrl);
     // Page Back is a new navigation; enter the editor again using the actual UI.
     await enterEditor(page, editor.mode);
