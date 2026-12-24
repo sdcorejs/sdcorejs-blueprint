@@ -4,7 +4,7 @@ Cập nhật ngày 24/12/2026, Asia/Saigon.
 
 ## Sửa lỗi Blueprint sau review — 24/12/2026
 
-Nhánh `fix/blueprint-review`, xếp chồng trên `feat/site-presentation`, chưa mở PR. Merge nhánh site trước.
+PR #17, nhánh `fix/blueprint-review`, xếp chồng trên PR #16.
 
 Năm lỗi đã tái hiện khi review:
 
@@ -36,7 +36,7 @@ Chưa đạt hoặc chưa chạy:
 
 - Chạy cả 34 bài NestJS trong một lượt có 7 bài trượt. Hai bài `preflight` trượt vì máy dùng Node 26. Năm bài `api` nhận HTTP 500 khi máy quá tải, vì mở kết nối PostgreSQL vượt `connectionTimeoutMillis: 3000`. Cấu hình này có từ trước. Chạy riêng file `api` thì đạt.
 - Trên Windows, một số lượt còn trượt ở bước xóa thư mục PostgreSQL tạm (`EBUSY`), sau khi các bài đã đạt.
-- `check:image` chưa chạy vì máy không có Docker. Cần xem CI trên Node 24 trước khi merge.
+- `check:image` chưa chạy vì máy không có Docker. Kết quả trên Node 24 và image xem ở CI của PR #17.
 
 Bài E2E cũ đổi cách tìm từ nút sang liên kết theo quy tắc mới. Không bớt assertion.
 
@@ -55,7 +55,7 @@ Bài E2E cũ đổi cách tìm từ nút sang liên kết theo quy tắc mới. 
 
 ## Site: trình bày lại trang chủ, Explorer và trang bài đọc — 24/12/2026
 
-Nhánh `feat/site-presentation`, tách từ `main` tại `470802f`, chưa mở PR. Chỉ đổi `site/`; Markdown trong `angular/`, `react/` và `nestjs/` không đổi, nội dung trang và `page-map.json` cũng giữ nguyên.
+PR #16, nhánh `feat/site-presentation`, tách từ `main` tại `470802f`. Chỉ đổi `site/`; Markdown trong `angular/`, `react/` và `nestjs/` không đổi, nội dung trang và `page-map.json` cũng giữ nguyên.
 
 - Explorer hiện sơ đồ luồng của trang ngay trên code và làm sáng chặng của bước đang xem. Dữ liệu `hero` và `focus` đã có sẵn cho các trang này nhưng trước đây không được hiển thị. Ba trang `bp-tree`, `bp-assets`, `bp-testing` dùng `hero` loại `tree` nên vẫn chưa hiện trong Explorer.
 - Thêm “Bước trước”, “Bước sau” và nút “Ngắt dòng”. Trang có một file thì ẩn cây file. Trên mobile, code nằm ngay dưới các bước.
