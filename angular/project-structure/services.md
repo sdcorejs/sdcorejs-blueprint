@@ -229,7 +229,9 @@ Khi tạo, page cấp một `Idempotency-Key` cho một ý định ghi và giữ
 
 Khi tạo, 409 có nhiều nguyên nhân. Không suy ra nguyên nhân chỉ từ status 409. Đọc `code` trong thân lỗi theo [bảng mã khi tạo sản phẩm](../../nestjs/product.md#tạo-sửa-và-xóa) rồi hướng dẫn đúng cách phục hồi. `INTENT` mời kiểm tra danh sách, `CODE` mời nhập mã khác rồi lưu lại với cùng khóa, `STALE_VIEW` mời tải lại trang. Khi thiếu `code` hoặc gặp mã lạ, hiện một câu chung nêu cả ba cách. Trong mọi trường hợp, giữ nội dung đã nhập.
 
-Consumer khóa thao tác lưu khi xung đột, đọc lại bản ghi và hiển thị phiên bản mới bên cạnh form. Khi đọc lỗi, chỉ thử lại GET. Người dùng có thể sao chép phần muốn giữ rồi chủ động bỏ bản nháp để dùng dữ liệu mới. Lần lưu tiếp theo dùng phiên bản vừa chấp nhận. Khóa trong bộ nhớ của form chỉ bảo vệ lần thử lại trong cùng form.
+Khi sửa, xử lý riêng 409 và 412. 412 báo đã có phiên bản mới nên cần đối chiếu. 409 từ NestJS Product báo phiên đã đổi hoặc mã gửi lên khác mã đã lưu. Khi đó bản ghi có thể chưa có phiên bản nào mới hơn. Không đọc lại bản ghi để đối chiếu khi nhận 409. Giữ bản nháp, mời người dùng sao chép nội dung cần giữ rồi tải lại trang. Mọi nguyên nhân có cùng cách phục hồi nên form không cần đọc `code`. Nếu API của consumer báo lệch phiên bản bằng 409, xử lý theo hợp đồng của API đó.
+
+Khi nhận 412, consumer khóa thao tác lưu, đọc lại bản ghi và hiển thị phiên bản mới bên cạnh form. Khi đọc lỗi, chỉ thử lại GET. Người dùng có thể sao chép phần muốn giữ rồi chủ động bỏ bản nháp để dùng dữ liệu mới. Lần lưu tiếp theo dùng phiên bản vừa chấp nhận. Khóa trong bộ nhớ của form chỉ bảo vệ lần thử lại trong cùng form.
 
 Service trả lỗi HTTP cho consumer/interceptor xử lý, không đổi lỗi thành mảng rỗng hoặc success giả. Với detail/update có ID, resolver hoặc cơ chế tương đương gọi service của entity để tải dữ liệu trước activation và chuyển lỗi theo [Routes](routes.md). Page nhận entity đã tải, không gọi lại cùng API khi khởi tạo. Loading điều hướng thuộc Application/route; loading tác vụ, dirty state, notification và điều hướng sau lưu thuộc page/drawer theo UI patterns.
 
@@ -289,3 +291,4 @@ Các lời gọi trên chỉ minh họa tham số; caller phải subscribe hoặ
 - Lỗi HTTP được giữ để consumer xử lý.
 - Khi lưu mà hết thời gian chờ, mất kết nối hoặc nhận 5xx, form giữ bản nháp, báo chưa xác nhận và không tự gửi lại. Lần gửi lại dùng cùng khóa hoặc cùng phiên bản. Với 4xx, form báo không lưu được.
 - Khi tạo nhận 409, form hướng dẫn theo `code`, dùng câu chung khi thiếu hoặc lạ `code` và giữ nội dung đã nhập.
+- Khi sửa nhận 412, form mời đối chiếu với phiên bản mới. Khi sửa nhận 409, form mời tải lại trang, không đọc lại bản ghi và giữ nội dung đã nhập.

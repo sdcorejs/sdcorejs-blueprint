@@ -2,6 +2,28 @@
 
 Cập nhật ngày 25/12/2026, Asia/Saigon.
 
+## Form sửa Product tách 409 khỏi 412 — 25/12/2026
+
+Nhánh `claude/angry-panini-897736`, tách từ `main` tại `0717563` (sau khi merge PR #20).
+
+- **Lỗi:** form sửa trong `validation/angular-consumer` xử lý 409 như 412. Khi phiên đổi, API trả 409 nhưng bản ghi không có phiên bản mới, nên form đọc lại rồi báo “Chưa tải được phiên bản mới” và khóa nút Lưu. Người dùng không biết cần tải lại trang.
+- **Sửa:** chỉ 412 mới khóa lưu và mời đối chiếu. Mọi 409 khi sửa hiện một câu mời sao chép nội dung cần giữ rồi tải lại trang, qua `updateErrorMessage` trong `features/product/save-error.ts`. Form không đọc lại bản ghi và giữ bản nháp.
+- **Không công bố thêm `code`:** khi sửa, 409 chỉ có thể do phiên đã đổi hoặc mã gửi lên khác mã đã lưu. Cả hai có cùng cách phục hồi nên form không cần phân biệt. API không đổi.
+- **Quy tắc:** `angular/project-structure/services.md` và `nestjs/product.md`, cùng hai trang `bp-services`, `nest-product`. Không đổi block code.
+- **Bài mới:** 3 ca trong `save-outcome.e2e-spec.ts`, một bài trong `test/product.test.mjs` và một bài liên ứng dụng trong `e2e/product.spec.mjs` của `validation/nestjs-consumer`. Không đổi assertion cũ.
+
+### Kiểm tra đã chạy
+
+Chạy trên Windows, Node 26.13.0, máy đang tải 100% CPU. Các phần của `check` được chạy riêng, một số phần chạy song song.
+
+- Bài mới trên bản build cũ của form: cả 3 ca trượt vì hiện “Chưa tải được phiên bản mới”.
+- Angular: kiểm kiểu E2E, unit 14/14, build AOT và kiểm bundle đạt. E2E 85/85, gồm 3 ca mới.
+- NestJS: build, lint, `product` 11/11 đạt. `api`, `architecture`, `inventory`, `operations` đạt. `preflight` trượt hai bài chỉ vì `NODE_VERSION`, do máy dùng Node 26.
+- Liên ứng dụng: 11/11 trong một lượt, gồm bài mới. Chạy với `--timeout=240000` trên dòng lệnh vì PostgreSQL tạm khởi động chậm khi máy quá tải, không đổi cấu hình. Dùng lại bản build Next.js của lần trước vì block code React và Next.js không đổi.
+- Site: `check:sync` PASS với 53 trang, 33 thư mục, 46 Markdown và 109 block example. Unit 25/25. Build PASS. E2E: 154 đạt, 10 bỏ qua.
+
+Chưa chạy: Node 24, Linux và E2E riêng của Next.js.
+
 ## Form tạo Product phân biệt ba nguyên nhân 409 — 25/12/2026
 
 Nhánh `claude/angry-panini-897736`, tách từ `main` tại `52f74c8`.
@@ -26,7 +48,7 @@ Chưa chạy: Node 24, Linux và E2E riêng của Next.js.
 
 ### Còn mở
 
-- Form sửa coi 409 như 412. Khi phiên đổi, API trả 409 `STALE_VIEW` nhưng form tải lại bản ghi rồi báo “Chưa tải được phiên bản mới”, trong khi người dùng cần tải lại trang. Đã tái hiện, chưa sửa.
+- Form sửa coi 409 như 412. Đã sửa, xem mục đầu tài liệu.
 
 ## Form Product Angular báo đúng khi chưa rõ kết quả lưu — 25/12/2026
 

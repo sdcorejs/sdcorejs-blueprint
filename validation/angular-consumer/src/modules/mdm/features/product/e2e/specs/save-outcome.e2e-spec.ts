@@ -136,3 +136,22 @@ test('create: a taken code can be changed and saved with the same key', async ({
   expect(keys).toEqual([keys[0], keys[0]]);
   expect([...api.records.values()].map(row => row.code)).toEqual(['NEW-011']);
 });
+
+const refusedUpdates = [
+  { reason: 'a changed session', response: { json: { code: 'STALE_VIEW' } } },
+  { reason: 'a different product code', response: { json: { code: 'CODE' } } },
+  { reason: 'an empty body', response: {} },
+];
+for (const { reason, response } of refusedUpdates) {
+  test('update: 409 with ' + reason + ' asks for a reload, not for a newer version', async ({ page, api }) => {
+    await page.route('**/api/alpha/products/one', route =>
+      route.request().method() === 'PUT' ? route.fulfill({ status: 409, ...response }) : route.fallback());
+    await submit(page, editors[1]);
+    await expect(page.getByRole('alert')).toHaveText('Chưa lưu được vì phiên hoặc sản phẩm đã thay đổi. Sao chép nội dung cần giữ rồi tải lại trang.');
+    await expect(name(page)).toHaveValue('Draft');
+    await expect(page.getByRole('button', { name: 'Thử tải lại phiên bản mới' })).toHaveCount(0);
+    // The record did not change, so there is no newer version to read.
+    expect(api.requests.filter(r => r.method === 'GET' && r.url.pathname === '/api/alpha/products/one')).toHaveLength(1);
+    expect(api.records.size).toBe(0);
+  });
+}

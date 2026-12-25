@@ -11,7 +11,7 @@ import { SdUnsavedChangesService } from '@sdcorejs/angular/services/unsaved-chan
 import { ProductService } from '../../services/product.service';
 import { PRODUCT_STATUS_OPTIONS, type ProductDetailDto, type ProductStatus } from '../../services/product.model';
 import { GeneralInformationFormComponent } from '../../components/general-information-form/general-information-form.component';
-import { saveErrorMessage } from '../../save-error';
+import { updateErrorMessage } from '../../save-error';
 
 @Component({
   selector: 'update', changeDetection: ChangeDetectionStrategy.OnPush,
@@ -112,10 +112,10 @@ export class UpdateComponent {
       }
     } catch (error) {
       if (this.#destroyRef.destroyed || this.seed() !== seed) return;
-      if (error instanceof HttpErrorResponse && [409, 412].includes(error.status)) {
+      if (error instanceof HttpErrorResponse && error.status === 412) {
         this.conflict.set(true);
         await this.loadLatest();
-      } else this.error.set(saveErrorMessage(error));
+      } else this.error.set(updateErrorMessage(error));
     } finally { this.saving.set(false); }
   }
 }
