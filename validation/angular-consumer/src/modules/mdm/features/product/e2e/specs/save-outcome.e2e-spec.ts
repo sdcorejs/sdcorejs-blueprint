@@ -96,3 +96,43 @@ test('create: changing the draft after a lost response keeps the first record', 
   await expect(name(page)).toHaveValue('Changed');
   expect([...api.records.values()].map(row => row.name)).toEqual(['Draft']);
 });
+
+const anyCause = 'Chưa tạo được sản phẩm. Đổi mã nếu mã đã dùng, kiểm tra danh sách nếu lần trước chưa rõ kết quả, hoặc tải lại trang nếu phiên đã đổi.';
+const conflicts = [
+  { reason: 'a taken code', response: { json: { code: 'CODE' } }, message: 'Mã sản phẩm đã được dùng hoặc bắt đầu bằng AUTO-. Nhập mã khác rồi bấm Lưu.' },
+  { reason: 'a changed session', response: { json: { code: 'STALE_VIEW' } }, message: 'Phiên đã thay đổi nên chưa lưu. Sao chép nội dung cần giữ rồi tải lại trang.' },
+  { reason: 'an unknown code', response: { json: { code: 'toString' } }, message: anyCause },
+  { reason: 'no code', response: { json: { message: 'conflict' } }, message: anyCause },
+  { reason: 'an HTML page', response: { contentType: 'text/html', body: '<h1>Conflict</h1>' }, message: anyCause },
+  { reason: 'an empty body', response: {}, message: anyCause },
+];
+for (const { reason, response, message } of conflicts) {
+  test('create: 409 with ' + reason + ' tells the user how to recover and keeps the draft', async ({ page, api }) => {
+    await page.route('**/api/alpha/products', route =>
+      route.request().method() === 'POST' ? route.fulfill({ status: 409, ...response }) : route.fallback());
+    await submit(page, editors[0]);
+    await expect(page.getByRole('alert')).toHaveText(message);
+    await expect(page.getByRole('textbox', { name: 'Mã sản phẩm' })).toHaveValue('NEW-010');
+    await expect(name(page)).toHaveValue('Draft');
+    expect(api.records.size).toBe(0);
+  });
+}
+
+test('create: a taken code can be changed and saved with the same key', async ({ page, api }) => {
+  const keys: string[] = [];
+  await page.route('**/api/alpha/products', async route => {
+    if (route.request().method() !== 'POST') { await route.fallback(); return; }
+    keys.push(route.request().headers()['idempotency-key']);
+    if (keys.length === 1) await route.fulfill({ status: 409, json: { code: 'CODE' } });
+    else await route.fallback();
+  });
+  await submit(page, editors[0]);
+  await expect(page.getByRole('alert')).toContainText('Nhập mã khác');
+  await page.getByRole('textbox', { name: 'Mã sản phẩm' }).fill('NEW-011');
+  await page.clock.runFor(301);
+  await save(page).click();
+  await expect(page).toHaveURL('/alpha/product/created');
+  expect(keys[0]).toBeTruthy();
+  expect(keys).toEqual([keys[0], keys[0]]);
+  expect([...api.records.values()].map(row => row.code)).toEqual(['NEW-011']);
+});

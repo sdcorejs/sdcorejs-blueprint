@@ -79,6 +79,16 @@
         68,
         74,
         75
+      ],
+      "callouts": [
+        {
+          "kind": "info",
+          "text": "Khi tạo, 409 trả một trong ba `code`: `INTENT` cần kiểm tra danh sách, `CODE` cần nhập mã khác, `STALE_VIEW` cần tải lại trang. Lần gửi bị từ chối không ghi gì."
+        },
+        {
+          "kind": "tip",
+          "text": "So trùng mã không phân biệt hoa thường và tính cả sản phẩm đã xóa mềm, nên mã có thể bị trùng dù không thấy trong danh sách."
+        }
       ]
     },
     {

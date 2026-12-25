@@ -105,3 +105,30 @@ test('reader can watch stock but cannot edit or archive in either UI', async ({ 
   await expect(page.getByText('Xóa sản phẩm', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Cập nhật', { exact: true })).toHaveCount(0);
 });
+
+test('Angular create explains a taken code and a changed session', async ({ page, context }) => {
+  await open(context, 'b-editor');
+  await page.goto(angular + '/create');
+  const code = page.getByRole('textbox', { name: 'Mã sản phẩm' });
+  const alert = page.getByRole('alert');
+  await code.fill('tao');
+  await name(page).fill('Táo xanh');
+  await save(page);
+  await expect(alert).toContainText('Nhập mã khác');
+  await code.fill('SP-409');
+  await api.db.query("UPDATE app_sessions SET scope=gen_random_uuid() WHERE tenant='b' AND actor='editor'");
+  // SdButton ignores a second click within 300 ms. A stale session never stores, so clicking again is safe.
+  await expect(async () => {
+    await save(page);
+    await expect(alert).toContainText('tải lại trang', { timeout: 2000 });
+  }).toPass();
+  await expect(name(page)).toHaveValue('Táo xanh');
+  page.once('dialog', dialog => dialog.accept());
+  await page.reload();
+  await code.fill('SP-409');
+  await name(page).fill('Táo xanh');
+  await save(page);
+  await expect(page).toHaveURL(/product\/\d+$/);
+  const rows = await api.db.query("SELECT name FROM mdm_products WHERE tenant='b' AND code='SP-409'");
+  expect(rows).toEqual([{ name: 'Táo xanh' }]);
+});
