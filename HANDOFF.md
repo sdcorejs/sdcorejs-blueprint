@@ -1,6 +1,40 @@
 # Handoff — SDCoreJS Blueprint
 
-Cập nhật ngày 24/12/2026, Asia/Saigon.
+Cập nhật ngày 25/12/2026, Asia/Saigon.
+
+## Bốn điểm còn thiếu của NestJS — 25/12/2026
+
+Nhánh `claude/eloquent-jang-0151b4`, tách từ `main` tại `9f5a30a`. Bốn điểm đã tái hiện trên `main` trước khi sửa, phương án do người dùng duyệt.
+
+- **Kiểm tra sức khỏe** (`nestjs/operations.md`, `nestjs/identity.md`): `/health/live` không chạm cơ sở dữ liệu. `/health/ready` kiểm kết nối và danh sách migration, trả 503 với mã `NOT_READY`. Hai endpoint này là ngoại lệ duy nhất không cần phiên, đánh dấu bằng `@Public()`. Không dùng `showMigrations()` của TypeORM vì hàm này tạo bảng khi thiếu.
+- **Hết thời gian chờ** (`nestjs/http.md`): không lấy được kết nối, hết thời gian chờ khóa hoặc deadlock trả 503 với mã `BUSY` và `Retry-After: 3`. Mất kết nối giữa chừng và `statement_timeout` vẫn trả 500. Hai giao diện không đổi cách xử lý, vẫn coi 503 là chưa xác nhận và không tự gửi lại.
+- **Danh mục Sales** (`nestjs/persistence.md`, `nestjs/sales.md`, `react/project-structure/order-editor.md`, `react/nextjs/sales.md`, `angular/order-editor.md`): trả `hasMore`, form báo tại ô chọn. `GET /sales/directory?order=<uuid>` luôn kèm khách hàng và mặt hàng của đơn. Trước đó, đơn có mặt hàng bị đẩy khỏi 500 dòng không duyệt được từ giao diện. Gateway Angular và API SQLite đổi theo.
+- **Khóa tạo sản phẩm** (`nestjs/product-data.md`): migration `product-receipt-age.ts` thêm `created_at` và chỉ mục, bản API trước vẫn ghi được. Lệnh `node dist/main.js prune` xóa theo lô khóa cũ hơn 30 ngày.
+
+Site: thêm bước ở cuối năm trang `nest-operations`, `nest-http`, `nest-persistence`, `nest-product-data`, `nest-identity` để địa chỉ các bước cũ không đổi. Thêm thư mục `infrastructure/health/` vào sơ đồ. Sửa `range` của `modules/` và `product/` trên sơ đồ, vốn đã lệch ba dòng từ trước.
+
+### Kiểm tra đã chạy
+
+Chạy trên Windows, Node 26.13.0, PostgreSQL nhúng. Máy tải 85–100% CPU do phiên khác.
+
+- Site: `check:sync` PASS với 53 trang, 33 thư mục, 46 Markdown và 109 block example. Unit 25/25. Build PASS. Playwright 154 ca đạt, 10 ca bỏ qua theo viewport, nới thời gian chờ bằng tham số dòng lệnh.
+- NestJS: build và lint PASS. Chạy cả bộ 38/40. Hai bài `preflight` trượt vì máy dùng Node 26. Với hai frontend: 9/9, gồm hai ca mới cho đơn có mặt hàng ngoài giới hạn.
+- API dùng chung 4/4. React foundation 11/11. Next.js build PASS, E2E 37/38. SPA build PASS, E2E 6/6.
+- Angular: foundation PASS. Kiểm kiểu E2E PASS. Unit 14/14. Build AOT PASS. E2E 58/58.
+- Bài mới về khóa kho, cạn pool, danh mục NestJS, danh mục SQLite và thông báo trên form đều trượt trên bản cũ. Bài health và dọn khóa chưa chạy trên bản cũ. Bản cũ trả 404 cho `/health` và không có cột `created_at`.
+- Đoạn kiểm readiness trong `check-image.sh` đã chạy với API cục bộ. Tài khoản chỉ có quyền đọc bảng `migrations` vẫn nhận 200.
+
+Chưa đạt hoặc chưa chạy:
+
+- `npm run check` của NestJS chưa thoát mã 0 trên máy này. Ngoài `preflight`, `embedded-postgres` dừng PostgreSQL bằng `taskkill /t`, PostgreSQL kịp sinh lại tiến trình con và giữ thư mục tạm (`EBUSY`), có lúc làm Node không thoát. Kết quả cả bộ và E2E hai frontend ở trên dùng một preload tạm ngoài repo: chỉ dừng tiến trình chính, thử lại khi xóa thư mục và bỏ `fsync`. Lượt E2E 9/9 còn dùng cấu hình Playwright tạm ngoài repo với thời gian chờ dài hơn, cùng bài và cùng assertion. Với cấu hình của repo, lượt gần nhất không có preload đạt 7/9, hai ca trượt vì `EBUSY` ở bước dọn. Lượt có preload đạt 6 ca rồi hết 45 giây khi khởi động PostgreSQL.
+- Ca Next.js `ambiguous create is replayed once across navigation` trượt khi trang danh sách tải chậm. Bài kiểm bấm chữ “Tạo sản phẩm” khi còn ở trang cũ, trùng với tiêu đề trang. Làm chậm phản hồi danh sách 2,5 giây thì `main` cũng trượt giống hệt. Dữ liệu vẫn chỉ ghi một lần. Chưa sửa.
+- `check:image` chưa chạy vì máy không có Docker. Node 24 và image chờ CI.
+
+### Còn mở
+
+- Mẫu nhận biết hết thời gian chờ của pool theo thông báo của `pg`, vì lỗi này không có mã. Chạy lại bài cạn pool khi nâng `pg`.
+- Thời hạn 30 ngày là mặc định của mẫu. Dự án phải đối chiếu với thời gian sống tối đa của phiên.
+- Form tạo và sửa Product trong `validation/angular-consumer` báo “Không thể lưu” cho mọi lỗi 5xx, kể cả khi server có thể đã ghi.
 
 ## Sửa lỗi Blueprint sau review — 24/12/2026
 
@@ -48,8 +82,7 @@ Bài E2E cũ đổi cách tìm từ nút sang liên kết theo quy tắc mới. 
 
 ### Còn mở
 
-- `product_creates` không có thời điểm tạo nên chưa dọn được khóa cũ. Danh mục Sales cắt ở 500 dòng mà không báo.
-- NestJS chưa có endpoint kiểm tra sức khỏe. Hết thời gian chờ khóa kho hoặc chờ kết nối cơ sở dữ liệu vẫn trả 500, nay tra được nguyên nhân trong log.
+- Bốn điểm của NestJS từng ghi ở đây (khóa tạo sản phẩm, danh mục 500 dòng, kiểm tra sức khỏe, lỗi hết thời gian chờ) đã xử lý ngày 25/12/2026.
 - Mẫu route Angular chưa được kiểm chứng cùng guard thật. Trang đơn hàng Angular còn dùng `fetch` trực tiếp.
 - Năm quy ước Angular còn ở trạng thái bản nháp. React chưa có tài liệu ESLint và CSP.
 

@@ -26,6 +26,16 @@ Guard chung áp dụng cho mọi endpoint của ví dụ. Chỉ sau khi tìm th�
 
 Phiên là nguồn duy nhất để tính hai tập quyền riêng cho `GET /permissions` và `VerifiedPermissionGuard`. Guard toàn cục kiểm token trước. Guard Product đối chiếu `@HasPermission` sau đó, trước khi controller xử lý DTO. Dùng ID do middleware gắn lên response để nối log HTTP với audit. Bỏ qua các header tự khai quyền, tenant và request ID.
 
+Mọi endpoint mặc định cần phiên. `@Public()` là ngoại lệ tường minh cho [hai endpoint kiểm tra sức khỏe](operations.md#kiểm-tra-sức-khỏe). Không gắn `@Public()` cho endpoint đọc hoặc ghi dữ liệu nghiệp vụ.
+
+<!-- example: src/shared/decorators/public.decorator.ts -->
+```ts
+import { SetMetadata } from '@nestjs/common';
+
+export const IS_PUBLIC = 'isPublic';
+export const Public = () => SetMetadata(IS_PUBLIC, true);
+```
+
 <!-- example: src/modules/identity/features/session/session.module.ts -->
 ```ts
 import { createHash } from 'node:crypto';
@@ -33,10 +43,11 @@ import {
   ConflictException, Controller, Delete, ForbiddenException, Get, HttpCode, Injectable, Module, Res,
   UnauthorizedException, type CanActivate, type ExecutionContext,
 } from '@nestjs/common';
-import { APP_GUARD } from '@nestjs/core';
+import { APP_GUARD, Reflector } from '@nestjs/core';
 import { ContextService } from '@sdcorejs/nestjs';
 import type { Request, Response } from 'express';
 import { DataSource, type EntityManager } from 'typeorm';
+import { IS_PUBLIC } from '../../../../shared/decorators/public.decorator';
 
 export type Actor = Readonly<{
   tenant: string; actor: string; role: 'author' | 'approver' | null; scope: string;
@@ -111,8 +122,9 @@ export class Identity {
 
 @Injectable()
 class SessionGuard implements CanActivate {
-  constructor(private readonly identity: Identity) {}
+  constructor(private readonly identity: Identity, private readonly reflector: Reflector) {}
   async canActivate(context: ExecutionContext) {
+    if (this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, [context.getHandler(), context.getClass()])) return true;
     const http = context.switchToHttp();
     const req = http.getRequest<Request>();
     const response = http.getResponse<Response>();
@@ -166,6 +178,7 @@ Kiểm tra phiên khi vào request và kiểm tra lại trong giao dịch sau kh
 ## Nghiệm thu
 
 - [ ] API chỉ kiểm mã A, giao diện chỉ nhận mã C và nhóm G chỉ cấp những quyền đã khai báo.
+- [ ] Ngoài hai endpoint kiểm tra sức khỏe, mọi endpoint từ chối request thiếu phiên.
 - [ ] Hai tenant trùng mã đơn vẫn đọc đúng dữ liệu khi gọi đồng thời.
 - [ ] Từ chối phiên cũ, phiên đã thu hồi và hành động tự duyệt.
 - [ ] Từ chối truy cập Sales khi phiên chỉ có quyền Product và ngược lại.

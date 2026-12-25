@@ -2,7 +2,7 @@
 
 ## Khởi động an toàn
 
-Đọc môi trường tại điểm khởi động, báo tên trường sai và dừng trước khi listen. Secret lấy từ môi trường của host, không ghi URL, token hoặc body vào log. Khi dừng, in thông báo của `StartupError` vì chỉ chứa tên trường. Với lỗi khác, ghi tên, mã lỗi và vị trí theo [quy tắc log lỗi](http.md#mã-lỗi-và-cách-phục-hồi), ví dụ `ECONNREFUSED` khi không kết nối được PostgreSQL. Dùng tài khoản triển khai khi gọi `node dist/main.js migrate`. Sau khi migration hoàn tất, chạy `node dist/main.js` với tài khoản API và `node dist/main.js notify` với tài khoản worker. Mẫu dùng CommonJS trên Node 24, mặc định bind loopback. Đặt TLS và giới hạn lưu lượng tại gateway.
+Đọc môi trường tại điểm khởi động, báo tên trường sai và dừng trước khi listen. Secret lấy từ môi trường của host, không ghi URL, token hoặc body vào log. Khi dừng, in thông báo của `StartupError` vì chỉ chứa tên trường. Với lỗi khác, ghi tên, mã lỗi và vị trí theo [quy tắc log lỗi](http.md#mã-lỗi-và-cách-phục-hồi), ví dụ `ECONNREFUSED` khi không kết nối được PostgreSQL. Dùng tài khoản triển khai khi gọi `node dist/main.js migrate`. Sau khi migration hoàn tất, chạy `node dist/main.js` với tài khoản API. Dùng tài khoản worker cho `node dist/main.js notify` và `node dist/main.js prune`, lệnh dọn [khóa tạo sản phẩm](product-data.md#thời-hạn-khóa-tạo-sản-phẩm) quá thời hạn. Mẫu dùng CommonJS trên Node 24, mặc định bind loopback. Đặt TLS và giới hạn lưu lượng tại gateway.
 
 <!-- example: src/configurations/environment.config.ts -->
 ```ts
@@ -37,6 +37,7 @@ import { Outbox } from './infrastructure/outbox/outbox.module';
 import { NotificationClient } from './integrations/notification/notification.client';
 import { failure } from './shared/diagnostics/failure';
 import { deliver } from './workers/outbox.worker';
+import { pruneReceipts } from './workers/receipts.worker';
 
 export async function main(env: NodeJS.ProcessEnv, mode = 'serve') {
   const { DATABASE_URL: url, HOST, PORT } = environment(env);
@@ -47,12 +48,13 @@ export async function main(env: NodeJS.ProcessEnv, mode = 'serve') {
     catch (error) { await app.close(); throw error; }
     return app;
   }
-  if (mode !== 'migrate' && mode !== 'notify') throw new StartupError('Unknown command');
+  if (!['migrate', 'notify', 'prune'].includes(mode)) throw new StartupError('Unknown command');
   const db = await new DataSource({ type: 'postgres', url, migrations, synchronize: false,
-    extra: { max: 2, connectionTimeoutMillis: 3000, statement_timeout: mode === 'notify' ? 5000 : 60000 },
+    extra: { max: 2, connectionTimeoutMillis: 3000, statement_timeout: mode === 'migrate' ? 60000 : 5000 },
   }).initialize();
   try {
     if (mode === 'migrate') await db.runMigrations({ transaction: 'all' });
+    else if (mode === 'prune') console.info(JSON.stringify(await pruneReceipts(db)));
     else {
       const client = new NotificationClient(new URL(env.NOTIFICATION_URL ?? ''), env.NOTIFICATION_TOKEN ?? '');
       const result = await deliver(new Outbox(db), client);
@@ -69,6 +71,47 @@ if (require.main === module) {
     process.exitCode = 1;
   });
 }
+```
+
+## Kiểm tra sức khỏe
+
+| Endpoint | Trả lời câu hỏi | Khi không đạt |
+| --- | --- | --- |
+| `GET /health/live` | Tiến trình còn phục vụ HTTP không | Khởi động lại tiến trình |
+| `GET /health/ready` | Có kết nối PostgreSQL và đủ migration chưa | Ngừng chuyển request tới, không khởi động lại |
+
+Không kiểm cơ sở dữ liệu trong liveness. Khi PostgreSQL gián đoạn, khởi động lại mọi tiến trình API chỉ làm tăng tải lúc phục hồi. Readiness so danh sách migration của bản đang chạy với bảng `migrations`, nên bản mới chưa nhận request khi migration chưa xong. Bản cũ vẫn sẵn sàng khi database đã có thêm migration mới. Không gọi `showMigrations()` của TypeORM trong probe, vì hàm này tạo bảng khi thiếu. Tài khoản API chỉ cần quyền đọc bảng `migrations`.
+
+Hai endpoint không cần phiên nên chỉ trả trạng thái chung, không nêu tên migration hoặc lỗi kết nối. Tra nguyên nhân bằng request ID trong log. Không mở `/health` qua gateway công khai.
+
+Readiness dùng chung pool với API nên có thể chờ kết nối tới 3 giây. Đặt thời gian chờ của probe dài hơn mức này. Chỉ ngừng chuyển request sau vài lần không đạt liên tiếp, ví dụ 3 lần cách nhau 10 giây, để một đợt tải ngắn không loại mọi tiến trình cùng lúc.
+
+<!-- example: src/infrastructure/health/health.module.ts -->
+```ts
+import { Controller, Get, Module, ServiceUnavailableException } from '@nestjs/common';
+import { DataSource } from 'typeorm';
+import { Public } from '../../shared/decorators/public.decorator';
+
+@Public()
+@Controller('health')
+class HealthController {
+  constructor(private readonly db: DataSource) {}
+
+  @Get('live')
+  live() { return { status: 'ok' }; }
+
+  @Get('ready')
+  async ready() {
+    const expected = this.db.migrations.map(migration => migration.name ?? migration.constructor.name);
+    const applied = await this.db.query<{ name: string }[]>('SELECT name FROM migrations WHERE name=ANY($1)', [expected])
+      .catch((cause: unknown) => { throw new ServiceUnavailableException('NOT_READY', { cause }); });
+    if (new Set(applied.map(row => row.name)).size < expected.length) throw new ServiceUnavailableException('NOT_READY');
+    return { status: 'ok' };
+  }
+}
+
+@Module({ controllers: [HealthController] })
+export class HealthModule {}
 ```
 
 ## Outbox và chủ giao dịch
@@ -256,6 +299,7 @@ Distroless Node có sẵn entrypoint. Ví dụ xóa entrypoint và thêm Node v�
 ## Nghiệm thu
 
 - [ ] Sai cấu hình chặn khởi động và log nêu đúng tên trường. Mất kết nối PostgreSQL để lại mã lỗi.
+- [ ] Mất kết nối hoặc thiếu migration làm readiness trả 503, liveness vẫn trả 200. Cả hai không cần phiên và không lộ chi tiết.
 - [ ] Migration là job riêng, API không tự đồng bộ schema.
 - [ ] Thất bại ghi outbox không để lại thay đổi kho, đơn hay audit.
 - [ ] Thử người nhận lỗi, hai worker cạnh tranh, lease hết hạn và ngưỡng dừng tự động.

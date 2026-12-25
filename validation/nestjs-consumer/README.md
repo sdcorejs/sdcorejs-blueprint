@@ -4,7 +4,7 @@ Dùng Node 24, tài khoản thường, Linux x64 hoặc môi trường có binar
 
 ## Kiểm chứng image từ Markdown
 
-Từ root, sau khi cài dependency, chạy `npm --prefix validation/nestjs-consumer run check:image` trên Linux với Docker và Bash. Lệnh trích [Dockerfile](../../nestjs/operations.md#image-nestjs-tối-giản), build image và kiểm tra Node, UID, thành phần runtime, migration, worker với outbox rỗng và HTTP 401 khi gọi API thiếu phiên. PostgreSQL chỉ dùng dữ liệu tạm trong mạng nội bộ của bài kiểm thử. Các tiến trình dùng chung tài khoản cho fixture này. Khi triển khai thật, tách tài khoản, quét image phát hành và kiểm tra luồng nâng cấp riêng.
+Từ root, sau khi cài dependency, chạy `npm --prefix validation/nestjs-consumer run check:image` trên Linux với Docker và Bash. Lệnh trích [Dockerfile](../../nestjs/operations.md#image-nestjs-tối-giản), build image và kiểm tra Node, UID, thành phần runtime, migration, worker với outbox rỗng, readiness và HTTP 401 khi gọi API thiếu phiên. PostgreSQL chỉ dùng dữ liệu tạm trong mạng nội bộ của bài kiểm thử. Các tiến trình dùng chung tài khoản cho fixture này. Khi triển khai thật, tách tài khoản, quét image phát hành và kiểm tra luồng nâng cấp riêng.
 
 Thêm `-- --scan` để quét cùng image theo ID như job `image` trong CI. Cần Linux x64, Docker socket mặc định, curl, tar và sha256sum. Script đối chiếu checksum Trivy, kiểm tra thời điểm cập nhật dữ liệu trong vòng 24 giờ, revision, gói Debian và hai gói NestJS. Lưu báo cáo JSON, metadata scanner và biên nhận ở `test-results/trivy/`. CI lưu artifact trong 7 ngày. Hậu tố `-dirty` báo có thay đổi cục bộ. `REVIEW_REQUIRED` cần xem xét cả khi chưa có bản vá. CI thành công chỉ xác nhận đã kiểm chứng image và kiểm kê hợp lệ.
 
@@ -20,7 +20,7 @@ npm --prefix validation/nestjs-consumer run check
 
 Sau build, `npm --prefix validation/nestjs-consumer run lint` kiểm tra các import bằng cấu hình ESLint trích cùng nguồn. Xem [test kiến trúc](test/architecture.test.mjs), [nâng schema và Product](test/product.test.mjs), [policy, migration, rollback và chuyển phát HTTP](test/operations.test.mjs). Bộ thử khởi động PostgreSQL riêng theo file và dùng địa chỉ loopback cho bên nhận thông báo.
 
-Mẫu có lệnh `migrate`, `start` và `notify` sau build. Chỉ trỏ DATABASE_URL vào DB thử nghiệm do bạn quản lý. Chạy migration trước khi start. API mặc định nghe 127.0.0.1 cổng 3000. Host cấp phiên và quyền. Job notify cần NOTIFICATION_URL và NOTIFICATION_TOKEN của receiver thử nghiệm. Xem [vận hành](../../nestjs/operations.md). Bộ test tự tạo phiên, không cần chạy ba lệnh này.
+Mẫu có lệnh `migrate`, `start`, `notify` và `prune` sau build. Chỉ trỏ DATABASE_URL vào DB thử nghiệm do bạn quản lý. Chạy migration trước khi start. API mặc định nghe 127.0.0.1 cổng 3000. Host cấp phiên và quyền. Job notify cần NOTIFICATION_URL và NOTIFICATION_TOKEN của receiver thử nghiệm. Xem [vận hành](../../nestjs/operations.md). Bộ test tự tạo phiên, không cần chạy các lệnh này.
 
 ## Tích hợp hai frontend
 

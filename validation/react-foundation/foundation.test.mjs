@@ -114,6 +114,17 @@ test('sales validates 500 lines, rounds per line and rejects duplicates and wron
   }
 });
 
+test('a cut directory is announced where the user picks, and an older API stays readable', () => {
+  const { catalog, order } = orderFixture();
+  const render = data => renderToStaticMarkup(createElement(orderUI.OrderForm, { catalog: data, initial: order, persist: async () => order }));
+  const read = hasMore => sales.readCatalog({ ...catalog, hasMore });
+  assert.deepEqual(read(undefined).hasMore, { customers: false, items: false });
+  assert.doesNotMatch(render(read(undefined)), /có thể còn/);
+  const cut = render(read({ customers: true, items: true }));
+  assert.match(cut, /Đang hiện 1 khách hàng\. Danh mục có thể còn khách hàng khác\./);
+  assert.match(cut, /Chỉ tìm trong 2 mặt hàng đang hiện\. Danh mục có thể còn mặt hàng khác\./);
+});
+
 test('the editor preserves valid text across steps and ignores commands during a write', async () => {
   const { catalog, order } = orderFixture();
   const gate = Promise.withResolvers();

@@ -15,7 +15,7 @@ Một người lập đơn trên Next.js. Một người khác mở đơn bằng
 | Lập, gửi, duyệt và gửi lại | [Giao dịch Sales](sales.md) |
 | Nâng schema và tổ chức entity, mapper, repository | [Dữ liệu Product](product-data.md) |
 | Tạo, đọc, sửa, xóa từ hai giao diện | [Product](product.md) |
-| Cấu hình theo môi trường, gửi sự kiện duyệt và thử lại | [Tích hợp và worker](operations.md) |
+| Cấu hình theo môi trường, kiểm tra sức khỏe, gửi sự kiện duyệt và thử lại | [Tích hợp và worker](operations.md) |
 | Cưỡng chế hướng phụ thuộc và phạm vi cấu hình | [ESLint](conventions/eslint.md) |
 | Vận hành và kiểm chứng từ trình duyệt | [Kiểm thử](testing.md) |
 | Chuyển ứng dụng hiện hữu và diễn tập quay lui | [Hướng dẫn nâng cấp](migration.md) |

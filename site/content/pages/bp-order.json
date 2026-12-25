@@ -39,10 +39,10 @@
         0
       ],
       "lines": [
-        101,
-        103,
-        106,
-        107
+        107,
+        109,
+        112,
+        113
       ]
     },
     {
@@ -54,31 +54,33 @@
         1
       ],
       "lines": [
-        43,
-        45,
-        49,
-        51,
+        46,
+        48,
         52,
         54,
         55,
-        61
+        57,
+        58,
+        64
       ]
     },
     {
       "title": "Chọn hàng",
       "ref": "angular/order-editor.md#bảng-và-drawer",
-      "text": "Mở dialog bằng bàn phím, tìm kiếm và thêm sản phẩm. Escape chỉ đóng bộ chọn.",
+      "text": "Mở dialog bằng bàn phím, tìm kiếm và thêm sản phẩm. Escape chỉ đóng bộ chọn. Báo khi danh mục còn mặt hàng chưa hiện.",
       "file": "source-1",
       "focus": [
         2
       ],
       "lines": [
-        88,
-        89,
-        90,
+        91,
         92,
         93,
-        94
+        94,
+        95,
+        98,
+        99,
+        100
       ]
     },
     {
@@ -90,22 +92,22 @@
         3
       ],
       "lines": [
-        64,
         67,
-        71,
-        73,
+        70,
         74,
         76,
         77,
+        79,
         80,
-        81,
-        82
+        83,
+        84,
+        85
       ]
     },
     {
       "title": "Mở đơn trực tiếp",
       "ref": "angular/order-editor.md#mở-đơn-trực-tiếp",
-      "text": "Host cấp đăng ký dirty theo trang, kiểm tra quyền và ID, hủy lượt đọc khi rời trang. Mở lại bằng liên kết theo đường dẫn hiện tại.",
+      "text": "Host cấp đăng ký dirty theo trang, kiểm tra quyền và ID, hủy lượt đọc khi rời trang. Gửi mã đơn khi tải danh mục để có đủ mặt hàng của đơn. Mở lại bằng liên kết theo đường dẫn hiện tại.",
       "file": "source-2",
       "focus": [
         4

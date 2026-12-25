@@ -35,15 +35,15 @@
       "lines": [
         5,
         6,
-        8,
-        10,
-        13
+        9,
+        11,
+        14
       ]
     },
     {
       "title": "Mở đơn",
       "ref": "react/nextjs/sales.md#dữ-liệu-chính-và-lịch-sử",
-      "text": "SSR tải danh mục và đơn. Chỉ stream lịch sử trong Suspense để lỗi vùng phụ không làm mất form.",
+      "text": "SSR tải danh mục kèm mã đơn để có đủ mặt hàng của đơn, rồi tải đơn. Chỉ stream lịch sử trong Suspense để lỗi vùng phụ không làm mất form.",
       "file": "source-2",
       "focus": [
         1

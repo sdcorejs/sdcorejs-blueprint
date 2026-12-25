@@ -20,7 +20,8 @@ Phần Product phục vụ mẫu React/Next. Angular minh họa GET paging và D
 
 | Request | Điều kiện |
 | --- | --- |
-| GET /sales/directory | Danh mục tối đa 500 khách hàng và 500 sản phẩm có giá, số tồn và scope công khai |
+| GET /sales/directory | Danh mục tối đa 500 khách hàng và 500 sản phẩm có giá, `hasMore` khi bị cắt, số tồn và scope công khai |
+| GET /sales/directory?order=:id | Như trên, thêm khách hàng và sản phẩm của đơn. Cùng quyền đọc đơn |
 | GET /sales/:id | UUID, đúng tenant, chủ đơn hoặc người duyệt được xem đơn đã gửi |
 | PUT /sales/:id | Header X-View-Scope đúng phiên. Body có version, command và dữ liệu order khi lập |
 | GET /sales/:id/history | Cùng quyền đọc. Chỉ trả phiên bản, thao tác và thời gian |

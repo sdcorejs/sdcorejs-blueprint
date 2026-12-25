@@ -64,9 +64,9 @@
       ],
       "file": "mdm",
       "lines": [
-        13,
-        14,
-        25
+        10,
+        11,
+        40
       ]
     },
     {
@@ -102,6 +102,31 @@
         35,
         36,
         39
+      ]
+    },
+    {
+      "title": "Báo khi cắt danh mục",
+      "ref": "nestjs/persistence.md#tra-cứu-mdm",
+      "text": "Lấy thêm một dòng để biết còn dữ liệu rồi trả `hasMore`. Khi mở đơn đã lưu, thêm khách hàng và mặt hàng của đơn còn bán được dù nằm ngoài giới hạn.",
+      "focus": [
+        1
+      ],
+      "file": "mdm",
+      "lines": [
+        16,
+        17,
+        18,
+        22,
+        23,
+        27,
+        28
+      ],
+      "callouts": [
+        {
+          "kind": "warn",
+          "text": "Không cắt danh mục mà không báo cho người dùng.",
+          "quote": "Không cắt danh mục trong im lặng."
+        }
       ]
     }
   ],

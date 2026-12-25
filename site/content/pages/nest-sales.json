@@ -141,17 +141,18 @@
     {
       "title": "Đọc nhất quán",
       "ref": "nestjs/sales.md#policy-và-truy-vấn",
-      "text": "Query service lấy danh mục và tồn từ cùng snapshot. Dùng chung quy tắc truy cập bản ghi cho chi tiết và lịch sử.",
+      "text": "Query service lấy danh mục và tồn từ cùng snapshot. Có mã đơn thì kiểm quyền đọc đơn trước rồi mới thêm mặt hàng của đơn vào danh mục. Dùng chung quy tắc truy cập bản ghi cho chi tiết và lịch sử.",
       "file": "queries",
       "focus": [
         0
       ],
       "lines": [
-        17,
         18,
         19,
-        25,
-        30
+        20,
+        21,
+        27,
+        32
       ]
     }
   ],

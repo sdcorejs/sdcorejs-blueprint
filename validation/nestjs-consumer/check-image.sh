@@ -49,14 +49,18 @@ runtime+=(--network "$key" -e DATABASE_URL)
 docker run --rm "${runtime[@]}" "$id" node dist/main.js migrate
 docker run --rm "${runtime[@]}" -e NOTIFICATION_URL=http://127.0.0.1:9000 -e NOTIFICATION_TOKEN=fixture \
   "$id" node dist/main.js notify
+docker run --rm "${runtime[@]}" "$id" node dist/main.js prune
 docker run -d --name "$key-api" --network-alias api -e HOST=0.0.0.0 "${runtime[@]}" "$id" >/dev/null
 docker run --rm --network "$key" --read-only --cap-drop ALL --security-opt no-new-privileges "$id" node -e "
   const { setTimeout: wait } = require('node:timers/promises');
   (async () => {
     for (let n = 0; n < 60; n++) {
-      const response = await fetch('http://api:3000/session', {signal: AbortSignal.timeout(2000)}).catch(() => null);
-      if (response) {
-        require('node:assert/strict').equal(response.status, 401);
+      const get = path => fetch('http://api:3000' + path, {signal: AbortSignal.timeout(5000)});
+      const ready = await get('/health/ready').catch(() => null);
+      if (ready) {
+        const check = require('node:assert/strict');
+        check.equal(ready.status, 200);
+        check.equal((await get('/session')).status, 401);
         return;
       }
       await wait(500);

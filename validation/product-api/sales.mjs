@@ -31,13 +31,24 @@ export function salesApi(db) {
   `);
   const one = (sql, ...params) => db.prepare(sql).get(...params);
   const run = (sql, ...params) => db.prepare(sql).run(...params);
-  const items = db.prepare(`SELECT CAST(p.id AS TEXT) AS id,p.name,p.quantity,prices.price
-    FROM products p JOIN prices USING(tenant,id) WHERE p.tenant=? ORDER BY p.id LIMIT 500`);
-  function directory(user, role) {
+  const priced = `SELECT CAST(p.id AS TEXT) AS id,p.name,p.quantity,prices.price
+    FROM products p JOIN prices USING(tenant,id) WHERE p.tenant=?`;
+  const items = db.prepare(priced + ' ORDER BY p.id LIMIT 501');
+  const item = db.prepare(priced + ' AND p.id=?');
+  function directory(user, role, order) {
     const rows = items.all(user.tenant);
+    const customers = db.prepare('SELECT id,name FROM customers WHERE tenant=? ORDER BY id LIMIT 501').all(user.tenant);
+    const hasMore = { customers: customers.length > 500, items: rows.length > 500 };
+    rows.splice(500);
+    customers.splice(500);
+    // An open order keeps its own rows, even beyond the limit.
+    if (order) {
+      const add = (list, id, row) => { if (row && !list.some(entry => entry.id === id)) list.push(row); };
+      add(customers, order.customerId, one('SELECT id,name FROM customers WHERE tenant=? AND id=?', user.tenant, order.customerId));
+      for (const { id } of order.lines) add(rows, id, item.get(user.tenant, id));
+    }
     return reply(200, {
-      scope: user.scope, role,
-      customers: db.prepare('SELECT id,name FROM customers WHERE tenant=? ORDER BY id LIMIT 500').all(user.tenant),
+      scope: user.scope, role, hasMore, customers,
       items: rows.map(({ id, name, price }) => ({ id, name, price })),
       stock: Object.fromEntries(rows.map(row => [row.id, row.quantity])),
     });
@@ -52,14 +63,13 @@ export function salesApi(db) {
     if (attachment !== null && (typeof attachment?.name !== 'string' ||
         !/^[\w .-]{1,80}\.txt$/i.test(attachment.name) || typeof attachment.text !== 'string' ||
         !attachment.text.trim() || attachment.text.includes('\0') || Buffer.byteLength(attachment.text) > 4096)) return null;
-    const prices = new Map(items.all(tenant).map(row => [row.id, row.price]));
     const lines = [];
     const seen = new Set();
     let total = 0;
     for (const line of input.lines) {
       if (!line || !idOf(line.id) || seen.has(line.id)) return null;
       const { id, quantity, discount } = line;
-      const price = prices.get(id);
+      const price = item.get(tenant, id)?.price;
       if (!isPrice(price) || price !== line.price || !Number.isInteger(quantity) || quantity < 1 || quantity > 10000 ||
           !Number.isInteger(discount) || discount < 0 || discount > 30) return null;
       lines.push({ id, quantity, price, discount });
@@ -115,19 +125,22 @@ export function salesApi(db) {
     const { tenant, actor } = user;
     const role = one('SELECT role FROM sales_access WHERE hash=?', user.hash)?.role;
     if (!role) return reply(403);
-    if (req.method === 'GET' && req.url === '/sales/directory') return directory(user, role);
-    const [, , id, suffix, ...extra] = req.url.split('/');
+    const lookup = /^\/sales\/directory(?:\?order=([^&]*))?$/.exec(req.url);
+    if (req.method === 'GET' && lookup && lookup[1] === undefined) return directory(user, role);
+    if (lookup && !uuid.test(lookup[1])) return reply(400);
+    const [, , id, suffix, ...extra] = lookup ? ['', '', lookup[1]] : req.url.split('/');
     if (!uuid.test(id) || extra.length || (suffix !== undefined && suffix !== 'history')) return reply(404);
     const read = () => one('SELECT * FROM sales_orders WHERE tenant=? AND id=?', tenant, id);
     const hidden = row => row && (role === 'author' ? row.author !== actor : row.status === 'draft');
     if (req.method === 'GET') {
       const row = read();
       if (!row || hidden(row)) return reply(404);
+      if (lookup) return directory(user, role, JSON.parse(row.payload));
       if (suffix === 'history') return reply(200, db.prepare(`SELECT version,action,occurredAt FROM sales_events
         WHERE tenant=? AND orderId=? ORDER BY version`).all(tenant, id));
       return reply(200, JSON.parse(row.payload));
     }
-    if (req.method !== 'PUT' || suffix) return reply(405);
+    if (req.method !== 'PUT' || suffix || lookup) return reply(405);
     if (req.headers['x-view-scope'] !== user.scope) return reply(409);
     db.exec('BEGIN IMMEDIATE');
     try {

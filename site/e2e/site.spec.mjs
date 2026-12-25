@@ -570,6 +570,8 @@ test('NestJS Explorer links Product, outbox, ESLint and the two archive clients'
     ['nest-product-data', 7, 'this.rows.updateVersioned'], ['nest-product-data', 8, 'CREATE TABLE "action-history"'],
     ['nest-product', 5, 'VerifiedPermissionGuard'], ['nest-product', 4, 'this.stock.hasAvailable'], ['nest-operations', 6, 'await client.send(event)'],
     ['nest-operations', 8, 'gcr.io/distroless/nodejs24-debian13:nonroot'], ['nest-operations', 9, 'USER 65532:65532'],
+    ['nest-operations', 10, "@Get('ready')"], ['nest-product-data', 9, 'ProductReceiptAge'], ['nest-product-data', 10, 'pruneReceipts'],
+    ['nest-http', 7, 'poolTimeouts'], ['nest-persistence', 6, 'hasMore'], ['nest-identity', 5, 'IS_PUBLIC'],
     ['nest-lint', 4, 'blueprint/module-boundaries'], ['next-rendering', 5, 'Xác nhận xóa sản phẩm'],
     ['bp-services', 6, 'this.http.delete<void>'],
   ]) {

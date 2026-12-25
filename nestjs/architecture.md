@@ -18,7 +18,9 @@ src/
       outbox.ts
       product-audit.ts
       sales-reject.ts
+      product-receipt-age.ts
   shared/
+    decorators/public.decorator.ts
     diagnostics/failure.ts
     filters/api-errors.filter.ts
   modules/
@@ -51,9 +53,13 @@ src/
         order.policy.ts
         order-query.service.ts
         change-order.use-case.ts
-  infrastructure/outbox/outbox.module.ts
+  infrastructure/
+    health/health.module.ts
+    outbox/outbox.module.ts
   integrations/notification/notification.client.ts
-  workers/outbox.worker.ts
+  workers/
+    outbox.worker.ts
+    receipts.worker.ts
 ```
 
 | Chủ sở hữu | Hợp đồng công khai | Quyết định nội bộ |
@@ -148,6 +154,7 @@ Dùng `SdCoreModule.forRoot` một lần, đặt `ContextService` trong vòng đ
 import { Module, type DynamicModule } from '@nestjs/common';
 import { SdCoreModule } from '@sdcorejs/nestjs';
 import { DatabaseModule } from './database/database.module';
+import { HealthModule } from './infrastructure/health/health.module';
 import { IdentityModule } from './modules/identity';
 import { MdmModule } from './modules/mdm';
 import { SalesModule } from './modules/sales';
@@ -167,7 +174,7 @@ export class AppModule {
             redactFields: ['price'],
           },
         }),
-        DatabaseModule.register(url),
+        DatabaseModule.register(url), HealthModule,
         IdentityModule, MdmModule, SalesModule,
       ],
     };
@@ -225,7 +232,7 @@ export async function createApi(url: string, log: Log, migrate = false) {
 
 Xem [cấu hình và tác vụ nền](operations.md) cho `main.ts`, cấu hình theo môi trường và worker. Xem [dữ liệu Product](product-data.md) cho DatabaseModule và migration.
 
-Đọc URL qua cấu hình đã kiểm tra của host, gọi `createApi(url, log)` rồi `app.listen`. Bật shutdown hooks cho tiến trình phục vụ lâu dài. Kiểm tra kết nối và trạng thái migration khi đánh giá readiness. Nếu dùng CLI TypeORM, chia sẻ danh sách migration và tách credential DDL khỏi tài khoản chạy ứng dụng. Chọn pool theo tổng số replica và hạn mức DB. Các timeout trong ví dụ cần điều chỉnh theo số đo.
+Đọc URL qua cấu hình đã kiểm tra của host, gọi `createApi(url, log)` rồi `app.listen`. Bật shutdown hooks cho tiến trình phục vụ lâu dài. [Readiness](operations.md#kiểm-tra-sức-khỏe) kiểm kết nối và trạng thái migration trước khi nhận request. Nếu dùng CLI TypeORM, chia sẻ danh sách migration và tách credential DDL khỏi tài khoản chạy ứng dụng. Chọn pool theo tổng số replica và hạn mức DB. Các timeout trong ví dụ cần điều chỉnh theo số đo.
 
 Với `@sdcorejs/nestjs` 1.4, chọn cách tích hợp theo nghiệp vụ.
 

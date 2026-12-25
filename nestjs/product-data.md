@@ -46,6 +46,56 @@ export class Product1780000001000 implements MigrationInterface {
 }
 ```
 
+## Thời hạn khóa tạo sản phẩm
+
+Bảng `product_creates` lớn dần theo số lần tạo nên cần thời điểm tạo để dọn. Migration dưới đây chỉ mở rộng. Bản API trước không ghi cột mới vẫn chạy được nhờ giá trị mặc định. Hàng cũ nhận thời điểm chạy migration nên được giữ thêm trọn một kỳ. PostgreSQL không ghi lại bảng khi thêm cột với mặc định `now()`, nhưng tạo chỉ mục có chặn ghi. Với bảng lớn, tách chỉ mục sang bước riêng dùng `CREATE INDEX CONCURRENTLY` ngoài giao dịch.
+
+<!-- example: src/database/migrations/product-receipt-age.ts -->
+```ts
+import type { MigrationInterface, QueryRunner } from 'typeorm';
+
+export class ProductReceiptAge1780000005000 implements MigrationInterface {
+  async up(runner: QueryRunner) {
+    await runner.query(`
+      ALTER TABLE product_creates ADD COLUMN created_at timestamptz NOT NULL DEFAULT now();
+      CREATE INDEX product_creates_age ON product_creates(created_at);
+    `);
+  }
+
+  async down() { throw new Error('Forward-only migration. The previous release works with this column.'); }
+}
+```
+
+Thời hạn giữ khóa phải dài hơn thời gian sống tối đa của phiên. Form giữ khóa trong suốt phiên đã mở nó. Nếu xóa sớm, lần gửi lại sẽ tạo thêm một sản phẩm trùng. Mẫu giữ 30 ngày. Khi API có client gửi lại lâu hơn, chẳng hạn hàng đợi ngoại tuyến, tính thời hạn theo client đó.
+
+Hẹn giờ chạy `node dist/main.js prune` mỗi ngày. Mỗi lần chạy xóa tối đa 20 lô, mỗi lô 1000 khóa trong một câu SQL ngắn, phần còn lại để lần sau. Tài khoản worker cần quyền đọc và xóa trên `product_creates`. Tài khoản API không cần quyền xóa.
+
+<!-- example: src/workers/receipts.worker.ts -->
+```ts
+import type { DataSource } from 'typeorm';
+
+// Longer than any session. Sending a deleted key again creates a second product.
+const retentionDays = 30;
+const batch = 1000;
+
+export async function pruneReceipts(db: DataSource) {
+  const result = { deleted: 0 };
+  for (let i = 0; i < 20; i++) {
+    const [{ deleted }] = await db.query<{ deleted: number }[]>(`WITH expired AS (
+        SELECT tenant,actor,intent FROM product_creates
+        WHERE created_at < now()-make_interval(days => $1) ORDER BY created_at LIMIT $2
+      ), removed AS (
+        DELETE FROM product_creates AS p USING expired AS e
+        WHERE p.tenant=e.tenant AND p.actor=e.actor AND p.intent=e.intent
+        RETURNING p.intent
+      ) SELECT count(*)::int AS deleted FROM removed`, [retentionDays, batch]);
+    result.deleted += deleted;
+    if (deleted < batch) break;
+  }
+  return result;
+}
+```
+
 ## Audit Product với Core
 
 Mẫu khởi tạo bảng `"action-history"` lần đầu vì schema Sales cũ chưa dùng module này. Bổ sung thời điểm tạo và sửa theo hai bước để hàng cũ chưa rõ thời điểm vẫn là NULL. Khi có nguồn lịch sử tin cậy, backfill riêng rồi mới yêu cầu NOT NULL. Cột `archived_at` hiện hữu tiếp tục lưu `deletedAt`.
@@ -94,10 +144,11 @@ import { Product1780000001000 } from './migrations/product';
 import { Outbox1780000002000 } from './migrations/outbox';
 import { ProductAudit1780000003000 } from './migrations/product-audit';
 import { SalesReject1780000004000 } from './migrations/sales-reject';
+import { ProductReceiptAge1780000005000 } from './migrations/product-receipt-age';
 
 export const migrations = [
   InitialSales1780000000000, Product1780000001000, Outbox1780000002000, ProductAudit1780000003000,
-  SalesReject1780000004000,
+  SalesReject1780000004000, ProductReceiptAge1780000005000,
 ];
 
 @Module({})
@@ -278,5 +329,6 @@ export class ProductRepository {
 
 - [ ] Ghi audit theo tenant và request của lần ghi thành công. Mô phỏng lỗi audit để kiểm tra rollback.
 - [ ] Chạy được migration từ schema Sales cũ và lần chạy tiếp theo không tạo thêm thay đổi.
+- [ ] Bản API trước vẫn ghi được khóa tạo sau migration. Lệnh dọn chỉ xóa khóa quá thời hạn.
 - [ ] Truy vấn theo tenant, lọc bản ghi đã xóa và trả DTO đã chọn trường.
 - [ ] Kiểm tra yêu cầu đồng thời trên đúng engine, cả khi có dữ liệu trùng mã giữa các tenant.

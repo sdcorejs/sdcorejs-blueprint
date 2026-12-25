@@ -21,7 +21,7 @@ http.createServer((req, res) => {
   // Fixed loopback gateway. Mount names are not tenant identities.
   const products = /^\/api\/(?:alpha|beta)(\/products(?:\/[1-9]\d{0,8})?(?:\?[^#]*)?)$/.exec(req.url);
   const productPath = req.url === '/api/permissions' ? '/permissions' : products?.[1];
-  if (nest && (productPath || /^\/api\/sales\/(?:directory|[\da-f-]{36})$/.test(req.url))) {
+  if (nest && (productPath || /^\/api\/sales\/(?:directory(?:\?order=[\da-f-]{36})?|[\da-f-]{36})$/.test(req.url))) {
     if (req.method !== 'GET' && (!['PUT', 'POST', 'DELETE'].includes(req.method) || req.headers.origin !== 'http://127.0.0.1:4317')) {
       return res.writeHead(403).end();
     }

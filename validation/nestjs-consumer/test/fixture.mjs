@@ -19,6 +19,18 @@ async function freePort() {
   return port;
 }
 
+// Takes every connection of the default pool, one at a time so a slow machine can keep up.
+export async function withFullPool(db, run) {
+  const runners = [];
+  try {
+    while (runners.length < 10) {
+      runners.push(db.createQueryRunner());
+      await runners.at(-1).connect();
+    }
+    return await run();
+  } finally { await Promise.all(runners.map(runner => runner.release())); }
+}
+
 export async function start(port = 0, { legacy = false } = {}) {
   const dbPort = await freePort();
   const password = randomBytes(24).toString('hex');

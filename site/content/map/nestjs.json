@@ -54,7 +54,7 @@
     },
     {
       "id": "shared",
-      "path": "shared/filters/",
+      "path": "shared/",
       "depth": 1,
       "title": "Phần dùng chung",
       "note": "Chỉ tiện ích độc lập nghiệp vụ",
@@ -81,8 +81,8 @@
         "index": 0,
         "name": "src/",
         "range": [
-          14,
-          43
+          19,
+          48
         ]
       },
       "pages": [
@@ -119,8 +119,8 @@
         "index": 0,
         "name": "src/",
         "range": [
-          18,
-          30
+          23,
+          35
         ]
       },
       "pages": [
@@ -161,11 +161,26 @@
       ]
     },
     {
+      "id": "health",
+      "path": "infrastructure/health/",
+      "depth": 1,
+      "title": "Kiểm tra sức khỏe",
+      "note": "Liveness và readiness",
+      "text": "Liveness cho biết tiến trình còn phục vụ HTTP. Readiness kiểm kết nối PostgreSQL và đủ migration trước khi nhận request. Không kiểm cơ sở dữ liệu trong liveness.",
+      "ref": "nestjs/operations.md#kiểm-tra-sức-khỏe",
+      "code": {
+        "example": "src/infrastructure/health/health.module.ts"
+      },
+      "pages": [
+        "nest-operations"
+      ]
+    },
+    {
       "id": "outbox",
-      "path": "infrastructure/ · integrations/ · workers/",
+      "path": "infrastructure/outbox/ · integrations/ · workers/",
       "depth": 1,
       "title": "Outbox và worker",
-      "note": "Chuyển phát sau commit",
+      "note": "Chuyển phát sau commit và dọn khóa cũ",
       "text": "Khi duyệt, Sales ghi lệnh chuyển phát cùng giao dịch với kho, đơn và audit. Ràng buộc duy nhất chặn sự kiện trùng; không dùng bảng audit làm hàng đợi.",
       "ref": "nestjs/operations.md#outbox-và-chủ-giao-dịch",
       "code": {
@@ -183,18 +198,20 @@
     "nest-ai"
   ],
   "locks": {
-    "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-71b52bccfd89bbc3",
-    "example:src/app.module.ts": "sha256-b6ac321959beaf67",
-    "example:src/database/database.module.ts": "sha256-aeb5b3bc04a3a099",
-    "example:src/modules/identity/features/session/session.module.ts": "sha256-644b1aa10289520c",
+    "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-e9990471470bfa37",
+    "example:src/app.module.ts": "sha256-7679be5a14e68dd5",
+    "example:src/database/database.module.ts": "sha256-30d4191ce2b36cdb",
+    "example:src/infrastructure/health/health.module.ts": "sha256-6c59114bf56fd205",
+    "example:src/modules/identity/features/session/session.module.ts": "sha256-17bc7d0a53193299",
     "example:src/modules/inventory/features/stock/stock.module.ts": "sha256-2cad5a002a6a56ef",
     "example:src/modules/sales/features/order/change-order.use-case.ts": "sha256-dc9691d13c7c136d",
-    "example:src/shared/filters/api-errors.filter.ts": "sha256-793277ef62b94f82",
+    "example:src/shared/filters/api-errors.filter.ts": "sha256-ec5e5401b5fda309",
     "example:src/workers/outbox.worker.ts": "sha256-49e82c6ef8f08cfa",
-    "section:nestjs/architecture.md#ghép-host": "sha256-42da77769c7c36d6",
-    "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-3c5e34e749f7d898",
+    "section:nestjs/architecture.md#ghép-host": "sha256-268052ae56c1bb7e",
+    "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-cf5788c3419d5e84",
     "section:nestjs/architecture.md#quy-ước-module-và-feature": "sha256-e2d3fabebb8d9602",
     "section:nestjs/identity.md#nguồn-danh-tính": "sha256-69803c0aa0d88764",
+    "section:nestjs/operations.md#kiểm-tra-sức-khỏe": "sha256-94a7734349536cfc",
     "section:nestjs/operations.md#outbox-và-chủ-giao-dịch": "sha256-247686eff5c2cfdc",
     "section:nestjs/persistence.md#giữ-kho-theo-lô": "sha256-1b8483ebc7bd78b5",
     "section:nestjs/persistence.md#migration-và-khóa": "sha256-c5befdc9b83de6df",

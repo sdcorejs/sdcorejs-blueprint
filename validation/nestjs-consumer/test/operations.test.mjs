@@ -6,12 +6,14 @@ import { createServer } from 'node:http';
 import { after, before, beforeEach, test } from 'node:test';
 import { environment } from '../dist/configurations/environment.config.js';
 import { main } from '../dist/main.js';
+import { migrations } from '../dist/database/database.module.js';
 import { NotificationClient } from '../dist/integrations/notification/notification.client.js';
 import { deliver } from '../dist/workers/outbox.worker.js';
 import { Outbox } from '../dist/infrastructure/outbox/outbox.module.js';
-import { failure } from '../dist/shared/diagnostics/failure.js';
+import { busy, failure } from '../dist/shared/diagnostics/failure.js';
 import { OrderPolicy } from '../dist/modules/sales/features/order/order.policy.js';
-import { start } from './fixture.mjs';
+import { DataSource } from 'typeorm';
+import { start, withFullPool } from './fixture.mjs';
 
 let api, queue;
 before(async () => { api = await start(); queue = new Outbox(api.db); });
@@ -59,6 +61,71 @@ test('failure keeps the position and drops messages that can quote input', () =>
   assert.match(result.at[0], /operations\.test\.mjs:\d+:\d+/);
   assert(!JSON.stringify(result).includes('private'));
   assert.deepEqual(failure('private'), { name: 'string' });
+});
+
+test('only errors raised before a commit count as busy', () => {
+  const coded = code => Object.assign(new Error('x'), { code });
+  for (const code of ['ECONNREFUSED', '53300', '57P03', '55P03', '40P01']) assert(busy(coded(code)), code);
+  for (const code of ['ECONNRESET', '57P01', '08006', '57014', '23505', '40001']) assert(!busy(coded(code)), code);
+  assert(!busy(new Error('Connection terminated unexpectedly')));
+  assert(!busy('timeout exceeded when trying to connect'));
+});
+
+test('liveness ignores the database, readiness needs a connection and every migration', async () => {
+  const probe = async path => {
+    const r = await api.call('missing', '/health/' + path);
+    return [r.status, await r.json(), r.headers.get('x-request-id')];
+  };
+  const cause = id => api.logs.find(entry => entry.requestId === id).error;
+  assert.deepEqual((await probe('live')).slice(0, 2), [200, { status: 'ok' }]);
+  assert.deepEqual((await probe('ready')).slice(0, 2), [200, { status: 'ok' }]);
+  for (const path of ['/session', '/permissions', '/products', '/sales/directory']) {
+    assert.equal((await api.call('missing', path)).status, 401, path);
+  }
+  const last = migrations.at(-1).name;
+  await api.db.query('UPDATE migrations SET name=$1 WHERE name=$2', ['pending', last]);
+  try {
+    const [status, body, requestId] = await probe('ready');
+    assert.deepEqual([status, body], [503, { code: 'NOT_READY', requestId }]);
+    assert.equal((await probe('live'))[0], 200);
+  } finally { await api.db.query('UPDATE migrations SET name=$1 WHERE name=$2', [last, 'pending']); }
+  await api.db.query('ALTER TABLE migrations RENAME TO hidden');
+  try {
+    const [status, body, requestId] = await probe('ready');
+    assert.deepEqual([status, body], [503, { code: 'NOT_READY', requestId }]);
+    assert.equal(cause(requestId).code, '42P01');
+  } finally { await api.db.query('ALTER TABLE hidden RENAME TO migrations'); }
+  const [ready, live] = await withFullPool(api.db, () => Promise.all([probe('ready'), probe('live')]));
+  assert.deepEqual([ready[0], ready[1].code, live[0]], [503, 'NOT_READY', 200]);
+  assert.equal((await probe('ready'))[0], 200);
+});
+
+test('receipts from the previous release get an age and only expired ones are pruned', async () => {
+  await api.db.query('CREATE DATABASE upgrade');
+  const url = api.url.replace(/postgres$/, 'upgrade');
+  const age = migrations.findIndex(item => item.name.startsWith('ProductReceiptAge'));
+  const insert = `INSERT INTO product_creates(tenant,actor,intent,digest,response)
+    SELECT 'a','editor',gen_random_uuid(),'x','{}' FROM generate_series(1,$1::int)`;
+  const old = await new DataSource({ type: 'postgres', url, migrations: migrations.slice(0, age) }).initialize();
+  try {
+    await old.runMigrations();
+    await old.query(insert, [1]);
+    await main({ DATABASE_URL: url }, 'migrate');
+    await old.query(insert, [1]);
+    const [ages] = await old.query(`SELECT count(*)::int AS n FROM product_creates
+      WHERE created_at BETWEEN now()-interval '1 minute' AND now()`);
+    assert.equal(ages.n, 2);
+    await old.query(insert, [2500]);
+    await old.query("UPDATE product_creates SET created_at=now()-interval '31 days' WHERE ctid IN (SELECT ctid FROM product_creates LIMIT 2500)");
+    await old.query("UPDATE product_creates SET created_at=now()-interval '29 days' WHERE created_at>now()-interval '1 day'");
+    const lines = [];
+    const info = console.info;
+    console.info = line => lines.push(JSON.parse(line));
+    try { for (let i = 0; i < 2; i++) await main({ DATABASE_URL: url }, 'prune'); }
+    finally { console.info = info; }
+    assert.deepEqual(lines, [{ deleted: 2500 }, { deleted: 0 }]);
+    assert.equal((await old.query('SELECT count(*)::int AS n FROM product_creates'))[0].n, 2);
+  } finally { await old.destroy(); }
 });
 
 const approve = { command: 'approve', version: 1 };

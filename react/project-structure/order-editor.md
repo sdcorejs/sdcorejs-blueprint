@@ -2,13 +2,17 @@
 
 ## Chọn khách hàng và sản phẩm
 
-Sales sở hữu bản nháp. MDM công bố dữ liệu tra cứu qua entry riêng, Inventory trả số lượng khả dụng theo mã. Host truyền dữ liệu đã kiểm quyền vào Sales. Ví dụ dùng cùng các block TypeScript thuần cho Angular và React. Không cần cài React trong Angular. Không import trang hay service private của module khác.
+Sales sở hữu bản nháp. MDM công bố dữ liệu tra cứu qua entry riêng, Inventory trả số lượng khả dụng theo mã. Host truyền dữ liệu đã kiểm quyền vào Sales. Danh mục có giới hạn. Khi `hasMore` bật, form báo ngay tại ô chọn rằng danh mục có thể còn dữ liệu khác, để người dùng không hiểu nhầm là mặt hàng không tồn tại. Ví dụ dùng cùng các block TypeScript thuần cho Angular và React. Không cần cài React trong Angular. Không import trang hay service private của module khác.
 
 <!-- example: src/modules/mdm/lookups/index.ts -->
 ```ts
 export type Customer = { id: string; name: string };
 export type Item = { id: string; name: string; price: number };
-export type Directory = { customers: Customer[]; items: Item[] };
+export type Directory = {
+  customers: Customer[]; items: Item[];
+  /** Missing when the API is older than this field. */
+  hasMore?: { customers: boolean; items: boolean };
+};
 
 export function matches<T extends Customer>(rows: T[], query: string) {
   const term = query.trim().toLocaleLowerCase('vi');
@@ -212,6 +216,7 @@ export function readCatalog(raw: unknown): Catalog {
   return { role: data.role, scope: data.scope,
     customers: data.customers.map(({ id, name }) => ({ id, name })),
     items: data.items.map(({ id, name, price }) => ({ id, name, price })),
+    hasMore: { customers: data.hasMore?.customers === true, items: data.hasMore?.items === true },
     stock: Object.fromEntries(data.items.map(item => [item.id, data.stock[item.id]])) };
 }
 
@@ -268,6 +273,7 @@ export function OrderForm({ catalog, initial, persist }: { catalog: Catalog; ini
             <option value="">Chọn khách hàng</option>
             {catalog.customers.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select></label>
+          {catalog.hasMore?.customers && <p>{`Đang hiện ${catalog.customers.length} khách hàng. Danh mục có thể còn khách hàng khác.`}</p>}
           <button type="button" onClick={() => drawer.current?.showModal()}>Thêm sản phẩm</button>
         </>}
         <div style={{ overflowX: 'auto' }}>
@@ -313,6 +319,7 @@ export function OrderForm({ catalog, initial, persist }: { catalog: Catalog; ini
     <dialog ref={drawer} aria-label="Chọn sản phẩm" style={{ marginRight: 0, height: '100%' }}>
       <button onClick={() => drawer.current?.close()}>Đóng</button>
       <label>Tìm sản phẩm <input value={term} onChange={e => setTerm(e.target.value)} /></label>
+      {catalog.hasMore?.items && <p>{`Chỉ tìm trong ${catalog.items.length} mặt hàng đang hiện. Danh mục có thể còn mặt hàng khác.`}</p>}
       <ul>{editor.search(term).map(item => <li key={item.id}>
         <button disabled={editor.contains(item.id)}
           onClick={() => { editor.add(item); drawer.current?.close(); }}>
@@ -328,5 +335,6 @@ export function OrderForm({ catalog, initial, persist }: { catalog: Catalog; ini
 
 - [ ] Mở picker bằng bàn phím rồi Escape. Quay lại bước trước vẫn giữ chiết khấu và tệp.
 - [ ] Kiểm tra rỗng, vượt tồn, sai giá, trùng dòng và đơn có 500 dòng.
+- [ ] Danh mục bị cắt có thông báo tại ô khách hàng và ô tìm sản phẩm. API chưa trả `hasMore` vẫn đọc được.
 - [ ] Đơn đã gửi mà giá đổi vẫn trả lại được. Người lập sửa và gửi lại từ liên kết cũ.
 - [ ] Đang ghi thì khóa thao tác. Lỗi giữ draft, chỉ đánh dấu đã lưu sau đúng phản hồi.
