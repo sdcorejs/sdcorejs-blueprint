@@ -14,7 +14,7 @@ test('create validates, preserves draft on failed save, then saves only SaveReq 
   // SdButton 22.3.1 intentionally throttles repeated clicks for 300 ms.
   await page.clock.runFor(301);
   await page.getByRole('button', { name: 'Lưu', exact: true }).click();
-  await expect(page.getByRole('alert')).toContainText('Không thể lưu');
+  await expect(page.getByRole('alert')).toContainText('Chưa xác nhận');
   await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('New product');
   api.failSave = false;
   await page.clock.runFor(301);
@@ -79,7 +79,7 @@ test('one create intent survives an ambiguous response', async ({ page, api }) =
   await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Retry');
   const save = page.getByRole('button', { name: 'Lưu', exact: true });
   await save.click();
-  await expect(page.getByRole('alert')).toContainText('Không thể lưu');
+  await expect(page.getByRole('alert')).toContainText('Chưa xác nhận');
   await page.clock.runFor(301);
   await save.click();
   await expect(page).toHaveURL(/created$/);

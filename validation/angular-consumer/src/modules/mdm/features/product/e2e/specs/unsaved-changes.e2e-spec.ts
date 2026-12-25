@@ -125,7 +125,7 @@ for (const editor of editors) {
     await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Failed save draft');
     api.failSave = true;
     await page.getByRole('button', { name: 'Lưu', exact: true }).click();
-    await expect(page.getByRole('alert').filter({ hasText: 'Không thể lưu' })).toBeVisible();
+    await expect(page.getByRole('alert').filter({ hasText: 'Chưa xác nhận' })).toBeVisible();
     const dialog = page.waitForEvent('dialog');
     const back = page.getByRole('link', { name: 'Quay lại', exact: true }).click();
     const confirmation = await dialog;

@@ -2,9 +2,34 @@
 
 Cập nhật ngày 25/12/2026, Asia/Saigon.
 
+## Form Product Angular báo đúng khi chưa rõ kết quả lưu — 25/12/2026
+
+PR #19, nhánh `claude/brave-hermann-688b23`, tách từ `main` tại `9f5a30a`.
+
+- **Lỗi:** form tạo và form sửa trong `validation/angular-consumer` báo “Không thể lưu” cho mọi lỗi, kể cả khi server đã ghi xong mà phản hồi bị mất. Khi server không trả lời, form bị khóa và không báo gì.
+- **Sửa:** hết thời gian chờ, mất kết nối và 5xx báo “Chưa xác nhận được kết quả lưu”, giữ bản nháp và không tự gửi lại. Thông báo cho 4xx giữ nguyên, gồm cả 409 và 412. Request lưu có giới hạn chờ 10 giây như thao tác xóa. Cách phân loại nằm ở `features/product/save-error.ts`, dùng chung cho hai trang.
+- **Quy tắc:** bổ sung vào `angular/project-structure/services.md` (mục “Feature API service” và “Nghiệm thu”) và trang `bp-services`. Không đổi block code.
+- **Assertion đã đổi:** ba chỗ chờ “Không thể lưu” (hai ở `form.e2e-spec.ts`, một ở `unsaved-changes.e2e-spec.ts`) chạy với 503 và 504 nên trái với quy tắc. Người dùng đã đồng ý đổi sang “Chưa xác nhận”. Các ca 4xx mới giữ kiểm tra “Không thể lưu”.
+- **Bài mới:** `save-outcome.e2e-spec.ts` có 17 ca trên cả hai form. Lần gửi lại phải dùng cùng `Idempotency-Key` hoặc `If-Match`, cùng nội dung và không ghi lần thứ hai.
+
+### Kiểm tra đã chạy
+
+Chạy trên Windows, Node 26.13.0, máy đang tải 100% CPU. Không nới thời gian chờ.
+
+- Bài mới trên bản build cũ: 9 ca chưa rõ kết quả trượt, 8 ca 4xx đạt.
+- `npm --prefix validation/angular-consumer run check` lượt đầu trượt 2 trong 75 ca E2E: `save-lifecycle` (tạo, rời trang) hết 5 giây chờ danh sách và `responsive` trên mobile hết 30 giây. Chạy lặp riêng hai bài này 24 lượt trên cùng bản build đều đạt. Lượt đầy đủ thứ hai đạt: kiểm kiểu E2E, unit 14/14, build AOT và E2E 75/75.
+- Site: `check:sync` PASS với 53 trang, 32 thư mục, 46 Markdown và 105 block example. Unit 25/25. Build PASS.
+
+Chưa chạy: E2E của site và bộ liên ứng dụng NestJS với hai frontend. Xem CI của bản gộp.
+
+### Còn mở
+
+- Khi lần sửa đầu đã ghi xong, lần gửi lại nhận 412 và form báo “Sản phẩm đã thay đổi”, dù bản mới chính là nội dung vừa lưu. Dữ liệu không mất.
+- Form tạo báo “Lần tạo trước đã ghi dữ liệu khác” cho mọi lỗi 409. NestJS cũng trả 409 khi trùng mã sản phẩm hoặc phiên cũ, nên câu này có thể sai. Chưa sửa.
+
 ## Hai lỗi của bộ kiểm chứng — 25/12/2026
 
-Nhánh `claude/objective-tharp-299ff2`, tách từ `main` tại `9f5a30a`. Chỉ sửa bộ kiểm, không đổi sản phẩm hay quy tắc.
+PR #19, nhánh `claude/objective-tharp-299ff2`, tách từ `main` tại `9f5a30a`. Chỉ sửa bộ kiểm, không đổi sản phẩm hay quy tắc.
 
 - **Bài Next.js `ambiguous create is replayed once across navigation`** (`validation/nextjs-consumer/e2e/product.spec.mjs`): bài bấm chữ “Tạo sản phẩm” ngay sau khi bấm liên kết `Sản phẩm`. Khi danh sách tải chậm, cú bấm rơi vào tiêu đề của trang tạo đang mở. Nay bài chờ địa chỉ trang danh sách rồi bấm theo role `link`. Giữ nguyên tên và mọi assertion. Các bài khác trong tệp không có kiểu bấm này.
 - **Dừng PostgreSQL nhúng trên Windows** (`validation/nestjs-consumer/test/fixture.mjs`): `embedded-postgres` chạy `taskkill /t`, tiến trình con chết trước và postmaster sinh lại tiến trình mới. Tiến trình mới giữ thư mục tạm và stderr, gây `EBUSY` và làm Node không thoát. Hàm `stop` ở cuối tệp chỉ dừng postmaster, chờ `close` (mọi tiến trình con đã nhả stderr) rồi xóa thư mục, có thử lại. Hệ điều hành khác vẫn gọi `postgres.stop()`. Hàm dùng hai trường nội bộ `process` và `options` của `embedded-postgres`, nên kiểm lại khi nâng phiên bản.
@@ -56,7 +81,7 @@ Chưa đạt hoặc chưa chạy:
 
 - Mẫu nhận biết hết thời gian chờ của pool theo thông báo của `pg`, vì lỗi này không có mã. Chạy lại bài cạn pool khi nâng `pg`.
 - Thời hạn 30 ngày là mặc định của mẫu. Dự án phải đối chiếu với thời gian sống tối đa của phiên.
-- Form tạo và sửa Product trong `validation/angular-consumer` báo “Không thể lưu” cho mọi lỗi 5xx, kể cả khi server có thể đã ghi.
+- Form Product Angular từng báo “Không thể lưu” cho mọi lỗi 5xx. Đã sửa trong mục “Form Product Angular báo đúng khi chưa rõ kết quả lưu”.
 
 ## Sửa lỗi Blueprint sau review — 24/12/2026
 
