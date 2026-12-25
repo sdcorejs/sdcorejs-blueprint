@@ -2,9 +2,31 @@
 
 Cập nhật ngày 25/12/2026, Asia/Saigon.
 
+## Hai lỗi của bộ kiểm chứng — 25/12/2026
+
+Nhánh `claude/objective-tharp-299ff2`, tách từ `main` tại `9f5a30a`. Chỉ sửa bộ kiểm, không đổi sản phẩm hay quy tắc.
+
+- **Bài Next.js `ambiguous create is replayed once across navigation`** (`validation/nextjs-consumer/e2e/product.spec.mjs`): bài bấm chữ “Tạo sản phẩm” ngay sau khi bấm liên kết `Sản phẩm`. Khi danh sách tải chậm, cú bấm rơi vào tiêu đề của trang tạo đang mở. Nay bài chờ địa chỉ trang danh sách rồi bấm theo role `link`. Giữ nguyên tên và mọi assertion. Các bài khác trong tệp không có kiểu bấm này.
+- **Dừng PostgreSQL nhúng trên Windows** (`validation/nestjs-consumer/test/fixture.mjs`): `embedded-postgres` chạy `taskkill /t`, tiến trình con chết trước và postmaster sinh lại tiến trình mới. Tiến trình mới giữ thư mục tạm và stderr, gây `EBUSY` và làm Node không thoát. Hàm `stop` ở cuối tệp chỉ dừng postmaster, chờ `close` (mọi tiến trình con đã nhả stderr) rồi xóa thư mục, có thử lại. Hệ điều hành khác vẫn gọi `postgres.stop()`. Hàm dùng hai trường nội bộ `process` và `options` của `embedded-postgres`, nên kiểm lại khi nâng phiên bản.
+
+### Kiểm tra đã chạy
+
+Chạy trên Windows, Node 26.13.0, PostgreSQL nhúng.
+
+- Next.js, làm chậm 2,5 giây request danh sách có `_rsc`: bản cũ trượt đúng như mô tả, bản sửa đạt 3/3. Làm chậm mọi request `_rsc` dưới `/mdm/product` cũng đạt 3/3. E2E đầy đủ, không làm chậm: 38/38.
+- NestJS, chạy `node --test` cho từng tệp, ba tệp `api`, `product`, `operations` song song. Fixture cũ: 5/6 lượt trượt vì `EBUSY` hoặc treo, dù các bài đều đạt. Fixture mới: 12/12 lượt dừng sạch, không sót thư mục tạm hay `postgres.exe`, 11/12 lượt thoát mã 0. Lượt còn lại là `api` nhận HTTP 500 khi tám việc chạy cùng lúc, đúng hiện tượng quá tải đã ghi ở mục 24/12. Hai vòng cuối thoát mã 0 cả 6/6.
+- `architecture` 2/2 và `inventory` 2/2, thoát mã 0. Build và lint NestJS PASS.
+- Site: `check:sync` PASS với 53 trang, 32 thư mục, 46 Markdown và 105 block example.
+
+Chưa đạt hoặc chưa chạy:
+
+- `preflight` trượt hai bài vì máy dùng Node 26.
+- Khi danh sách bị làm chậm 2,5 giây, bài `a previous version draft is compared explicitly within the same record` vượt thời gian chờ 5 giây của `expect`, vì chuyển trang gồm hai request nối tiếp. Bài đạt khi nới lên 15 giây. Chưa sửa.
+- Chưa chạy Node 24, Linux và E2E NestJS với hai frontend. CI là nơi xác nhận.
+
 ## Bốn điểm còn thiếu của NestJS — 25/12/2026
 
-Nhánh `claude/eloquent-jang-0151b4`, tách từ `main` tại `9f5a30a`. Bốn điểm đã tái hiện trên `main` trước khi sửa, phương án do người dùng duyệt.
+PR #18, nhánh `claude/eloquent-jang-0151b4`, tách từ `main` tại `9f5a30a`. Bốn điểm đã tái hiện trên `main` trước khi sửa, phương án do người dùng duyệt.
 
 - **Kiểm tra sức khỏe** (`nestjs/operations.md`, `nestjs/identity.md`): `/health/live` không chạm cơ sở dữ liệu. `/health/ready` kiểm kết nối và danh sách migration, trả 503 với mã `NOT_READY`. Hai endpoint này là ngoại lệ duy nhất không cần phiên, đánh dấu bằng `@Public()`. Không dùng `showMigrations()` của TypeORM vì hàm này tạo bảng khi thiếu.
 - **Hết thời gian chờ** (`nestjs/http.md`): không lấy được kết nối, hết thời gian chờ khóa hoặc deadlock trả 503 với mã `BUSY` và `Retry-After: 3`. Mất kết nối giữa chừng và `statement_timeout` vẫn trả 500. Hai giao diện không đổi cách xử lý, vẫn coi 503 là chưa xác nhận và không tự gửi lại.
@@ -26,8 +48,8 @@ Chạy trên Windows, Node 26.13.0, PostgreSQL nhúng. Máy tải 85–100% CPU 
 
 Chưa đạt hoặc chưa chạy:
 
-- `npm run check` của NestJS chưa thoát mã 0 trên máy này. Ngoài `preflight`, `embedded-postgres` dừng PostgreSQL bằng `taskkill /t`, PostgreSQL kịp sinh lại tiến trình con và giữ thư mục tạm (`EBUSY`), có lúc làm Node không thoát. Kết quả cả bộ và E2E hai frontend ở trên dùng một preload tạm ngoài repo: chỉ dừng tiến trình chính, thử lại khi xóa thư mục và bỏ `fsync`. Lượt E2E 9/9 còn dùng cấu hình Playwright tạm ngoài repo với thời gian chờ dài hơn, cùng bài và cùng assertion. Với cấu hình của repo, lượt gần nhất không có preload đạt 7/9, hai ca trượt vì `EBUSY` ở bước dọn. Lượt có preload đạt 6 ca rồi hết 45 giây khi khởi động PostgreSQL.
-- Ca Next.js `ambiguous create is replayed once across navigation` trượt khi trang danh sách tải chậm. Bài kiểm bấm chữ “Tạo sản phẩm” khi còn ở trang cũ, trùng với tiêu đề trang. Làm chậm phản hồi danh sách 2,5 giây thì `main` cũng trượt giống hệt. Dữ liệu vẫn chỉ ghi một lần. Chưa sửa.
+- `npm run check` của NestJS chưa thoát mã 0 trên máy này. Ngoài `preflight`, `embedded-postgres` dừng PostgreSQL bằng `taskkill /t`, PostgreSQL kịp sinh lại tiến trình con và giữ thư mục tạm (`EBUSY`), có lúc làm Node không thoát. Kết quả cả bộ và E2E hai frontend ở trên dùng một preload tạm ngoài repo: chỉ dừng tiến trình chính, thử lại khi xóa thư mục và bỏ `fsync`. Lượt E2E 9/9 còn dùng cấu hình Playwright tạm ngoài repo với thời gian chờ dài hơn, cùng bài và cùng assertion. Với cấu hình của repo, lượt gần nhất không có preload đạt 7/9, hai ca trượt vì `EBUSY` ở bước dọn. Lượt có preload đạt 6 ca rồi hết 45 giây khi khởi động PostgreSQL. Đã sửa trong mục “Hai lỗi của bộ kiểm chứng”.
+- Ca Next.js `ambiguous create is replayed once across navigation` trượt khi trang danh sách tải chậm. Bài kiểm bấm chữ “Tạo sản phẩm” khi còn ở trang cũ, trùng với tiêu đề trang. Làm chậm phản hồi danh sách 2,5 giây thì `main` cũng trượt giống hệt. Dữ liệu vẫn chỉ ghi một lần. Đã sửa trong mục “Hai lỗi của bộ kiểm chứng”.
 - `check:image` chưa chạy vì máy không có Docker. Node 24 và image chờ CI.
 
 ### Còn mở

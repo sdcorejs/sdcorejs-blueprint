@@ -178,7 +178,8 @@ test('ambiguous create is replayed once across navigation', async ({ page, reque
   await expect(page.locator('form').getByRole('alert')).toContainText('Chưa xác nhận');
   expect((await stats(request)).writes).toBe(1);
   await page.getByRole('link', { name: 'Sản phẩm', exact: true }).click();
-  await page.getByText('Tạo sản phẩm').click();
+  await page.waitForURL('**' + list);
+  await page.getByRole('link', { name: 'Tạo sản phẩm', exact: true }).click();
   await expect(field).toHaveValue('Bơ');
   await save.click();
   await expect(page).toHaveURL(/product\/4$/);
