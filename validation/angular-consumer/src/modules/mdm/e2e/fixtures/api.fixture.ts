@@ -6,11 +6,13 @@ type Product = { version: number; id: string; code: string; name: string; status
 export const permissions = ['LIST', 'DETAIL', 'CREATE', 'UPDATE'].map(action => 'MDM_PRODUCT_C_' + action);
 export const product = (id = 'one', mount = 'alpha'): Product => ({ version: 1, id, code: mount.toUpperCase() + '-' + id, name: mount + ' product ' + id, status: 'active' });
 export interface Api {
-  requests: Array<{ url: URL; method: string; body: unknown }>;
+  requests: Array<{ url: URL; method: string; body: unknown; headers: Record<string, string> }>;
   permissions: string[];
   records: Map<string, Product>;
   detail?: (route: Route, id: string, mount: string) => Promise<void>;
   timeoutAfterCreate?: boolean;
+  /** Replaces the response of a write that is already stored. */
+  afterSave?: (route: Route) => Promise<void>;
   failSave: boolean;
   failList: boolean;
 }
@@ -29,7 +31,7 @@ export const test = base.extend<{ api: Api; browserErrors: void }>({
       const url = new URL(request.url());
       const method = request.method();
       const body: unknown = request.postData() ? request.postDataJSON() : undefined;
-      api.requests.push({ url, method, body });
+      api.requests.push({ url, method, body, headers: request.headers() });
       if (url.pathname === '/api/permissions') { await route.fulfill({ json: api.permissions }); return; }
       const [, , mount, resource, id] = url.pathname.split('/');
       if (resource !== 'products') { await route.fulfill({ status: 404 }); return; }
@@ -86,6 +88,7 @@ export const test = base.extend<{ api: Api; browserErrors: void }>({
         intents.set(mount + '/' + key, saved);
         if (api.timeoutAfterCreate) { await route.fulfill({ status: 504 }); return; }
       }
+      if (api.afterSave) { await api.afterSave(route); return; }
       await route.fulfill({ json: saved });
     });
     await use(api);

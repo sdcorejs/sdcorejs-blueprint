@@ -76,7 +76,7 @@ Playwright bắt mọi `pageerror`; lỗi HTTP được chủ động giả lậ
 - **Hủy Back/Forward phải khôi phục history index.** Với mặc định `canceledNavigationResolution: 'replace'`, Back sau một lần hủy có thể bỏ qua trang trước (create về `about:blank`, update về list thay vì detail). Host dùng `withRouterConfig({ canceledNavigationResolution: 'computed' })`; các regression browser Back/Forward cancel/retry đã qua. Đây là cấu hình host; module/feature không tự can thiệp browser history.
 - **Core đã bảo vệ native unload từ cùng dirty registry.** Không cần thêm listener ở page. Test reload kích hoạt `window.location.reload()` thật; test đóng tab dùng `page.close({ runBeforeUnload: true })`, kiểm tra dialog `beforeunload` và cả cancel/accept. Test đợi effect đăng ký/gỡ listener sau input bằng kiểm tra `defaultPrevented` rồi mới đóng tab thật; không mock `confirm`/`beforeunload`.
 
-Các lựa chọn riêng của host này: sau lưu đi detail; khi gặp 409/412, giữ draft, khóa lưu và tải bản mới để đối chiếu, chỉ thử lại GET nếu đọc lỗi, dùng phiên bản mới khi người sửa chấp nhận; lookup timeout 10 giây; native confirmation của Core cho dirty. Chúng không đặt mặc định nghiệp vụ mới cho Blueprint.
+Các lựa chọn riêng của host này: sau lưu đi detail; khi gặp 409/412, giữ draft, khóa lưu và tải bản mới để đối chiếu, chỉ thử lại GET nếu đọc lỗi, dùng phiên bản mới khi người sửa chấp nhận; lookup và lưu timeout 10 giây; native confirmation của Core cho dirty. Chúng không đặt mặc định nghiệp vụ mới cho Blueprint.
 
 ## Core UI được dùng
 
@@ -115,4 +115,4 @@ Playwright chạy server tĩnh với `--sales-fixture` cho [test trình duyệt]
 
 Test thêm khóa nhập trong lúc lưu, chuyển module khi request còn chạy, quyền ghi thiếu DETAIL, đổi phiên giữa lúc nhập và quay về trang đã lọc. Trạng thái bảng tồn tại trong bộ nhớ từng mount, không lưu sau tải lại tài liệu.
 
-Bộ thử giả lập lỗi 504 sau khi đã tạo, thử lại cùng khóa tạo và sửa từ phiên bản cũ. Host nhận tín hiệu `auth-change`, bỏ cây route và chạy lại kiểm tra quyền khi mở module. Consumer không triển khai nhà cung cấp đăng nhập. API thật cần hỗ trợ kiểm tra phiên bản nguyên tử và lưu khóa chống ghi trùng. Xem [service](../../angular/project-structure/services.md#feature-api-service).
+Bộ thử giả lập lỗi 504 sau khi đã tạo, thử lại cùng khóa tạo và sửa từ phiên bản cũ. [save-outcome.e2e-spec.ts](src/modules/mdm/features/product/e2e/specs/save-outcome.e2e-spec.ts) kiểm trên cả form tạo và form sửa: 503, 504, mất kết nối và quá 10 giây báo chưa xác nhận, còn 4xx báo không lưu được. Lần gửi lại dùng đúng khóa hoặc phiên bản cũ và không ghi lần thứ hai. Host nhận tín hiệu `auth-change`, bỏ cây route và chạy lại kiểm tra quyền khi mở module. Consumer không triển khai nhà cung cấp đăng nhập. API thật cần hỗ trợ kiểm tra phiên bản nguyên tử và lưu khóa chống ghi trùng. Xem [service](../../angular/project-structure/services.md#feature-api-service).
