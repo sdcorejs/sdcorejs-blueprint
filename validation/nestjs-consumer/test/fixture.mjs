@@ -1,7 +1,7 @@
 // Tests own the database and session issuance. Never imported by generated/src.
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { once } from 'node:events';
-import { mkdtemp } from 'node:fs/promises';
+import { mkdtemp, rm } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -31,7 +31,7 @@ export async function start(port = 0, { legacy = false } = {}) {
   });
   let app;
   const shutdown = async () => {
-    try { await app?.close(); } finally { await postgres.stop(); }
+    try { await app?.close(); } finally { await stop(postgres); }
   };
   try {
     await postgres.initialise();
@@ -86,4 +86,14 @@ export async function start(port = 0, { legacy = false } = {}) {
     await shutdown();
     throw error;
   }
+}
+
+// On Windows postgres.stop() runs taskkill /t, which kills the children first. The postmaster then starts new ones
+// that keep the data folder and stderr open. Stop only the postmaster: its children exit, and 'close' fires after the last.
+async function stop(postgres) {
+  const server = postgres.process;
+  if (process.platform !== 'win32' || !server) return postgres.stop();
+  if (server.kill()) await once(server, 'close');
+  postgres.process = undefined;
+  await rm(postgres.options.databaseDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 }
