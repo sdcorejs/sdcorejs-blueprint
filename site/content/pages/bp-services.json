@@ -84,6 +84,12 @@
         },
         {
           "kind": "warn",
+          "text": "Không tự gửi lại khi lưu mà hết thời gian chờ, mất kết nối hoặc nhận 5xx. Giữ bản nháp, báo chưa xác nhận và để người dùng gửi lại với cùng khóa hoặc cùng phiên bản. Chỉ báo không lưu được khi nhận 4xx.",
+          "ref": "angular/project-structure/services.md#feature-api-service",
+          "quote": "Không tự gửi lại."
+        },
+        {
+          "kind": "warn",
           "text": "Không dùng `providedIn: 'root'` cho service phụ thuộc configuration nằm ở injector con.",
           "ref": "angular/project-structure/services.md#ownership-của-services-và-model",
           "quote": "Không dùng providedIn: 'root' cho service phụ thuộc configuration nằm ở injector con."

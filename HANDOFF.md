@@ -1,6 +1,31 @@
 # Handoff — SDCoreJS Blueprint
 
-Cập nhật ngày 24/12/2026, Asia/Saigon.
+Cập nhật ngày 25/12/2026, Asia/Saigon.
+
+## Form Product Angular báo đúng khi chưa rõ kết quả lưu — 25/12/2026
+
+Nhánh `claude/brave-hermann-688b23`, tách từ `main` tại `9f5a30a`.
+
+- **Lỗi:** form tạo và form sửa trong `validation/angular-consumer` báo “Không thể lưu” cho mọi lỗi, kể cả khi server đã ghi xong mà phản hồi bị mất. Khi server không trả lời, form bị khóa và không báo gì.
+- **Sửa:** hết thời gian chờ, mất kết nối và 5xx báo “Chưa xác nhận được kết quả lưu”, giữ bản nháp và không tự gửi lại. Thông báo cho 4xx giữ nguyên, gồm cả 409 và 412. Request lưu có giới hạn chờ 10 giây như thao tác xóa. Cách phân loại nằm ở `features/product/save-error.ts`, dùng chung cho hai trang.
+- **Quy tắc:** bổ sung vào `angular/project-structure/services.md` (mục “Feature API service” và “Nghiệm thu”) và trang `bp-services`. Không đổi block code.
+- **Assertion đã đổi:** ba chỗ chờ “Không thể lưu” (hai ở `form.e2e-spec.ts`, một ở `unsaved-changes.e2e-spec.ts`) chạy với 503 và 504 nên trái với quy tắc. Người dùng đã đồng ý đổi sang “Chưa xác nhận”. Các ca 4xx mới giữ kiểm tra “Không thể lưu”.
+- **Bài mới:** `save-outcome.e2e-spec.ts` có 17 ca trên cả hai form. Lần gửi lại phải dùng cùng `Idempotency-Key` hoặc `If-Match`, cùng nội dung và không ghi lần thứ hai.
+
+### Kiểm tra đã chạy
+
+Chạy trên Windows, Node 26.13.0, máy đang tải 100% CPU. Không nới thời gian chờ.
+
+- Bài mới trên bản build cũ: 9 ca chưa rõ kết quả trượt, 8 ca 4xx đạt.
+- `npm --prefix validation/angular-consumer run check` lượt đầu trượt 2 trong 75 ca E2E: `save-lifecycle` (tạo, rời trang) hết 5 giây chờ danh sách và `responsive` trên mobile hết 30 giây. Chạy lặp riêng hai bài này 24 lượt trên cùng bản build đều đạt. Lượt đầy đủ thứ hai đạt: kiểm kiểu E2E, unit 14/14, build AOT và E2E 75/75.
+- Site: `check:sync` PASS với 53 trang, 32 thư mục, 46 Markdown và 105 block example. Unit 25/25. Build PASS.
+
+Chưa chạy: E2E của site và bộ liên ứng dụng NestJS với hai frontend. Xem CI của bản gộp.
+
+### Còn mở
+
+- Khi lần sửa đầu đã ghi xong, lần gửi lại nhận 412 và form báo “Sản phẩm đã thay đổi”, dù bản mới chính là nội dung vừa lưu. Dữ liệu không mất.
+- Form tạo báo “Lần tạo trước đã ghi dữ liệu khác” cho mọi lỗi 409. NestJS cũng trả 409 khi trùng mã sản phẩm hoặc phiên cũ, nên câu này có thể sai. Chưa sửa.
 
 ## Sửa lỗi Blueprint sau review — 24/12/2026
 

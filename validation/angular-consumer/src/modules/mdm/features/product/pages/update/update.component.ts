@@ -11,6 +11,7 @@ import { SdUnsavedChangesService } from '@sdcorejs/angular/services/unsaved-chan
 import { ProductService } from '../../services/product.service';
 import { PRODUCT_STATUS_OPTIONS, type ProductDetailDto, type ProductStatus } from '../../services/product.model';
 import { GeneralInformationFormComponent } from '../../components/general-information-form/general-information-form.component';
+import { saveErrorMessage } from '../../save-error';
 
 @Component({
   selector: 'update', changeDetection: ChangeDetectionStrategy.OnPush,
@@ -101,7 +102,7 @@ export class UpdateComponent {
     try {
       await firstValueFrom(this.#service.update(seed.id, {
         code: seed.code, name: value.name, status: value.status,
-      }, seed.version));
+      }, seed.version).pipe(timeout(10_000)));
       if (this.#destroyRef.destroyed || this.seed() !== seed) return;
       this.form.markAsPristine();
       this.saved.set(true);
@@ -114,7 +115,7 @@ export class UpdateComponent {
       if (error instanceof HttpErrorResponse && [409, 412].includes(error.status)) {
         this.conflict.set(true);
         await this.loadLatest();
-      } else this.error.set('Không thể lưu. Dữ liệu đã nhập được giữ lại.');
+      } else this.error.set(saveErrorMessage(error));
     } finally { this.saving.set(false); }
   }
 }

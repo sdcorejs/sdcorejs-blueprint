@@ -602,14 +602,14 @@
         "example:src/modules/mdm/services/base-api.service.ts": "sha256-48cda26aab516c96",
         "example:src/modules/mdm/utils/resource-url.ts": "sha256-c6cd1413b632fcfa",
         "section:angular/project-structure/README.md#service-và-model": "sha256-5e3c2b595343e776",
-        "section:angular/project-structure/services.md": "sha256-5c5f52a41cc76a7e",
+        "section:angular/project-structure/services.md": "sha256-12b349efc7e48a2a",
         "section:angular/project-structure/services.md#base-api-service": "sha256-9d14d84952f119cc",
         "section:angular/project-structure/services.md#convention-tên-file-class-và-hàm": "sha256-cf90c3fd20ba8dc5",
         "section:angular/project-structure/services.md#core-filters--pagingreq--http-request": "sha256-98fb7dfe3cf2836c",
         "section:angular/project-structure/services.md#delete-approve-và-reject-cho-một-hoặc-nhiều-bản-ghi": "sha256-9c0dadbd34292aff",
-        "section:angular/project-structure/services.md#feature-api-service": "sha256-e28c01b879a0fe58",
+        "section:angular/project-structure/services.md#feature-api-service": "sha256-18f4dc05b2f3727b",
         "section:angular/project-structure/services.md#helper-dùng-chung-trong-module": "sha256-a1040ac1a75e3a79",
-        "section:angular/project-structure/services.md#nghiệm-thu": "sha256-89ab76a7d1871606",
+        "section:angular/project-structure/services.md#nghiệm-thu": "sha256-a9b875de16ee87ea",
         "section:angular/project-structure/services.md#ownership-của-services-và-model": "sha256-9ca2476bfe870327"
       }
     },

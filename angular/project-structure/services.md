@@ -225,6 +225,8 @@ Với bảng cần DTO đầy đủ, `list` bổ sung các trường bắt buộ
 
 Khi tạo, page cấp một `Idempotency-Key` cho một ý định ghi và giữ nguyên khi thử lại sau timeout. API lưu khóa theo tenant, người dùng và thao tác trong cùng giao dịch với bản ghi, trả lại kết quả cũ cho cùng payload và từ chối payload khác bằng 409. Với cập nhật, detail mang phiên bản dương. Gửi `If-Match` với phiên bản lúc mở form. API so sánh và tăng phiên bản nguyên tử. Khi nhận 412, giữ bản nháp và yêu cầu đối chiếu dữ liệu mới. Không tự ghi đè phiên bản mới hơn.
 
+Đặt giới hạn chờ cho request lưu để form không bị khóa mãi. Khi hết thời gian chờ, mất kết nối hoặc nhận 5xx, chưa biết server đã ghi hay chưa. Giữ bản nháp, báo chưa xác nhận được kết quả và để người dùng gửi lại với cùng khóa hoặc cùng phiên bản. Không tự gửi lại. Chỉ báo không lưu được khi nhận 4xx, vì khi đó server đã từ chối. Nếu lần sửa trước thực ra đã được ghi, lần gửi lại nhận 412 và người dùng đối chiếu với phiên bản mới. Cách hiểu này khớp với [bảng mã lỗi của NestJS](../../nestjs/http.md#mã-lỗi-và-cách-phục-hồi).
+
 Consumer khóa thao tác lưu khi xung đột, đọc lại bản ghi và hiển thị phiên bản mới bên cạnh form. Khi đọc lỗi, chỉ thử lại GET. Người dùng có thể sao chép phần muốn giữ rồi chủ động bỏ bản nháp để dùng dữ liệu mới. Lần lưu tiếp theo dùng phiên bản vừa chấp nhận. Khóa trong bộ nhớ của form chỉ bảo vệ lần thử lại trong cùng form.
 
 Service trả lỗi HTTP cho consumer/interceptor xử lý, không đổi lỗi thành mảng rỗng hoặc success giả. Với detail/update có ID, resolver hoặc cơ chế tương đương gọi service của entity để tải dữ liệu trước activation và chuyển lỗi theo [Routes](routes.md). Page nhận entity đã tải, không gọi lại cùng API khi khởi tạo. Loading điều hướng thuộc Application/route; loading tác vụ, dirty state, notification và điều hướng sau lưu thuộc page/drawer theo UI patterns.
@@ -283,3 +285,4 @@ Các lời gọi trên chỉ minh họa tham số; caller phải subscribe hoặ
 - Query được truyền qua HttpParams; `PagingReq` giữ nhóm filter lồng nhau, sort, fields, `0`/`false` và không mutate input; body mutation giữ đúng SaveReq.
 - Browser quick search, column filter, sort và đổi trang gửi đúng request rồi render kết quả tương ứng. Fixture HTTP không thay kiểm chứng parser/backend thật.
 - Lỗi HTTP được giữ để consumer xử lý.
+- Khi lưu mà hết thời gian chờ, mất kết nối hoặc nhận 5xx, form giữ bản nháp, báo chưa xác nhận và không tự gửi lại. Lần gửi lại dùng cùng khóa hoặc cùng phiên bản. Với 4xx, form báo không lưu được.
