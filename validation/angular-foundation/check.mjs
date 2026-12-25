@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import * as sass from 'sass';
+import { verifyLint } from './lint-check.mjs';
 import { verifyRuntime } from './runtime-check.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -133,6 +134,12 @@ const compiledStyles = sass.compileString(
 );
 assert.match(compiledStyles.css, /gap: 12px/u);
 const runtime = await verifyRuntime(dist);
+const lint = await verifyLint({
+  generated,
+  document: fs.readFileSync(path.join(angularDocs, 'conventions/eslint.md'), 'utf8').replaceAll('\r\n', '\n'),
+  // The order model is shared with React and follows the naming of that group.
+  samples: [...examples.keys()].filter(name => name.endsWith('.ts') && !orderModel.has(name)),
+});
 console.log(JSON.stringify({
   markdownDocuments: documents.length,
   localLinks,
@@ -142,5 +149,6 @@ console.log(JSON.stringify({
   typecheck: 'PASS',
   sass: 'PASS',
   ...runtime,
+  lint,
   coreUiRendering: 'NOT RUN in foundation - run validation/angular-consumer separately',
 }, null, 2));

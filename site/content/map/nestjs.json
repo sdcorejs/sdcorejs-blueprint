@@ -183,21 +183,21 @@
     "nest-ai"
   ],
   "locks": {
-    "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-38be108f3a015e38",
+    "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-71b52bccfd89bbc3",
     "example:src/app.module.ts": "sha256-b6ac321959beaf67",
-    "example:src/database/database.module.ts": "sha256-50fbd22636318cc3",
+    "example:src/database/database.module.ts": "sha256-aeb5b3bc04a3a099",
     "example:src/modules/identity/features/session/session.module.ts": "sha256-644b1aa10289520c",
     "example:src/modules/inventory/features/stock/stock.module.ts": "sha256-2cad5a002a6a56ef",
-    "example:src/modules/sales/features/order/change-order.use-case.ts": "sha256-7d83da318cbc705a",
-    "example:src/shared/filters/api-errors.filter.ts": "sha256-fc8aac9e18b9ca89",
+    "example:src/modules/sales/features/order/change-order.use-case.ts": "sha256-dc9691d13c7c136d",
+    "example:src/shared/filters/api-errors.filter.ts": "sha256-793277ef62b94f82",
     "example:src/workers/outbox.worker.ts": "sha256-49e82c6ef8f08cfa",
-    "section:nestjs/architecture.md#ghép-host": "sha256-94c771300a64832f",
-    "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-667f74b34fccecb7",
+    "section:nestjs/architecture.md#ghép-host": "sha256-42da77769c7c36d6",
+    "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-3c5e34e749f7d898",
     "section:nestjs/architecture.md#quy-ước-module-và-feature": "sha256-e2d3fabebb8d9602",
     "section:nestjs/identity.md#nguồn-danh-tính": "sha256-69803c0aa0d88764",
     "section:nestjs/operations.md#outbox-và-chủ-giao-dịch": "sha256-247686eff5c2cfdc",
     "section:nestjs/persistence.md#giữ-kho-theo-lô": "sha256-1b8483ebc7bd78b5",
-    "section:nestjs/persistence.md#migration-và-khóa": "sha256-6de55515d1be19f7",
-    "section:nestjs/sales.md#một-chủ-giao-dịch": "sha256-e8f01c1f4c0047be"
+    "section:nestjs/persistence.md#migration-và-khóa": "sha256-c5befdc9b83de6df",
+    "section:nestjs/sales.md#một-chủ-giao-dịch": "sha256-91030f600e7c30dc"
   }
 }

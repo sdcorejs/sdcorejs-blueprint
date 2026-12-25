@@ -31,7 +31,7 @@ test('module imports are constrained in both directions, including aliases and r
 });
 
 test('the published src tree lists all and only compiled TypeScript sources', () => {
-  const md = readFileSync('../../nestjs/architecture.md', 'utf8');
+  const md = readFileSync('../../nestjs/architecture.md', 'utf8').replaceAll('\r\n', '\n');
   const tree = md.split('```text\nsrc/\n')[1].split('\n```')[0];
   const dirs = [];
   const files = [];

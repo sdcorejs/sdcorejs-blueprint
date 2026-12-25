@@ -93,9 +93,11 @@ import { InitialSales1780000000000 } from './migrations/initial';
 import { Product1780000001000 } from './migrations/product';
 import { Outbox1780000002000 } from './migrations/outbox';
 import { ProductAudit1780000003000 } from './migrations/product-audit';
+import { SalesReject1780000004000 } from './migrations/sales-reject';
 
 export const migrations = [
   InitialSales1780000000000, Product1780000001000, Outbox1780000002000, ProductAudit1780000003000,
+  SalesReject1780000004000,
 ];
 
 @Module({})

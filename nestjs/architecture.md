@@ -17,7 +17,10 @@ src/
       product.ts
       outbox.ts
       product-audit.ts
-  shared/filters/api-errors.filter.ts
+      sales-reject.ts
+  shared/
+    diagnostics/failure.ts
+    filters/api-errors.filter.ts
   modules/
     identity/
       index.ts
@@ -180,9 +183,13 @@ import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DataSource } from 'typeorm';
 import { AppModule } from './app.module';
+import type { failure } from './shared/diagnostics/failure';
 import { ApiErrors } from './shared/filters/api-errors.filter';
 
-type Log = (row: { requestId: string; method: string; status: number; durationMs: number }) => void;
+type Log = (row: {
+  requestId: string; method: string; route?: string; status: number; durationMs: number;
+  error?: ReturnType<typeof failure>;
+}) => void;
 
 export async function createApi(url: string, log: Log, migrate = false) {
   if (!/^postgres(ql)?:\/\//.test(url)) throw new Error('PostgreSQL URL required');
@@ -197,8 +204,10 @@ export async function createApi(url: string, log: Log, migrate = false) {
       res.setHeader('X-Request-ID', requestId);
       res.setHeader('Cache-Control', 'private, no-store');
       res.once('close', () => log({
-        requestId, method: req.method, status: res.writableFinished ? res.statusCode : 499,
-        durationMs: Math.round(performance.now() - start),
+        // The route pattern, never the URL: it can carry IDs and search terms.
+        requestId, method: req.method, route: req.route?.path,
+        status: res.writableFinished ? res.statusCode : 499,
+        durationMs: Math.round(performance.now() - start), error: res.locals.failure,
       }));
       next();
     });

@@ -39,10 +39,10 @@
         0
       ],
       "lines": [
-        97,
-        99,
-        102,
-        103
+        101,
+        103,
+        106,
+        107
       ]
     },
     {
@@ -54,14 +54,14 @@
         1
       ],
       "lines": [
-        40,
-        42,
-        46,
-        48,
+        43,
+        45,
         49,
         51,
         52,
-        58
+        54,
+        55,
+        61
       ]
     },
     {
@@ -73,32 +73,33 @@
         2
       ],
       "lines": [
-        84,
-        85,
-        86,
         88,
         89,
-        90
+        90,
+        92,
+        93,
+        94
       ]
     },
     {
       "title": "Xác nhận",
       "ref": "angular/order-editor.md#bước-xác-nhận",
-      "text": "Giữ cùng editor khi quay lại. Lưu nháp hoặc kiểm tra trước khi gửi duyệt. Khóa trường khi ghi.",
+      "text": "Giữ cùng editor khi quay lại. Lưu nháp hoặc kiểm tra trước khi gửi duyệt. Người duyệt duyệt đơn hoặc trả về nháp khi giá, tồn đã đổi. Khóa trường khi ghi.",
       "file": "source-1",
       "focus": [
         3
       ],
       "lines": [
-        61,
         64,
-        68,
-        70,
+        67,
         71,
         73,
         74,
+        76,
         77,
-        78
+        80,
+        81,
+        82
       ]
     },
     {

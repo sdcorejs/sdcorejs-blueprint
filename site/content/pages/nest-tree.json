@@ -36,10 +36,10 @@
         2,
         3,
         4,
-        14,
-        19,
-        23,
-        34
+        17,
+        22,
+        26,
+        37
       ]
     },
     {
@@ -64,11 +64,11 @@
         0
       ],
       "lines": [
-        28,
-        30,
-        41,
-        42,
-        43
+        31,
+        33,
+        44,
+        45,
+        46
       ]
     },
     {
@@ -93,17 +93,18 @@
     {
       "title": "Quan sát request",
       "ref": "nestjs/architecture.md#ghép-host",
-      "text": "Tạo request ID tại biên và dùng nó trong log. Không cache phản hồi riêng. Giới hạn JSON theo hợp đồng.",
+      "text": "Tạo request ID tại biên và dùng nó trong log cùng mẫu route và nguyên nhân lỗi 5xx. Không cache phản hồi riêng. Giới hạn JSON theo hợp đồng.",
       "focus": [
         2
       ],
       "file": "config",
       "lines": [
-        19,
-        21,
         23,
+        25,
         29,
-        30
+        31,
+        35,
+        36
       ]
     },
     {
@@ -115,8 +116,8 @@
       ],
       "file": "config",
       "lines": [
-        11,
-        17
+        15,
+        21
       ]
     },
     {

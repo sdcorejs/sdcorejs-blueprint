@@ -27,7 +27,7 @@
     {
       "title": "Đầu vào",
       "ref": "nestjs/http.md#dữ-liệu-vào",
-      "text": "Giới hạn 500 SKU khác nhau. Giá nguyên VND, tệp text tối đa 4 KiB. Lệnh duyệt chỉ mang version và tên thao tác.",
+      "text": "Giới hạn 500 SKU khác nhau. Giá nguyên VND, tệp text tối đa 4 KiB. Lệnh duyệt và lệnh trả lại chỉ mang version và tên thao tác.",
       "focus": [
         0
       ],
@@ -39,7 +39,8 @@
         15,
         19,
         20,
-        21
+        21,
+        22
       ]
     },
     {
@@ -80,12 +81,26 @@
       ],
       "file": "errors",
       "lines": [
-        7,
+        8,
         9,
-        10,
         11,
-        12,
-        14
+        13,
+        14,
+        16
+      ]
+    },
+    {
+      "title": "Truy nguyên nhân",
+      "ref": "nestjs/http.md#mã-lỗi-và-cách-phục-hồi",
+      "text": "Nguyên nhân của lỗi 5xx được ghi vào dòng log của chính request đó, để tra được từ request ID người dùng báo. Chỉ ghi tên lỗi, mã lỗi, bảng, ràng buộc và vị trí trong mã nguồn. Không ghi thông báo gốc của driver.",
+      "focus": [
+        3
+      ],
+      "file": "failure",
+      "lines": [
+        5,
+        7,
+        8
       ]
     },
     {
@@ -105,7 +120,7 @@
   ],
   "do": {
     "ref": "nestjs/http.md#controller-và-phản-hồi",
-    "text": "Khi duyệt, chỉ gửi command và version tới URL của đơn."
+    "text": "Khi duyệt hoặc trả lại, chỉ gửi command và version tới URL của đơn."
   },
   "dont": {
     "ref": "nestjs/http.md#dữ-liệu-vào",

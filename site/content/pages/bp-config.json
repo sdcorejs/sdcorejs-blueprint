@@ -97,7 +97,7 @@
       "ref": "angular/project-structure/configuration.md#provider-scope",
       "text": "Với một API host dùng chung, đăng ký cấu hình MDM tại bootstrap. API service không giữ state riêng có thể dùng root nếu mọi dependency có ở root. Với hai host độc lập như mẫu này, cấp `MDM_CONFIGURATION` ở route module và `ProductService` ở route feature.",
       "file": "p-routes",
-      "lines": [7],
+      "lines": [9],
       "focus": [1, 3],
       "result": "Nếu import cấu hình root kéo theo routes, cân nhắc tách public entry cấu hình và đo lại bundle. Module có thể có nguồn quyền riêng trong `permission.configuration.ts`.",
       "callouts": [

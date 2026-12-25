@@ -2,9 +2,60 @@
 
 Cập nhật ngày 24/12/2026, Asia/Saigon.
 
+## Sửa lỗi Blueprint sau review — 24/12/2026
+
+PR #17, nhánh `fix/blueprint-review`, xếp chồng trên PR #16.
+
+Năm lỗi đã tái hiện khi review:
+
+- **Next.js, phiên và bản nháp** (`react/nextjs/caching.md`): `PrivateView` kiểm phiên ở nền khi mount hoặc trở lại tab, giữ form và focus. Chỉ ẩn vùng riêng khi quay lại bằng history, khôi phục trang hoặc nhận thông báo đổi phiên. Thử lại bằng cách gọi lại API, không tải lại trang.
+- **Sales, đơn bị kẹt khi giá đổi** (`nestjs/sales.md`, `react/project-structure/order-editor.md`, `angular/order-editor.md`): thêm lệnh `reject`. Người duyệt trả đơn về nháp, không kiểm lại giá và tồn, có ghi lịch sử. Migration mới `sales-reject.ts` mở rộng ràng buộc. Chạy migration trước khi phát hành bản API mới.
+- **NestJS, nguyên nhân lỗi 500** (`nestjs/http.md`, `nestjs/operations.md`): `failure()` ghi tên lỗi, mã, bảng, ràng buộc và vị trí vào log của request. Không ghi thông báo gốc của driver. Lỗi cấu hình dùng `StartupError` và nêu tên trường sai.
+- **ESLint Angular** (`angular/conventions/eslint.md`): công bố `eslint.blueprint.mjs` và bốn rule trong `eslint-rules/index.mjs`. Mẫu Angular phải sạch với chính cấu hình này. `id-denylist` được thay bằng `naming-convention` vì rule cũ bắt cả khóa `data` của route.
+- **Điều hướng Angular** (`angular/ui-patterns.md`, `angular/conventions/accessibility.md`): dùng `<a routerLink>` hoặc `<a mat-flat-button>`, không gắn `routerLink` lên `sd-button`.
+
+Lỗi nhỏ sửa cùng:
+
+- Tồn kho trực tiếp chỉ báo mất kết nối sau 5 giây, vì server chủ động đóng luồng sau 60 giây.
+- Webhook xuất bản so sánh khóa bằng `timingSafeEqual`.
+- Trang tạo và sửa trong `validation/angular-consumer` đặt nút “Lưu” đúng slot `headerRight`. Trước đó nút rơi xuống thân trang. Cảnh báo `NG8011` nay làm build dừng.
+- Mẫu quyền thống nhất `MDM_PRODUCT_C_*`. Mẫu host dùng `canceledNavigationResolution: 'computed'`.
+
+### Kiểm tra đã chạy
+
+Chạy trong bản sao tạm trên Windows, Node 26.13.0, PostgreSQL nhúng. Máy tải nặng nên một số lượt E2E nới thời gian chờ bằng cấu hình tạm, không đưa vào repo.
+
+- Site: `check:sync` PASS với 53 trang, 32 thư mục, 46 Markdown và 105 block example. Unit 25/25. Build PASS. Playwright 154 ca đạt, 10 ca bỏ qua theo viewport.
+- Angular: foundation PASS, gồm lint 16 mẫu và 31 ca cho 12 rule. Kiểm kiểu E2E PASS. Unit 14/14. Build AOT PASS. E2E 58/58.
+- React: foundation 10/10. Next.js build PASS và E2E 38/38. SPA build PASS và E2E 6/6. API dùng chung 4/4.
+- NestJS: build và lint PASS. Chạy riêng từng file: `api` 11/11, `product` 9/9, `operations` 7/7, `architecture` 2/2, `inventory` 2/2.
+- NestJS với cả hai frontend: bài đơn hàng 4/4, bài sản phẩm 3/3.
+- Bài kiểm tra mới cho phiên Next.js trượt trên bản cũ và đạt trên bản sửa. `NG8011` làm bản Angular cũ dừng build.
+
+Chưa đạt hoặc chưa chạy:
+
+- Chạy cả 34 bài NestJS trong một lượt có 7 bài trượt. Hai bài `preflight` trượt vì máy dùng Node 26. Năm bài `api` nhận HTTP 500 khi máy quá tải, vì mở kết nối PostgreSQL vượt `connectionTimeoutMillis: 3000`. Cấu hình này có từ trước. Chạy riêng file `api` thì đạt.
+- Trên Windows, một số lượt còn trượt ở bước xóa thư mục PostgreSQL tạm (`EBUSY`), sau khi các bài đã đạt.
+- `check:image` chưa chạy vì máy không có Docker. Kết quả trên Node 24 và image xem ở CI của PR #17.
+
+Bài E2E cũ đổi cách tìm từ nút sang liên kết theo quy tắc mới. Không bớt assertion.
+
+### Quyết định cần maintainer xem lại
+
+- `reject` trả đơn về nháp và chưa có trường lý do.
+- Hàm chỉ dựng địa chỉ được đặt tên theo kết quả với hậu tố `Url` hoặc `Path`.
+- Rule ESLint mới ở mức `warn`. Mô hình đơn hàng dùng chung với React không áp rule đặt tên Angular.
+
+### Còn mở
+
+- `product_creates` không có thời điểm tạo nên chưa dọn được khóa cũ. Danh mục Sales cắt ở 500 dòng mà không báo.
+- NestJS chưa có endpoint kiểm tra sức khỏe. Hết thời gian chờ khóa kho hoặc chờ kết nối cơ sở dữ liệu vẫn trả 500, nay tra được nguyên nhân trong log.
+- Mẫu route Angular chưa được kiểm chứng cùng guard thật. Trang đơn hàng Angular còn dùng `fetch` trực tiếp.
+- Năm quy ước Angular còn ở trạng thái bản nháp. React chưa có tài liệu ESLint và CSP.
+
 ## Site: trình bày lại trang chủ, Explorer và trang bài đọc — 24/12/2026
 
-Nhánh `feat/site-presentation`, tách từ `main` tại `470802f`, chưa mở PR. Chỉ đổi `site/`; Markdown trong `angular/`, `react/` và `nestjs/` không đổi, nội dung trang và `page-map.json` cũng giữ nguyên.
+PR #16, nhánh `feat/site-presentation`, tách từ `main` tại `470802f`. Chỉ đổi `site/`; Markdown trong `angular/`, `react/` và `nestjs/` không đổi, nội dung trang và `page-map.json` cũng giữ nguyên.
 
 - Explorer hiện sơ đồ luồng của trang ngay trên code và làm sáng chặng của bước đang xem. Dữ liệu `hero` và `focus` đã có sẵn cho các trang này nhưng trước đây không được hiển thị. Ba trang `bp-tree`, `bp-assets`, `bp-testing` dùng `hero` loại `tree` nên vẫn chưa hiện trong Explorer.
 - Thêm “Bước trước”, “Bước sau” và nút “Ngắt dòng”. Trang có một file thì ẩn cây file. Trên mobile, code nằm ngay dưới các bước.
@@ -22,15 +73,9 @@ Chạy trong bản sao tạm trên Windows, Node 26.13.0, máy đang tải 100% 
 - NestJS: build và lint đạt. Trong 30 bài, 2 bài `preflight` trượt vì máy dùng Node 26. `architecture.test.mjs` trượt khi Markdown checkout ở dạng CRLF và đạt khi đổi sang LF. Một bài API trượt lần đầu với HTTP 500 rồi đạt khi chạy lại. E2E đạt 4/5; ca còn lại trượt lúc xóa thư mục PostgreSQL tạm trên Windows (`EBUSY`).
 - Chưa chạy: `check:image` vì máy không có Docker, và `check:e2e-types` của Angular.
 
-### Kết quả review còn chờ quyết định
+### Kết quả review
 
-Review ba nhóm tại `470802f` không sửa Markdown. Các lỗi sau đã tái hiện bằng cách chạy:
-
-- Next.js `PrivateView` ở `react/nextjs/caching.md` ẩn form mỗi lần quay lại tab, làm mất focus. Khi kiểm phiên lỗi tạm thời, cách thử lại duy nhất trên màn hình là tải lại trang và làm mất đơn chưa lưu.
-- Sales không có đường thoát khi giá đổi sau lúc gửi duyệt: duyệt trả 422 `PRICE`, người lập sửa trả 409 `STATE`.
-- NestJS không ghi lại nguyên nhân của lỗi 500 và lỗi khởi động, trái với câu “báo tên trường sai” ở `nestjs/operations.md`.
-- Cấu hình trong `angular/conventions/eslint.md` báo lỗi trên chính code mẫu của Blueprint.
-- `sd-button` gắn `routerLink` nhận Tab hai lần và không có vai trò link.
+Review ba nhóm tại `470802f` tìm ra năm lỗi đã tái hiện bằng cách chạy. Cả năm được sửa ở mục “Sửa lỗi Blueprint sau review”.
 
 ## Kiểm chứng image NestJS tối giản — 18/12/2026
 
@@ -249,7 +294,7 @@ Kiểm tra đã chạy thật trên Node 24.22.1 (Windows):
 Còn mở:
 
 - GitHub Pages của repo đã đặt nguồn “GitHub Actions” (kiểm qua API ngày 06/11/2026); workflow `site-pages.yml` deploy lên https://sdcorejs.github.io/sdcorejs-blueprint/ sau khi merge vào `main`. Branch protection của `main` (06/11/2026) bắt buộc check `foundation`, `consumer`, `site` của GitHub Actions trước khi merge; chặn force push và xóa nhánh; admin vẫn có thể bypass.
-- Maintainer xác nhận: cấm `item` kể cả biến lặp (`id-denylist`), enum member PascalCase, 4 custom rule ESLint trong `eslint-rules/` của consumer.
+- Maintainer xác nhận: cấm `item` kể cả biến lặp (`id-denylist`), enum member PascalCase, 4 custom rule ESLint trong `eslint-rules/` của consumer. (24/12/2026: `id-denylist` đã thay bằng `naming-convention`, bốn rule đã có mã nguồn và test.)
 - Checklist bàn giao trống ở BP-01, 11–15, 20 vì nguồn không có mục “Nghiệm thu”/“Kiểm tra trước bàn giao” (ui-patterns.md có đoạn `**Nghiệm thu:**` in đậm, không phải heading).
 - `spacing-demo.png` gắn nhãn “Ảnh cũ” (p-20); `portal-list.png` có thể đang ẩn inline filter. Nên chụp lại từ `validation/angular-consumer`.
 - Các điểm Markdown có vẻ lệch nhau được liệt kê trong mô tả PR; site theo Markdown hiện tại, không tự đổi quy tắc.

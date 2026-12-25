@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
+import { execFile } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { after, before, beforeEach, test } from 'node:test';
@@ -8,6 +9,7 @@ import { main } from '../dist/main.js';
 import { NotificationClient } from '../dist/integrations/notification/notification.client.js';
 import { deliver } from '../dist/workers/outbox.worker.js';
 import { Outbox } from '../dist/infrastructure/outbox/outbox.module.js';
+import { failure } from '../dist/shared/diagnostics/failure.js';
 import { OrderPolicy } from '../dist/modules/sales/features/order/order.policy.js';
 import { start } from './fixture.mjs';
 
@@ -29,6 +31,36 @@ test('config stops on invalid input without leaking the supplied value, migratio
   assert.deepEqual(await api.db.runMigrations(), []);
 });
 
+test('a process that cannot start reports the field or driver code, never the value', async () => {
+  const run = (env, ...args) => new Promise(resolve => {
+    execFile(process.execPath, ['dist/main.js', ...args], { env: { ...process.env, ...env } },
+      (error, stdout, stderr) => resolve({ code: error?.code, output: stdout + stderr }));
+  });
+  const secret = 'do-not-print';
+  const [fields, offline, mode] = await Promise.all([
+    run({ DATABASE_URL: 'https://' + secret, PORT: '99999' }),
+    run({ DATABASE_URL: 'postgresql://app:' + secret + '@127.0.0.1:1/app' }, 'migrate'),
+    run({ DATABASE_URL: api.url }, secret),
+  ]);
+  for (const result of [fields, offline, mode]) {
+    assert.equal(result.code, 1);
+    assert(!result.output.includes(secret));
+    assert.match(result.output, /"event":"process_failed"/);
+  }
+  assert.match(fields.output, /"message":"Invalid configuration: DATABASE_URL, PORT"/);
+  assert.match(offline.output, /"code":"ECONNREFUSED"/);
+  assert.match(mode.output, /"message":"Unknown command"/);
+});
+
+test('failure keeps the position and drops messages that can quote input', () => {
+  const error = new Error('invalid input syntax for type integer: "private"\n at private:1:1');
+  const result = failure(Object.assign(error, { code: '22P02', detail: 'private', parameters: ['private'] }));
+  assert.equal(result.code, '22P02');
+  assert.match(result.at[0], /operations\.test\.mjs:\d+:\d+/);
+  assert(!JSON.stringify(result).includes('private'));
+  assert.deepEqual(failure('private'), { name: 'string' });
+});
+
 const approve = { command: 'approve', version: 1 };
 test('policy checks role, originator, version and allowed transition independently', () => {
   const policy = new OrderPolicy();
@@ -38,6 +70,11 @@ test('policy checks role, originator, version and allowed transition independent
   assert.throws(() => policy.transition({ ...approve, version: 2 }, row), { status: 412 });
   assert.throws(() => policy.transition(approve, { ...row, status: 'draft' }), { status: 409 });
   assert.doesNotThrow(() => policy.transition(approve, row));
+  const reject = { ...approve, command: 'reject' };
+  assert.throws(() => policy.requireRole({ role: 'author' }, reject), { status: 403 });
+  assert.throws(() => policy.checkOwner({ actor: 'writer' }, reject, row), { status: 403 });
+  assert.throws(() => policy.transition(reject, { ...row, status: 'approved' }), { status: 409 });
+  assert.doesNotThrow(() => policy.transition(reject, row));
 });
 
 async function submit() {

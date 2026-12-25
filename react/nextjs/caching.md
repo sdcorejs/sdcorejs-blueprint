@@ -8,7 +8,16 @@ Khi đổi tài khoản, xóa state riêng và làm mới cây route theo cơ ch
 
 ## Vòng đời phiên
 
-Application sở hữu PrivateView để Sales và Product kiểm tra phiên độc lập với quyền đọc từng module. API cấp `scope` công khai, ngẫu nhiên, đổi theo lần đăng nhập, tenant và quyền. Giá trị này chỉ để nhận biết thay đổi. Không dùng scope để cấp quyền. Host thông báo đổi phiên qua `BroadcastChannel` sau khi thay cookie. Khi quay lại bằng history, khôi phục trang hoặc chuyển tab, ẩn vùng riêng trong lúc đối chiếu phiên. Nếu thay đổi, bỏ draft và tải lại tài liệu. Với API không phản hồi, giữ vùng riêng ở trạng thái ẩn và cho phép thử lại. Trình duyệt không có BroadcastChannel vẫn kiểm tra lúc trở lại tab. Xác thực và phân quyền luôn thuộc server.
+Application sở hữu PrivateView để Sales và Product kiểm tra phiên độc lập với quyền đọc từng module. API cấp `scope` công khai, ngẫu nhiên, đổi theo lần đăng nhập, tenant và quyền. Giá trị này chỉ để nhận biết thay đổi. Không dùng scope để cấp quyền. Host thông báo đổi phiên qua `BroadcastChannel` sau khi thay cookie. Trình duyệt không có BroadcastChannel vẫn kiểm tra lúc trở lại tab. Xác thực và phân quyền luôn thuộc server.
+
+Cách hiển thị trong lúc đối chiếu phụ thuộc vào nguồn của nội dung đang có trên màn hình.
+
+| Tình huống | Trong lúc đối chiếu | API không phản hồi |
+| --- | --- | --- |
+| Quay lại bằng history, khôi phục trang hoặc nhận thông báo đổi phiên | Ẩn vùng riêng, vì nội dung có thể thuộc phiên trước | Giữ ẩn và cho phép thử lại |
+| Vừa mở trang hoặc trở lại tab | Kiểm tra ở nền, giữ nguyên form và focus | Báo lỗi cạnh form và cho phép thử lại |
+
+Nếu phiên đã đổi, bỏ draft và tải lại tài liệu. Nếu phiên không đổi, nội dung đang nhập phải còn nguyên. Thử lại bằng cách gọi lại API phiên. Không tải lại tài liệu để thử lại, vì dòng hàng chưa lưu chỉ nằm trong bộ nhớ của form. Màn hình có dữ liệu cần che khi rời máy có thể ẩn cả lúc trở lại tab, nhưng phải trả focus về ô đang nhập.
 
 <!-- example: src/app/api/session/route.ts -->
 ```ts
@@ -66,6 +75,10 @@ function clearDrafts(keepScope?: string) {
   } catch { /* browser policy disabled storage */ }
 }
 
+// Back/Forward can mount a cached route after popstate has fired, so the module remembers it.
+let restored = false;
+if (typeof window !== 'undefined') window.addEventListener('popstate', () => { restored = true; });
+
 export function PrivateView({ scope, children }: { scope: string; children: ReactNode }) {
   const authChannel = useRef<BroadcastChannel | null>(null);
   const signingOut = useRef(false);
@@ -77,14 +90,18 @@ export function PrivateView({ scope, children }: { scope: string; children: Reac
     else window.location.reload();
   }, [exit]);
   const [status, setStatus] = useState<'ready' | 'checking' | 'failed'>('ready');
+  // Covered content may belong to the previous session. A form in use is never covered.
+  const [covered, setCovered] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     clearDrafts(scope);
     let latest = 0;
     const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('auth-change') : null;
     authChannel.current = channel;
-    async function verify() {
+    async function verify(cover: boolean) {
       if (signingOut.current) return;
       const current = ++latest;
+      if (cover) setCovered(true);
       setStatus('checking');
       try {
         const res = await fetch('/api/session', { cache: 'no-store', signal: AbortSignal.timeout(6000) });
@@ -93,26 +110,30 @@ export function PrivateView({ scope, children }: { scope: string; children: Reac
         if (current !== latest || signingOut.current) return;
         if (next !== scope) {
           setExit('changed');
-        } else setStatus('ready');
+        } else {
+          restored = false;
+          setCovered(false);
+          setStatus('ready');
+        }
       } catch { if (current === latest && !signingOut.current) setStatus('failed'); }
     }
-    function show(e: PageTransitionEvent) { if (e.persisted) void verify(); }
-    function visibility() { if (document.visibilityState === 'visible') void verify(); }
+    function recheck() { void verify(true); }
+    function show(e: PageTransitionEvent) { if (e.persisted) recheck(); }
+    function visibility() { if (document.visibilityState === 'visible') void verify(false); }
     window.addEventListener('pageshow', show);
-    window.addEventListener('popstate', verify);
+    window.addEventListener('popstate', recheck);
     document.addEventListener('visibilitychange', visibility);
-    channel?.addEventListener('message', verify);
-    // A restored route can mount after popstate has already fired.
-    void verify();
+    channel?.addEventListener('message', recheck);
+    void verify(restored);
     return () => {
       ++latest;
       window.removeEventListener('pageshow', show);
-      window.removeEventListener('popstate', verify);
+      window.removeEventListener('popstate', recheck);
       document.removeEventListener('visibilitychange', visibility);
       authChannel.current = null;
       channel?.close();
     };
-  }, [scope]);
+  }, [scope, attempt]);
 
   async function logout() {
     if (document.querySelector('form[data-unsaved="true"]') &&
@@ -130,12 +151,15 @@ export function PrivateView({ scope, children }: { scope: string; children: Reac
 
   if (exit) return <p role="status">Đang chuyển phiên…</p>;
   return <>
-    <div hidden={status !== 'ready'}>
+    <div hidden={covered}>
       {children}
       <button type="button" onClick={logout}>Đăng xuất</button>
     </div>
-    {status === 'checking' && <p role="status">Đang kiểm tra phiên…</p>}
-    {status === 'failed' && <button onClick={() => location.reload()}>Kiểm tra lại phiên</button>}
+    {covered && status === 'checking' && <p role="status">Đang kiểm tra phiên…</p>}
+    {status === 'failed' && <div>
+      <p role="alert">Chưa kiểm tra được phiên.</p>
+      <button type="button" onClick={() => setAttempt(n => n + 1)}>Kiểm tra lại phiên</button>
+    </div>}
   </>;
 }
 ```
@@ -153,5 +177,7 @@ Kiểm tra production build, mở hai phiên có cùng ID nhưng tên khác nhau
 ## Nghiệm thu
 
 - [ ] Cùng ID ở hai phiên không trả lẫn dữ liệu.
+- [ ] Trở lại tab khi đang nhập vẫn giữ focus. API phiên lỗi rồi thử lại, bản nháp còn nguyên.
+- [ ] Quay lại bằng history sau khi đổi tài khoản không hiện nội dung của phiên trước.
 - [ ] Chọn cache riêng cho dữ liệu công khai và dữ liệu cá nhân.
 - [ ] Đọc lại list và detail sau mutation cho đúng giá trị.

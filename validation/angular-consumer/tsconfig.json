@@ -12,5 +12,6 @@
     "verbatimModuleSyntax": true,
     "useDefineForClassFields": false
   },
-  "angularCompilerOptions": { "strictTemplates": true, "strictInjectionParameters": true }
+  "angularCompilerOptions": { "strictTemplates": true, "strictInjectionParameters": true,
+    "extendedDiagnostics": { "checks": { "controlFlowPreventingContentProjection": "error" } } }
 }

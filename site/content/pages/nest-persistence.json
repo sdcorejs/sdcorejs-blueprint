@@ -42,6 +42,20 @@
       ]
     },
     {
+      "title": "Mở rộng ràng buộc",
+      "ref": "nestjs/persistence.md#migration-và-khóa",
+      "text": "Không sửa migration đã chạy. Khi thêm lệnh Sales, mở rộng ràng buộc bằng một migration riêng và chạy trước khi phát hành bản ứng dụng ghi giá trị mới.",
+      "focus": [
+        0
+      ],
+      "file": "reject",
+      "lines": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
       "title": "Tra giá",
       "ref": "nestjs/persistence.md#tra-cứu-mdm",
       "text": "Chỉ bán sản phẩm còn hoạt động, chưa xóa và có giá. Khi ghi, kiểm tra lại giá với khóa chia sẻ.",

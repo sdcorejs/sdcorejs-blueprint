@@ -113,7 +113,7 @@
     "quote": "Role editor của end user chỉ hiển thị nhóm G bằng nhãn nghiệp vụ, không hiển thị riêng FE/BE."
   },
   "lint": [
-    { "rule": "no-restricted-syntax", "status": "config", "note": "chuỗi trong permission: khớp MODULE_ENTITY_[C|A|G]_ACTION" },
+    { "rule": "no-restricted-syntax", "status": "config", "note": "chuỗi trong permission: khớp MODULE_ENTITY_C_ACTION" },
     { "rule": "local/no-permission-call-in-template", "status": "custom", "note": "chặn hasPermission() trong template" },
     { "status": "external", "note": "Kiểm tra A thuộc backend" }
   ],

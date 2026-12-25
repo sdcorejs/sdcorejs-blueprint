@@ -70,4 +70,23 @@ test('Sales author, tenant, replay, versions, stock rollback and audit', async t
   assert.equal(event.orderId, id);
   assert.ok(logs.some(row => row.requestId === requestId && row.route === '/sales/:id' && row.status === 200));
   for (const secret of [id, scope, author, 'private.txt', 'Ghi chú riêng']) assert.ok(!JSON.stringify(logs).includes(secret));
+
+  // A price change blocks approval. Returning the order is the way out.
+  const next = randomUUID();
+  assert.equal((await call(author, next, { ...submit, version: 0 }, scope)).status, 200);
+  db.exec("UPDATE prices SET price=20100 WHERE tenant='a' AND id=102");
+  assert.equal((await call(approver, next, { ...approve, version: 1 }, checker)).status, 422);
+  assert.equal((await call(author, next, submit, scope)).status, 409);
+  const reject = { version: 1, command: 'reject' };
+  assert.equal((await call(author, next, reject, scope)).status, 403);
+  for (let i = 0; i < 2; i++) {
+    const returned = await call(approver, next, reject, checker);
+    assert.equal(returned.status, 200);
+    const { status, version, total } = await returned.json();
+    assert.deepEqual({ status, version, total }, { status: 'draft', version: 2, total: 81600 });
+  }
+  assert.equal((await call(approver, next)).status, 404);
+  const fixed = { ...order, lines: [lines[0], { ...lines[1], price: 20100, quantity: 1 }] };
+  assert.equal((await call(author, next, { version: 2, command: 'submit', order: fixed }, scope)).status, 200);
+  assert.equal((await call(approver, next, { ...approve, version: 3 }, checker)).status, 200);
 });

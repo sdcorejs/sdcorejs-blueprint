@@ -113,6 +113,12 @@
       "callouts": [
         {
           "kind": "warn",
+          "text": "Điều hướng dùng thẻ `<a>` với `routerLink`. Không gắn `routerLink` lên `sd-button`, vì trình đọc màn hình không thấy liên kết và phím Tab dừng hai lần.",
+          "ref": "angular/ui-patterns.md#quy-tắc-ui-dùng-chung",
+          "quote": "Không gắn routerLink lên sd-button."
+        },
+        {
+          "kind": "warn",
           "text": "Drawer: X là đường đóng, không thêm nút Đóng/Hủy thường trực lặp lại.",
           "ref": "angular/ui-patterns.md#phạm-vi-và-bố-cục",
           "quote": "X là đường đóng drawer, không thêm nút Đóng/Hủy thường trực lặp lại"

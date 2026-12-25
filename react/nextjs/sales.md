@@ -54,7 +54,7 @@ async function History({ id, scope }: { id: string; scope: string }) {
     if (!result.ok) throw new Error();
     const rows = await result.json();
     if (!Array.isArray(rows)) throw new Error();
-    const labels = { save: 'Lưu nháp', submit: 'Gửi duyệt', approve: 'Duyệt đơn' };
+    const labels = { save: 'Lưu nháp', submit: 'Gửi duyệt', approve: 'Duyệt đơn', reject: 'Trả lại đơn' };
     return <ol aria-label="Lịch sử">{rows.map(row => {
       if (!Number.isSafeInteger(row.version) || !Object.hasOwn(labels, row.action)) throw new Error();
       return <li key={row.version}>v{row.version} · {labels[row.action as keyof typeof labels]}</li>;
@@ -92,7 +92,7 @@ export function Editor({ catalog, initial }: { catalog: Catalog; initial: Order 
 
 ## Phê duyệt
 
-Route Handler nhận JSON cùng origin, kiểm tra kiểu nội dung, độ dài và mã đơn. Áp hạn mức body ở gateway trước khi buffer. Cấu hình SITE_ORIGIN theo origin thật và proxy tin cậy. Backend kiểm lại tất cả dòng, giá, tệp và trạng thái. Duyệt lấy dữ liệu đã gửi trong DB. Giữ kho từng dòng, cập nhật phiên bản và thêm lịch sử trong một giao dịch. Khi thiếu một dòng, rollback toàn bộ. Mã 412 giữ bản nháp để đối chiếu. Tra X-Request-ID của phản hồi trong log và sự kiện audit. ID do upstream cấp, không nhận giá trị caller tự chọn.
+Route Handler nhận JSON cùng origin, kiểm tra kiểu nội dung, độ dài và mã đơn. Áp hạn mức body ở gateway trước khi buffer. Cấu hình SITE_ORIGIN theo origin thật và proxy tin cậy. Backend kiểm lại tất cả dòng, giá, tệp và trạng thái. Duyệt lấy dữ liệu đã gửi trong DB. Giữ kho từng dòng, cập nhật phiên bản và thêm lịch sử trong một giao dịch. Khi thiếu một dòng, rollback toàn bộ. Nếu giá hoặc tồn đã đổi, người duyệt [trả đơn về nháp](../../nestjs/sales.md#trạng-thái-và-quyền) để người lập sửa. Mã 412 giữ bản nháp để đối chiếu. Tra X-Request-ID của phản hồi trong log và sự kiện audit. ID do upstream cấp, không nhận giá trị caller tự chọn.
 
 <!-- example: src/app/api/sales/[id]/route.ts -->
 ```ts

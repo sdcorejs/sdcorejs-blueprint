@@ -23,7 +23,7 @@
     {
       "title": "Nút và liên kết",
       "ref": "angular/conventions/accessibility.md#quy-tắc",
-      "text": "`button` cho hành động, `a` cho điều hướng. `button` luôn có `type`.",
+      "text": "`button` cho hành động, `a` cho điều hướng. `button` luôn có `type`. Dùng `<a mat-flat-button>` khi liên kết cần dáng nút.",
       "file": "a11y-markup",
       "range": [1, 2],
       "lines": [1, 2],
@@ -34,6 +34,11 @@
           "kind": "warn",
           "text": "Không dùng `div (click)` làm nút.",
           "quote": "không dùng div (click) làm nút"
+        },
+        {
+          "kind": "warn",
+          "text": "Không gắn `routerLink` lên `sd-button`.",
+          "quote": "Không gắn routerLink lên sd-button."
         }
       ]
     },

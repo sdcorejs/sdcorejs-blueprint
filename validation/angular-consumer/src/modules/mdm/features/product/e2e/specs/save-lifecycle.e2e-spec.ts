@@ -27,7 +27,7 @@ for (const mode of ['create', 'one/update']) {
         await expect(page.getByRole('combobox')).toBeDisabled();
         if (leave) {
           page.once('dialog', dialog => dialog.accept());
-          await page.getByRole('button', { name: 'Beta', exact: true }).click();
+          await page.getByRole('link', { name: 'Beta', exact: true }).click();
           await expect(page.locator('sd-table')).toContainText('BETA-one');
         }
       } finally { release(); }
@@ -61,6 +61,6 @@ test('an external account switch unmounts a dirty editor before reload', async (
   });
   await expect(page).toHaveURL('/');
   expect(dialogs).toEqual([]);
-  await page.getByRole('button', { name: 'Alpha', exact: true }).click();
+  await page.getByRole('link', { name: 'Alpha', exact: true }).click();
   await expect(page).toHaveURL('/error/forbidden');
 });

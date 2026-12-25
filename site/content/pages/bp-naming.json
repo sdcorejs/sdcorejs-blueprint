@@ -84,9 +84,9 @@
       "callouts": [
         {
           "kind": "warn",
-          "text": "Không dùng tên chung chung `data`, `info`, `item`, `obj`, kể cả biến lặp.",
+          "text": "Không đặt biến, tham số hoặc biến lặp tên chung chung `data`, `info`, `item`, `obj`. Khóa do API nhận quyết định như `data` trong route thì giữ nguyên.",
           "ref": "angular/conventions/naming.md#quy-tắc",
-          "quote": "Không dùng tên chung chung data, info, item, obj, kể cả biến lặp."
+          "quote": "Không đặt biến, tham số hoặc biến lặp tên chung chung data, info, item, obj."
         }
       ]
     },
@@ -139,7 +139,7 @@
     { "rule": "no-output-native", "status": "on", "note": "output không trùng sự kiện native" },
     { "rule": "@typescript-eslint/no-explicit-any", "status": "on", "note": "không dùng any" },
     { "rule": "@typescript-eslint/naming-convention", "status": "config", "note": "hàm · boolean · array · Type/Enum; type-aware" },
-    { "rule": "id-denylist", "status": "config", "note": "không data, info, item, obj" },
+    { "rule": "@typescript-eslint/naming-convention", "status": "config", "note": "biến và tham số không tên data, info, item, obj" },
     { "rule": "no-restricted-syntax", "status": "config", "note": "private member dùng #" },
     { "rule": "local/signal-boolean-prefix", "status": "custom", "note": "boolean trong signal/computed/input" },
     { "status": "external", "note": "Review ý nghĩa của tên và cách đặt tên nhóm hằng dùng như enum" }

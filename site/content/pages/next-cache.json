@@ -62,19 +62,22 @@
     {
       "title": "Vòng đời phiên",
       "ref": "react/nextjs/caching.md#vòng-đời-phiên",
-      "text": "Kiểm tra phiên khi mount và quay lại tab. Khi đăng xuất, bỏ qua kết quả kiểm tra đang chờ và phát qua cùng BroadcastChannel để tránh tự tải lại trang.",
+      "text": "Khi mount hoặc trở lại tab, kiểm tra ở nền và giữ nguyên form. Khi quay lại bằng history hoặc nhận thông báo đổi phiên, ẩn vùng riêng tới khi xác nhận xong. API phiên lỗi thì gọi lại, không tải lại trang. Khi đăng xuất, bỏ qua kết quả kiểm tra đang chờ.",
       "file": "private",
       "focus": [
         3
       ],
       "lines": [
-        28,
-        29,
-        31,
-        35,
-        38,
+        37,
         40,
-        49
+        45,
+        47,
+        58,
+        60,
+        62,
+        63,
+        90,
+        97
       ]
     },
     {

@@ -39,7 +39,7 @@ test('update receives preload, locks business identifier and saves edited data',
   await page.getByRole('button', { name: 'Lưu', exact: true }).click();
   await expect(page).toHaveURL(/\/one$/);
   await expect(page.locator('detail')).toContainText('Updated product');
-  await page.getByRole('button', { name: 'Quay lại' }).click();
+  await page.getByRole('link', { name: 'Quay lại' }).click();
   await expect(page.locator('sd-table')).toContainText('Updated product');
   expect(api.requests.find(request => request.method === 'PUT')?.body).toEqual({ code: 'ALPHA-one', name: 'Updated product', status: 'active' });
   const closed = page.waitForEvent('close');
@@ -66,7 +66,7 @@ test('reverting an edit to the loaded value does not prompt for an unchanged dra
   const name = page.getByRole('textbox', { name: 'Tên sản phẩm' });
   await name.fill('temporary change');
   await name.fill('alpha product one');
-  await page.getByRole('button', { name: 'Quay lại', exact: true }).click();
+  await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
   await expect(page).toHaveURL(/\/one$/);
   expect(dialogs).toEqual([]);
 });

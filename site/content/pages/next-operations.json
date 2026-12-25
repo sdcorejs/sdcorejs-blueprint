@@ -60,16 +60,18 @@
     {
       "title": "Theo dõi",
       "ref": "react/nextjs/operations.md#trạng-thái-kết-nối",
-      "text": "Bật kết nối khi cần. Nhận giá trị tuyệt đối và đóng khi dừng theo dõi hoặc rời trang.",
+      "text": "Bật kết nối khi cần. Nhận giá trị tuyệt đối và đóng khi dừng theo dõi hoặc rời trang. Server đóng luồng sau 60 giây, nên chỉ báo mất kết nối khi quá 5 giây chưa nhận được snapshot mới.",
       "file": "source-3",
       "focus": [
         2
       ],
       "lines": [
         9,
-        10,
-        17,
-        21
+        11,
+        15,
+        20,
+        23,
+        25
       ]
     },
     {
