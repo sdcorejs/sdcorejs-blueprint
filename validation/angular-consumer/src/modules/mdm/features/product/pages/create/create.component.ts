@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { HttpErrorResponse } from '@angular/common/http';
 import { FormControl, FormGroup } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom, map, timeout } from 'rxjs';
@@ -11,7 +10,7 @@ import { SdUnsavedChangesService } from '@sdcorejs/angular/services/unsaved-chan
 import { ProductService } from '../../services/product.service';
 import type { ProductSaveReq, ProductStatus } from '../../services/product.model';
 import { GeneralInformationFormComponent } from '../../components/general-information-form/general-information-form.component';
-import { saveErrorMessage } from '../../save-error';
+import { createErrorMessage } from '../../save-error';
 
 @Component({
   selector: 'create', changeDetection: ChangeDetectionStrategy.OnPush,
@@ -73,9 +72,7 @@ export class CreateComponent {
       }
     } catch (error) {
       if (this.#destroyRef.destroyed) return;
-      this.error.set(error instanceof HttpErrorResponse && error.status === 409
-        ? 'Lần tạo trước đã ghi dữ liệu khác. Kiểm tra danh sách trước khi tạo mới.'
-        : saveErrorMessage(error));
+      this.error.set(createErrorMessage(error));
     } finally { this.saving.set(false); }
   }
 }

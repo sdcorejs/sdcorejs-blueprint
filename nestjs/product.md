@@ -81,6 +81,16 @@ Khóa tạo có phạm vi tenant, actor và UUID. Bản ghi chống lặp lưu c
 
 Ghi thiếu phiên bản nhận 428. Khi nhận 412, giữ bản nháp và mở lại để đối chiếu. 409 báo xung đột mã, khóa tạo, phiên cũ hoặc còn hàng. Khóa theo tenant và ID trước khi cập nhật. Kiểm tra lại phiên sau khi chờ khóa. Đánh dấu yêu thích lưu theo actor và độc lập với version của sản phẩm.
 
+Khi tạo, 409 trả một trong ba `code` đã công bố. Lần gửi bị từ chối không ghi gì.
+
+| `code` | Nguyên nhân | Cách phục hồi |
+| --- | --- | --- |
+| `INTENT` | Lần gửi trước với cùng khóa đã tạo sản phẩm, nội dung lần này khác | Kiểm tra danh sách trước khi tạo mới |
+| `CODE` | Mã đã được dùng trong tenant, hoặc bắt đầu bằng `AUTO-` dành cho mã tự cấp | Nhập mã khác rồi gửi lại, dùng tiếp khóa cũ |
+| `STALE_VIEW` | Phiên đã đổi sau khi mở form | Sao chép nội dung cần giữ rồi tải lại trang. Gửi lại vẫn bị từ chối |
+
+So trùng mã không phân biệt hoa thường và tính cả sản phẩm đã xóa mềm. Vì vậy mã có thể bị trùng dù không thấy trong danh sách. Cách client đọc `code` nằm ở [mã lỗi và cách phục hồi](http.md#mã-lỗi-và-cách-phục-hồi). Form chỉ gửi tên, như mẫu Next.js, không gặp `CODE` nên có thể dùng một câu chung.
+
 `runInTransaction` mở giao dịch một lần. Truyền runner đang hoạt động của cùng DataSource làm tham số thứ ba để tham gia giao dịch sẵn có. Chỉ bên mở giao dịch được commit, rollback và release. Truyền lỗi ghi hoặc audit về bên mở. Không tự động thử lại khi chưa biết kết quả commit.
 
 Khi cần isolation cụ thể, có thể dùng `DataSource.transaction('REPEATABLE READ', ...)` và truyền runner của manager cho Core sau khi xác nhận có runner. Với PostgreSQL, nếu dùng `runInTransaction` để mở giao dịch, đặt `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY` trước truy vấn đầu tiên cho trang chỉ đọc cần cùng snapshot. Giữ nguyên mức isolation và thứ tự khóa của từng nghiệp vụ khi chuyển đổi.
@@ -344,4 +354,5 @@ export class MdmModule {}
 
 - [ ] Cùng bản ghi mở được từ hai giao diện, giữ mã và trạng thái khi chỉ cập nhật tên.
 - [ ] Retry lệnh tạo, xung đột khi cập nhật và khi xóa, scope cũ và quyền chỉ đọc được kiểm qua HTTP.
+- [ ] Tạo bị từ chối vì khóa tạo, mã hoặc phiên cũ trả đúng `code` và không ghi gì.
 - [ ] Danh sách và tổng số cùng bộ lọc, phân biệt tenant và không hiển thị bản ghi đã xóa.

@@ -2,6 +2,32 @@
 
 Cập nhật ngày 25/12/2026, Asia/Saigon.
 
+## Form tạo Product phân biệt ba nguyên nhân 409 — 25/12/2026
+
+Nhánh `claude/angry-panini-897736`, tách từ `main` tại `52f74c8`.
+
+- **Lỗi:** form tạo trong `validation/angular-consumer` báo “Lần tạo trước đã ghi dữ liệu khác” cho mọi lỗi 409. Câu này chỉ đúng với `INTENT`. Với `CODE` (trùng mã hoặc mã bắt đầu bằng `AUTO-`) và `STALE_VIEW` (phiên đã đổi) thì sai. Đã tái hiện qua gateway, NestJS và PostgreSQL trước khi sửa.
+- **Quyết định của người dùng:** công bố `code` là một phần hợp đồng, thay vì dùng một câu chung cho cả ba nguyên nhân. Chỉ công bố ba mã khi tạo sản phẩm. Client không rẽ nhánh theo các mã khác, gồm cả `BUSY`.
+- **Sửa:** `createErrorMessage` trong `features/product/save-error.ts` chọn câu theo `code`. Thiếu `code` hoặc gặp mã lạ thì dùng câu chung. API NestJS, Next.js và SPA không đổi. Next.js chỉ gửi tên nên không gặp `CODE`, và Server Action đã so phiên trước khi gọi API.
+- **Quy tắc:** `nestjs/http.md`, `nestjs/product.md` và `angular/project-structure/services.md`, cùng ba trang `nest-http`, `nest-product`, `bp-services`. Không đổi block code.
+- **Bài mới:** 7 ca trong `save-outcome.e2e-spec.ts`, một bài trong `test/product.test.mjs` và một bài liên ứng dụng trong `e2e/product.spec.mjs` của `validation/nestjs-consumer`. API giả của Angular nay trả `code` là `INTENT` như API thật. Không đổi assertion cũ.
+
+### Kiểm tra đã chạy
+
+Chạy trên Windows, Node 26.13.0, máy tải cao do các phiên khác. Không nới thời gian chờ, trừ lượt liên ứng dụng ghi bên dưới. Các phần của `check` được chạy riêng.
+
+- Bài mới trên bản build cũ của form: 7 ca trượt vì hiện sai câu, ca `INTENT` có sẵn vẫn đạt.
+- Angular: kiểm kiểu E2E, unit 14/14 và build AOT đạt. E2E 82/82, gồm 7 ca mới.
+- NestJS: build, lint, `product` 10/10. Các tệp `api`, `architecture`, `inventory`, `operations` đạt. `preflight` trượt hai bài chỉ vì `NODE_VERSION`, do máy dùng Node 26.
+- Liên ứng dụng: build Next.js đạt. Hai lượt đầu không ca nào chạy được vì PostgreSQL tạm khởi động quá 45 giây của `beforeAll`. Chạy với `--timeout=240000` trên dòng lệnh, không đổi cấu hình: `product` đạt 4/4 gồm bài mới, `order` hỏng lúc kết nối PostgreSQL rồi đạt 6/6 khi chạy lại riêng.
+- Site: `check:sync` PASS với 53 trang, 33 thư mục, 46 Markdown và 109 block example. Unit 25/25. Build PASS. E2E: 152 đạt, 10 bỏ qua, 2 trượt do môi trường chạy (máy ngủ giữa ca, và hai lượt Playwright dùng chung `test-results`). Chạy lại riêng: ca thứ nhất đạt, ca thứ hai đạt 10/10 lượt.
+
+Chưa chạy: Node 24, Linux và E2E riêng của Next.js.
+
+### Còn mở
+
+- Form sửa coi 409 như 412. Khi phiên đổi, API trả 409 `STALE_VIEW` nhưng form tải lại bản ghi rồi báo “Chưa tải được phiên bản mới”, trong khi người dùng cần tải lại trang. Đã tái hiện, chưa sửa.
+
 ## Form Product Angular báo đúng khi chưa rõ kết quả lưu — 25/12/2026
 
 PR #19, nhánh `claude/brave-hermann-688b23`, tách từ `main` tại `9f5a30a`.
@@ -25,7 +51,7 @@ Chưa chạy: E2E của site và bộ liên ứng dụng NestJS với hai fronte
 ### Còn mở
 
 - Khi lần sửa đầu đã ghi xong, lần gửi lại nhận 412 và form báo “Sản phẩm đã thay đổi”, dù bản mới chính là nội dung vừa lưu. Dữ liệu không mất.
-- Form tạo báo “Lần tạo trước đã ghi dữ liệu khác” cho mọi lỗi 409. NestJS cũng trả 409 khi trùng mã sản phẩm hoặc phiên cũ, nên câu này có thể sai. Chưa sửa.
+- Form tạo báo “Lần tạo trước đã ghi dữ liệu khác” cho mọi lỗi 409. NestJS cũng trả 409 khi trùng mã sản phẩm hoặc phiên cũ, nên câu này có thể sai. Đã sửa, xem mục đầu tài liệu.
 
 ## Hai lỗi của bộ kiểm chứng — 25/12/2026
 

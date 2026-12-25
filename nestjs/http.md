@@ -111,7 +111,7 @@ export class SalesModule {}
 | 400, 413, 415, 422 | Sửa ID, kích thước, kiểu nội dung, giá hoặc dữ liệu đầu vào |
 | 401 | Mở lại phiên, dọn dữ liệu riêng của phiên cũ |
 | 403, 404 | Dừng thao tác hoặc quay lại danh sách có quyền |
-| 409 | Kiểm tra phiên, trạng thái và số tồn rồi quyết định lại |
+| 409 | Theo `code` nếu endpoint đã công bố. Nếu không, kiểm tra phiên, trạng thái và số tồn rồi quyết định lại |
 | 412 | Giữ draft, đọc phiên bản mới, yêu cầu người dùng đối chiếu |
 | 503 kèm mã BUSY | API chưa ghi gì. Người dùng gửi lại nguyên lệnh sau thời gian trong Retry-After |
 | Timeout hoặc 5xx khác | Chưa biết đã commit chưa. Đọc lại hoặc gửi nguyên lệnh cùng ID và phiên bản |
@@ -120,7 +120,11 @@ API trả 503 với mã `BUSY` khi không lấy được kết nối, hết th�
 
 Client không tự gửi lại lệnh ghi khi nhận 503, vì proxy đứng trước API cũng có thể trả mã này khi đã chuyển lệnh đi. Hai giao diện giữ nội dung đang nhập, báo chưa xác nhận và để người dùng gửi lại cùng ID, cùng phiên bản. Lỗi hết thời gian chờ của pool không có mã nên mẫu so theo thông báo của `pg`. Chạy lại bài kiểm tra cạn pool mỗi khi nâng `pg`.
 
-Giữ HTTP status qua gateway. Log kỹ thuật dùng X-Request-ID do host tạo. Không đưa chi tiết lỗi SQL, credential hay nội dung tệp vào phản hồi. Client chỉ dựa vào status và DTO đã công bố.
+Giữ HTTP status qua gateway. Log kỹ thuật dùng X-Request-ID do host tạo. Không đưa chi tiết lỗi SQL, credential hay nội dung tệp vào phản hồi. Client chỉ dựa vào status, DTO và `code` đã công bố.
+
+Công bố `code` khi một status có nhiều nguyên nhân cần cách phục hồi khác nhau. Ghi bảng mã trong tài liệu của endpoint, như [tạo sản phẩm](product.md#tạo-sửa-và-xóa). Mã đã công bố thuộc hợp đồng API. Không đổi tên, bỏ hoặc dùng lại mã đó cho nghĩa khác khi client chưa chuyển đổi xong. Client xét status trước rồi mới đọc `code`, và luôn có một câu chung cho mã lạ hoặc phản hồi thiếu `code`, chẳng hạn khi proxy trả lỗi. Nhờ vậy API thêm được mã mới mà không làm hỏng client cũ.
+
+Hiện mẫu chỉ công bố ba mã 409 khi tạo sản phẩm. Các mã khác, gồm cả `BUSY`, dùng để tra cứu. Client không rẽ nhánh theo các mã này.
 
 Bộ lọc dưới đây chỉ xuất mã đã chọn và request ID. Lỗi không có trong hợp đồng nhận mã chung. Nguyên nhân của lỗi 5xx được ghi vào dòng log của chính request đó, để tra được từ request ID người dùng báo.
 

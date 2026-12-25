@@ -125,6 +125,32 @@ test('two creates share one intent, conflicts do not leak across tenants or recr
   }
 });
 
+test('a rejected create names its cause and stores nothing', async () => {
+  const data = { name: 'Khế', code: 'SP-409', status: 'active' };
+  const key = randomUUID();
+  const { id } = await (await post(data, key)).json();
+  const rows = () => api.db.query("SELECT id,name,code FROM mdm_products WHERE tenant='a' ORDER BY id");
+  const before = await rows();
+  const rejected = async (response, code) => {
+    assert.equal(response.status, 409);
+    assert.equal((await response.json()).code, code);
+    assert.deepEqual(await rows(), before);
+  };
+  const free = { ...data, code: 'SP-410' };
+  const retry = randomUUID();
+  await rejected(await post({ ...data, name: 'Khế chua' }, key), 'INTENT');
+  await rejected(await post({ ...data, code: 'sp-409' }, retry), 'CODE');
+  await rejected(await post({ ...data, code: 'auto-1' }, retry), 'CODE');
+  await rejected(await api.call(editor, '/products', free, {
+    method: 'POST', headers: { 'Idempotency-Key': retry, 'X-View-Scope': api.scopes['b-editor'] },
+  }), 'STALE_VIEW');
+  // An archived product is not listed but still holds its code.
+  assert.equal((await archive('/products/' + id, 1)).status, 204);
+  await rejected(await post(data, retry), 'CODE');
+  // A rejected create does not use up its key.
+  assert.equal((await post(free, retry)).status, 201);
+});
+
 test('both paging formats use the same safe filters, stable order and projection', async () => {
   await post({ name: 'Vải 100%', code: 'AA-1' });
   await post({ name: 'Vải 100%', code: 'AA-2' });

@@ -78,7 +78,7 @@ export const test = base.extend<{ api: Api; browserErrors: void }>({
       if (previous) {
         const { code, name, status } = previous;
         await route.fulfill(JSON.stringify({ code, name, status }) === JSON.stringify(body)
-          ? { json: previous } : { status: 409 });
+          ? { json: previous } : { status: 409, json: { code: 'INTENT' } });
         return;
       }
       const saved = { ...(body as Omit<Product, 'id' | 'version'>),

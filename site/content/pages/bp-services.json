@@ -90,6 +90,12 @@
         },
         {
           "kind": "warn",
+          "text": "Khi tạo, không suy ra nguyên nhân chỉ từ status 409. Đọc `code`: `INTENT` mời kiểm tra danh sách, `CODE` mời nhập mã khác, `STALE_VIEW` mời tải lại trang. Thiếu `code` hoặc gặp mã lạ thì hiện câu chung.",
+          "ref": "angular/project-structure/services.md#feature-api-service",
+          "quote": "Không suy ra nguyên nhân chỉ từ status 409."
+        },
+        {
+          "kind": "warn",
           "text": "Không dùng `providedIn: 'root'` cho service phụ thuộc configuration nằm ở injector con.",
           "ref": "angular/project-structure/services.md#ownership-của-services-và-model",
           "quote": "Không dùng providedIn: 'root' cho service phụ thuộc configuration nằm ở injector con."

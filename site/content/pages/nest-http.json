@@ -75,7 +75,7 @@
     {
       "title": "Phục hồi",
       "ref": "nestjs/http.md#mã-lỗi-và-cách-phục-hồi",
-      "text": "409 cần kiểm tra trạng thái. 412 cần đối chiếu phiên bản. Sau timeout, đọc lại hoặc gửi cùng lệnh. Trả mã lỗi đã chọn và request ID.",
+      "text": "409 xử lý theo `code` nếu endpoint đã công bố, nếu không thì kiểm tra trạng thái. 412 cần đối chiếu phiên bản. Sau timeout, đọc lại hoặc gửi cùng lệnh. Trả mã lỗi đã chọn và request ID.",
       "focus": [
         3
       ],
@@ -88,6 +88,17 @@
         15,
         16,
         18
+      ],
+      "callouts": [
+        {
+          "kind": "info",
+          "text": "Client xét status trước rồi mới đọc `code`, và luôn có một câu chung cho mã lạ hoặc phản hồi thiếu `code`. Hiện mẫu chỉ công bố ba mã 409 khi tạo sản phẩm."
+        },
+        {
+          "kind": "warn",
+          "text": "Mã đã công bố thuộc hợp đồng API. Không đổi tên, bỏ hoặc dùng lại cho nghĩa khác khi client chưa chuyển đổi xong.",
+          "quote": "Không đổi tên, bỏ hoặc dùng lại mã đó cho nghĩa khác khi client chưa chuyển đổi xong."
+        }
       ]
     },
     {
