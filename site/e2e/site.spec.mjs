@@ -578,3 +578,81 @@ test('NestJS Explorer links Product, outbox, ESLint and the two archive clients'
     await expect(page.locator('.ex-step.current')).toHaveAttribute('data-step', String(step));
   }
 });
+
+test('Explorer hiện sơ đồ luồng và làm sáng đúng phần tử của từng bước', async ({ page }) => {
+  test.setTimeout(120_000);
+  const explorers = data.order.filter(id => data.pages[id].layout === 'explorer');
+  expect(explorers.some(id => data.pages[id].hero?.type === 'flow')).toBe(true);
+  for (const id of explorers) {
+    const info = data.pages[id];
+    await page.goto(`#/${id}/buoc-1`);
+    await expect(page.locator('h1')).toHaveText(info.title);
+    if (info.hero?.type !== 'flow') {
+      await expect(page.locator('.ex-flow'), id).toHaveCount(0);
+      continue;
+    }
+    await expect(page.locator('.ex-flow li b')).toHaveText(info.hero.items.map(item => item.t));
+    // Bấm lần lượt từng bước ngay trong trang và ghi lại index các chặng đang sáng.
+    const lit = await page.evaluate(() => [...document.querySelectorAll('.ex-step-head')].map(head => {
+      head.click();
+      return [...document.querySelectorAll('.ex-flow li.on')].map(item => Number(item.dataset.heroIndex));
+    }));
+    expect(lit, id).toEqual(info.steps.map(step => [...step.focus].sort((a, b) => a - b)));
+  }
+});
+
+test('Explorer: Bước trước / Bước sau, nhãn bước nằm trọn trong khung code', async ({ page }) => {
+  test.setTimeout(60_000);
+  const id = data.order.find(key => data.pages[key].layout === 'explorer' && data.pages[key].steps.some(step => step.lines.length && Math.min(...step.lines) > 15));
+  const info = data.pages[id];
+  await page.goto(`#/${id}`);
+  const previous = page.getByRole('button', { name: 'Bước trước' });
+  const next = page.getByRole('button', { name: 'Bước sau' });
+  await expect(previous).toHaveAttribute('aria-disabled', 'true');
+  for (const step of info.steps) {
+    await expect(page.locator('.ex-status-step')).toHaveText(`Bước ${step.n}/${info.steps.length}: ${step.title}`);
+    if (step.lines.length) {
+      const [lens, frame] = await Promise.all([page.locator('.ex-code .lens').boundingBox(), page.locator('.ex-code').boundingBox()]);
+      expect(lens.y, `bước ${step.n}: nhãn bị cắt phía trên`).toBeGreaterThanOrEqual(frame.y);
+      expect(lens.y + lens.height, `bước ${step.n}: nhãn nằm dưới khung`).toBeLessThanOrEqual(frame.y + frame.height);
+    }
+    if (step.n < info.steps.length) await next.click();
+  }
+  // Ở bước cuối nút vẫn giữ focus và không đổi bước.
+  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  await expect(next).toBeFocused();
+  await next.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`#/${id}/buoc-${info.steps.length}$`));
+});
+
+test('ngắt dòng code được lưu và bỏ cuộn ngang trong khối code', async ({ page }) => {
+  await page.goto(`#/${explorerId}`);
+  const toggle = page.locator('[data-wrap-toggle]').first();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await page.goto('#/nest-sales');
+  await expect(page.locator('h1')).toHaveText(data.pages['nest-sales'].title);
+  await expect(page.locator('[data-wrap-toggle]').first()).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.locator('.ex-code').evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+});
+
+test('code không dùng ligature: === hiện đúng ba ký tự', async ({ page }) => {
+  await page.goto('#/nest-sales');
+  expect(await page.locator('.ex-code .code-lines code').evaluate(element => getComputedStyle(element).fontVariantLigatures)).toBe('none');
+});
+
+test('ảnh minh họa đủ lớn để ghim không đè nhau, số trong chú thích đọc được', async ({ page }) => {
+  for (const id of data.order.filter(key => data.pages[key].hero?.type === 'shot')) {
+    await page.goto(`#/${id}`);
+    await expect(page.locator('h1')).toHaveText(data.pages[id].title);
+    // Chỉ một hình: trước đây desktop thu hình vào rail 250px.
+    await expect(page.locator('.hero-shot')).toHaveCount(1);
+    expect(await contrastFailures(page, '.hero')).toEqual([]);
+    if (page.viewportSize().width < 1000) continue;
+    const pins = await page.locator('.hero-shot .pin').evaluateAll(items => items.map(item => item.getBoundingClientRect()).map(({ x, y, width }) => ({ x, y, width })));
+    for (const [index, pin] of pins.entries()) {
+      for (const other of pins.slice(index + 1)) expect(Math.hypot(pin.x - other.x, pin.y - other.y), `${id}: ghim đè nhau`).toBeGreaterThanOrEqual(pin.width);
+    }
+  }
+});

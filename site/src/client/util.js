@@ -39,6 +39,28 @@ export function announce(message) {
   window.setTimeout(() => { live.textContent = message; }, 30);
 }
 
+/**
+ * Tầng của từng thư mục trên sơ đồ, theo đúng cấu trúc lồng nhau trong site/content/map/<stack>.json.
+ * guides: tầng khai báo ở mỗi cấp cha (null nếu cấp đó không khai báo), dùng để tô đường dóng.
+ * nearest: tầng của chính thư mục, hoặc module/feature gần nhất chứa nó.
+ */
+export function layersOf(map) {
+  const own = [];
+  const result = new Map();
+  for (const node of map.nodes) {
+    own.length = node.depth;
+    own[node.depth] = node.layer ?? null;
+    const inside = own.slice(0, node.depth).findLast(layer => layer && layer !== 'app');
+    result.set(node.id, { guides: own.slice(0, node.depth), nearest: node.layer ?? inside ?? null });
+  }
+  return result;
+}
+
+export function layerTag(map, key) {
+  const layer = map.layers.find(item => item.key === key);
+  return layer ? `<span class="layer-tag" data-layer="${esc(layer.key)}">${esc(layer.tag)}</span>` : '';
+}
+
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Phím ← → không đổi bước khi người dùng đang gõ hoặc điều khiển widget có phím mũi tên riêng. */
