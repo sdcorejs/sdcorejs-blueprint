@@ -6,7 +6,7 @@ Host ghép dữ liệu đã xác thực với thao tác lưu. Sales giữ một 
 
 ## Bảng và drawer
 
-Để kiểm chứng hợp đồng chung, màn Sales độc lập dùng HTML gốc và Angular OnPush. Màn Product vẫn kiểm chứng Core UI. Drawer chỉ quản lý từ khóa tìm kiếm và focus. Escape đóng drawer mà giữ nguyên dòng. Mỗi dòng có mã ổn định. Dùng nhãn gắn với sản phẩm cho số lượng, chiết khấu. Khi nhập sai hoặc vượt kho, khóa bước xác nhận và giữ dữ liệu. Tệp .txt được kiểm UTF-8, kích thước tối đa 4 KiB, gửi dưới dạng nội dung văn bản cùng đơn. Dùng vùng lưu riêng có kiểm soát cho tệp lớn.
+Để kiểm chứng hợp đồng chung, màn Sales độc lập dùng HTML gốc và Angular OnPush. Màn Product vẫn kiểm chứng Core UI. Drawer chỉ quản lý từ khóa tìm kiếm và focus. Khi danh mục trả `hasMore`, báo tại ô chọn khách hàng và ô tìm sản phẩm rằng danh mục có thể còn dữ liệu khác. Escape đóng drawer mà giữ nguyên dòng. Mỗi dòng có mã ổn định. Dùng nhãn gắn với sản phẩm cho số lượng, chiết khấu. Khi nhập sai hoặc vượt kho, khóa bước xác nhận và giữ dữ liệu. Tệp .txt được kiểm UTF-8, kích thước tối đa 4 KiB, gửi dưới dạng nội dung văn bản cùng đơn. Dùng vùng lưu riêng có kiểm soát cho tệp lớn.
 
 <!-- example: src/modules/sales/order-form.component.ts -->
 ```ts
@@ -43,6 +43,9 @@ import type { OrderEditor } from './order';
             }
           </select>
         </label>
+        @if (e.catalog.hasMore?.customers) {
+          <p>Đang hiện {{ e.catalog.customers.length }} khách hàng. Danh mục có thể còn khách hàng khác.</p>
+        }
         <button type="button" (click)="drawer.showModal()">Thêm sản phẩm</button>
       }
       <div class="lines"><table>
@@ -100,6 +103,9 @@ import type { OrderEditor } from './order';
     <dialog #drawer aria-label="Chọn sản phẩm">
       <button type="button" (click)="drawer.close()">Đóng</button>
       <label>Tìm sản phẩm <input #search (input)="term.set(search.value)"></label>
+      @if (e.catalog.hasMore?.items) {
+        <p>Chỉ tìm trong {{ e.catalog.items.length }} mặt hàng đang hiện. Danh mục có thể còn mặt hàng khác.</p>
+      }
       <ul>
         @for (item of e.search(term()); track item.id) {
           <li><button type="button" [disabled]="e.contains(item.id)" (click)="e.add(item); drawer.close()">
@@ -127,7 +133,7 @@ Giữ nguyên editor khi quay lại bước nhập. Khóa toàn bộ fieldset tr
 
 ## Mở đơn trực tiếp
 
-Mở `/sales/order` hoặc `/sales/order?order=<uuid>`. Đường dẫn do host mount. Đọc danh mục và quyền từ API riêng cùng origin, sau đó mới lấy đơn theo phạm vi phiên. Khi bỏ trang, hủy lượt đọc và gỡ đăng ký dirty. Entry Sales của consumer nối REGISTER_ORDER với SdUnsavedChangesService và sdUnsavedChangesGuard. Host thực hiện xác thực và bảo vệ CSRF tại gateway. Không tin phạm vi hay quyền do browser gửi.
+Mở `/sales/order` hoặc `/sales/order?order=<uuid>`. Đường dẫn do host mount. Đọc danh mục và quyền từ API riêng cùng origin, sau đó mới lấy đơn theo phạm vi phiên. Khi mở đơn đã lưu, gửi kèm mã đơn để [danh mục](../nestjs/persistence.md#tra-cứu-mdm) luôn có khách hàng và mặt hàng của đơn. Khi bỏ trang, hủy lượt đọc và gỡ đăng ký dirty. Entry Sales của consumer nối REGISTER_ORDER với SdUnsavedChangesService và sdUnsavedChangesGuard. Host thực hiện xác thực và bảo vệ CSRF tại gateway. Không tin phạm vi hay quyền do browser gửi.
 
 <!-- example: src/modules/sales/order-page.component.ts -->
 ```ts
@@ -176,7 +182,7 @@ export class OrderPageComponent {
     const open = async () => {
       const id = ids[0];
       if (ids.length && (ids.length !== 1 || !validOrderId(id))) throw new Error();
-      const catalog = readCatalog(await load('directory'));
+      const catalog = readCatalog(await load(id ? 'directory?order=' + id : 'directory'));
       if (!id && catalog.role !== 'author') throw new Error();
       const initial = id ? readOrder(await load(id, catalog.scope), id) : blankOrder(crypto.randomUUID());
       if (destroy.destroyed) return;
@@ -199,5 +205,5 @@ export class OrderPageComponent {
 
 - [ ] Mở thẳng trang Sales chưa qua MDM. Tìm sản phẩm, thêm và xóa dòng bằng bàn phím.
 - [ ] Vượt kho giữ nguyên bước nhập. Quay lại từ bước xác nhận giữ dòng và tệp.
-- [ ] Đọc lại đơn đã lưu và duyệt bằng một người khác.
+- [ ] Đọc lại đơn đã lưu và duyệt bằng một người khác, kể cả khi mặt hàng nằm ngoài giới hạn danh mục.
 - [ ] Duyệt đồng thời chỉ ghi một lần và có thể truy vết qua request ID.

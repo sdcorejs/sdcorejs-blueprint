@@ -36,7 +36,7 @@
     {
       "title": "Tranh chấp",
       "ref": "nestjs/testing.md#tranh-chấp-và-khôi-phục",
-      "text": "Thử hai tenant trùng ID, hai lần sửa cùng phiên bản và nhập kho sau khi mở trang xóa. Gây lỗi ghi audit rồi lỗi biên nhận để kiểm tra rollback và gửi lại cùng khóa.",
+      "text": "Thử hai tenant trùng ID, hai lần sửa cùng phiên bản và nhập kho sau khi mở trang xóa. Giữ khóa kho và làm cạn pool để kiểm 503 với mã BUSY. Gây lỗi ghi audit rồi lỗi biên nhận để kiểm tra rollback và gửi lại cùng khóa.",
       "focus": [
         1
       ]

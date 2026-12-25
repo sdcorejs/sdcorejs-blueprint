@@ -71,6 +71,30 @@ test('Sales author, tenant, replay, versions, stock rollback and audit', async t
   assert.ok(logs.some(row => row.requestId === requestId && row.route === '/sales/:id' && row.status === 200));
   for (const secret of [id, scope, author, 'private.txt', 'Ghi chú riêng']) assert.ok(!JSON.stringify(logs).includes(secret));
 
+  // A directory longer than its limit says so and keeps the rows of the opened order.
+  const wide = randomUUID();
+  const directory = async (token, path = 'directory') => (await call(token, path)).json();
+  assert.deepEqual((await directory(author)).hasMore, { customers: false, items: false });
+  for (let n = 1001; n <= 1600; n++) {
+    db.prepare("INSERT INTO products(tenant,id,name,quantity) VALUES('a',?,?,5)").run(n, 'Hàng ' + n);
+    db.prepare("INSERT INTO prices VALUES('a',?,1000)").run(n);
+    db.prepare("INSERT INTO customers VALUES('a',?,?)").run(String(n), 'Khách ' + n);
+  }
+  const outside = { customerId: '999999', attachment: null, lines: [{ id: '1600', price: 1000, quantity: 1, discount: 0 }] };
+  db.prepare("INSERT INTO customers VALUES('a','999999','Khách cuối')").run();
+  assert.equal((await call(author, wide, { version: 0, command: 'submit', order: outside }, scope)).status, 200);
+  const cut = await directory(approver);
+  assert.deepEqual([cut.hasMore, cut.items.length, cut.customers.length], [{ customers: true, items: true }, 500, 500]);
+  const opened = await directory(approver, 'directory?order=' + wide);
+  assert.deepEqual(opened.items.slice(500), [{ id: '1600', name: 'Hàng 1600', price: 1000 }]);
+  assert.deepEqual(opened.customers.slice(500), [{ id: '999999', name: 'Khách cuối' }]);
+  assert.equal(opened.stock['1600'], 5);
+  assert.equal((await call('b-approver', 'directory?order=' + wide)).status, 404);
+  assert.equal((await call(author, 'directory?order=1')).status, 400);
+  assert.equal((await call(approver, wide, { version: 1, command: 'approve' }, checker)).status, 200);
+  assert.ok(!JSON.stringify(logs).includes(wide));
+  db.exec("DELETE FROM products WHERE tenant='a' AND id>1000; DELETE FROM customers WHERE tenant='a' AND id<>'1'");
+
   // A price change blocks approval. Returning the order is the way out.
   const next = randomUUID();
   assert.equal((await call(author, next, { ...submit, version: 0 }, scope)).status, 200);

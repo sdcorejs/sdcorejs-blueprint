@@ -149,3 +149,47 @@ for (const [creator, checker, tenant] of [[next, angular, 'a'], [angular, next, 
     }
   });
 }
+
+for (const [creator, checker, tenant] of [[next, angular, 'a'], [angular, next, 'b']]) {
+  test('an order whose item fell outside the directory limit is still approved: ' +
+    (creator === next ? 'Next.js → Angular' : 'Angular → Next.js'), async ({ browser, page }) => {
+    const cut = 'Chỉ tìm trong 500 mặt hàng đang hiện. Danh mục có thể còn mặt hàng khác.';
+    const context = await browser.newContext();
+    try {
+      await renewSessions(tenant);
+      await api.db.query("INSERT INTO mdm_products(tenant,id,name,price,code) VALUES($1,5000,'Vải',9000,'VAI')", [tenant]);
+      await api.db.query('INSERT INTO inventory_stock VALUES($1,5000,4)', [tenant]);
+      await signIn(page, creator, tenant + '-author');
+      await page.goto(creator + sales);
+      await page.getByLabel('Khách hàng').selectOption('1');
+      await page.getByRole('button', { name: 'Thêm sản phẩm' }).click();
+      await expect(page.getByText(cut)).toHaveCount(0);
+      await page.getByRole('dialog').getByRole('button', { name: /Vải/ }).click();
+      await page.getByRole('button', { name: 'Kiểm tra đơn' }).click();
+      await page.getByRole('button', { name: 'Gửi duyệt' }).click();
+      await expect(page.getByText('Đã gửi duyệt.')).toBeVisible();
+      const link = await page.getByText('Mở đơn đã lưu').getAttribute('href');
+      const id = new URL(link, page.url()).searchParams.get('order');
+      await api.db.query(`INSERT INTO mdm_products(tenant,id,name,price,code)
+        SELECT $1, n, 'Hàng ' || n, 1000, 'H' || n FROM generate_series(1001,1600) n`, [tenant]);
+
+      const other = await context.newPage();
+      await signIn(other, checker, tenant + '-approver');
+      await other.goto(checker + sales + '?order=' + id);
+      await expect(other.getByRole('rowheader', { name: 'Vải' })).toBeVisible();
+      await other.getByRole('button', { name: 'Duyệt đơn' }).click();
+      await expect(other.getByText('Đã duyệt và giữ kho.')).toBeVisible();
+      expect(await api.db.query('SELECT quantity FROM inventory_stock WHERE tenant=$1 AND id=5000', [tenant])).toEqual([{ quantity: 3 }]);
+
+      await page.goto(creator + sales);
+      await page.getByRole('button', { name: 'Thêm sản phẩm' }).click();
+      await expect(page.getByText(cut)).toBeVisible();
+      await page.getByLabel('Tìm sản phẩm').fill('Vải');
+      await expect(page.getByRole('dialog').getByRole('button', { name: /Vải/ })).toHaveCount(0);
+    } finally {
+      await api.db.query('DELETE FROM inventory_stock WHERE tenant=$1 AND id>1000', [tenant]);
+      await api.db.query('DELETE FROM mdm_products WHERE tenant=$1 AND id>1000', [tenant]);
+      await context.close();
+    }
+  });
+}

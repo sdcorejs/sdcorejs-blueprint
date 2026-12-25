@@ -46,15 +46,15 @@
     {
       "title": "Đọc",
       "ref": "nestjs/http.md#controller-và-phản-hồi",
-      "text": "Giữ đường dẫn tương thích Angular và Next.js. Tách lịch sử khỏi tải dữ liệu chính.",
+      "text": "Giữ đường dẫn tương thích Angular và Next.js. Thêm mã đơn vào danh mục khi mở đơn đã lưu. Tách lịch sử khỏi tải dữ liệu chính.",
       "focus": [
         1
       ],
       "file": "api",
       "lines": [
         15,
-        19,
-        24
+        21,
+        26
       ]
     },
     {
@@ -66,10 +66,10 @@
       ],
       "file": "api",
       "lines": [
-        27,
-        30,
-        33,
-        35
+        29,
+        32,
+        35,
+        37
       ]
     },
     {
@@ -82,11 +82,12 @@
       "file": "errors",
       "lines": [
         8,
-        9,
-        11,
-        13,
+        10,
+        12,
         14,
-        16
+        15,
+        16,
+        18
       ]
     },
     {
@@ -98,9 +99,9 @@
       ],
       "file": "failure",
       "lines": [
-        5,
-        7,
-        8
+        18,
+        20,
+        21
       ]
     },
     {
@@ -115,6 +116,30 @@
         13,
         14,
         15
+      ]
+    },
+    {
+      "title": "Báo bận",
+      "ref": "nestjs/http.md#mã-lỗi-và-cách-phục-hồi",
+      "text": "Khi không lấy được kết nối, hết thời gian chờ khóa hoặc gặp deadlock, trả 503 với mã `BUSY` và Retry-After. API chưa ghi gì nên người dùng gửi lại nguyên lệnh. Mất kết nối giữa chừng vẫn là 500.",
+      "file": "failure",
+      "focus": [
+        3
+      ],
+      "lines": [
+        3,
+        4,
+        6,
+        7,
+        10,
+        13
+      ],
+      "callouts": [
+        {
+          "kind": "warn",
+          "text": "Client không tự gửi lại lệnh ghi khi nhận 503. Proxy đứng trước API cũng có thể trả 503 sau khi đã chuyển lệnh đi.",
+          "quote": "Client không tự gửi lại lệnh ghi khi nhận 503"
+        }
       ]
     }
   ],

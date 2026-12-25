@@ -38,12 +38,12 @@ export type Snapshot = Draft & { total: number };
 
 ## Controller và phản hồi
 
-Hợp đồng tương thích với [Next.js](../react/nextjs/sales.md) và [Angular](../angular/order-editor.md). GET `/sales/directory` trả danh mục giới hạn cho form. GET `/sales/:id` đọc đơn, GET `/sales/:id/history` đọc các lần chuyển trạng thái. PUT `/sales/:id` nhận version, command và order khi lập. Với approve và reject, chỉ gửi version và command. Bắt buộc có X-View-Scope khi PUT. SalesModule ghép controller, policy, repository và use case. Controller chỉ chuyển dữ liệu đã kiểm tra đến query hoặc lệnh ghi. Bảo vệ origin và CSRF tại biên nhận cookie.
+Hợp đồng tương thích với [Next.js](../react/nextjs/sales.md) và [Angular](../angular/order-editor.md). GET `/sales/directory` trả danh mục giới hạn cho form, kèm `hasMore` để biết khách hàng hoặc mặt hàng có bị cắt không. Khi mở đơn đã lưu, thêm `?order=<uuid>` để danh mục luôn có khách hàng và các mặt hàng của đơn đó. GET `/sales/:id` đọc đơn, GET `/sales/:id/history` đọc các lần chuyển trạng thái. PUT `/sales/:id` nhận version, command và order khi lập. Với approve và reject, chỉ gửi version và command. Bắt buộc có X-View-Scope khi PUT. SalesModule ghép controller, policy, repository và use case. Controller chỉ chuyển dữ liệu đã kiểm tra đến query hoặc lệnh ghi. Bảo vệ origin và CSRF tại biên nhận cookie.
 
 <!-- example: src/modules/sales/features/order/order.controller.ts -->
 ```ts
 import {
-  Body, Controller, Get, Param, ParseUUIDPipe, Put, Res,
+  Body, Controller, Get, Param, ParseUUIDPipe, Put, Query, Res,
   UnprocessableEntityException, UnsupportedMediaTypeException, Headers,
 } from '@nestjs/common';
 import type { Response } from 'express';
@@ -56,7 +56,9 @@ export class SalesController {
   constructor(private readonly queries: OrderQueryService, private readonly changeOrder: ChangeOrder) {}
 
   @Get('directory')
-  directory() { return this.queries.directory(); }
+  directory(@Query('order', new ParseUUIDPipe({ optional: true })) order?: string) {
+    return this.queries.directory(order?.toLowerCase());
+  }
 
   @Get(':id')
   read(@Param('id', ParseUUIDPipe) id: string) {
@@ -111,7 +113,12 @@ export class SalesModule {}
 | 403, 404 | Dừng thao tác hoặc quay lại danh sách có quyền |
 | 409 | Kiểm tra phiên, trạng thái và số tồn rồi quyết định lại |
 | 412 | Giữ draft, đọc phiên bản mới, yêu cầu người dùng đối chiếu |
-| Timeout hoặc 5xx | Chưa biết đã commit chưa. Đọc lại hoặc gửi nguyên lệnh cùng ID và phiên bản |
+| 503 kèm mã BUSY | API chưa ghi gì. Người dùng gửi lại nguyên lệnh sau thời gian trong Retry-After |
+| Timeout hoặc 5xx khác | Chưa biết đã commit chưa. Đọc lại hoặc gửi nguyên lệnh cùng ID và phiên bản |
+
+API trả 503 với mã `BUSY` khi không lấy được kết nối, hết thời gian chờ khóa hoặc gặp deadlock. Cả ba xảy ra trước khi commit nên giao dịch không để lại thay đổi. Mất kết nối giữa chừng vẫn trả 500, vì lệnh commit có thể đã tới PostgreSQL. Câu lệnh vượt `statement_timeout` cũng trả 500 để không che một truy vấn chậm. Quy ước này chỉ đúng khi mỗi request ghi trong một giao dịch. Nếu một request commit nhiều lần, lỗi ở lần sau không còn nghĩa là chưa ghi gì.
+
+Client không tự gửi lại lệnh ghi khi nhận 503, vì proxy đứng trước API cũng có thể trả mã này khi đã chuyển lệnh đi. Hai giao diện giữ nội dung đang nhập, báo chưa xác nhận và để người dùng gửi lại cùng ID, cùng phiên bản. Lỗi hết thời gian chờ của pool không có mã nên mẫu so theo thông báo của `pg`. Chạy lại bài kiểm tra cạn pool mỗi khi nâng `pg`.
 
 Giữ HTTP status qua gateway. Log kỹ thuật dùng X-Request-ID do host tạo. Không đưa chi tiết lỗi SQL, credential hay nội dung tệp vào phản hồi. Client chỉ dựa vào status và DTO đã công bố.
 
@@ -122,6 +129,19 @@ Chỉ ghi tên lỗi, mã lỗi, bảng, ràng buộc và vị trí trong mã ng
 <!-- example: src/shared/diagnostics/failure.ts -->
 ```ts
 type Details = { code?: string; table?: string; constraint?: string };
+
+// No connection, a lock wait that ran out, or a deadlock: the transaction never committed.
+const busyCodes = new Set(['ECONNREFUSED', '53300', '57P03', '55P03', '40P01']);
+// pg-pool gives its own timeouts no code.
+const poolTimeouts = new Set([
+  'timeout exceeded when trying to connect', 'Connection terminated due to connection timeout',
+]);
+
+export function busy(error: unknown) {
+  if (!(error instanceof Error)) return false;
+  const { code } = error as Details;
+  return code === undefined ? poolTimeouts.has(error.message) : busyCodes.has(code);
+}
 
 export function failure(error: unknown) {
   if (!(error instanceof Error)) return { name: typeof error };
@@ -136,19 +156,21 @@ export function failure(error: unknown) {
 ```ts
 import { Catch, HttpException, type ArgumentsHost, type ExceptionFilter } from '@nestjs/common';
 import type { Response } from 'express';
-import { failure } from '../diagnostics/failure';
+import { busy, failure } from '../diagnostics/failure';
 
 @Catch()
 export class ApiErrors implements ExceptionFilter {
   catch(error: unknown, host: ArgumentsHost) {
     const response = host.switchToHttp().getResponse<Response>();
+    const retry = busy(error);
     const status = error instanceof HttpException ? error.getStatus()
-      : (error as { type?: string } | null)?.type === 'entity.too.large' ? 413 : 500;
-    if (status >= 500) response.locals.failure = failure(error);
+      : (error as { type?: string } | null)?.type === 'entity.too.large' ? 413 : retry ? 503 : 500;
+    if (status >= 500) response.locals.failure = failure(error instanceof HttpException ? error.cause ?? error : error);
     if (response.headersSent) return response.end();
-    const known = ['PRICE', 'CUSTOMER', 'STATE', 'INSUFFICIENT_STOCK', 'STALE_VIEW', 'INVALID_COMMAND', 'CODE', 'INTENT', 'IN_STOCK', 'IF_MATCH_REQUIRED'];
+    if (retry) response.setHeader('Retry-After', '3');
+    const known = ['NOT_READY', 'PRICE', 'CUSTOMER', 'STATE', 'INSUFFICIENT_STOCK', 'STALE_VIEW', 'INVALID_COMMAND', 'CODE', 'INTENT', 'IN_STOCK', 'IF_MATCH_REQUIRED'];
     const code = error instanceof HttpException && known.includes(error.message)
-      ? error.message : status >= 500 ? 'INTERNAL' : 'REQUEST_REJECTED';
+      ? error.message : retry ? 'BUSY' : status >= 500 ? 'INTERNAL' : 'REQUEST_REJECTED';
     response.status(status).json({ code, requestId: response.getHeader('X-Request-ID') });
   }
 }
@@ -159,4 +181,5 @@ export class ApiErrors implements ExceptionFilter {
 - [ ] Từ chối trường thừa, kiểu dữ liệu sai, SKU trùng và lệnh duyệt có payload.
 - [ ] Kiểm status, request ID, private no-store và DTO nhận được ở client.
 - [ ] Giới hạn kích thước ở cả gateway và API.
+- [ ] Giữ khóa kho và làm cạn pool. Cả hai trả 503 với mã BUSY, dữ liệu không đổi, gửi lại nguyên lệnh thì thành công.
 - [ ] Gây lỗi SQL, tra request ID trong log ra mã lỗi và vị trí. Log không chứa giá trị người dùng nhập.

@@ -1690,14 +1690,14 @@
         }
       },
       "locks": {
-        "example:src/modules/sales/order-form.component.ts": "sha256-d0c7efce7b16acb1",
-        "example:src/modules/sales/order-page.component.ts": "sha256-0027d87cf706b71d",
-        "section:angular/order-editor.md": "sha256-e6a4c85ff36c8b3d",
-        "section:angular/order-editor.md#bảng-và-drawer": "sha256-7296dd7c0918cfcc",
+        "example:src/modules/sales/order-form.component.ts": "sha256-a79073e77d836098",
+        "example:src/modules/sales/order-page.component.ts": "sha256-d914f353873a756e",
+        "section:angular/order-editor.md": "sha256-bb5ff5d597cd07ed",
+        "section:angular/order-editor.md#bảng-và-drawer": "sha256-b92ce6190b9a2f8f",
         "section:angular/order-editor.md#bước-xác-nhận": "sha256-27cd47dee52ada6c",
         "section:angular/order-editor.md#kiểm-tra-vận-hành": "sha256-c048c46e8fdc133d",
-        "section:angular/order-editor.md#mở-đơn-trực-tiếp": "sha256-1ba9a9e8ea274c11",
-        "section:angular/order-editor.md#nghiệm-thu": "sha256-0699687781517c37",
+        "section:angular/order-editor.md#mở-đơn-trực-tiếp": "sha256-fb11abce2726295c",
+        "section:angular/order-editor.md#nghiệm-thu": "sha256-a4010a60a5ff14c6",
         "section:angular/order-editor.md#quyền-sở-hữu": "sha256-66fc7987d31cfdf9"
       }
     },
@@ -1726,15 +1726,15 @@
       "stack": "react",
       "locks": {
         "example:src/modules/inventory/index.ts": "sha256-209d5b485a0d3bc1",
-        "example:src/modules/mdm/lookups/index.ts": "sha256-47433d6c7fdcd8cd",
-        "example:src/modules/sales/order-form.tsx": "sha256-20763f4837714ae8",
-        "example:src/modules/sales/order.ts": "sha256-87fd35a9447baedb",
-        "section:react/project-structure/order-editor.md": "sha256-eccc57769eb1b6b8",
-        "section:react/project-structure/order-editor.md#bản-nháp-và-dòng-hàng": "sha256-8636f68d60b2dfba",
-        "section:react/project-structure/order-editor.md#chọn-khách-hàng-và-sản-phẩm": "sha256-d285910d2435eb25",
-        "section:react/project-structure/order-editor.md#form-và-drawer": "sha256-e784f0f0cc751bfa",
+        "example:src/modules/mdm/lookups/index.ts": "sha256-6fb5e31551ceded5",
+        "example:src/modules/sales/order-form.tsx": "sha256-7485d516186f07fb",
+        "example:src/modules/sales/order.ts": "sha256-4c864a5be52282ed",
+        "section:react/project-structure/order-editor.md": "sha256-fa1c646eeb9bfff4",
+        "section:react/project-structure/order-editor.md#bản-nháp-và-dòng-hàng": "sha256-8b878237194ba150",
+        "section:react/project-structure/order-editor.md#chọn-khách-hàng-và-sản-phẩm": "sha256-191a82eb2a775b89",
+        "section:react/project-structure/order-editor.md#form-và-drawer": "sha256-6568fd43ab3696e1",
         "section:react/project-structure/order-editor.md#kiểm-tra-tồn-kho": "sha256-e8ef512557692c36",
-        "section:react/project-structure/order-editor.md#nghiệm-thu": "sha256-e5cab6d2ee52991e"
+        "section:react/project-structure/order-editor.md#nghiệm-thu": "sha256-acc53aea7b999698"
       }
     },
     "next-sales": {
@@ -1763,14 +1763,14 @@
       "locks": {
         "example:src/app/api/sales/[id]/route.ts": "sha256-eb8aa39c53490d50",
         "example:src/app/sales/order/editor.tsx": "sha256-f79cccbe008f5ff9",
-        "example:src/app/sales/order/page.tsx": "sha256-6fa4deb0c9887d9c",
-        "example:src/server/sales.ts": "sha256-682b2eb9f7724df6",
-        "section:react/nextjs/sales.md": "sha256-261d16b2ecef0503",
+        "example:src/app/sales/order/page.tsx": "sha256-9410c6821dc96818",
+        "example:src/server/sales.ts": "sha256-ce55f6edddd7db3f",
+        "section:react/nextjs/sales.md": "sha256-fe6372a251262c9a",
         "section:react/nextjs/sales.md#đổi-bước-và-lưu": "sha256-c74e41519161c7cb",
-        "section:react/nextjs/sales.md#dữ-liệu-chính-và-lịch-sử": "sha256-97e27675a3ed774e",
-        "section:react/nextjs/sales.md#nghiệm-thu": "sha256-3a0360fd26db93f1",
+        "section:react/nextjs/sales.md#dữ-liệu-chính-và-lịch-sử": "sha256-d5b6ff37d9840abd",
+        "section:react/nextjs/sales.md#nghiệm-thu": "sha256-fccce3f66c4edff2",
         "section:react/nextjs/sales.md#phê-duyệt": "sha256-25b72c4893de70ac",
-        "section:react/nextjs/sales.md#ranh-giới-ứng-dụng": "sha256-b47a8471103516d2"
+        "section:react/nextjs/sales.md#ranh-giới-ứng-dụng": "sha256-63a236d4e469cbb2"
       }
     },
     "nest-overview": {
@@ -1791,10 +1791,10 @@
       },
       "checklist": "nestjs/README.md#nghiệm-thu",
       "locks": {
-        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-71b52bccfd89bbc3",
-        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-3c5e34e749f7d898",
-        "section:nestjs/README.md": "sha256-1454c5f0bc477d81",
-        "section:nestjs/README.md#bắt-đầu-từ-một-đơn-hàng": "sha256-2f39f1b2ea1b264b",
+        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-e9990471470bfa37",
+        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-cf5788c3419d5e84",
+        "section:nestjs/README.md": "sha256-8f976b431235fb87",
+        "section:nestjs/README.md#bắt-đầu-từ-một-đơn-hàng": "sha256-5a727ed0ea61652e",
         "section:nestjs/README.md#chọn-mức-độ-tách": "sha256-8f025fb5f51679c2",
         "section:nestjs/README.md#kết-nối-core-với-dự-án": "sha256-ab7080bb59fc17e9",
         "section:nestjs/README.md#kiểm-chứng": "sha256-674bb9a9ed838dcb",
@@ -1841,21 +1841,21 @@
       },
       "checklist": "nestjs/architecture.md#nghiệm-thu",
       "locks": {
-        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-71b52bccfd89bbc3",
+        "block:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ[0]": "sha256-e9990471470bfa37",
         "block:nestjs/architecture.md#thư-mục-cấp-dự-án[0]": "sha256-a794cab8dad1a307",
         "example:src/app.config.ts": "sha256-fe8f1f5cf84e6395",
-        "example:src/app.module.ts": "sha256-b6ac321959beaf67",
+        "example:src/app.module.ts": "sha256-7679be5a14e68dd5",
         "example:src/modules/identity/index.ts": "sha256-80495fa578cc35a6",
         "example:src/modules/inventory/index.ts": "sha256-42a2138a204cb40f",
         "example:src/modules/mdm/index.ts": "sha256-13a51665c71ec447",
         "example:src/modules/sales/index.ts": "sha256-67691d92c3b0b80d",
-        "section:nestjs/architecture.md": "sha256-68142c57c16a5602",
-        "section:nestjs/architecture.md#ghép-host": "sha256-42da77769c7c36d6",
+        "section:nestjs/architecture.md": "sha256-8da2ad026ad49577",
+        "section:nestjs/architecture.md#ghép-host": "sha256-268052ae56c1bb7e",
         "section:nestjs/architecture.md#nghiệm-thu": "sha256-60c51574a38464bf",
-        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-3c5e34e749f7d898",
+        "section:nestjs/architecture.md#phân-chia-theo-nghiệp-vụ": "sha256-cf5788c3419d5e84",
         "section:nestjs/architecture.md#quy-ước-module-và-feature": "sha256-e2d3fabebb8d9602",
         "section:nestjs/architecture.md#thư-mục-cấp-dự-án": "sha256-454bc0f7ce702785",
-        "section:nestjs/architecture.md#tích-hợp-vào-dự-án": "sha256-c55e0b84dab6f5ae"
+        "section:nestjs/architecture.md#tích-hợp-vào-dự-án": "sha256-4ad852ebd27ed8f8"
       }
     },
     "nest-identity": {
@@ -1869,15 +1869,19 @@
       "files": {
         "identity": {
           "example": "src/modules/identity/features/session/session.module.ts"
+        },
+        "public": {
+          "example": "src/shared/decorators/public.decorator.ts"
         }
       },
       "checklist": "nestjs/identity.md#nghiệm-thu",
       "locks": {
-        "example:src/modules/identity/features/session/session.module.ts": "sha256-644b1aa10289520c",
-        "section:nestjs/identity.md": "sha256-80cdaa953981acd6",
-        "section:nestjs/identity.md#guard-và-request-context": "sha256-2ce49837aeaeafc2",
+        "example:src/modules/identity/features/session/session.module.ts": "sha256-17bc7d0a53193299",
+        "example:src/shared/decorators/public.decorator.ts": "sha256-4e64c0267a4ce881",
+        "section:nestjs/identity.md": "sha256-40967dd6ac23a593",
+        "section:nestjs/identity.md#guard-và-request-context": "sha256-7a41629cde92b332",
         "section:nestjs/identity.md#mã-quyền-của-product": "sha256-2c96ba58a6c20397",
-        "section:nestjs/identity.md#nghiệm-thu": "sha256-71a8a0c38c674e78",
+        "section:nestjs/identity.md#nghiệm-thu": "sha256-69b93e089164fa45",
         "section:nestjs/identity.md#nguồn-danh-tính": "sha256-69803c0aa0d88764",
         "section:nestjs/identity.md#quyền-trên-đơn-hàng": "sha256-901c7c4d1f213df8"
       }
@@ -1910,15 +1914,15 @@
       "checklist": "nestjs/http.md#nghiệm-thu",
       "locks": {
         "example:src/modules/sales/features/order/order.command.ts": "sha256-9e92146492294741",
-        "example:src/modules/sales/features/order/order.controller.ts": "sha256-cff9756c8a50e191",
+        "example:src/modules/sales/features/order/order.controller.ts": "sha256-71db8599f4ffdc2b",
         "example:src/modules/sales/features/order/order.module.ts": "sha256-f872c6716d63e139",
-        "example:src/shared/diagnostics/failure.ts": "sha256-568e7414bb828b9f",
-        "example:src/shared/filters/api-errors.filter.ts": "sha256-793277ef62b94f82",
-        "section:nestjs/http.md": "sha256-d433a880c304ba2a",
-        "section:nestjs/http.md#controller-và-phản-hồi": "sha256-b71afdfcd77d295e",
+        "example:src/shared/diagnostics/failure.ts": "sha256-8398fe86cc04a117",
+        "example:src/shared/filters/api-errors.filter.ts": "sha256-ec5e5401b5fda309",
+        "section:nestjs/http.md": "sha256-6ef9a98ed76bef16",
+        "section:nestjs/http.md#controller-và-phản-hồi": "sha256-8ce9efff0e93802e",
         "section:nestjs/http.md#dữ-liệu-vào": "sha256-ff33a9bee9237c93",
-        "section:nestjs/http.md#mã-lỗi-và-cách-phục-hồi": "sha256-ef2ee86d74b3eb09",
-        "section:nestjs/http.md#nghiệm-thu": "sha256-9ed1b7414ec57a97"
+        "section:nestjs/http.md#mã-lỗi-và-cách-phục-hồi": "sha256-2d9a0e9738d689fe",
+        "section:nestjs/http.md#nghiệm-thu": "sha256-014df442f2b9f208"
       }
     },
     "nest-persistence": {
@@ -1948,12 +1952,12 @@
         "example:src/database/migrations/initial.ts": "sha256-fd76800000ecfd5f",
         "example:src/database/migrations/sales-reject.ts": "sha256-b243ce228564003e",
         "example:src/modules/inventory/features/stock/stock.module.ts": "sha256-2cad5a002a6a56ef",
-        "example:src/modules/mdm/features/directory/directory.service.ts": "sha256-e01cd97a31385bf6",
-        "section:nestjs/persistence.md": "sha256-102c35e0f9dcc8b3",
+        "example:src/modules/mdm/features/directory/directory.service.ts": "sha256-562ac367430c9b3d",
+        "section:nestjs/persistence.md": "sha256-f647e0de3664bde6",
         "section:nestjs/persistence.md#giữ-kho-theo-lô": "sha256-1b8483ebc7bd78b5",
         "section:nestjs/persistence.md#migration-và-khóa": "sha256-c5befdc9b83de6df",
-        "section:nestjs/persistence.md#nghiệm-thu": "sha256-a3a49ef98eea19c5",
-        "section:nestjs/persistence.md#tra-cứu-mdm": "sha256-b15dda0b3eef2ab3"
+        "section:nestjs/persistence.md#nghiệm-thu": "sha256-b65dce91f02bc4f6",
+        "section:nestjs/persistence.md#tra-cứu-mdm": "sha256-e2ca03f91c0fe3fc"
       }
     },
     "nest-sales": {
@@ -1981,14 +1985,14 @@
       "checklist": "nestjs/sales.md#nghiệm-thu",
       "locks": {
         "example:src/modules/sales/features/order/change-order.use-case.ts": "sha256-dc9691d13c7c136d",
-        "example:src/modules/sales/features/order/order-query.service.ts": "sha256-0cf59b657811ab78",
+        "example:src/modules/sales/features/order/order-query.service.ts": "sha256-31e898af0bbe96ea",
         "example:src/modules/sales/features/order/order.policy.ts": "sha256-d24c8e651e780e9f",
         "example:src/modules/sales/features/order/order.repository.ts": "sha256-f373806c291079a5",
-        "section:nestjs/sales.md": "sha256-eeba0927f61ea055",
+        "section:nestjs/sales.md": "sha256-1d55387b955b36cc",
         "section:nestjs/sales.md#lưu-trữ-và-chống-lặp": "sha256-486f47c2c059fbe2",
         "section:nestjs/sales.md#một-chủ-giao-dịch": "sha256-91030f600e7c30dc",
         "section:nestjs/sales.md#nghiệm-thu": "sha256-85d20ee883465fd0",
-        "section:nestjs/sales.md#policy-và-truy-vấn": "sha256-8811c67171cbf4c4",
+        "section:nestjs/sales.md#policy-và-truy-vấn": "sha256-0a9dd2aca81e9d34",
         "section:nestjs/sales.md#sau-commit": "sha256-8c4b1ff8555acb1e",
         "section:nestjs/sales.md#trạng-thái-và-quyền": "sha256-169bc01b9aed585f"
       }
@@ -2017,12 +2021,12 @@
       "locks": {
         "block:nestjs/testing.md#hai-giao-diện[0]": "sha256-2bdcdbbfb3831c96",
         "block:nestjs/testing.md#kiểm-tra-http[0]": "sha256-acacc4117216f0d8",
-        "section:nestjs/testing.md": "sha256-dbb933c633b7003b",
+        "section:nestjs/testing.md": "sha256-5d07c201e9f20ca8",
         "section:nestjs/testing.md#hai-giao-diện": "sha256-3c755961da17f0e2",
         "section:nestjs/testing.md#kiểm-tra-http": "sha256-13c075da74e05cfa",
         "section:nestjs/testing.md#nghiệm-thu": "sha256-9ce216161984b512",
         "section:nestjs/testing.md#quan-sát-hệ-thống": "sha256-1c53bd4c66d547ab",
-        "section:nestjs/testing.md#tranh-chấp-và-khôi-phục": "sha256-e7bf16fbafbf3bab"
+        "section:nestjs/testing.md#tranh-chấp-và-khôi-phục": "sha256-53631a472f0c1c01"
       }
     },
     "bp-ai": {
@@ -2121,25 +2125,34 @@
         "repo": {
           "example": "src/modules/mdm/features/product/product.repository.ts"
         },
+        "age": {
+          "example": "src/database/migrations/product-receipt-age.ts"
+        },
+        "prune": {
+          "example": "src/workers/receipts.worker.ts"
+        },
         "audit": {
           "example": "src/database/migrations/product-audit.ts"
         }
       },
       "checklist": "nestjs/product-data.md#nghiệm-thu",
       "locks": {
-        "example:src/database/database.module.ts": "sha256-aeb5b3bc04a3a099",
+        "example:src/database/database.module.ts": "sha256-30d4191ce2b36cdb",
         "example:src/database/migrations/product-audit.ts": "sha256-a462226607ae7d5a",
+        "example:src/database/migrations/product-receipt-age.ts": "sha256-b69aaecc8a2eb736",
         "example:src/database/migrations/product.ts": "sha256-ac9323b0855d5de3",
         "example:src/modules/mdm/features/product/product.entity.ts": "sha256-b2d2c63c3cd73a26",
         "example:src/modules/mdm/features/product/product.mapper.ts": "sha256-6918f4f29f7b06f4",
         "example:src/modules/mdm/features/product/product.repository.ts": "sha256-fd66f3412f7b420e",
-        "section:nestjs/product-data.md": "sha256-871b638011595eb9",
+        "example:src/workers/receipts.worker.ts": "sha256-284af5789f8c8659",
+        "section:nestjs/product-data.md": "sha256-e3db5cb6a55d41a7",
         "section:nestjs/product-data.md#audit-product-với-core": "sha256-eb5af6e39a07c92d",
-        "section:nestjs/product-data.md#cấu-hình-typeorm": "sha256-f14c2a9857caec51",
+        "section:nestjs/product-data.md#cấu-hình-typeorm": "sha256-268428f4aa1a93fc",
         "section:nestjs/product-data.md#chuyển-đổi-dữ-liệu-đang-có": "sha256-d8fe9e8e55ea9aaf",
         "section:nestjs/product-data.md#entity-và-mapper": "sha256-b4a127099f4f4fb7",
-        "section:nestjs/product-data.md#nghiệm-thu": "sha256-fb35952b0e3bd31e",
-        "section:nestjs/product-data.md#repository-trong-giao-dịch": "sha256-7656c16eb893a658"
+        "section:nestjs/product-data.md#nghiệm-thu": "sha256-3b20054f45c63917",
+        "section:nestjs/product-data.md#repository-trong-giao-dịch": "sha256-7656c16eb893a658",
+        "section:nestjs/product-data.md#thời-hạn-khóa-tạo-sản-phẩm": "sha256-3f0657f5eacdf906"
       }
     },
     "nest-product": {
@@ -2198,6 +2211,9 @@
         "main": {
           "example": "src/main.ts"
         },
+        "health": {
+          "example": "src/infrastructure/health/health.module.ts"
+        },
         "schema": {
           "example": "src/database/migrations/outbox.ts"
         },
@@ -2219,15 +2235,17 @@
         "example:Dockerfile": "sha256-cb3ba850dce8755f",
         "example:src/configurations/environment.config.ts": "sha256-2f74d52bb84c1408",
         "example:src/database/migrations/outbox.ts": "sha256-b90cbe3a38bf9c6d",
+        "example:src/infrastructure/health/health.module.ts": "sha256-6c59114bf56fd205",
         "example:src/infrastructure/outbox/outbox.module.ts": "sha256-aed0493f554f824e",
         "example:src/integrations/notification/notification.client.ts": "sha256-788c7eb26c00139a",
-        "example:src/main.ts": "sha256-1c8a220add450b90",
+        "example:src/main.ts": "sha256-f9fc3288ba382fdf",
         "example:src/workers/outbox.worker.ts": "sha256-49e82c6ef8f08cfa",
-        "section:nestjs/operations.md": "sha256-9d452531e85d4b99",
+        "section:nestjs/operations.md": "sha256-e15999c5cfdacfff",
         "section:nestjs/operations.md#image-nestjs-tối-giản": "sha256-59dea4d7c383560b",
-        "section:nestjs/operations.md#khởi-động-an-toàn": "sha256-9236586696997ffd",
+        "section:nestjs/operations.md#khởi-động-an-toàn": "sha256-2c0422f74a9a26fd",
         "section:nestjs/operations.md#kiểm-tra-image": "sha256-ac5d73e1d71403d5",
-        "section:nestjs/operations.md#nghiệm-thu": "sha256-bfadafd7180619b1",
+        "section:nestjs/operations.md#kiểm-tra-sức-khỏe": "sha256-94a7734349536cfc",
+        "section:nestjs/operations.md#nghiệm-thu": "sha256-ea1683c73b40f068",
         "section:nestjs/operations.md#outbox-và-chủ-giao-dịch": "sha256-247686eff5c2cfdc",
         "section:nestjs/operations.md#tác-vụ-và-tệp-trong-core": "sha256-88a7cd137c6cbaba",
         "section:nestjs/operations.md#tích-hợp-và-thử-lại": "sha256-019a8268a924a401",

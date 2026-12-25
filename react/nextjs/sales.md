@@ -15,7 +15,8 @@ import { validOrderId } from '@/modules/sales/order';
 export async function sales(path: string, scope?: string, body?: string) {
   const token = (await cookies()).get('session')?.value;
   if (!token || !/^[\w.-]{1,256}$/.test(token)) return new Response(null, { status: 401 });
-  if (path !== 'directory' && !validOrderId(path.replace(/\/history$/, ''))) throw new Error('Invalid order path');
+  // directory, directory?order=<id>, <id> or <id>/history
+  if (path !== 'directory' && !validOrderId(path.replace(/^directory\?order=|\/history$/, ''))) throw new Error('Invalid order path');
   const headers = new Headers({ Authorization: 'Bearer ' + token });
   if (scope) headers.set('X-View-Scope', scope);
   if (body) headers.set('Content-Type', 'application/json');
@@ -28,7 +29,7 @@ export async function sales(path: string, scope?: string, body?: string) {
 
 ## Dữ liệu chính và lịch sử
 
-Đọc quyền và bản ghi trước khi stream. Dùng DTO đã kiểm tra, giới hạn danh mục tra cứu ở 500 sản phẩm có giá trong mẫu. Với danh mục lớn, thay bằng tìm kiếm theo trang và tải lại từng mã đã chọn. Đặt lịch sử trong Suspense riêng để lỗi lịch sử không làm mất form. Lịch sử chỉ có phiên bản, thao tác và thời điểm. Màn hình tương tác cần JavaScript.
+Đọc quyền và bản ghi trước khi stream. Dùng DTO đã kiểm tra, giới hạn danh mục tra cứu ở 500 sản phẩm có giá trong mẫu. Khi mở đơn đã lưu, gửi kèm mã đơn để [danh mục](../../nestjs/persistence.md#tra-cứu-mdm) luôn có khách hàng và mặt hàng của đơn. Với danh mục lớn, thay bằng tìm kiếm theo trang. Đặt lịch sử trong Suspense riêng để lỗi lịch sử không làm mất form. Lịch sử chỉ có phiên bản, thao tác và thời điểm. Màn hình tương tác cần JavaScript.
 
 <!-- example: src/app/sales/order/page.tsx -->
 ```tsx
@@ -65,7 +66,7 @@ async function History({ id, scope }: { id: string; scope: string }) {
 export default async function Page({ searchParams }: { searchParams: Promise<{ order?: string | string[] }> }) {
   const id = (await searchParams).order;
   if (id !== undefined && !validOrderId(id)) notFound();
-  const catalog = readCatalog(await load('directory'));
+  const catalog = readCatalog(await load(id ? 'directory?order=' + id : 'directory'));
   if (!id && catalog.role !== 'author') redirect('/access?reason=denied');
   const initial = id ? readOrder(await load(id, catalog.scope), id) : blankOrder(crypto.randomUUID());
   return <PrivateView scope={catalog.scope}>
@@ -125,5 +126,6 @@ export async function PUT(request: Request, context: { params: Promise<{ id: str
 ## Nghiệm thu
 
 - [ ] Mở trang trực tiếp, lưu nháp và mở lại từ URL. Dùng phiên thứ hai để duyệt.
+- [ ] Mở và duyệt được đơn có mặt hàng nằm ngoài giới hạn danh mục.
 - [ ] Gửi lại cùng lệnh không giữ kho hai lần. Sai tenant hoặc quyền không ghi được.
 - [ ] Lịch sử lỗi vẫn dùng được màn hình chính. Khi thiếu kho, mọi dòng giữ nguyên.

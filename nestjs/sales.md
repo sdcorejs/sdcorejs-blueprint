@@ -146,7 +146,7 @@ export class ChangeOrder {
 
 ## Policy và truy vấn
 
-Policy chỉ quyết định quyền và chuyển trạng thái, không mở giao dịch. Kiểm quyền trước khi trả kết quả của lệnh lặp. So version sau khi đối chiếu lệnh lặp để retry không bị nhầm với xung đột. Query service đọc danh mục và tồn theo cùng snapshot. Repository kiểm tra quyền bản ghi cho cả chi tiết và lịch sử.
+Policy chỉ quyết định quyền và chuyển trạng thái, không mở giao dịch. Kiểm quyền trước khi trả kết quả của lệnh lặp. So version sau khi đối chiếu lệnh lặp để retry không bị nhầm với xung đột. Query service đọc danh mục và tồn theo cùng snapshot. Khi có mã đơn, kiểm quyền đọc đơn trước rồi mới thêm khách hàng và mặt hàng của đơn vào [danh mục](persistence.md#tra-cứu-mdm). Repository kiểm tra quyền bản ghi cho cả chi tiết và lịch sử.
 
 <!-- example: src/modules/sales/features/order/order.policy.ts -->
 ```ts
@@ -192,10 +192,12 @@ export class OrderQueryService {
     private readonly catalog: Directory, private readonly stock: Stock, private readonly orders: OrderRepository,
   ) {}
 
-  directory() {
-    const { tenant, scope, role } = this.identity.forSales();
+  directory(orderId?: string) {
+    const user = this.identity.forSales();
+    const { tenant, scope, role } = user;
     return this.db.transaction('REPEATABLE READ', async tx => {
-      const result = await this.catalog.list(tx, tenant);
+      const order = orderId ? await this.orders.find(tx, user, orderId) : undefined;
+      const result = await this.catalog.list(tx, tenant, order?.snapshot);
       const stock = await this.stock.read(tx, tenant, result.items.map(row => row.id));
       return { scope, role, ...result, stock };
     });

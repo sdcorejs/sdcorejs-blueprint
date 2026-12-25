@@ -188,7 +188,7 @@ export function productApi(db, log = info => console.info(JSON.stringify(info)))
     res.setHeader('X-Request-ID', requestId);
     res.setHeader('Cache-Control', 'private, no-store');
     res.once('close', () => {
-      const route = req.url === '/sales/directory' ? '/sales/directory'
+      const route = req.url.split('?')[0] === '/sales/directory' ? '/sales/directory'
         : /^\/sales\/[a-f0-9-]{36}(\/history)?$/i.test(req.url)
           ? '/sales/:id' + (req.url.endsWith('/history') ? '/history' : '')
           : /^\/(?:session|products(?:\/search|\/count|\/\d+(?:\/(?:stock|star|events))?)?)$/.test(req.url)

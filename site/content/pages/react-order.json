@@ -33,7 +33,7 @@
     {
       "title": "Tra cứu",
       "ref": "react/project-structure/order-editor.md#chọn-khách-hàng-và-sản-phẩm",
-      "text": "MDM công bố khách hàng, sản phẩm và tìm kiếm qua entry riêng.",
+      "text": "MDM công bố khách hàng, sản phẩm và tìm kiếm qua entry riêng. Khi danh mục bị cắt, form báo tại ô chọn rằng có thể còn dữ liệu khác.",
       "file": "source-1",
       "focus": [
         0
@@ -42,8 +42,10 @@
         1,
         2,
         3,
-        5,
-        7
+        4,
+        6,
+        9,
+        11
       ]
     },
     {
@@ -88,12 +90,12 @@
         3
       ],
       "lines": [
-        70,
-        72,
+        71,
         73,
-        74,
         75,
-        76
+        76,
+        77,
+        78
       ]
     },
     {
@@ -125,18 +127,18 @@
         5
       ],
       "lines": [
-        47,
         48,
-        50,
+        49,
         51,
-        55,
+        52,
         56,
-        58,
+        57,
         59,
-        61,
+        60,
         62,
         63,
-        69
+        64,
+        70
       ]
     }
   ],

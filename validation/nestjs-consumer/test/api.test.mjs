@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { after, before, beforeEach, test } from 'node:test';
 import { setTimeout as wait } from 'node:timers/promises';
-import { start } from './fixture.mjs';
+import { start, withFullPool } from './fixture.mjs';
 
 let api;
 before(async () => { api = await start(); });
@@ -162,6 +162,84 @@ test('an order blocked by a new price is returned, corrected and approved', asyn
   assert.deepEqual(history.map(e => e.action), ['submit', 'reject', 'submit', 'approve']);
   const events = await api.db.query('SELECT version FROM approval_outbox WHERE order_id=$1', [p.slice(7)]);
   assert.deepEqual(events, [{ version: 4 }]);
+});
+
+async function hold(sql, params) {
+  const runner = api.db.createQueryRunner();
+  await runner.startTransaction();
+  await runner.query(sql, params);
+  return async () => { await runner.rollbackTransaction(); await runner.release(); };
+}
+
+const logged = r => api.logs.find(entry => entry.requestId === r.headers.get('x-request-id')).error;
+async function isBusy(r) {
+  assert.equal(r.headers.get('retry-after'), '3');
+  assert.deepEqual(await r.json(), { code: 'BUSY', requestId: r.headers.get('x-request-id') });
+}
+
+test('a stock lock timeout answers 503 with nothing written and the same command then succeeds', async () => {
+  const p = path();
+  await status(200, author, p, submit);
+  const release = await hold("SELECT 1 FROM inventory_stock WHERE tenant='a' AND id=101 FOR UPDATE");
+  try {
+    const r = await status(503, reviewer, p, approve);
+    await isBusy(r);
+    assert.equal(logged(r).code, '55P03');
+  } finally { await release(); }
+  assert.equal((await (await status(200, author, p)).json()).version, 1);
+  assert.deepEqual(await stock(), { 101: 9, 102: 6 });
+  await status(200, reviewer, p, approve);
+  assert.deepEqual(await stock(), { 101: 7, 102: 3 });
+});
+
+test('an exhausted pool answers 503 for reads and writes, and a write leaves no order', async () => {
+  const p = path();
+  const replies = await withFullPool(api.db, () =>
+    Promise.all([status(503, author, '/sales/directory'), status(503, author, p, save)]));
+  for (const r of replies) {
+    await isBusy(r);
+    assert(logged(r).at.length > 0);
+  }
+  await status(404, author, p);
+  await status(200, author, p, save);
+});
+
+test('the directory says when it is cut and keeps every row of the opened order', async () => {
+  const p = path();
+  const whole = await (await status(200, author, '/sales/directory')).json();
+  assert.deepEqual(whole.hasMore, { customers: false, items: false });
+  await api.db.query(`INSERT INTO mdm_products(tenant,id,name,price,code)
+    SELECT 'a', n, 'Hàng ' || n, 1000, 'H' || n FROM generate_series(1001,1600) n`);
+  await api.db.query("INSERT INTO mdm_customers SELECT 'a', n, 'Khách ' || n FROM generate_series(1001,1600) n");
+  await api.db.query("INSERT INTO inventory_stock VALUES('a',1600,5)");
+  try {
+    const order = { customerId: '1600', attachment: null,
+      lines: [item, { id: '1600', price: 1000, quantity: 2, discount: 0 }, { id: '1599', price: 1000, quantity: 1, discount: 0 }] };
+    await status(200, author, p, { ...save, order });
+    const cut = await (await status(200, author, '/sales/directory')).json();
+    assert.deepEqual(cut.hasMore, { customers: true, items: true });
+    assert.deepEqual([cut.customers.length, cut.items.length], [500, 500]);
+    assert(!cut.items.some(row => row.id === '1600'));
+    const opened = await (await status(200, author, '/sales/directory?order=' + p.slice(7))).json();
+    assert.deepEqual(opened.hasMore, cut.hasMore);
+    assert.deepEqual(opened.customers.slice(500), [{ id: '1600', name: 'Khách 1600' }]);
+    assert.deepEqual(opened.items.slice(500), [
+      { id: '1599', name: 'Hàng 1599', price: 1000 }, { id: '1600', name: 'Hàng 1600', price: 1000 },
+    ]);
+    assert.deepEqual([opened.stock['1600'], opened.stock['1599']], [5, 0]);
+    assert.equal(new Set(opened.items.map(row => row.id)).size, 502);
+    await api.db.query("UPDATE mdm_products SET status='inactive' WHERE tenant='a' AND id=1600");
+    const stopped = await (await status(200, author, '/sales/directory?order=' + p.slice(7))).json();
+    assert.deepEqual(stopped.items.slice(500).map(row => row.id), ['1599']);
+    for (const token of ['other', reviewer, 'b-author']) await status(404, token, '/sales/directory?order=' + p.slice(7));
+    for (const query of ['order=1', 'order=' + p.slice(7) + '&order=' + p.slice(7)]) await status(400, author, '/sales/directory?' + query);
+  } finally {
+    await api.db.query('DELETE FROM sales_events WHERE order_id=$1', [p.slice(7)]);
+    await api.db.query('DELETE FROM sales_orders WHERE id=$1', [p.slice(7)]);
+    await api.db.query("DELETE FROM inventory_stock WHERE tenant='a' AND id>1000");
+    await api.db.query("DELETE FROM mdm_products WHERE tenant='a' AND id>1000");
+    await api.db.query("DELETE FROM mdm_customers WHERE tenant='a' AND id>1000");
+  }
 });
 
 test('approve and reject on the same version have exactly one winner', async () => {

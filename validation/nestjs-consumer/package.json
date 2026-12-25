@@ -12,7 +12,8 @@
     "lint": "eslint --config generated/eslint.config.mjs generated/src --max-warnings=0",
     "start": "node dist/main.js",
     "migrate": "node dist/main.js migrate",
-    "notify": "node dist/main.js notify"
+    "notify": "node dist/main.js notify",
+    "prune": "node dist/main.js prune"
   },
   "dependencies": {
     "@nestjs/common": "11.2.8",

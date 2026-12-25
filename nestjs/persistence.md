@@ -69,7 +69,11 @@ export class SalesReject1780000004000 implements MigrationInterface {
 
 ## Tra cứu MDM
 
-Sau [migration Product](product-data.md), chỉ trả mặt hàng còn hoạt động, chưa xóa và có giá niêm yết. Cùng điều kiện áp dụng khi gửi và duyệt. Đọc danh mục theo tenant, giới hạn 500 khách hàng và 500 mặt hàng cho ví dụ. Khi danh mục lớn, dùng tìm kiếm theo trang và đọc lại các mã đã chọn khi mở đơn. Giữ giá trong snapshot của đơn. Ví dụ yêu cầu giá còn hiệu lực lúc duyệt. Dự án cam kết giá lúc gửi cần thêm chính sách báo giá và thời hạn riêng.
+Sau [migration Product](product-data.md), chỉ trả mặt hàng còn hoạt động, chưa xóa và có giá niêm yết. Cùng điều kiện áp dụng khi gửi và duyệt. Đọc danh mục theo tenant, giới hạn 500 khách hàng và 500 mặt hàng cho ví dụ.
+
+Không cắt danh mục trong im lặng. Truy vấn lấy thêm một dòng để biết còn dữ liệu hay không rồi trả `hasMore`, giao diện báo cho người dùng tại ô chọn. Khi mở đơn đã lưu, luôn thêm khách hàng và mặt hàng của đơn còn bán được dù nằm ngoài giới hạn. Nếu bỏ bước này, một mặt hàng cũ được mở bán lại có thể đẩy mặt hàng cuối ra khỏi danh mục, và người duyệt không duyệt được đơn dù giá và tồn còn đúng. Khi người dùng cần chọn mặt hàng ngoài giới hạn, chuyển sang tìm kiếm theo trang ở server.
+
+Giữ giá trong snapshot của đơn. Ví dụ yêu cầu giá còn hiệu lực lúc duyệt. Dự án cam kết giá lúc gửi cần thêm chính sách báo giá và thời hạn riêng.
 
 <!-- example: src/modules/mdm/features/directory/directory.service.ts -->
 ```ts
@@ -78,16 +82,31 @@ import type { EntityManager } from 'typeorm';
 
 type Customer = { id: string; name: string };
 type Product = Customer & { price: number };
+type Selected = { customerId: string; lines: { id: string }[] };
+
+const limit = 500;
+const customer = 'SELECT id::text AS id, name FROM mdm_customers WHERE tenant=$1';
+const product = `SELECT id::text AS id, name, price FROM mdm_products
+  WHERE tenant=$1 AND archived_at IS NULL AND status='active' AND price IS NOT NULL`;
 
 @Injectable()
 export class Directory {
-  async list(tx: EntityManager, tenant: string) {
-    const customers = await tx.query<Customer[]>(`SELECT id::text AS id, name
-      FROM mdm_customers WHERE tenant=$1 ORDER BY mdm_customers.id LIMIT 500`, [tenant]);
-    const items = await tx.query<Product[]>(`SELECT id::text AS id, name, price
-      FROM mdm_products WHERE tenant=$1 AND archived_at IS NULL
-        AND status='active' AND price IS NOT NULL ORDER BY mdm_products.id LIMIT 500`, [tenant]);
-    return { customers, items };
+  async list(tx: EntityManager, tenant: string, selected?: Selected) {
+    const customers = await tx.query<Customer[]>(customer + ' ORDER BY mdm_customers.id LIMIT $2', [tenant, limit + 1]);
+    const items = await tx.query<Product[]>(product + ' ORDER BY mdm_products.id LIMIT $2', [tenant, limit + 1]);
+    const hasMore = { customers: customers.length > limit, items: items.length > limit };
+    customers.splice(limit);
+    items.splice(limit);
+    // An open order keeps its own rows, even beyond the limit.
+    if (selected && hasMore.customers && !customers.some(row => row.id === selected.customerId)) {
+      customers.push(...await tx.query<Customer[]>(customer + ' AND id=$2', [tenant, selected.customerId]));
+    }
+    if (selected && hasMore.items) {
+      const listed = new Set(items.map(row => row.id));
+      const missing = selected.lines.map(line => line.id).filter(id => !listed.has(id));
+      items.push(...await tx.query<Product[]>(product + ' AND id=ANY($2::int[]) ORDER BY mdm_products.id', [tenant, missing]));
+    }
+    return { customers, items, hasMore };
   }
 
   async prices(tx: EntityManager, tenant: string, customerId: string, ids: string[]) {
@@ -160,5 +179,6 @@ Số lượng ở đây là phần khả dụng sau khi giữ. Luồng giao hàn
 ## Nghiệm thu
 
 - [ ] Chạy migration trên PostgreSQL sạch và kiểm tra lần chạy sau.
+- [ ] Danh mục vượt giới hạn trả `hasMore`. Đơn có mặt hàng ngoài giới hạn vẫn mở và duyệt được từ cả hai giao diện.
 - [ ] Giá hoặc khách hàng không hợp lệ không thay đổi đơn.
 - [ ] Hai đơn tranh cùng tồn không làm số lượng âm. Thiếu một dòng giữ nguyên các dòng khác.

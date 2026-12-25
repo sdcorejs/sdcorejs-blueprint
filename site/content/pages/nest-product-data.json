@@ -47,18 +47,18 @@
     {
       "title": "Nạp entity",
       "ref": "nestjs/product-data.md#cấu-hình-typeorm",
-      "text": "Đăng ký bốn migration và entity trong cùng DataSource. Giữ synchronize tắt và chạy migration trước khi nhận ghi.",
+      "text": "Đăng ký migration và entity trong cùng DataSource. Giữ synchronize tắt và chạy migration trước khi nhận ghi.",
       "file": "db",
       "focus": [
         1
       ],
       "lines": [
         7,
-        9,
         10,
         11,
-        20,
-        21
+        12,
+        21,
+        22
       ]
     },
     {
@@ -162,6 +162,38 @@
         14,
         15,
         17
+      ]
+    },
+    {
+      "title": "Ghi thời điểm tạo khóa",
+      "ref": "nestjs/product-data.md#thời-hạn-khóa-tạo-sản-phẩm",
+      "text": "Migration chỉ mở rộng. Bản API trước vẫn ghi được nhờ giá trị mặc định. Hàng cũ nhận thời điểm chạy migration nên được giữ thêm trọn một kỳ.",
+      "file": "age",
+      "focus": [
+        0
+      ],
+      "lines": [
+        6,
+        7,
+        11
+      ]
+    },
+    {
+      "title": "Dọn khóa quá hạn",
+      "ref": "nestjs/product-data.md#thời-hạn-khóa-tạo-sản-phẩm",
+      "text": "Chạy `prune` mỗi ngày, xóa theo lô các khóa cũ hơn 30 ngày. Giữ khóa lâu hơn thời gian sống tối đa của phiên để lần gửi lại không tạo thêm sản phẩm.",
+      "file": "prune",
+      "focus": [
+        2
+      ],
+      "lines": [
+        4,
+        5,
+        9,
+        12,
+        14,
+        15,
+        19
       ]
     }
   ],

@@ -26,6 +26,10 @@ Test dùng controller, guard, Core context, service, TypeORM và driver PostgreS
 | Hai lệnh duyệt giống nhau | Cùng kết quả, một lần giữ kho và một audit |
 | Hai đơn cần 6 sản phẩm mỗi đơn, chỉ còn 9 | Một 200, một 409, còn 3 |
 | Sản phẩm thứ hai hết hàng sau khi gửi | Không trừ sản phẩm đầu, đơn vẫn submitted |
+| Giữ khóa kho quá 3 giây khi duyệt | 503 với mã BUSY, đơn vẫn submitted. Gửi lại nguyên lệnh thì duyệt được |
+| Cạn pool khi đọc và khi lưu đơn mới | 503 với mã BUSY, không có đơn mới. Readiness trả 503, liveness trả 200 |
+| Đơn có mặt hàng nằm ngoài 500 dòng của danh mục | Danh mục báo hasMore và vẫn có mặt hàng của đơn. Người duyệt duyệt được từ cả hai giao diện |
+| Nâng từ bản chưa có thời điểm tạo khóa | Khóa cũ được giữ thêm một kỳ, bản cũ vẫn ghi được, lệnh dọn chỉ xóa khóa quá hạn |
 | Chờ khóa đơn trong khi phiên bị thu hồi | 401, không có bản ghi mới |
 | Ghi outbox thất bại khi duyệt | Đơn vẫn submitted, tồn và audit không đổi |
 | Bên nhận thông báo trả 503 | Hai worker tranh cùng một sự kiện, thử lại với cùng ID, dừng sau 5 lần |

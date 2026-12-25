@@ -1,5 +1,5 @@
 {
-  "desc": "Theo một sự kiện duyệt đơn từ commit đến lúc bên nhận xác nhận.",
+  "desc": "Từ kiểm tra sức khỏe của API đến lúc bên nhận xác nhận một sự kiện duyệt đơn.",
   "tldr": [
     "Migration chạy riêng",
     "Gửi sau commit",
@@ -50,17 +50,18 @@
     {
       "title": "Tách tiến trình",
       "ref": "nestjs/operations.md#khởi-động-an-toàn",
-      "text": "Chạy migrate bằng tài khoản triển khai, serve cho HTTP, notify cho job định kỳ.",
+      "text": "Chạy migrate bằng tài khoản triển khai, serve cho HTTP. Tài khoản worker chạy notify và prune theo lịch.",
       "file": "main",
       "focus": [
         1
       ],
       "lines": [
-        13,
-        16,
-        25,
-        28,
-        32
+        14,
+        17,
+        26,
+        27,
+        30,
+        34
       ]
     },
     {
@@ -170,6 +171,45 @@
         16,
         17,
         19
+      ]
+    },
+    {
+      "title": "Kiểm tra sức khỏe",
+      "ref": "nestjs/operations.md#kiểm-tra-sức-khỏe",
+      "text": "Liveness chỉ cho biết tiến trình còn phục vụ HTTP. Readiness kiểm kết nối và đủ migration, trả 503 khi chưa sẵn sàng. Cả hai không cần phiên nên không nêu chi tiết lỗi.",
+      "file": "health",
+      "focus": [
+        1
+      ],
+      "lines": [
+        5,
+        10,
+        11,
+        13,
+        15,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "title": "Đặt ngưỡng probe",
+      "ref": "nestjs/operations.md#kiểm-tra-sức-khỏe",
+      "text": "Đặt thời gian chờ của probe dài hơn 3 giây chờ pool. Ngừng chuyển request sau vài lần không đạt liên tiếp. Không mở `/health` qua gateway công khai.",
+      "file": "health",
+      "focus": [
+        1
+      ],
+      "lines": [
+        16,
+        17
+      ],
+      "callouts": [
+        {
+          "kind": "warn",
+          "text": "Không kiểm cơ sở dữ liệu trong liveness. Khi PostgreSQL gián đoạn, khởi động lại API chỉ làm tăng tải lúc phục hồi.",
+          "quote": "Không kiểm cơ sở dữ liệu trong liveness."
+        }
       ]
     }
   ],
