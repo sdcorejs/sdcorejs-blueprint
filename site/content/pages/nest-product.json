@@ -107,6 +107,12 @@
         101,
         107,
         108
+      ],
+      "callouts": [
+        {
+          "kind": "info",
+          "text": "Khi sửa, 409 báo phiên đã đổi hoặc `code` gửi lên khác mã đã lưu, cần tải lại trang. API kiểm phiên trước rồi mới so phiên bản. Phiên còn đúng mà phiên bản đã cũ thì trả 412."
+        }
       ]
     },
     {

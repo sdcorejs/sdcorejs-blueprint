@@ -91,6 +91,8 @@ Khi tạo, 409 trả một trong ba `code` đã công bố. Lần gửi bị t�
 
 So trùng mã không phân biệt hoa thường và tính cả sản phẩm đã xóa mềm. Vì vậy mã có thể bị trùng dù không thấy trong danh sách. Cách client đọc `code` nằm ở [mã lỗi và cách phục hồi](http.md#mã-lỗi-và-cách-phục-hồi). Form chỉ gửi tên, như mẫu Next.js, không gặp `CODE` nên có thể dùng một câu chung.
 
+Khi sửa, 409 báo phiên đã đổi hoặc `code` gửi lên khác mã đã lưu. Cả hai có cùng cách phục hồi là sao chép nội dung cần giữ rồi tải lại trang, nên thao tác sửa không công bố `code`. API kiểm phiên trước rồi mới so phiên bản. Phiên đã đổi thì trả 409, kể cả khi phiên bản cũng đã cũ. Phiên còn đúng mà phiên bản đã cũ thì trả 412.
+
 `runInTransaction` mở giao dịch một lần. Truyền runner đang hoạt động của cùng DataSource làm tham số thứ ba để tham gia giao dịch sẵn có. Chỉ bên mở giao dịch được commit, rollback và release. Truyền lỗi ghi hoặc audit về bên mở. Không tự động thử lại khi chưa biết kết quả commit.
 
 Khi cần isolation cụ thể, có thể dùng `DataSource.transaction('REPEATABLE READ', ...)` và truyền runner của manager cho Core sau khi xác nhận có runner. Với PostgreSQL, nếu dùng `runInTransaction` để mở giao dịch, đặt `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY` trước truy vấn đầu tiên cho trang chỉ đọc cần cùng snapshot. Giữ nguyên mức isolation và thứ tự khóa của từng nghiệp vụ khi chuyển đổi.

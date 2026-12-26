@@ -132,3 +132,24 @@ test('Angular create explains a taken code and a changed session', async ({ page
   const rows = await api.db.query("SELECT name FROM mdm_products WHERE tenant='b' AND code='SP-409'");
   expect(rows).toEqual([{ name: 'Táo xanh' }]);
 });
+
+test('Angular update asks for a reload after the session changed, then saves', async ({ page, context }) => {
+  await open(context, 'b-editor');
+  await page.goto(angular + '/101/update');
+  await expect(name(page)).toHaveValue('Táo');
+  await name(page).fill('Táo Mỹ');
+  await api.db.query("UPDATE app_sessions SET scope=gen_random_uuid() WHERE tenant='b' AND actor='editor'");
+  const stored = () => api.db.query("SELECT name,version FROM mdm_products WHERE tenant='b' AND id=101");
+  const before = await stored();
+  await save(page);
+  await expect(page.getByRole('alert')).toContainText('tải lại trang');
+  await expect(name(page)).toHaveValue('Táo Mỹ');
+  expect(await stored()).toEqual(before);
+  page.once('dialog', dialog => dialog.accept());
+  await page.reload();
+  await expect(name(page)).toHaveValue('Táo');
+  await name(page).fill('Táo Mỹ');
+  await save(page);
+  await expect(page.locator('detail')).toContainText('Táo Mỹ');
+  expect(await stored()).toEqual([{ name: 'Táo Mỹ', version: before[0].version + 1 }]);
+});

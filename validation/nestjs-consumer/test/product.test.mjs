@@ -151,6 +151,26 @@ test('a rejected create names its cause and stores nothing', async () => {
   assert.equal((await post(free, retry)).status, 201);
 });
 
+test('a rejected update tells a changed session or code from a newer version', async () => {
+  const data = { name: 'Bưởi', code: 'SP-412', status: 'active' };
+  const path = '/products/' + (await (await post(data)).json()).id;
+  assert.equal((await update(path, { name: 'Bưởi hồng' }, 1)).status, 200);
+  const stale = version => api.call(editor, path, data, {
+    headers: { 'If-Match': '"' + version + '"', 'X-View-Scope': api.scopes['b-editor'] },
+  });
+  const rejected = async (response, status, code) => {
+    assert.equal(response.status, status);
+    assert.equal((await response.json()).code, code);
+    const { name, version } = await (await api.call(editor, path)).json();
+    assert.deepEqual({ name, version }, { name: 'Bưởi hồng', version: 2 });
+  };
+  await rejected(await stale(2), 409, 'STALE_VIEW');
+  // The session is checked before the version.
+  await rejected(await stale(1), 409, 'STALE_VIEW');
+  await rejected(await update(path, { ...data, code: 'SP-413' }, 2), 409, 'CODE');
+  await rejected(await update(path, data, 1), 412, 'REQUEST_REJECTED');
+});
+
 test('both paging formats use the same safe filters, stable order and projection', async () => {
   await post({ name: 'Vải 100%', code: 'AA-1' });
   await post({ name: 'Vải 100%', code: 'AA-2' });
