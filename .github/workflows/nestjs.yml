@@ -52,3 +52,11 @@ jobs:
       - run: npm --prefix validation/angular-consumer run build
       - run: npm --prefix validation/nextjs-consumer run build
       - run: npm --prefix validation/nestjs-consumer run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: product-baseline-results
+          path: |
+            validation/nestjs-consumer/test-results/**/product.json
+            validation/nestjs-consumer/test-results/**/*.png
+          retention-days: 14

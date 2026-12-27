@@ -25,6 +25,26 @@ npm run test:e2e
 
 Luôn build lại sau khi sửa source/Markdown trước khi chạy riêng `test:e2e`. `npm run serve` chỉ phục vụ output đã build; request `/api/*` trả 501 khi không có fixture. HTTP mock chỉ sống trong Playwright/Angular tests, không có dữ liệu fallback trong bundle. Không cần backend, tài khoản hay secret để chạy suite.
 
+## Kiểm tra tương thích Angular
+
+Từ root với Node theo `.node-version`, chạy baseline như trên. Dùng thư mục mới cho stable, không có server chạy ở các cổng kiểm thử. Cài Chromium theo Playwright của từng consumer. Trên Linux CI dùng `npx playwright install --with-deps chromium`.
+
+```sh
+npm ci --prefix validation/angular-matrix --include=optional
+npm --prefix validation/angular-matrix test
+npm --prefix validation/angular-matrix run stable -- ../blueprint-stable
+cd ../blueprint-stable
+npm --prefix validation/angular-consumer run check
+```
+
+[Lượt stable](../angular-matrix/stable.mjs) sao chép source do Git quản lý, bỏ lock của Angular consumer, không mang theo node_modules hay dist. Chạy từ checkout sạch của SHA cần kiểm. Chọn các nhóm đồng phiên bản framework/compiler, CLI/build và CDK/Material/adapter theo thứ tự mới nhất tương thích với Core, Node, npm và peer. Giữ công cụ kiểm thử theo manifest. `selection.json` lưu ngày UTC, nguồn npm, phiên bản chọn và lý do loại. Tạo lock, chạy `npm ci --include=optional --engine-strict --strict-peer-deps`, so bản cài và integrity với registry, kiểm cây bằng `npm ls --all`. Kiểm deprecated cho các gói được chọn trực tiếp, báo riêng cảnh báo từ phụ thuộc bắc cầu. Thiếu metadata hoặc không cài được là lỗi của lượt stable. Không dùng kết quả baseline để thay thế.
+
+Trong từng thư mục, chạy tiếp [kiểm tra NestJS](../nestjs-consumer/README.md) với Next.js, foundation và site theo [workflow](../../.github/workflows/angular-consumer.yml). Giữ nguyên lock vừa tạo ở bản stable. Không chạy hai suite cùng cổng trên một máy. Test gateway so main nhận qua HTTP với main trên đĩa và so phiên bản Angular trong DOM với lock.
+
+Builder có thể xuất `stats.json` hoặc `browser-stats.json`. `prepare:source` đánh dấu đầu lượt. Bộ kiểm đọc đúng một nguồn mới, kiểm main và graph, rồi tiêu thụ dấu đó. Chạy lại toàn bộ `npm run build` khi cần kiểm lại.
+
+Core 22.3.1 nạp catalog đồng bộ, không có `initialize()`. Core 22.3.14 có `initialize(): Promise<void>` ở `@sdcorejs/angular/i18n`. [Host](src/main.ts) đợi API khi có, dùng catalog mặc định. Để đối chứng, trong bản sao cùng lock dùng riêng `src/main.ts` ở commit `b78ae149071b4f0581f4323bc76bc20dd791fa2c` rồi build lại. Chạy `npm --prefix validation/angular-consumer run test:e2e -- -g "cold Product"`. Xem ảnh, tên truy cập, query và focus trong `test-results/`. API danh sách là mock. Đây là biện pháp ở host, chưa chứng minh [Core #239](https://github.com/sdcorejs/sdcorejs-angular/issues/239) đã sửa.
+
 Suite module độc lập: terminal thứ nhất chạy `npm run serve`, terminal thứ hai chạy `npm run test:e2e:module`. Có thể đặt `BASE_URL` để dùng host kiểm chứng tương thích khác. Root config không discover lại module tests trong project Application.
 
 ## Nguồn và ownership

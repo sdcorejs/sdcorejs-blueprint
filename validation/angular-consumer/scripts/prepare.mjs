@@ -45,4 +45,6 @@ for (const file of walk(path.join(root, 'src'))) {
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.copyFileSync(file, destination);
 }
+// The locked build runs prepare immediately before ng. Dist may still contain a previous build.
+fs.writeFileSync(path.join(generated, '.bundle-start'), '');
 console.log('Node ' + process.version + ': prepared ' + examples.size + ' Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).');

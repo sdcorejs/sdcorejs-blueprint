@@ -202,6 +202,14 @@ Ghép vào config hiện hữu và kiểm tra cùng include/files/extends của 
 
 Các fragment này mô tả boundary. Consumer có cấu hình runner và Playwright thực thi chúng; foundation chỉ kiểm tra các fragment và block nền tảng.
 
+Với [consumer Angular](../../validation/angular-consumer/README.md), giữ manifest và lock đã duyệt làm baseline. Kiểm tra stable trong thư mục và job độc lập. Đọc registry tại thời điểm chạy, loại bản thử và bản bị đánh dấu deprecated, đối chiếu engines, peer và adapter. Ghi nguồn, thời điểm, lý do loại, phiên bản thực cài và checksum của manifest, lock. Cài sạch với optional. Mỗi bộ có kết quả riêng. Nếu thiếu metadata thì dừng lượt stable. Đây là kiểm chứng consumer, không đặt phiên bản mặc định cho dự án mới.
+
+Khi build AOT, chỉ dùng một tệp `stats.json` hoặc `browser-stats.json` trong `dist/consumer` của lượt đang chạy. Kiểm tra thời điểm và đối chiếu main với bundle được phục vụ. Dừng nếu thiếu tệp, còn nhiều nguồn, dữ liệu cũ hoặc graph không hợp lệ. Kiểm tra module không vào graph khởi động, đủ bốn trang Product nạp lười và không có test hay trình biên dịch JIT.
+
+Mở lạnh `/alpha/product` trên desktop và mobile với bảng Core thật và API danh sách giả lập. Tìm nút theo role và tên “Trang trước”, “Trang sau”, dùng bàn phím chuyển trang, lọc, sắp xếp, mở chi tiết rồi quay lại. Kiểm tra focus cùng bộ lọc và thứ tự. Tách kết quả này khỏi luồng ghi qua NestJS và PostgreSQL.
+
+Khi host dùng catalog mặc định, kiểm tra API công khai của `@sdcorejs/angular/i18n`. Với dòng nạp đồng bộ, host dùng ngay catalog sẵn có. Với dòng có `I18nService.initialize()` trả Promise, chờ `provideAppInitializer(() => inject(I18nService).initialize())` trước khi tạo bảng. Xem [bootstrap của host](../../validation/angular-consumer/src/main.ts) cho cách hỗ trợ cả hai. So với host mặc định trên cùng bộ cài. Kết quả khi chờ chỉ chứng minh cách tích hợp của host. [Core #239](https://github.com/sdcorejs/sdcorejs-angular/issues/239) theo dõi trường hợp bảng đã tạo trước khi bản dịch sẵn sàng.
+
 ## Output sinh ra
 
 coverage/, test-results/, playwright-report/, blob-report/ và e2e/.auth/ (nếu có) là output. Đưa chúng vào ignore ở mọi scope tương ứng; không coi là thư mục source bắt buộc.
@@ -216,6 +224,8 @@ coverage/, test-results/, playwright-report/, blob-report/ và e2e/.auth/ (nếu
 - [ ] Runner không discover nhầm spec/E2E hoặc chạy trùng ngoài chủ đích.
 - [ ] Fixture/mock không đi vào public entry hoặc production assets.
 - [ ] Report/coverage/auth output được ignore.
+- [ ] Tách kết quả baseline và stable, kiểm tra đúng lock, bundle, bốn trang nạp lười và chạy liên ứng dụng trên bản build của từng bộ.
+- [ ] Mở lạnh trên cả hai viewport, kiểm tra tên hai nút phân trang, bàn phím, lọc, sắp xếp và focus sau khi quay lại. Ghi rõ cách khởi tạo i18n.
 - [ ] Ghi rõ suite thực sự đã chạy; code fixture/typecheck không thay bằng chứng E2E.
 
 ## Nguồn

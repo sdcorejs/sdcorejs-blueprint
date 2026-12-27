@@ -141,8 +141,20 @@
       "file": "tsconfig-app",
       "lines": [3, 4, 5, 6],
       "focus": [0, 2, 4],
-      "result": "Không suite nào bị discover nhầm hoặc chạy trùng.",
+      "result": "Kiểm tra riêng baseline đã khóa và stable trong bản sao. Mỗi lượt ghi metadata registry, engines, peer, adapter, lock, checksum và kết quả liên ứng dụng của chính bản build đó.",
       "callouts": [
+        {
+          "kind": "info",
+          "text": "Chỉ đọc một `stats.json` hoặc `browser-stats.json` của lượt AOT hiện tại. Đối chiếu main, kiểm tra module tách khỏi graph khởi động, đủ bốn trang Product nạp lười và không có test hay JIT."
+        },
+        {
+          "kind": "tip",
+          "text": "Mở lạnh danh sách trên desktop và mobile. Tìm “Trang trước” và “Trang sau” theo role và tên, thử bàn phím, lọc, sắp xếp và quay lại. Phân biệt API danh sách giả lập với luồng ghi qua NestJS và PostgreSQL."
+        },
+        {
+          "kind": "info",
+          "text": "Catalog đồng bộ dùng được ngay. Nếu I18nService có initialize() trả Promise, host chờ bằng provideAppInitializer trước khi tạo bảng. Báo riêng kết quả với host mặc định để kiểm tra trường hợp bản dịch đến muộn."
+        },
         {
           "kind": "warn",
           "text": "Không dùng một `testMatch` bao trùm mọi `.spec.ts`; không chạy một suite hai lần ngoài chủ đích.",

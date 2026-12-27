@@ -1,4 +1,69 @@
+import { writeFile } from 'node:fs/promises';
 import { test, expect } from '../../../../e2e/fixtures/api.fixture';
+
+test('cold Product list names both page controls and restores a filtered sort with focus', async ({ page, api }, info) => {
+  const rows = page.locator('sd-table').getByRole('link');
+  const previous = page.getByRole('button', { name: 'Trang trước', exact: true });
+  const next = page.getByRole('button', { name: 'Trang sau', exact: true });
+  const search = page.getByRole('textbox', { name: 'Tìm kiếm', exact: true });
+  const query = () => api.requests.filter(r => r.url.pathname === '/api/alpha/products').at(-1)?.url.searchParams;
+  const capture = async (step: string) => {
+    await page.screenshot({ path: info.outputPath(step + '.png'), fullPage: true });
+    await writeFile(info.outputPath(step + '.json'), JSON.stringify({
+      viewport: page.viewportSize(), query: query()?.toString(), dom: await page.locator('body').ariaSnapshot(),
+      focus: await page.evaluate(() => ({
+        tag: document.activeElement?.tagName, label: document.activeElement?.getAttribute('aria-label'),
+        text: document.activeElement?.textContent?.trim().slice(0, 45),
+      })),
+      names: await page.getByRole('button').evaluateAll(buttons => buttons.map(button => ({
+        ariaLabel: button.getAttribute('aria-label'), labelledBy: button.getAttribute('aria-labelledby'),
+        title: button.getAttribute('title'),
+      }))),
+    }, null, 2));
+  };
+  await page.goto('/alpha/product');
+  await expect(rows.first()).toHaveText('ALPHA-one');
+  await capture('cold');
+  await expect(previous).toBeVisible();
+  await expect(previous).toBeDisabled();
+  await expect(next).toBeEnabled();
+  await next.focus();
+  await expect(next).toBeFocused();
+  await capture('next-focus');
+  await next.press('Enter');
+  await expect(rows.first()).toHaveText('ALPHA-21');
+  expect(query()?.get('pageNumber')).toBe('1');
+  await previous.focus();
+  await expect(previous).toBeFocused();
+  await capture('previous-focus');
+  await previous.press('Enter');
+  await expect(rows.first()).toHaveText('ALPHA-one');
+  expect(query()?.get('pageNumber')).toBe('0');
+  await search.fill('29');
+  await search.press('Enter');
+  await expect(rows).toHaveText(['ALPHA-29']);
+  await capture('filtered');
+  await page.getByRole('button', { name: 'Mã sản phẩm', exact: true }).press('Enter');
+  await expect.poll(() => query()?.get('orders')).toContain('ASC');
+  await expect(rows).toHaveText(['ALPHA-29']);
+  await capture('sorted');
+  await rows.first().press('Enter');
+  await expect(page.locator('detail')).toBeVisible();
+  await capture('detail');
+  await page.goBack();
+  await expect(rows).toHaveText(['ALPHA-29']);
+  await expect(rows.first()).toBeFocused();
+  await expect(search).toHaveValue('29');
+  expect(query()?.get('orders')).toContain('ASC');
+  await capture('back');
+  // Core hides the paginator for a single match. Restore the complete list first.
+  await search.fill('');
+  await search.press('Enter');
+  await expect(rows).toHaveCount(20);
+  await expect(previous).toHaveAccessibleName('Trang trước');
+  await expect(next).toHaveAccessibleName('Trang sau');
+  await capture('restored');
+});
 
 test('Core list owns scroll and keeps pagination inside the viewport', async ({ page, api }) => {
   await page.goto('/alpha/product');

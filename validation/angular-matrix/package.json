@@ -1,0 +1,12 @@
+{
+  "name": "@sdcorejs-blueprint/angular-matrix",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test registry.test.mjs ../angular-consumer/scripts/check-bundle.test.mjs",
+    "stable": "node stable.mjs"
+  },
+  "dependencies": {
+    "semver": "7.8.6"
+  }
+}
