@@ -6,9 +6,9 @@ Cập nhật ngày 27/12/2026, Asia/Saigon.
 
 Đọc mục này trước. Các mục sau là nhật ký từng đợt, giữ lại để tra cứu. Chỗ nào khác nhau thì theo mục này.
 
-Mốc đối chứng sau PR #22 là `b78ae14`. Bốn workflow trên commit này đều đạt, đủ 10 job. PR #25 chỉ cập nhật bàn giao. Nhánh `codex/blueprint-23-24` đã đồng bộ với `dd74fea`.
+PR #26 đã vào `main` tại `fb4acb5`. Bốn workflow trên commit này đều đạt, đủ 11 job, và site đã triển khai từ đó. PR tiếp theo chỉ sửa tài liệu.
 
-### Kiểm chứng #23 và #24 trước khi tích hợp
+### Kiểm chứng #23 và #24 trong PR #26
 
 - [#23](https://github.com/sdcorejs/sdcorejs-blueprint/issues/23) giữ nguyên hợp đồng HTTP. Sau PUT 412, GET đối chiếu hoặc GET thử lại trả 409 đều giữ nháp, khóa Lưu và hướng dẫn sao chép rồi tải lại trang. Lỗi mạng và 503 cho phép thử lại riêng GET. Trên bộ khóa, hai test component và hai test Angular E2E mới đã tái hiện lỗi, cả bốn trường hợp đổi phiên qua NestJS và PostgreSQL cũng vậy. Sau sửa, unit 16/16, nhóm Angular tập trung 7/7 và Product 101 qua PostgreSQL 12/12 trên Chromium desktop và Pixel 7 giả lập.
 - [#24](https://github.com/sdcorejs/sdcorejs-blueprint/issues/24) giữ bộ khóa, thêm job stable trong bản sao có lock riêng. [Cách chạy](validation/angular-consumer/README.md#kiểm-tra-tương-thích-angular) gồm cách đối chứng host mặc định. Trước sửa, mở lạnh với danh sách mock đạt 2/2 trên baseline, trượt 2/2 trên stable vì nút phân trang mất tên. Builder mới sinh `browser-stats.json` và script cũ tìm `stats.json`. Bộ thử registry và stats sau sửa đạt 20/20. Chờ khởi tạo trong host chỉ kiểm chứng tích hợp, không kết luận thay cho [Core #239](https://github.com/sdcorejs/sdcorejs-angular/issues/239).
@@ -25,26 +25,26 @@ Mốc đối chứng sau PR #22 là `b78ae14`. Bốn workflow trên commit này 
 | [#19](https://github.com/sdcorejs/sdcorejs-blueprint/pull/19) | Form Product Angular báo “chưa xác nhận” khi chưa rõ kết quả lưu, sửa hai lỗi của bộ kiểm chứng | `52f74c8` |
 | [#20](https://github.com/sdcorejs/sdcorejs-blueprint/pull/20) | Form tạo Product phân biệt ba nguyên nhân 409 | `0717563` |
 | [#22](https://github.com/sdcorejs/sdcorejs-blueprint/pull/22) | Form sửa Product tách 409 khỏi 412 | `b78ae14` |
+| [#26](https://github.com/sdcorejs/sdcorejs-blueprint/pull/26) | Form sửa Product phục hồi khi GET đối chiếu trả 409, thêm job kiểm bộ Angular stable | `fb4acb5` |
 
-Cả sáu PR đạt đủ 8 kiểm tra CI trước khi merge. CI chạy trên Linux với Node 24, gồm image NestJS và bộ liên ứng dụng. Vì vậy các dòng “chưa chạy Node 24, Linux, image” trong nhật ký của sáu PR này đã được CI xác nhận.
+Sáu PR đầu đạt đủ 8 kiểm tra CI trước khi merge. PR #26 đạt đủ 9, thêm job `stable`. CI chạy trên Linux với Node 24, gồm image NestJS và bộ liên ứng dụng. Vì vậy các dòng “chưa chạy Node 24, Linux, image” trong nhật ký của các PR này đã được CI xác nhận.
 
 ### Quyết định đang có hiệu lực
 
 - **Kết quả lưu chưa rõ:** hết thời gian chờ, mất kết nối và 5xx đều coi là chưa xác nhận. Giữ bản nháp, không tự gửi lại. Người dùng gửi lại với cùng khóa tạo hoặc cùng phiên bản.
 - **409 khi tạo Product:** hợp đồng công bố ba `code` là `INTENT`, `CODE`, `STALE_VIEW`. Client không rẽ nhánh theo mã khác, gồm cả `BUSY`.
-- **409 và 412 khi sửa Product:** 409 mời sao chép nội dung cần giữ rồi tải lại trang. Chỉ 412 mới khóa lưu và mời đối chiếu với phiên bản mới.
+- **409 và 412 khi sửa Product:** 409 mời sao chép nội dung cần giữ rồi tải lại trang. Khi PUT trả 412, form khóa lưu và mời đối chiếu với phiên bản mới. Nếu GET đối chiếu trả 409, form vẫn khóa lưu, dừng thử lại và mời sao chép rồi tải lại trang.
 - **NestJS:** chỉ `/health/live` và `/health/ready` không cần phiên. Khóa tạo sản phẩm giữ 30 ngày, dọn bằng `node dist/main.js prune`. Dự án phải đối chiếu thời hạn này với thời gian sống tối đa của phiên.
 - **Phát hành API:** chạy migration `sales-reject.ts` trước khi phát hành bản API có lệnh `reject`.
+- **Job `stable`:** mỗi lượt chọn phiên bản Angular và Core tương thích mới nhất trên npm. Job có thể đỏ dù code ở đây không đổi. Khi đó đọc phiên bản đã chọn trong log trước khi sửa code. Job này không bắt buộc để merge.
 - **ESLint Angular:** cấu hình chuẩn là `eslint.blueprint.mjs` trong `angular/conventions/eslint.md`. Mẫu trong Markdown phải sạch với chính cấu hình này.
 
 ### Việc còn mở
 
-Đã có issue, theo thứ tự nên làm:
+Đã có issue:
 
 | Issue | Vấn đề | Bắt đầu từ |
 | --- | --- | --- |
-| [#23](https://github.com/sdcorejs/sdcorejs-blueprint/issues/23) | Đối chiếu thay đổi phiên sau 412 trên cả hai viewport | `loadLatest` và `validation/nestjs-consumer/e2e/product.spec.mjs` |
-| [#24](https://github.com/sdcorejs/sdcorejs-blueprint/issues/24) | Đọc riêng kết quả baseline, stable và gói Core thử nghiệm | `validation/angular-matrix/`, `validation/angular-consumer/scripts/check-bundle.mjs` và `src/main.ts` |
 | [#21](https://github.com/sdcorejs/sdcorejs-blueprint/issues/21) | Đánh giá độc lập kết luận: dùng Blueprint để tham chiếu và thí điểm, chưa bắt buộc cho mọi dự án. Issue còn mở để theo dõi các ticket liên quan. | Bình luận đánh giá sau PR #22 |
 
 Ticket ở repo khác: [sdcorejs-angular#239](https://github.com/sdcorejs/sdcorejs-angular/issues/239) và sdcorejs-agent [#160](https://github.com/sdcorejs/sdcorejs-agent/issues/160), [#161](https://github.com/sdcorejs/sdcorejs-agent/issues/161), [#162](https://github.com/sdcorejs/sdcorejs-agent/issues/162), [#163](https://github.com/sdcorejs/sdcorejs-agent/issues/163).
@@ -70,7 +70,7 @@ Maintainer chưa xác nhận:
 2. Dùng Node 24. NestJS yêu cầu `>=24 <25`, nên trên Node 26 hai bài `preflight` luôn trượt. `check:image` cần Docker.
 3. Sửa code mẫu ở block Markdown, không sửa bản trích trong `generated/`. Cập nhật trang site trong cùng PR. Chỉ chạy `sync:accept` sau khi đã đối chiếu nội dung.
 4. Chạy các lệnh trong mục “Kiểm tra trước khi commit” của `AGENTS.md` theo phần đã đổi.
-5. Mở PR vào `main`. Nhánh này bắt buộc `foundation`, `consumer` và `site`. Đợt vừa rồi chờ đủ cả 8 kiểm tra rồi mới tạo merge commit. Merge vào `main` sẽ tự triển khai site.
+5. Mở PR vào `main`. Nhánh này bắt buộc `foundation`, `consumer` và `site`. Nên chờ mọi kiểm tra đã chạy đều đạt, tối đa 9, rồi mới tạo merge commit. Merge vào `main` sẽ tự triển khai site.
 
 Khi máy tải cao, PostgreSQL tạm có thể khởi động quá 45 giây. Chạy lại riêng hoặc nới bằng `--timeout` trên dòng lệnh, không đổi cấu hình trong repo. Hai lượt Playwright chạy cùng lúc phải khác cổng và khác thư mục kết quả.
 
@@ -87,6 +87,8 @@ Các nhánh của đợt này đã xóa sau khi merge, vì mọi commit đều n
 | `claude/brave-hermann-688b23` | `c30597f` |
 | `fix/save-outcome-and-test-flakes` | `d161067` |
 | `claude/angry-panini-897736` | `b3180d7` |
+
+Nhánh `codex/blueprint-23-24` (`6f57a67`) đã nằm trong `main` nhưng chưa xóa. Giữ nhánh `evidence/blueprint-23-24-6f57a67`: log và ảnh dẫn trong #23, #24 nằm ở đó, không có trong `main`.
 
 Năm nhánh cũ hơn trên GitHub cũng đã nằm trong `main` nhưng chưa xóa: `docs/minimal-runtime`, `feat/blueprint-production-patterns`, `feat/nestjs-blueprint`, `feat/nestjs-migration-1.4.1`, `feat/react-nextjs-blueprint`.
 
