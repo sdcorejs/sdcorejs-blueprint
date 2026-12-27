@@ -93,6 +93,8 @@ So trùng mã không phân biệt hoa thường và tính cả sản phẩm đã
 
 Khi sửa, 409 báo phiên đã đổi hoặc `code` gửi lên khác mã đã lưu. Cả hai có cùng cách phục hồi là sao chép nội dung cần giữ rồi tải lại trang, nên thao tác sửa không công bố `code`. API kiểm phiên trước rồi mới so phiên bản. Phiên đã đổi thì trả 409, kể cả khi phiên bản cũng đã cũ. Phiên còn đúng mà phiên bản đã cũ thì trả 412.
 
+Phiên có thể đổi giữa PUT trả 412 và GET chi tiết dùng để đối chiếu. Nếu GET trả 409, kể cả sau khi người dùng bấm thử lại, giữ nháp và dừng đọc với phạm vi phiên cũ. Mời sao chép nội dung rồi tải lại trang. Không tự lấy phạm vi phiên khác, đổi phiên bản hay gửi lại PUT. Nếu GET lỗi mạng hoặc 5xx, cho thử lại riêng GET. Khi đọc được bản mới, chỉ dùng phiên bản đó sau khi người sửa chọn chấp nhận.
+
 `runInTransaction` mở giao dịch một lần. Truyền runner đang hoạt động của cùng DataSource làm tham số thứ ba để tham gia giao dịch sẵn có. Chỉ bên mở giao dịch được commit, rollback và release. Truyền lỗi ghi hoặc audit về bên mở. Không tự động thử lại khi chưa biết kết quả commit.
 
 Khi cần isolation cụ thể, có thể dùng `DataSource.transaction('REPEATABLE READ', ...)` và truyền runner của manager cho Core sau khi xác nhận có runner. Với PostgreSQL, nếu dùng `runInTransaction` để mở giao dịch, đặt `SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY` trước truy vấn đầu tiên cho trang chỉ đọc cần cùng snapshot. Giữ nguyên mức isolation và thứ tự khóa của từng nghiệp vụ khi chuyển đổi.
@@ -356,5 +358,6 @@ export class MdmModule {}
 
 - [ ] Cùng bản ghi mở được từ hai giao diện, giữ mã và trạng thái khi chỉ cập nhật tên.
 - [ ] Retry lệnh tạo, xung đột khi cập nhật và khi xóa, scope cũ và quyền chỉ đọc được kiểm qua HTTP.
+- [ ] Sau PUT 412, thử đổi phiên trước GET đầu và trước lần thử lại sau 503. Cả hai GET trả 409, giao diện hướng dẫn tải lại trang và PostgreSQL giữ nguyên dữ liệu cùng phiên bản của người sửa khác.
 - [ ] Tạo bị từ chối vì khóa tạo, mã hoặc phiên cũ trả đúng `code` và không ghi gì.
 - [ ] Danh sách và tổng số cùng bộ lọc, phân biệt tenant và không hiển thị bản ghi đã xóa.

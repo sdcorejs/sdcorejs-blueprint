@@ -35,7 +35,9 @@ npm --prefix validation/nextjs-consumer run build
 npm --prefix validation/nestjs-consumer run test:e2e
 ```
 
-[Playwright](e2e/order.spec.mjs) dùng bản build trên cổng 4317 và 4321, Nest trên 4330 và PostgreSQL trên cổng ngẫu nhiên. Chạy riêng với các suite frontend khác vì dùng chung cổng. Cookie phiên được tạo từ fixture. Angular dùng gateway cục bộ với cờ --sales-nest, Next.js dùng Server Component và Route Handler. Không chặn request Product hoặc Sales trong trình duyệt. Gateway chuyển tiếp quyền và Product cho cả hai mount. Chạy [Product](e2e/product.spec.mjs) và [Sales](e2e/order.spec.mjs) với PostgreSQL riêng. Xem [ma trận](../../nestjs/testing.md) để biết trường hợp đã kiểm và giới hạn. Bộ SQLite cho từng consumer vẫn chạy độc lập.
+[Playwright](e2e/order.spec.mjs) dùng bản build trên cổng 4317 và 4321, Nest trên 4330 và PostgreSQL trên cổng ngẫu nhiên. Chạy riêng với các suite frontend khác vì dùng chung cổng. Cookie phiên được tạo từ fixture. Angular dùng gateway cục bộ với cờ --sales-nest, Next.js dùng Server Component và Route Handler. Gateway chuyển tiếp quyền và Product cho cả hai mount. Chạy [Product](e2e/product.spec.mjs) và [Sales](e2e/order.spec.mjs) với PostgreSQL riêng. Xem [ma trận](../../nestjs/testing.md) để biết trường hợp đã kiểm và giới hạn. Bộ SQLite cho từng consumer vẫn chạy độc lập.
+
+Chạy riêng `npm --prefix validation/nestjs-consumer run test:e2e -- -g "Product 101"` từ root sau khi build. Playwright giữ GET chi tiết để đổi phiên ở PostgreSQL trước khi chuyển tiếp, hoặc đổi phiên trước khi bấm thử lại. Chỉ 503 và mất kết nối được mô phỏng. Nest trả 409 và 412 thật. Trong `test-results/`, từng ca có ảnh và `product.json` ghi thứ tự HTTP, phiên bản, trạng thái form và DB. Chỉ so sánh phạm vi phiên, không ghi giá trị.
 
 Host thật phải cấu hình xác thực, TLS, giới hạn request và quyền DB, chạy migration riêng, triển khai giám sát và có quy trình phục hồi. Không xuất bản fixture hoặc dùng tài khoản test làm mặc định.
 

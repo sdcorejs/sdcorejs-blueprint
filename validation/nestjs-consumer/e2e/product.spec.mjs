@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+import { test, expect, devices } from '@playwright/test';
 import { start } from '../test/fixture.mjs';
 
 const next = 'http://127.0.0.1:4321/mdm/product';
@@ -153,3 +154,150 @@ test('Angular update asks for a reload after the session changed, then saves', a
   await expect(page.locator('detail')).toContainText('Táo Mỹ');
   expect(await stored()).toEqual([{ name: 'Táo Mỹ', version: before[0].version + 1 }]);
 });
+
+const scenarios = [
+  { id: 'put409', change: 'before-put', expected: ['PUT 409'] },
+  { id: 'compare', expected: ['PUT 412', 'GET 200'] },
+  { id: 'retry503', temporary: 503, expected: ['PUT 412', 'GET 503', 'GET 200'] },
+  { id: 'offline', temporary: 'network', expected: ['PUT 412', 'GET network', 'GET 200'] },
+  { id: 'get409', change: 'before-get', expected: ['PUT 412', 'GET 409'] },
+  { id: 'retry409', temporary: 503, change: 'before-retry', expected: ['PUT 412', 'GET 503', 'GET 409'] },
+];
+const changeSession = () => api.db.query("UPDATE app_sessions SET scope=gen_random_uuid() WHERE tenant='a' AND actor='editor'");
+const stored = () => api.db.query("SELECT name,version FROM mdm_products WHERE tenant='a' AND id=101");
+
+async function activate(button) {
+  await expect(button).toBeEnabled();
+  await button.focus();
+  await expect(button).toBeFocused();
+  await button.press('Enter');
+}
+
+for (const device of ['Desktop Chrome', 'Pixel 7']) {
+  test.describe(device, () => {
+    const { defaultBrowserType, ...emulation } = devices[device];
+    test.use(emulation);
+    for (const { id, change, temporary, expected } of scenarios) {
+      test('Product 101 ' + id, async ({ page, context }, info) => {
+        await api.db.query("UPDATE mdm_products SET name='Táo', version=1 WHERE tenant='a' AND id=101");
+        await open(context, 'a-editor');
+        const endpoint = '**/api/alpha/products/101';
+        const initial = page.waitForRequest(endpoint);
+        await page.goto(angular + '/101/update');
+        await expect(name(page)).toHaveValue('Táo');
+        const original = (await initial).headers()['x-view-scope'];
+        expect(Boolean(original)).toBe(true);
+        const submit = page.getByRole('button', { name: 'Lưu', exact: true });
+        const retry = page.getByRole('button', { name: 'Thử tải lại phiên bản mới' });
+        const accept = page.getByRole('button', { name: 'Bỏ bản nháp và dùng phiên bản mới' });
+        const alert = page.getByRole('alert');
+        const requests = new Map();
+        const states = [];
+        let permissionReads = 0;
+        // Record status, numeric If-Match and scope equality only. Never store headers or cookies.
+        page.on('request', request => {
+          const path = new URL(request.url()).pathname;
+          if (path === '/api/permissions') permissionReads++;
+          if (path !== '/api/alpha/products/101') return;
+          const headers = request.headers();
+          requests.set(request, {
+            method: request.method(), status: 'pending',
+            ifMatch: headers['if-match']?.match(/^"(\d+)"$/)?.[1],
+            scope: !headers['x-view-scope'] ? 'missing' : headers['x-view-scope'] === original ? 'original' : 'changed',
+          });
+        });
+        page.on('response', response => {
+          const entry = requests.get(response.request());
+          if (entry) entry.status = response.status();
+        });
+        page.on('requestfailed', request => {
+          const entry = requests.get(request);
+          if (entry) {
+            entry.failure = request.failure()?.errorText;
+            if (entry.status === 'pending') entry.status = 'network';
+          }
+        });
+        const sequence = () => Array.from(requests.values(), r => r.method + ' ' + r.status);
+        const capture = async step => {
+          const state = {
+            step, viewport: page.viewportSize(), permissionReads, http: Array.from(requests.values()), db: await stored(),
+            form: await name(page).count() ? await name(page).inputValue() : null,
+            saveEnabled: await submit.count() ? await submit.isEnabled() : null,
+            retryVisible: await retry.isVisible(), alert: await alert.allTextContents(),
+            focus: await page.evaluate(() => document.activeElement.tagName),
+            dom: await page.locator('body').ariaSnapshot(),
+          };
+          states.push(state);
+          await page.screenshot({ path: info.outputPath(step + '.png'), fullPage: true });
+          await writeFile(info.outputPath('product.json'), JSON.stringify({ device, id, states }, null, 2));
+        };
+        await name(page).fill('Táo xanh');
+        await capture('draft');
+        const direct = change === 'before-put';
+        if (direct) await changeSession();
+        else await api.db.query("UPDATE mdm_products SET name='Táo đỏ', version=version+1 WHERE tenant='a' AND id=101");
+        // Hold only the first comparison read. All 409/412 responses come through the gateway.
+        let reads = 0;
+        if (temporary || change === 'before-get') await page.route(endpoint, async route => {
+          if (route.request().method() === 'GET' && ++reads === 1) {
+            if (change === 'before-get') await changeSession();
+            if (temporary === 503) return route.fulfill({ status: 503 });
+            if (temporary === 'network') return route.abort('connectionreset');
+          }
+          await route.continue();
+        });
+        await activate(submit);
+        if (temporary) {
+          await expect(alert).toContainText('Chưa tải được phiên bản mới');
+          await expect(name(page)).toHaveValue('Táo xanh');
+          await expect(submit).toBeDisabled();
+          await expect(retry).toBeEnabled();
+          expect(sequence()).toEqual(expected.slice(0, 2));
+          await capture('temporary');
+          if (change === 'before-retry') await changeSession();
+          await activate(retry);
+        }
+        await expect.poll(sequence).toEqual(expected);
+        await expect(alert).toContainText(change ? 'tải lại trang' : 'đối chiếu');
+        await expect(name(page)).toHaveValue('Táo xanh');
+        await name(page).focus();
+        await expect(name(page)).toBeFocused();
+        await capture(change ? 'session' : 'comparison');
+        const current = direct ? { name: 'Táo', version: 1 } : { name: 'Táo đỏ', version: 2 };
+        expect(await stored()).toEqual([current]);
+        expect(permissionReads).toBe(0);
+        expect(sequence()).toEqual(expected);
+        expect(Array.from(requests.values(), r => r.scope)).toEqual(expected.map(() => 'original'));
+        expect(Array.from(requests.values())[0].ifMatch).toBe('1');
+        await expect(retry).toHaveCount(0);
+        if (change) {
+          await expect(alert).toContainText('Sao chép nội dung cần giữ rồi tải lại trang');
+          await expect(accept).toHaveCount(0);
+          if (!direct) await expect(submit).toBeDisabled();
+          page.once('dialog', dialog => dialog.accept());
+          await page.reload();
+        } else {
+          await expect(submit).toBeDisabled();
+          await expect(page.getByText('Phiên bản mới nhất #2 · Táo đỏ')).toBeVisible();
+          await activate(accept);
+        }
+        await expect(name(page)).toHaveValue(current.name);
+        await expect(submit).toBeEnabled();
+        await expect(alert).toHaveCount(0);
+        await capture(change ? 'reloaded' : 'accepted');
+        const recovered = change ? [...expected, 'GET 200'] : expected;
+        expect(permissionReads).toBe(change ? 1 : 0);
+        expect(sequence()).toEqual(recovered);
+        await name(page).fill('Táo xanh');
+        await activate(submit);
+        await expect(page.locator('detail')).toContainText('Táo xanh');
+        expect(sequence()).toEqual([...recovered, 'PUT 200', 'GET 200']);
+        const later = [...requests.values()].slice(expected.length);
+        expect(later.map(r => r.scope)).toEqual(later.map(() => change ? 'changed' : 'original'));
+        expect(later.find(r => r.method === 'PUT')?.ifMatch).toBe(String(current.version));
+        expect(await stored()).toEqual([{ name: 'Táo xanh', version: current.version + 1 }]);
+        await capture('saved');
+      });
+    }
+  });
+}

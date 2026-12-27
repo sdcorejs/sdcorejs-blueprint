@@ -96,9 +96,15 @@
         },
         {
           "kind": "warn",
-          "text": "Khi sửa, 412 cần đối chiếu với phiên bản mới, còn 409 cần tải lại trang. Không đọc lại bản ghi để đối chiếu khi nhận 409, vì có thể chưa có phiên bản nào mới hơn.",
+          "text": "PUT trả 409 thì giữ nháp, mời sao chép rồi tải lại trang. PUT trả 412 thì khóa Lưu và đọc bản mới để đối chiếu. Chỉ đổi phiên bản khi người dùng chấp nhận.",
           "ref": "angular/project-structure/services.md#feature-api-service",
           "quote": "Không đọc lại bản ghi để đối chiếu khi nhận 409."
+        },
+        {
+          "kind": "warn",
+          "text": "Nếu GET lỗi mạng hoặc 5xx, chỉ cho thử lại GET. Nếu GET đầu hoặc GET thử lại trả 409, ẩn nút thử lại, giữ nháp và hướng dẫn sao chép rồi tải lại trang. Không tự đổi phiên hay gửi lại PUT.",
+          "ref": "angular/project-structure/services.md#feature-api-service",
+          "quote": "Không tự đổi phạm vi phiên."
         },
         {
           "kind": "warn",
