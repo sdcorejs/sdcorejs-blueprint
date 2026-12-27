@@ -1,4 +1,5 @@
 import { writeFile } from 'node:fs/promises';
+import { setTimeout as delay } from 'node:timers/promises';
 import { test, expect, devices } from '@playwright/test';
 import { start } from '../test/fixture.mjs';
 
@@ -262,6 +263,9 @@ for (const device of ['Desktop Chrome', 'Pixel 7']) {
         await expect(name(page)).toHaveValue('Táo xanh');
         await name(page).focus();
         await expect(name(page)).toBeFocused();
+        // Observe past SdButton's 300 ms throttle before checking for unsolicited writes.
+        // The next deliberate Save must reach the handler exactly once, even on fast runners.
+        await delay(301);
         await capture(change ? 'session' : 'comparison');
         const current = direct ? { name: 'Táo', version: 1 } : { name: 'Táo đỏ', version: 2 };
         expect(await stored()).toEqual([current]);
