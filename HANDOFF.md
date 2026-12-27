@@ -1,10 +1,91 @@
 # Handoff — SDCoreJS Blueprint
 
-Cập nhật ngày 25/12/2026, Asia/Saigon.
+Cập nhật ngày 27/12/2026, Asia/Saigon.
+
+## Trạng thái hiện tại — 27/12/2026
+
+Đọc mục này trước. Các mục sau là nhật ký từng đợt, giữ lại để tra cứu. Chỗ nào khác nhau thì theo mục này.
+
+`main` ở `b78ae14`. Bốn workflow trên commit này đều đạt, đủ 10 job. [Site](https://sdcorejs.github.io/sdcorejs-blueprint/) đã triển khai từ cùng commit.
+
+### Đã vào main từ 24/12 đến 27/12
+
+| PR | Nội dung | Merge |
+| --- | --- | --- |
+| [#16](https://github.com/sdcorejs/sdcorejs-blueprint/pull/16) | Trình bày lại trang chủ, Explorer và trang bài đọc của site | `a63aeea` |
+| [#17](https://github.com/sdcorejs/sdcorejs-blueprint/pull/17) | Sửa năm lỗi tái hiện khi review: bản nháp Next.js, đơn Sales bị kẹt, log lỗi 500 của NestJS, ESLint Angular, `routerLink` trên `sd-button` | `9f5a30a` |
+| [#18](https://github.com/sdcorejs/sdcorejs-blueprint/pull/18) | NestJS: health check, mã `BUSY`, `hasMore` cho danh mục Sales, dọn khóa tạo sản phẩm | `c5ab260` |
+| [#19](https://github.com/sdcorejs/sdcorejs-blueprint/pull/19) | Form Product Angular báo “chưa xác nhận” khi chưa rõ kết quả lưu, sửa hai lỗi của bộ kiểm chứng | `52f74c8` |
+| [#20](https://github.com/sdcorejs/sdcorejs-blueprint/pull/20) | Form tạo Product phân biệt ba nguyên nhân 409 | `0717563` |
+| [#22](https://github.com/sdcorejs/sdcorejs-blueprint/pull/22) | Form sửa Product tách 409 khỏi 412 | `b78ae14` |
+
+Cả sáu PR đạt đủ 8 kiểm tra CI trước khi merge. CI chạy trên Linux với Node 24, gồm image NestJS và bộ liên ứng dụng. Vì vậy các dòng “chưa chạy Node 24, Linux, image” trong nhật ký của sáu PR này đã được CI xác nhận.
+
+### Quyết định đang có hiệu lực
+
+- **Kết quả lưu chưa rõ:** hết thời gian chờ, mất kết nối và 5xx đều coi là chưa xác nhận. Giữ bản nháp, không tự gửi lại. Người dùng gửi lại với cùng khóa tạo hoặc cùng phiên bản.
+- **409 khi tạo Product:** hợp đồng công bố ba `code` là `INTENT`, `CODE`, `STALE_VIEW`. Client không rẽ nhánh theo mã khác, gồm cả `BUSY`.
+- **409 và 412 khi sửa Product:** 409 mời sao chép nội dung cần giữ rồi tải lại trang. Chỉ 412 mới khóa lưu và mời đối chiếu với phiên bản mới.
+- **NestJS:** chỉ `/health/live` và `/health/ready` không cần phiên. Khóa tạo sản phẩm giữ 30 ngày, dọn bằng `node dist/main.js prune`. Dự án phải đối chiếu thời hạn này với thời gian sống tối đa của phiên.
+- **Phát hành API:** chạy migration `sales-reject.ts` trước khi phát hành bản API có lệnh `reject`.
+- **ESLint Angular:** cấu hình chuẩn là `eslint.blueprint.mjs` trong `angular/conventions/eslint.md`. Mẫu trong Markdown phải sạch với chính cấu hình này.
+
+### Việc còn mở
+
+Đã có issue, theo thứ tự nên làm:
+
+| Issue | Vấn đề | Bắt đầu từ |
+| --- | --- | --- |
+| [#23](https://github.com/sdcorejs/sdcorejs-blueprint/issues/23) | Lỗi còn trên `main`. Khi sửa Product, nếu phiên đổi sau PUT 412 thì GET đối chiếu trả 409. Form vẫn mời thử lại, trong khi người dùng cần tải lại trang. Bản nháp và dữ liệu không mất. | `loadLatest` trong `validation/angular-consumer/src/modules/mdm/features/product/pages/update/update.component.ts` bắt chung mọi lỗi |
+| [#24](https://github.com/sdcorejs/sdcorejs-blueprint/issues/24) | Bộ phiên bản Angular mới chưa qua bộ kiểm: builder đổi tên tệp stats và nút phân trang mất tên trợ năng khi catalog nạp muộn. Bộ đang ghim vẫn đạt. | `validation/angular-consumer/scripts/check-bundle.mjs` và `src/main.ts` |
+| [#21](https://github.com/sdcorejs/sdcorejs-blueprint/issues/21) | Đánh giá độc lập kết luận: dùng Blueprint để tham chiếu và thí điểm, chưa bắt buộc cho mọi dự án. Issue còn mở để theo dõi các ticket liên quan. | Bình luận đánh giá sau PR #22 |
+
+Ticket ở repo khác: [sdcorejs-angular#239](https://github.com/sdcorejs/sdcorejs-angular/issues/239) và sdcorejs-agent [#160](https://github.com/sdcorejs/sdcorejs-agent/issues/160), [#161](https://github.com/sdcorejs/sdcorejs-agent/issues/161), [#162](https://github.com/sdcorejs/sdcorejs-agent/issues/162), [#163](https://github.com/sdcorejs/sdcorejs-agent/issues/163).
+
+Chưa có issue:
+
+- **Gửi lại sau khi lần sửa đầu đã ghi:** API trả 412 và form báo “Sản phẩm đã thay đổi”, dù bản mới chính là nội dung vừa lưu. Dữ liệu không mất.
+- **Bài Next.js `a previous version draft is compared explicitly within the same record`:** có thể trượt khi trang danh sách chậm khoảng 2,5 giây, vì vượt 5 giây chờ của `expect`.
+- **Hết thời gian chờ của pool:** API nhận biết theo thông báo của `pg` vì lỗi này không có mã. Chạy lại bài cạn pool khi nâng `pg`.
+- **Trang đơn hàng Angular:** `angular/order-editor.md` còn dùng `fetch` trực tiếp, chưa qua service và interceptor.
+- **Mẫu route Angular:** block trong `routes.md` chưa chạy cùng `SdPermissionGuard`. `validation/angular-consumer` đã dùng guard thật nhưng bằng route viết riêng.
+- **Tài liệu:** năm quy ước Angular (accessibility, eslint, naming, permission, signals) còn ở trạng thái bản nháp. React chưa có tài liệu ESLint và CSP.
+
+Maintainer chưa xác nhận:
+
+- Lệnh `reject` của Sales chưa có trường lý do.
+- Hàm chỉ dựng địa chỉ có hậu tố `Url` hoặc `Path`.
+- Rule ESLint Angular mới ở mức `warn`.
+
+### Cách tiếp tục
+
+1. Tách nhánh mới từ `main`. Đọc `AGENTS.md`, mục này và tài liệu của phần sắp sửa.
+2. Dùng Node 24. NestJS yêu cầu `>=24 <25`, nên trên Node 26 hai bài `preflight` luôn trượt. `check:image` cần Docker.
+3. Sửa code mẫu ở block Markdown, không sửa bản trích trong `generated/`. Cập nhật trang site trong cùng PR. Chỉ chạy `sync:accept` sau khi đã đối chiếu nội dung.
+4. Chạy các lệnh trong mục “Kiểm tra trước khi commit” của `AGENTS.md` theo phần đã đổi.
+5. Mở PR vào `main`. Nhánh này bắt buộc `foundation`, `consumer` và `site`. Đợt vừa rồi chờ đủ cả 8 kiểm tra rồi mới tạo merge commit. Merge vào `main` sẽ tự triển khai site.
+
+Khi máy tải cao, PostgreSQL tạm có thể khởi động quá 45 giây. Chạy lại riêng hoặc nới bằng `--timeout` trên dòng lệnh, không đổi cấu hình trong repo. Hai lượt Playwright chạy cùng lúc phải khác cổng và khác thư mục kết quả.
+
+### Nhánh
+
+Các nhánh của đợt này đã xóa sau khi merge, vì mọi commit đều nằm trong `main`. Khi cần, dựng lại bằng `git branch <tên> <commit>`:
+
+| Nhánh | Commit cuối |
+| --- | --- |
+| `feat/site-presentation` | `8668965` |
+| `fix/blueprint-review` | `dcb1ea6` |
+| `claude/eloquent-jang-0151b4` | `2a6666e` |
+| `claude/objective-tharp-299ff2` | `116a925` |
+| `claude/brave-hermann-688b23` | `c30597f` |
+| `fix/save-outcome-and-test-flakes` | `d161067` |
+| `claude/angry-panini-897736` | `b3180d7` |
+
+Năm nhánh cũ hơn trên GitHub cũng đã nằm trong `main` nhưng chưa xóa: `docs/minimal-runtime`, `feat/blueprint-production-patterns`, `feat/nestjs-blueprint`, `feat/nestjs-migration-1.4.1`, `feat/react-nextjs-blueprint`.
 
 ## Form sửa Product tách 409 khỏi 412 — 25/12/2026
 
-Nhánh `claude/angry-panini-897736`, tách từ `main` tại `0717563` (sau khi merge PR #20).
+PR #22, nhánh `claude/angry-panini-897736`, tách từ `main` tại `0717563` (sau khi merge PR #20).
 
 - **Lỗi:** form sửa trong `validation/angular-consumer` xử lý 409 như 412. Khi phiên đổi, API trả 409 nhưng bản ghi không có phiên bản mới, nên form đọc lại rồi báo “Chưa tải được phiên bản mới” và khóa nút Lưu. Người dùng không biết cần tải lại trang.
 - **Sửa:** chỉ 412 mới khóa lưu và mời đối chiếu. Mọi 409 khi sửa hiện một câu mời sao chép nội dung cần giữ rồi tải lại trang, qua `updateErrorMessage` trong `features/product/save-error.ts`. Form không đọc lại bản ghi và giữ bản nháp.
@@ -26,7 +107,7 @@ Chưa chạy: Node 24, Linux và E2E riêng của Next.js.
 
 ## Form tạo Product phân biệt ba nguyên nhân 409 — 25/12/2026
 
-Nhánh `claude/angry-panini-897736`, tách từ `main` tại `52f74c8`.
+PR #20, nhánh `claude/angry-panini-897736`, tách từ `main` tại `52f74c8`.
 
 - **Lỗi:** form tạo trong `validation/angular-consumer` báo “Lần tạo trước đã ghi dữ liệu khác” cho mọi lỗi 409. Câu này chỉ đúng với `INTENT`. Với `CODE` (trùng mã hoặc mã bắt đầu bằng `AUTO-`) và `STALE_VIEW` (phiên đã đổi) thì sai. Đã tái hiện qua gateway, NestJS và PostgreSQL trước khi sửa.
 - **Quyết định của người dùng:** công bố `code` là một phần hợp đồng, thay vì dùng một câu chung cho cả ba nguyên nhân. Chỉ công bố ba mã khi tạo sản phẩm. Client không rẽ nhánh theo các mã khác, gồm cả `BUSY`.
@@ -48,7 +129,7 @@ Chưa chạy: Node 24, Linux và E2E riêng của Next.js.
 
 ### Còn mở
 
-- Form sửa coi 409 như 412. Đã sửa, xem mục đầu tài liệu.
+- Form sửa coi 409 như 412. Đã sửa ở PR #22. Trường hợp GET đối chiếu trả 409 còn mở ở issue #23.
 
 ## Form Product Angular báo đúng khi chưa rõ kết quả lưu — 25/12/2026
 
@@ -73,7 +154,7 @@ Chưa chạy: E2E của site và bộ liên ứng dụng NestJS với hai fronte
 ### Còn mở
 
 - Khi lần sửa đầu đã ghi xong, lần gửi lại nhận 412 và form báo “Sản phẩm đã thay đổi”, dù bản mới chính là nội dung vừa lưu. Dữ liệu không mất.
-- Form tạo báo “Lần tạo trước đã ghi dữ liệu khác” cho mọi lỗi 409. NestJS cũng trả 409 khi trùng mã sản phẩm hoặc phiên cũ, nên câu này có thể sai. Đã sửa, xem mục đầu tài liệu.
+- Form tạo báo “Lần tạo trước đã ghi dữ liệu khác” cho mọi lỗi 409. NestJS cũng trả 409 khi trùng mã sản phẩm hoặc phiên cũ, nên câu này có thể sai. Đã sửa ở PR #20.
 
 ## Hai lỗi của bộ kiểm chứng — 25/12/2026
 
@@ -482,6 +563,8 @@ PR #1 đã merge vào `main` tại `50861ed`; các ghi chú “PR đang mở/gi�
 
 ## Repo và branch
 
+> Ghi từ tháng 10/2026, giữ để tra cứu. Nhánh, PR và việc tiếp theo hiện nay nằm ở [Trạng thái hiện tại](#trạng-thái-hiện-tại--27122026).
+
 - Repository: https://github.com/sdcorejs/sdcorejs-blueprint
 - Branch đang làm: `docs/angular-foundation-20261019`
 - PR hiện tại: https://github.com/sdcorejs/sdcorejs-blueprint/pull/1 — đang mở, chưa merge tại thời điểm bàn giao.
@@ -567,6 +650,8 @@ Chọn Node phù hợp `engines` trong package.json; dependencies được pin v
 **Giới hạn:** năm component tối giản (AppComponent và bốn route target) chỉ được sinh làm fixture kiểm chứng. Chưa có Angular AOT template, DOM/Core UI rendering, browser/E2E thực tế, backend thật hoặc runtime microfrontend. Không copy fixture thành UI production hay báo cáo chúng là UI pattern đã hoàn thành. Tài liệu Testing mới mô tả cấu trúc/quy tắc, chưa triển khai runner/suite ứng dụng.
 
 ## Phần tiếp theo
+
+> Ghi từ tháng 10/2026, giữ để tra cứu. Nhánh, PR và việc tiếp theo hiện nay nằm ở [Trạng thái hiện tại](#trạng-thái-hiện-tại--27122026).
 
 - Tiếp tục với validation/lỗi API và điều hướng sau lưu; sau đó confirmation và bulk khi cần. Các lựa chọn chưa chốt đã được liệt kê trong UI patterns.
 - Giữ các bố cục detail/create/update/drawer và section vừa được review; phát triển mã giả TS/HTML đầy đủ hoặc implementation kiểm chứng theo yêu cầu tiếp theo. Đối chiếu `portal-template` và API Core đúng version trước khi viết, không sao chép quy tắc khác Blueprint chỉ vì demo đang dùng.
