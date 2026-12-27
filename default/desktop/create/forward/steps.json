@@ -1,0 +1,59 @@
+{
+  "host": "default",
+  "project": "desktop",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "title": "create: browser Forward cancellation restores the history position",
+  "mainOK": true,
+  "native": [],
+  "writes": [],
+  "captures": [
+    {
+      "id": "01-stay",
+      "path": "/",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "Ở lại"
+      },
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- status: Đang tải trang\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product\n  - text: Tạo sản phẩm\n  - button \"Lưu\"\n- heading \"Thông tin chung\" [level=2]\n- text: Mã sản phẩm\n- textbox \"Mã sản phẩm\"\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": Forward draft\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- status\n- alert\n- dialog \"Rời đi khi chưa lưu?\":\n  - heading \"Rời đi khi chưa lưu?\" [level=2]\n  - text: Bạn có thay đổi chưa lưu.\n  - button \"Ở lại\"\n  - button \"Bỏ thay đổi\""
+    },
+    {
+      "id": "02-kept",
+      "path": "/alpha/product/create",
+      "focus": {
+        "tag": "INPUT",
+        "text": ""
+      },
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product\n  - text: Tạo sản phẩm\n  - button \"Lưu\"\n- heading \"Thông tin chung\" [level=2]\n- text: Mã sản phẩm\n- textbox \"Mã sản phẩm\"\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": Forward draft\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- status\n- alert"
+    },
+    {
+      "id": "03-leave",
+      "path": "/",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "Bỏ thay đổi"
+      },
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- status: Đang tải trang\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product\n  - text: Tạo sản phẩm\n  - button \"Lưu\"\n- heading \"Thông tin chung\" [level=2]\n- text: Mã sản phẩm\n- textbox \"Mã sản phẩm\"\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": Forward draft\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- status\n- alert\n- dialog \"Rời đi khi chưa lưu?\":\n  - heading \"Rời đi khi chưa lưu?\" [level=2]\n  - text: Bạn có thay đổi chưa lưu.\n  - button \"Ở lại\"\n  - button \"Bỏ thay đổi\""
+    },
+    {
+      "id": "04-home",
+      "path": "/",
+      "focus": {
+        "tag": "BODY",
+        "text": "HomeAlphaĐơn hàngBetaBlueprint Angular consume"
+      },
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- paragraph: Blueprint Angular consumer\n- status\n- alert"
+    },
+    {
+      "id": "05-end",
+      "path": "/alpha/product/create",
+      "focus": {
+        "tag": "BODY",
+        "text": "HomeAlphaĐơn hàngBetaQuay lạiTạo sản phẩm Lưu "
+      },
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product\n  - text: Tạo sản phẩm\n  - button \"Lưu\"\n- heading \"Thông tin chung\" [level=2]\n- text: Mã sản phẩm\n- textbox \"Mã sản phẩm\"\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\"\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- status\n- alert"
+    }
+  ]
+}

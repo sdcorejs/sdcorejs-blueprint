@@ -1,0 +1,8 @@
+const {devices} = require('../default/validation/angular-consumer/node_modules/@playwright/test');
+module.exports = {
+ testDir: __dirname, testMatch:'default.spec.ts', outputDir: __dirname+'/default-out', reporter:'list',
+ retries:0, workers:2,fullyParallel:true,
+ use:{baseURL:'http://127.0.0.1:4317',screenshot:'only-on-failure'},
+ projects:[{name:'desktop',use:{...devices['Desktop Chrome']}},{name:'pixel7',use:{...devices['Pixel 7']}}],
+ webServer:{command:'node scripts/serve.mjs --sales-fixture',cwd:require('node:path').resolve(__dirname,'../default/validation/angular-consumer'),url:'http://127.0.0.1:4317',reuseExistingServer:false}
+}

@@ -1,0 +1,59 @@
+{
+  "host": "initializer",
+  "project": "desktop",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "title": "update: browser Back can be cancelled and retried, and Forward restores a clean editor",
+  "mainOK": true,
+  "native": [],
+  "writes": [],
+  "captures": [
+    {
+      "id": "01-stay",
+      "path": "/alpha/product/one",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "Ở lại"
+      },
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- status: Đang tải trang\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product/one\n  - text: \"Cập nhật sản phẩm #ALPHA-one\"\n  - button \"Lưu\"\n- heading \"Thông tin chung\" [level=2]\n- text: Mã sản phẩm\n- textbox \"Mã sản phẩm\" [disabled]: ALPHA-one\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": History draft\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- status\n- alert\n- dialog \"Rời đi khi chưa lưu?\":\n  - heading \"Rời đi khi chưa lưu?\" [level=2]\n  - text: Bạn có thay đổi chưa lưu.\n  - button \"Ở lại\"\n  - button \"Bỏ thay đổi\""
+    },
+    {
+      "id": "02-kept",
+      "path": "/alpha/product/one/update",
+      "focus": {
+        "tag": "INPUT",
+        "text": ""
+      },
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product/one\n  - text: \"Cập nhật sản phẩm #ALPHA-one\"\n  - button \"Lưu\"\n- heading \"Thông tin chung\" [level=2]\n- text: Mã sản phẩm\n- textbox \"Mã sản phẩm\" [disabled]: ALPHA-one\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": History draft\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- status\n- alert"
+    },
+    {
+      "id": "03-leave",
+      "path": "/alpha/product/one",
+      "focus": {
+        "tag": "BUTTON",
+        "text": "Bỏ thay đổi"
+      },
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- status: Đang tải trang\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product/one\n  - text: \"Cập nhật sản phẩm #ALPHA-one\"\n  - button \"Lưu\"\n- heading \"Thông tin chung\" [level=2]\n- text: Mã sản phẩm\n- textbox \"Mã sản phẩm\" [disabled]: ALPHA-one\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": History draft\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- status\n- alert\n- dialog \"Rời đi khi chưa lưu?\":\n  - heading \"Rời đi khi chưa lưu?\" [level=2]\n  - text: Bạn có thay đổi chưa lưu.\n  - button \"Ở lại\"\n  - button \"Bỏ thay đổi\""
+    },
+    {
+      "id": "04-discarded",
+      "path": "/alpha/product/one",
+      "focus": {
+        "tag": "BODY",
+        "text": "HomeAlphaĐơn hàngBetaQuay lạiChi tiết sản phẩm"
+      },
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product\n  - text: \"Chi tiết sản phẩm #ALPHA-one\"\n  - link \"Cập nhật\":\n    - /url: /alpha/product/one/update\n- heading \"Thông tin chung\" [level=2]\n- text: Tên sản phẩm alpha product one Trạng thái active\n- status\n- alert"
+    },
+    {
+      "id": "05-end",
+      "path": "/alpha/product/one/update",
+      "focus": {
+        "tag": "BODY",
+        "text": "HomeAlphaĐơn hàngBetaQuay lạiCập nhật sản phẩm"
+      },
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product/one\n  - text: \"Cập nhật sản phẩm #ALPHA-one\"\n  - button \"Lưu\"\n- heading \"Thông tin chung\" [level=2]\n- text: Mã sản phẩm\n- textbox \"Mã sản phẩm\" [disabled]: ALPHA-one\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": alpha product one\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- status\n- alert"
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+import type { Page } from '../initializer/validation/angular-consumer/node_modules/@playwright/test';
+import { test, expect } from '../initializer/validation/angular-consumer/src/modules/mdm/e2e/fixtures/api.fixture';
+
+import { writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+let captures: any[] = []
+let native: string[] = []
+let mainOK = false
+const reference = JSON.parse(readFileSync(process.env.REFERENCE!, 'utf8'))
+const modal = (page: Page) => page.getByRole('dialog', {name:'Rời đi khi chưa lưu?', exact:true})
+test.beforeEach(async ({page})=>{
+  captures = []
+  native = []
+  mainOK = false
+  page.on('dialog',async d=>{native.push(d.type());await d.dismiss()})
+  page.on('response',async r=>{
+    if(new URL(r.url()).pathname==='/'+reference.main) mainOK = createHash('sha256').update(await r.body()).digest('hex')===reference.mainSHA256
+  })
+})
+async function record(page:Page,step:string) {
+  const id = String(captures.length + 1).padStart(2,'0')+'-'+step
+  const path = new URL(page.url()).pathname
+  const focus = await page.evaluate(()=>({tag:document.activeElement?.tagName, text:document.activeElement?.textContent?.trim().slice(0,46)}))
+  const dom = await page.locator('body').ariaSnapshot()
+  await page.screenshot({path:test.info().outputPath(id+'.png'), fullPage:true, animations:'disabled'})
+  captures.push({id,path,focus,dom})
+}
+async function choose(page:Page,choice:'Ở lại'|'Bỏ thay đổi',seen:string[]) {
+  const prompt = modal(page)
+  await expect(prompt).toHaveCount(1)
+  const act = prompt.getByRole('button',{name:choice, exact:true})
+  await act.focus()
+  await expect(act).toBeFocused()
+  await record(page,choice==='Ở lại'?'stay':'leave')
+  seen.push(choice)
+  await act.press('Enter')
+  await expect(prompt).toHaveCount(0)
+}
+test.afterEach(async ({page,api},info)=>{
+  await record(page,'end')
+  const writes = api.requests.filter(x=>x.method!=='GET').map(x=>x.method)
+  const data={host:reference.host, project:info.project.name,viewport:page.viewportSize(),title:info.title,mainOK,native,writes,captures}
+  writeFileSync(info.outputPath('steps.json'),JSON.stringify(data,null,2)+'\n')
+  expect(mainOK).toBe(true)
+  expect(native).toEqual([])
+  expect(writes.length).toBe(info.title.includes('failed save')?1:0)
+})
+
+const editors = [
+  { mode: 'create', url: '/alpha/product/create', backUrl: '/alpha/product', initialName: '' },
+  { mode: 'update', url: '/alpha/product/one/update', backUrl: '/alpha/product/one', initialName: 'alpha product one' },
+] as const;
+
+async function enterEditor(page: Page, mode: 'create' | 'update'): Promise<void> {
+  await page.goto('/alpha/product');
+  if (mode === 'create') {
+    await page.getByRole('link', { name: 'Tạo mới', exact: true }).click();
+  } else {
+    await page.getByRole('link', { name: 'ALPHA-one', exact: true }).click();
+    await page.getByRole('link', { name: 'Cập nhật', exact: true }).click();
+  }
+  // The detail page also has a "Quay lại" link; wait until the editor has replaced it.
+  await expect(page.getByRole('button', { name: 'Lưu', exact: true })).toBeVisible();
+}
+
+async function expectUnloadProtection(page: Page, dirty: boolean): Promise<void> {
+  // Core adds/removes the listener in an Angular effect; wait for the input render to settle.
+  await expect.poll(() => page.evaluate(() => {
+    const event = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
+  })).toBe(dirty);
+}
+
+for (const editor of editors) {
+  test(editor.mode + ': page Back cancels without losing draft, then discards without saving', async ({ page, api }) => {
+    await page.clock.install();
+    await enterEditor(page, editor.mode);
+    await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Unsaved draft');
+    const dialogs: string[] = [];
+    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
+    await choose(page, 'Ở lại', dialogs);
+    await expect(page).toHaveURL(editor.url);
+    await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Unsaved draft');
+    await record(page,'kept');
+    await expect(page.getByRole('status').filter({ hasText: 'Đang tải trang' })).toHaveCount(0);
+    await page.clock.runFor(301);
+    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
+    await choose(page, 'Bỏ thay đổi', dialogs);
+    await expect(page).toHaveURL(editor.backUrl);
+    await record(page,'discarded');
+    expect(dialogs).toEqual(['Ở lại', 'Bỏ thay đổi']);
+    expect(api.requests.filter(request => request.method !== 'GET')).toHaveLength(0);
+  });
+
+  test(editor.mode + ': browser Back can be cancelled and retried, and Forward restores a clean editor', async ({ page, api }) => {
+    await enterEditor(page, editor.mode);
+    const name = page.getByRole('textbox', { name: 'Tên sản phẩm' });
+    await name.fill('History draft');
+    const dialogs: string[] = [];
+    await page.goBack();
+    await choose(page, 'Ở lại', dialogs);
+    await expect(page).toHaveURL(editor.url);
+    await expect(name).toHaveValue('History draft');
+    await record(page,'kept');
+    await page.goBack();
+    await choose(page, 'Bỏ thay đổi', dialogs);
+    await expect(page).toHaveURL(editor.backUrl);
+    await record(page,'discarded');
+    await page.goForward();
+    await expect(page).toHaveURL(editor.url);
+    await expect(name).toHaveValue(editor.initialName);
+    expect(dialogs).toEqual(['Ở lại', 'Bỏ thay đổi']);
+    expect(api.requests.filter(request => request.method !== 'GET')).toHaveLength(0);
+  });
+
+  test(editor.mode + ': module navigation shares the guard and tears down the previous registration', async ({ page, api }) => {
+    await page.clock.install();
+    await enterEditor(page, editor.mode);
+    await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Alpha draft');
+    const dialogs: string[] = [];
+    await page.getByRole('link', { name: 'Beta', exact: true }).click();
+    await choose(page, 'Ở lại', dialogs);
+    await expect(page).toHaveURL(editor.url);
+    await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Alpha draft');
+    await record(page,'kept');
+    await expect(page.getByRole('status').filter({ hasText: 'Đang tải trang' })).toHaveCount(0);
+    await page.clock.runFor(301);
+    await page.getByRole('link', { name: 'Beta', exact: true }).click();
+    await choose(page, 'Bỏ thay đổi', dialogs);
+    await expect(page).toHaveURL('/beta/product');
+    await record(page,'beta');
+    if (editor.mode === 'create') {
+      await page.getByRole('link', { name: 'Tạo mới', exact: true }).click();
+    } else {
+      await page.getByRole('link', { name: 'BETA-one', exact: true }).click();
+      await page.getByRole('link', { name: 'Cập nhật', exact: true }).click();
+    }
+    await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Beta draft');
+    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
+    await choose(page, 'Ở lại', dialogs);
+    await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Beta draft');
+    expect(dialogs).toEqual(['Ở lại', 'Bỏ thay đổi', 'Ở lại']);
+    expect(api.requests.filter(request => request.method !== 'GET')).toHaveLength(0);
+  });
+
+  test(editor.mode + ': browser Forward cancellation restores the history position', async ({ page, api }) => {
+    await enterEditor(page, editor.mode);
+    await page.getByRole('link', { name: 'Home', exact: true }).click();
+    await expect(page).toHaveURL('/');
+    await page.goBack();
+    await expect(page).toHaveURL(editor.url);
+    await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Forward draft');
+    const dialogs: string[] = [];
+    await page.goForward();
+    await choose(page, 'Ở lại', dialogs);
+    await expect(page).toHaveURL(editor.url);
+    await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Forward draft');
+    await record(page,'kept');
+    await page.goForward();
+    await choose(page, 'Bỏ thay đổi', dialogs);
+    await expect(page).toHaveURL('/');
+    await record(page,'home');
+    await page.goBack();
+    await expect(page).toHaveURL(editor.url);
+    await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue(editor.initialName);
+    expect(dialogs).toEqual(['Ở lại', 'Bỏ thay đổi']);
+  });
+
+  test(editor.mode + ': failed save keeps both route and unload protection active', async ({ page, api }) => {
+    await enterEditor(page, editor.mode);
+    if (editor.mode === 'create') await page.getByRole('textbox', { name: 'Mã sản phẩm' }).fill('NEW-001');
+    await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Failed save draft');
+    api.failSave = true;
+    await page.getByRole('button', { name: 'Lưu', exact: true }).click();
+    await expect(page.getByRole('alert').filter({ hasText: 'Chưa xác nhận' })).toBeVisible();
+    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
+    await choose(page, 'Ở lại', []);
+    await expect(page).toHaveURL(editor.url);
+    await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Failed save draft');
+    await expectUnloadProtection(page, true);
+    expect(api.requests.filter(request => request.method !== 'GET')).toHaveLength(1);
+  });
+
+
+}
