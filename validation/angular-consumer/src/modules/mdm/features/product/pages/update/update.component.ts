@@ -18,7 +18,7 @@ import { updateErrorMessage } from '../../save-error';
   imports: [SdPageComponent, SdButton, RouterLink, GeneralInformationFormComponent],
   template: `<sd-page [title]="title()">
     <div headerLeft class="d-flex align-items-center gap-8">@if (!saved()) { <a [routerLink]="['..']">Quay lại</a> }<span class="T20M">{{ title() }}</span></div>
-    <div headerRight>@if (!saved()) { <sd-button title="Lưu" type="fill" color="primary" [loading]="saving()" [disabled]="saving() || conflict()" (click)="save()" /> }</div>
+    <div headerRight>@if (!saved()) { <sd-button title="Lưu" type="fill" color="primary" [loading]="saving()" [disabled]="saving() || conflict() !== null" (click)="save()" /> }</div>
     @if (saved()) {
       <p role="status" class="p-16">Đã lưu sản phẩm.</p>
       @if (canList) { <a [routerLink]="['../..']">Về danh sách</a> }
@@ -28,7 +28,7 @@ import { updateErrorMessage } from '../../save-error';
         @if (latest(); as current) {
           <p>Phiên bản mới nhất #{{ current.version }} · {{ current.name }} · {{ latestStatus() }}</p>
           <sd-button title="Bỏ bản nháp và dùng phiên bản mới" (click)="seed.set(current)" />
-        } @else if (conflict() && !saving()) {
+        } @else if (conflict() === 'compare' && !saving()) {
           <sd-button title="Thử tải lại phiên bản mới" (click)="loadLatest()" />
         }
       </div>
@@ -38,7 +38,7 @@ import { updateErrorMessage } from '../../save-error';
 export class UpdateComponent {
   readonly entity = input.required<ProductDetailDto>();
   protected readonly seed = linkedSignal(() => this.entity());
-  protected readonly conflict = signal(false);
+  protected readonly conflict = signal<'compare' | 'reload' | null>(null);
   protected readonly latest = signal<ProductDetailDto | null>(null);
   protected readonly latestStatus = computed(() => PRODUCT_STATUS_OPTIONS.find(o => o.id === this.latest()?.status)?.name);
   readonly #destroyRef = inject(DestroyRef);
@@ -65,7 +65,7 @@ export class UpdateComponent {
       this.form.controls.code?.disable();
       this.error.set('');
       this.saved.set(false);
-      this.conflict.set(false);
+      this.conflict.set(null);
       this.latest.set(null);
     });
     const registration = inject(SdUnsavedChangesService).register({
@@ -75,6 +75,7 @@ export class UpdateComponent {
     this.#destroyRef.onDestroy(() => registration.destroy());
   }
   protected async loadLatest(): Promise<void> {
+    if (this.conflict() !== 'compare') return;
     const seed = this.seed();
     this.saving.set(true);
     this.error.set('Sản phẩm đã thay đổi. Hãy đối chiếu bản nháp với phiên bản mới.');
@@ -85,8 +86,13 @@ export class UpdateComponent {
         throw new Error('Invalid product version');
       }
       this.latest.set(current);
-    } catch {
-      if (this.seed() === seed) this.error.set('Chưa tải được phiên bản mới. Bản nháp vẫn được giữ lại.');
+    } catch (error) {
+      if (this.#destroyRef.destroyed || this.seed() !== seed) return;
+      if (error instanceof HttpErrorResponse && error.status === 409) {
+        // A new session needs a new mount. Keep the stale draft locked for copying.
+        this.conflict.set('reload');
+        this.error.set(updateErrorMessage(error));
+      } else this.error.set('Chưa tải được phiên bản mới. Bản nháp vẫn được giữ lại.');
     } finally { this.saving.set(false); }
   }
 
@@ -113,7 +119,7 @@ export class UpdateComponent {
     } catch (error) {
       if (this.#destroyRef.destroyed || this.seed() !== seed) return;
       if (error instanceof HttpErrorResponse && error.status === 412) {
-        this.conflict.set(true);
+        this.conflict.set('compare');
         await this.loadLatest();
       } else this.error.set(updateErrorMessage(error));
     } finally { this.saving.set(false); }

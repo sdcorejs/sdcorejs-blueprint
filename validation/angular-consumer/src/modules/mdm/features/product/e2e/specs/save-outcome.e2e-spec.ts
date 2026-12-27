@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { test, expect, type Api } from '../../../../e2e/fixtures/api.fixture';
+import { test, expect, product, type Api } from '../../../../e2e/fixtures/api.fixture';
 
 const editors = [
   { mode: 'create', url: '/alpha/product/create', id: 'created', token: 'idempotency-key' },
@@ -115,6 +115,35 @@ for (const { reason, response, message } of conflicts) {
     await expect(page.getByRole('textbox', { name: 'Mã sản phẩm' })).toHaveValue('NEW-010');
     await expect(name(page)).toHaveValue('Draft');
     expect(api.records.size).toBe(0);
+  });
+}
+
+for (const retry of [false, true]) {
+  test('update: comparison GET 409 ' + (retry ? 'on retry' : 'after 412') + ' ends reads until reload', async ({ page, api }) => {
+    await page.clock.install();
+    await page.goto(editors[1].url);
+    await name(page).fill('Táo xanh');
+    const newer = { ...product(), version: 2, name: 'Táo đỏ' };
+    api.records.set('alpha/one', newer);
+    const again = page.getByRole('button', { name: 'Thử tải lại phiên bản mới' });
+    let temporary = retry;
+    api.detail = route => route.fulfill({ status: temporary ? 503 : 409 });
+    await save(page).click();
+    if (retry) {
+      await expect(again).toBeEnabled();
+      temporary = false;
+      await again.click();
+    }
+    await expect(page.getByRole('alert')).toContainText('Sao chép nội dung cần giữ rồi tải lại trang');
+    await expect(again).toHaveCount(0);
+    await expect(save(page)).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Bỏ bản nháp và dùng phiên bản mới' })).toHaveCount(0);
+    await page.clock.runFor(30_000);
+    await expect(name(page)).toHaveValue('Táo xanh');
+    expect(api.requests.filter(r => r.url.pathname.endsWith('/one')).map(r => r.method))
+      .toEqual(retry ? ['GET', 'PUT', 'GET', 'GET'] : ['GET', 'PUT', 'GET']);
+    expect(writes(api)[0].headers['if-match']).toBe('"1"');
+    expect(api.records.get('alpha/one')).toEqual(newer);
   });
 }
 

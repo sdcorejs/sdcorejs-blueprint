@@ -112,6 +112,10 @@
         {
           "kind": "info",
           "text": "Khi sửa, 409 báo phiên đã đổi hoặc `code` gửi lên khác mã đã lưu, cần tải lại trang. API kiểm phiên trước rồi mới so phiên bản. Phiên còn đúng mà phiên bản đã cũ thì trả 412."
+        },
+        {
+          "kind": "info",
+          "text": "Sau 412, lỗi mạng hoặc 5xx khi đọc bản mới chỉ cho thử lại GET. Nếu GET đầu hoặc GET thử lại trả 409, dừng đọc, giữ nháp, mời sao chép và tải lại trang. Đối chiếu dữ liệu và phiên bản trong PostgreSQL trước khi lưu lại."
         }
       ]
     },

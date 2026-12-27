@@ -32,7 +32,9 @@ jobs:
           node-version-file: validation/angular-consumer/.node-version
           cache: npm
           cache-dependency-path: validation/angular-consumer/package-lock.json
-      - run: npm ci
+      - run: npm ci --include=optional
+      - run: node --test scripts/check-bundle.test.mjs
+      - run: node --version && npm --version && npm ls --depth=0 && sha256sum package*.json
       - run: npx playwright install --with-deps chromium
       - run: npm run check
       - uses: actions/upload-artifact@v4
@@ -40,9 +42,59 @@ jobs:
         with:
           name: angular-consumer-results
           path: |
+            validation/angular-consumer/package*.json
             validation/angular-consumer/playwright-report/
             validation/angular-consumer/test-results/
           retention-days: 7
+  stable:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      NG_CLI_ANALYTICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: validation/angular-consumer/.node-version
+          cache: npm
+          cache-dependency-path: validation/angular-matrix/package-lock.json
+      - run: npm ci --prefix validation/angular-matrix --include=optional
+      - run: npm --prefix validation/angular-matrix test
+      - run: npm --prefix validation/angular-matrix run stable -- stable
+      - run: npx playwright install --with-deps chromium
+        working-directory: stable/validation/angular-consumer
+      - name: Check stable consumer and its production output
+        run: npm --prefix stable/validation/angular-consumer run check
+      - name: Check both frontends against NestJS and PostgreSQL
+        working-directory: stable
+        run: |
+          npm ci --prefix validation/nestjs-consumer --include=optional
+          npm ci --prefix validation/nextjs-consumer --include=optional
+          npm --prefix validation/nextjs-consumer run check
+          npm --prefix validation/nestjs-consumer run check
+          npm --prefix validation/nestjs-consumer run test:e2e
+      - name: Check foundation and site from the same sources
+        working-directory: stable
+        run: |
+          npm ci --prefix validation/angular-foundation --include=optional
+          npm ci --prefix site --include=optional
+          npm --prefix validation/angular-foundation run check
+          npm --prefix site run check:sync
+          npm --prefix site run check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: angular-stable-results
+          path: |
+            stable/validation/angular-consumer/package*.json
+            stable/validation/angular-consumer/selection.json
+            stable/validation/angular-consumer/test-results/**/*.png
+            stable/validation/angular-consumer/test-results/**/*.json
+            stable/validation/nestjs-consumer/test-results/**/product.json
+            stable/validation/nestjs-consumer/test-results/**/*.png
+          retention-days: 14
   site:
     runs-on: ubuntu-latest
     defaults:

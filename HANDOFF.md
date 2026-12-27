@@ -6,7 +6,14 @@ Cập nhật ngày 27/12/2026, Asia/Saigon.
 
 Đọc mục này trước. Các mục sau là nhật ký từng đợt, giữ lại để tra cứu. Chỗ nào khác nhau thì theo mục này.
 
-`main` ở `b78ae14`. Bốn workflow trên commit này đều đạt, đủ 10 job. [Site](https://sdcorejs.github.io/sdcorejs-blueprint/) đã triển khai từ cùng commit.
+Mốc đối chứng sau PR #22 là `b78ae14`. Bốn workflow trên commit này đều đạt, đủ 10 job. PR #25 chỉ cập nhật bàn giao. Nhánh `codex/blueprint-23-24` đã đồng bộ với `dd74fea`.
+
+### Kiểm chứng #23 và #24 trước khi tích hợp
+
+- [#23](https://github.com/sdcorejs/sdcorejs-blueprint/issues/23) giữ nguyên hợp đồng HTTP. Sau PUT 412, GET đối chiếu hoặc GET thử lại trả 409 đều giữ nháp, khóa Lưu và hướng dẫn sao chép rồi tải lại trang. Lỗi mạng và 503 cho phép thử lại riêng GET. Trên bộ khóa, hai test component và hai test Angular E2E mới đã tái hiện lỗi, cả bốn trường hợp đổi phiên qua NestJS và PostgreSQL cũng vậy. Sau sửa, unit 16/16, nhóm Angular tập trung 7/7 và Product 101 qua PostgreSQL 12/12 trên Chromium desktop và Pixel 7 giả lập.
+- [#24](https://github.com/sdcorejs/sdcorejs-blueprint/issues/24) giữ bộ khóa, thêm job stable trong bản sao có lock riêng. [Cách chạy](validation/angular-consumer/README.md#kiểm-tra-tương-thích-angular) gồm cách đối chứng host mặc định. Trước sửa, mở lạnh với danh sách mock đạt 2/2 trên baseline, trượt 2/2 trên stable vì nút phân trang mất tên. Builder mới sinh `browser-stats.json` và script cũ tìm `stats.json`. Bộ thử registry và stats sau sửa đạt 20/20. Chờ khởi tạo trong host chỉ kiểm chứng tích hợp, không kết luận thay cho [Core #239](https://github.com/sdcorejs/sdcorejs-angular/issues/239).
+- Windows x64, Node 24.19.0, npm 11.20.0. Xem từng ticket để lấy SHA kiểm cuối, kết quả CI, ảnh, log, giới hạn và lần thử tarball riêng nếu có. Không dùng kết quả thăm dò làm kết quả của SHA cuối.
+- **Đồng bộ Markdown ↔ UI** gồm `angular/project-structure/services.md` → `bp-services`, `nestjs/product.md` → `nest-product` và `angular/project-structure/testing.md` → `bp-testing`. Đã kiểm tra checklist, cập nhật `site/page-map.json` và chạy `check:sync` đạt. Không đổi block sinh code, React dùng chung, preflight NestJS hoặc chính sách sinh dự án.
 
 ### Đã vào main từ 24/12 đến 27/12
 
@@ -36,8 +43,8 @@ Cả sáu PR đạt đủ 8 kiểm tra CI trước khi merge. CI chạy trên Li
 
 | Issue | Vấn đề | Bắt đầu từ |
 | --- | --- | --- |
-| [#23](https://github.com/sdcorejs/sdcorejs-blueprint/issues/23) | Lỗi còn trên `main`. Khi sửa Product, nếu phiên đổi sau PUT 412 thì GET đối chiếu trả 409. Form vẫn mời thử lại, trong khi người dùng cần tải lại trang. Bản nháp và dữ liệu không mất. | `loadLatest` trong `validation/angular-consumer/src/modules/mdm/features/product/pages/update/update.component.ts` bắt chung mọi lỗi |
-| [#24](https://github.com/sdcorejs/sdcorejs-blueprint/issues/24) | Bộ phiên bản Angular mới chưa qua bộ kiểm: builder đổi tên tệp stats và nút phân trang mất tên trợ năng khi catalog nạp muộn. Bộ đang ghim vẫn đạt. | `validation/angular-consumer/scripts/check-bundle.mjs` và `src/main.ts` |
+| [#23](https://github.com/sdcorejs/sdcorejs-blueprint/issues/23) | Đối chiếu thay đổi phiên sau 412 trên cả hai viewport | `loadLatest` và `validation/nestjs-consumer/e2e/product.spec.mjs` |
+| [#24](https://github.com/sdcorejs/sdcorejs-blueprint/issues/24) | Đọc riêng kết quả baseline, stable và gói Core thử nghiệm | `validation/angular-matrix/`, `validation/angular-consumer/scripts/check-bundle.mjs` và `src/main.ts` |
 | [#21](https://github.com/sdcorejs/sdcorejs-blueprint/issues/21) | Đánh giá độc lập kết luận: dùng Blueprint để tham chiếu và thí điểm, chưa bắt buộc cho mọi dự án. Issue còn mở để theo dõi các ticket liên quan. | Bình luận đánh giá sau PR #22 |
 
 Ticket ở repo khác: [sdcorejs-angular#239](https://github.com/sdcorejs/sdcorejs-angular/issues/239) và sdcorejs-agent [#160](https://github.com/sdcorejs/sdcorejs-agent/issues/160), [#161](https://github.com/sdcorejs/sdcorejs-agent/issues/161), [#162](https://github.com/sdcorejs/sdcorejs-agent/issues/162), [#163](https://github.com/sdcorejs/sdcorejs-agent/issues/163).
