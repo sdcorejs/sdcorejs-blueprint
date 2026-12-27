@@ -1,0 +1,34 @@
+{
+  "host": "initializer",
+  "main": "main-3GGXQOMB.js",
+  "mainSHA256": "bb579249c3e67376becc53b983feea8e9f47643383038b544d6c9427253a79b5",
+  "vi": "chunk-rCR8toNS.js",
+  "viSHA256": "504422e6cea21bfaa06e061d8e7c55aa5542162173347982819d51d9ed1a69f9",
+  "stats": "browser-stats.json",
+  "statsSHA256": "87670a059290bd36de3cb35a9e76eaae73f48be1cbf5bbf04e1de18398317bc9",
+  "indexSHA256": "5b341d3f6dc45ee725fc4e2623506f78d4cd61db6802587346d07af8da833465",
+  "modules": [
+    {
+      "entry": "node_modules/@sdcorejs/angular/fesm2022/sdcorejs-angular-components-table.mjs",
+      "chunks": [
+        {
+          "chunk": "chunk-C90KpyPl.js",
+          "bytes": 532458
+        }
+      ]
+    },
+    {
+      "entry": "node_modules/@sdcorejs/angular/fesm2022/sdcorejs-angular-i18n.mjs",
+      "chunks": [
+        {
+          "chunk": "main-3GGXQOMB.js",
+          "bytes": 4845
+        }
+      ]
+    }
+  ],
+  "lockSHA256": "7efbc856fd22a622648279038f39280fb2c913fb2a7f2242b27cf62afe57ad4a",
+  "mainSourceSHA256": "23da97800eaa30cdf7f7762fb587cd158584d0411dfbf4d3f64916adaf361534",
+  "unchangedFilesOutsidePackageMainAndTwoFilePatch": 259,
+  "allOriginalTestsUnchanged": true
+}

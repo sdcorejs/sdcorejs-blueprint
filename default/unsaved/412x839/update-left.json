@@ -1,0 +1,16 @@
+{
+  "host": "default",
+  "mode": "update",
+  "state": "left",
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "path": "/alpha/product/one",
+  "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product\n  - text: \"Chi tiết sản phẩm #ALPHA-one\"\n  - link \"Cập nhật\":\n    - /url: /alpha/product/one/update\n- heading \"Thông tin chung\" [level=2]\n- text: Tên sản phẩm alpha product one Trạng thái active\n- status\n- alert",
+  "focus": {
+    "tag": "BODY",
+    "text": "HomeAlphaĐơn hàngBetaQuay lạiChi tiết sản phẩm #ALPHA-oneCập"
+  },
+  "writes": 0
+}

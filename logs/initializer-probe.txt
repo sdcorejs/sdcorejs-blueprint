@@ -1,0 +1,12 @@
+[2026-12-27T21:43:19.2429493+07:00] npm run test:e2e -- --config=candidate.config.ts
+> test:e2e
+> playwright test --config=candidate.config.ts
+Running 6 tests using 2 workers
+  ok 1 [desktop] › probe/catalog.spec.ts:5:1 › late catalog uses real JS and translated names without focus loss (2.4s)
+  ok 2 [pixel7] › probe/catalog.spec.ts:5:1 › late catalog uses real JS and translated names without focus loss (2.6s)
+  ok 3 [desktop] › probe/catalog.spec.ts:99:3 › Core dialog on create keeps or discards only on choice (1.7s)
+  ok 4 [pixel7] › probe/catalog.spec.ts:99:3 › Core dialog on create keeps or discards only on choice (3.0s)
+  ok 5 [desktop] › probe/catalog.spec.ts:99:3 › Core dialog on update keeps or discards only on choice (2.0s)
+  ok 6 [pixel7] › probe/catalog.spec.ts:99:3 › Core dialog on update keeps or discards only on choice (3.4s)
+  6 passed (10.7s)
+exit=0 elapsed=13s

@@ -1,0 +1,63 @@
+{
+  "repository": "sdcorejs/sdcorejs-blueprint",
+  "filter": {
+    "head_sha": "fb4acb5f0fda9b73e03186b7992714c802ee1880",
+    "event": "push"
+  },
+  "runs": [
+    {
+      "id": 52122450268,
+      "name": "Blueprint site — GitHub Pages",
+      "conclusion": "success",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52122450268"
+    },
+    {
+      "id": 52122450282,
+      "name": "React and Next.js Blueprint validation",
+      "conclusion": "success",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52122450282"
+    },
+    {
+      "id": 52122450267,
+      "name": "Angular Blueprint validation",
+      "conclusion": "success",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52122450267"
+    },
+    {
+      "id": 52122450245,
+      "name": "NestJS architecture, Product and Sales integration",
+      "conclusion": "success",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52122450245"
+    }
+  ],
+  "angularJobs": [
+    {
+      "run_id": 52122450267,
+      "id": 161170226908,
+      "name": "site",
+      "conclusion": "success",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52122450267/job/161170226908"
+    },
+    {
+      "run_id": 52122450267,
+      "id": 161170227264,
+      "name": "consumer",
+      "conclusion": "success",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52122450267/job/161170227264"
+    },
+    {
+      "run_id": 52122450267,
+      "id": 161170227325,
+      "name": "stable",
+      "conclusion": "success",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52122450267/job/161170227325"
+    },
+    {
+      "run_id": 52122450267,
+      "id": 161170227380,
+      "name": "foundation",
+      "conclusion": "success",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52122450267/job/161170227380"
+    }
+  ]
+}

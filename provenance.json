@@ -1,0 +1,20 @@
+{
+  "issue": "https://github.com/sdcorejs/sdcorejs-angular/issues/239#issuecomment-8114597162",
+  "repository": "sdcorejs/sdcorejs-angular",
+  "pull": "https://github.com/sdcorejs/sdcorejs-angular/pull/240",
+  "source": "814a2337e3ddf4a030b4c97132e58be5e1b3234d",
+  "sourceJob": "https://github.com/sdcorejs/sdcorejs-angular/actions/runs/52068351504/job/160997136462",
+  "artifactCommit": "826844e82aa5abc293628a296779f5a636a5b99b",
+  "manifest": "https://github.com/sdcorejs/sdcorejs-angular/blob/826844e82aa5abc293628a296779f5a636a5b99b/package-proof.json",
+  "manifestBlob": "c876f4e17f639d31a641b70509b4f1ac468cadf3",
+  "file": "https://raw.githubusercontent.com/sdcorejs/sdcorejs-angular/826844e82aa5abc293628a296779f5a636a5b99b/sdcorejs-angular-22.3.16.tgz",
+  "bytes": 7388921,
+  "sha256": "1e83a74ed2e2611e75be5c7babc17653a24d1f6c8f8be3fdf75c30889e60888c",
+  "gitBlob": "03a0fb79b114a117cb095a25fe9c8f7db214ad68",
+  "sourceVerified": "Core #239 owner comment, official repository manifest and Git blobs, PR head, source CI. Local dry run by Core. Not an Actions-built artifact or npm release.",
+  "blueprint": "fb4acb5f0fda9b73e03186b7992714c802ee1880",
+  "blueprintMainObservedMergedBeforeTrial": true,
+  "previousBlueprint": "6f57a67f4a9ed0b9477f52a814c79bb3d86c3b23",
+  "beforeTrial": "787702f934d0b1f08cc6e12197283f33df9e95b6",
+  "defaultMain": "b78ae149071b4f0581f4323bc76bc20dd791fa2c"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "key": "create-101",
+    "title": "create: browser Forward cancellation restores the history position",
+    "line": 101,
+    "dialogInSnapshot": true,
+    "firstLine": "Error: expect(page).toHaveURL(expected) failed"
+  },
+  {
+    "key": "create-122",
+    "title": "create: failed save keeps both route and unload protection active",
+    "line": 122,
+    "dialogInSnapshot": true,
+    "firstLine": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "key": "create-31",
+    "title": "create: page Back cancels without losing draft, then discards without saving",
+    "line": 31,
+    "dialogInSnapshot": true,
+    "firstLine": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "key": "create-51",
+    "title": "create: browser Back can be cancelled and retried, and Forward restores a clean editor",
+    "line": 51,
+    "dialogInSnapshot": true,
+    "firstLine": "Error: expect(page).toHaveURL(expected) failed"
+  },
+  {
+    "key": "create-70",
+    "title": "create: module navigation shares the guard and tears down the previous registration",
+    "line": 70,
+    "dialogInSnapshot": true,
+    "firstLine": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "key": "update-101",
+    "title": "update: browser Forward cancellation restores the history position",
+    "line": 101,
+    "dialogInSnapshot": true,
+    "firstLine": "Error: expect(page).toHaveURL(expected) failed"
+  },
+  {
+    "key": "update-122",
+    "title": "update: failed save keeps both route and unload protection active",
+    "line": 122,
+    "dialogInSnapshot": true,
+    "firstLine": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "key": "update-31",
+    "title": "update: page Back cancels without losing draft, then discards without saving",
+    "line": 31,
+    "dialogInSnapshot": true,
+    "firstLine": "Test timeout of 30000ms exceeded."
+  },
+  {
+    "key": "update-51",
+    "title": "update: browser Back can be cancelled and retried, and Forward restores a clean editor",
+    "line": 51,
+    "dialogInSnapshot": true,
+    "firstLine": "Error: expect(page).toHaveURL(expected) failed"
+  },
+  {
+    "key": "update-70",
+    "title": "update: module navigation shares the guard and tears down the previous registration",
+    "line": 70,
+    "dialogInSnapshot": true,
+    "firstLine": "Test timeout of 30000ms exceeded."
+  }
+]

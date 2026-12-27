@@ -1,0 +1,3 @@
+[2026-12-27T21:37:08.0904433+07:00] npm ci --prefix site --include=optional --prefer-offline
+added 51 packages in 9s
+exit=0 elapsed=10s

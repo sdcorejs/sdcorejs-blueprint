@@ -1,0 +1,16 @@
+{
+  "title": "create: browser Forward cancellation restores the history position",
+  "line": 101,
+  "error": [
+    "Error: expect(page).toHaveURL(expected) failed",
+    "Expected: \"/alpha/product/create\"",
+    "Received: \"/\"",
+    "Timeout:  5000ms",
+    "Call log:",
+    "  - Expect \"toHaveURL\" with timeout 5000ms",
+    "    14 × locator resolved to <html lang=\"vi\" data-beasties-container=\"\">…</html>",
+    "       - unexpected value \"/\""
+  ],
+  "dialogInSnapshot": true,
+  "dom": "- dialog \"Rời đi khi chưa lưu?\":\n  - heading \"Rời đi khi chưa lưu?\" [level=2]\n  - text: Bạn có thay đổi chưa lưu.\n  - button \"Ở lại\"\n  - button \"Bỏ thay đổi\""
+}

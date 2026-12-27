@@ -1,0 +1,41 @@
+[
+  {
+    "file": "validation/angular-consumer/src/modules/mdm/features/product/pages/list/list.component.ts",
+    "beforeSHA256": "5a45bb2fe88f0377c290129a940e1e2f474dc02dd6a71e089879acf1bb592cfd",
+    "afterSHA256": "6ff7f29b6d837c7754331aa2a4b4d29a60969b85d0c194a4a617da4a7a27fea1",
+    "edits": [
+      {
+        "line": 51,
+        "from": "quickSearch: snapshot.quickSearch, notReload: true,",
+        "to": "search: snapshot.search, notReload: true,"
+      },
+      {
+        "line": 65,
+        "from": "const { rawColumnFilter, columnOperator, quickSearch, pageNumber, pageSize, orderBy, orderDirection } = filter;",
+        "to": "const { rawColumnFilter, columnOperator, search, pageNumber, pageSize, orderBy, orderDirection } = filter;"
+      },
+      {
+        "line": 66,
+        "from": "this.#state.query = structuredClone({ rawColumnFilter, columnOperator, quickSearch, pageNumber, pageSize, orderBy, orderDirection });",
+        "to": "this.#state.query = structuredClone({ rawColumnFilter, columnOperator, search, pageNumber, pageSize, orderBy, orderDirection });"
+      },
+      {
+        "line": 70,
+        "from": "filter: { quickSearch: { containFields: ['code', 'name'], placeholder: 'Tìm theo mã hoặc tên sản phẩm' } },",
+        "to": "filter: { search: { containFields: ['code', 'name'], placeholder: 'Tìm theo mã hoặc tên sản phẩm' } },"
+      }
+    ]
+  },
+  {
+    "file": "validation/angular-consumer/src/modules/mdm/features/product/services/product-list.state.ts",
+    "beforeSHA256": "178051cfad0c656901b35870a98b007f0e5b2eaf8e39895bd332ab11d023995b",
+    "afterSHA256": "352f3305fc064384f1aaf3b2adc6db698108f5a9ff4d9a39228bf0fbcec17e33",
+    "edits": [
+      {
+        "line": 10,
+        "from": "'rawColumnFilter' | 'columnOperator' | 'quickSearch' | 'pageNumber' | 'pageSize' | 'orderBy' | 'orderDirection'>;",
+        "to": "'rawColumnFilter' | 'columnOperator' | 'search' | 'pageNumber' | 'pageSize' | 'orderBy' | 'orderDirection'>;"
+      }
+    ]
+  }
+]

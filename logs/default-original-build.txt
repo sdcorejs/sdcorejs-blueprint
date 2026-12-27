@@ -1,0 +1,16 @@
+[2026-12-27T21:37:06.6608062+07:00] npm --prefix validation/angular-consumer run build
+> build
+> npm run prepare:source && ng build --configuration production --stats-json && node scripts/check-bundle.mjs
+> prepare:source
+> node scripts/prepare.mjs
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+Application bundle generation failed. [40.903 seconds] - 2026-12-27T14:38:01.958Z
+X [ERROR] TS2344: Type '"rawColumnFilter" | "columnOperator" | "quickSearch" | "pageNumber" | "pageSize" | "orderBy" | "orderDirection"' does not satisfy the constraint 'keyof SdTableFilterRequest<ProductDto>'.
+generated/src/modules/mdm/features/product/services/product-list.state.ts:10:4:
+X [ERROR] TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'Partial<TableFilterValue>'. [plugin angular-compiler]
+generated/src/modules/mdm/features/product/pages/list/list.component.ts:51:8:
+X [ERROR] TS2339: Property 'quickSearch' does not exist on type 'SdTableFilterRequest<ProductDto>'. [plugin angular-compiler]
+generated/src/modules/mdm/features/product/pages/list/list.component.ts:65:47:
+X [ERROR] TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'SdTableOptionFilter<unknown>'. [plugin angular-compiler]
+generated/src/modules/mdm/features/product/pages/list/list.component.ts:70:14:
+exit=1 elapsed=57s

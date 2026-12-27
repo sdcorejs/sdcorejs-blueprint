@@ -1,0 +1,253 @@
+{
+  "default-adapted": {
+    "command": "npm --prefix validation/angular-consumer run check",
+    "started": "2026-12-27T21:43:32.3756746+07:00",
+    "exit": 1,
+    "elapsed": "268s",
+    "result": [
+      "Tests  16 passed (16)",
+      "Checked dist/consumer/browser-stats.json against browser/main-CWR5H3XR.js",
+      "PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.",
+      "10 failed",
+      "79 passed (2.8m)"
+    ]
+  },
+  "default-angular": {
+    "command": "npm --prefix validation/angular-consumer run check",
+    "started": "2026-12-27T21:34:27.5163133+07:00",
+    "exit": 1,
+    "elapsed": "48s",
+    "result": [],
+    "errors": 4
+  },
+  "default-api": {
+    "command": "npm --prefix validation/nestjs-consumer run test:e2e",
+    "started": "2026-12-27T21:50:14.7810773+07:00",
+    "exit": 0,
+    "elapsed": "111s",
+    "result": [
+      "Angular served 22.3.4 Core 22.3.16 main main-CWR5H3XR.js SHA256 3522d09135c475c36c206290d86f36ada8c529804f3ab5d02442d750bec9c590 lock SHA256 7efbc856fd22a622648279038f39280fb2c913fb2a7f2242b27cf62afe57ad4a",
+      "24 passed (1.8m)"
+    ]
+  },
+  "default-ci-nestjs-consumer": {
+    "command": "npm ci --prefix validation/nestjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-27T21:30:10.1966955+07:00",
+    "exit": 0,
+    "elapsed": "82s",
+    "result": []
+  },
+  "default-ci-nextjs-consumer": {
+    "command": "npm ci --prefix validation/nextjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-27T21:31:32.2773328+07:00",
+    "exit": 0,
+    "elapsed": "193s",
+    "result": []
+  },
+  "default-install": {
+    "command": "npm ci --include=optional --engine-strict --strict-peer-deps",
+    "started": "2026-12-27T21:30:57.3373374+07:00",
+    "exit": 0,
+    "elapsed": "140s",
+    "result": []
+  },
+  "default-lock": {
+    "command": "npm install --save-exact --package-lock-only --ignore-scripts --include=optional --engine-strict ./sdcorejs-angular-22.3.16.tgz",
+    "started": "2026-12-27T21:29:21.3934550+07:00",
+    "exit": 0,
+    "elapsed": "59s",
+    "result": []
+  },
+  "default-ls": {
+    "command": "npm ls --all",
+    "started": "2026-12-27T21:33:17.5282301+07:00",
+    "exit": 0,
+    "elapsed": "2s",
+    "result": []
+  },
+  "default-nest": {
+    "command": "npm --prefix validation/nestjs-consumer run build",
+    "started": "2026-12-27T21:34:46.6238772+07:00",
+    "exit": 0,
+    "elapsed": "31s",
+    "result": []
+  },
+  "default-next": {
+    "command": "npm --prefix validation/nextjs-consumer run build",
+    "started": "2026-12-27T21:35:17.9859657+07:00",
+    "exit": 0,
+    "elapsed": "53s",
+    "result": []
+  },
+  "default-original-build": {
+    "command": "npm --prefix validation/angular-consumer run build",
+    "started": "2026-12-27T21:37:06.6608062+07:00",
+    "exit": 1,
+    "elapsed": "57s",
+    "result": [],
+    "errors": 4
+  },
+  "default-probe": {
+    "command": "npm run test:e2e -- --config=candidate.config.ts",
+    "started": "2026-12-27T21:48:00.4009764+07:00",
+    "exit": 0,
+    "elapsed": "12s",
+    "result": [
+      "6 passed (11.0s)"
+    ]
+  },
+  "initializer-adapted": {
+    "command": "npm --prefix validation/angular-consumer run check",
+    "started": "2026-12-27T21:37:08.5646691+07:00",
+    "exit": 1,
+    "elapsed": "370s",
+    "result": [
+      "Tests  16 passed (16)",
+      "Checked dist/consumer/browser-stats.json against browser/main-3GGXQOMB.js",
+      "PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.",
+      "10 failed",
+      "79 passed (3.3m)"
+    ]
+  },
+  "initializer-angular": {
+    "command": "npm --prefix validation/angular-consumer run check",
+    "started": "2026-12-27T21:35:46.7968919+07:00",
+    "exit": 1,
+    "elapsed": "42s",
+    "result": [],
+    "errors": 4
+  },
+  "initializer-api": {
+    "command": "npm --prefix validation/nestjs-consumer run test:e2e",
+    "started": "2026-12-27T21:48:12.8879097+07:00",
+    "exit": 0,
+    "elapsed": "122s",
+    "result": [
+      "Angular served 22.3.4 Core 22.3.16 main main-3GGXQOMB.js SHA256 bb579249c3e67376becc53b983feea8e9f47643383038b544d6c9427253a79b5 lock SHA256 7efbc856fd22a622648279038f39280fb2c913fb2a7f2242b27cf62afe57ad4a",
+      "24 passed (2.0m)"
+    ]
+  },
+  "initializer-ci-foundation": {
+    "command": "npm ci --prefix validation/angular-foundation --include=optional --prefer-offline",
+    "started": "2026-12-27T21:35:52.3923127+07:00",
+    "exit": 0,
+    "elapsed": "68s",
+    "result": []
+  },
+  "initializer-ci-nestjs-consumer": {
+    "command": "npm ci --prefix validation/nestjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-27T21:34:45.7469367+07:00",
+    "exit": 0,
+    "elapsed": "65s",
+    "result": []
+  },
+  "initializer-ci-nextjs-consumer": {
+    "command": "npm ci --prefix validation/nextjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-27T21:35:50.3760484+07:00",
+    "exit": 0,
+    "elapsed": "144s",
+    "result": []
+  },
+  "initializer-ci-site": {
+    "command": "npm ci --prefix site --include=optional --prefer-offline",
+    "started": "2026-12-27T21:37:08.0904433+07:00",
+    "exit": 0,
+    "elapsed": "10s",
+    "result": []
+  },
+  "initializer-foundation": {
+    "command": "npm --prefix validation/angular-foundation run check",
+    "started": "2026-12-27T21:37:00.0290369+07:00",
+    "exit": 0,
+    "elapsed": "8s",
+    "result": []
+  },
+  "initializer-install": {
+    "command": "npm ci --include=optional --engine-strict --strict-peer-deps",
+    "started": "2026-12-27T21:33:19.4994134+07:00",
+    "exit": 0,
+    "elapsed": "72s",
+    "result": []
+  },
+  "initializer-lock": {
+    "command": "npm install --save-exact --package-lock-only --ignore-scripts --include=optional --engine-strict ./sdcorejs-angular-22.3.16.tgz",
+    "started": "2026-12-27T21:30:20.7793765+07:00",
+    "exit": 0,
+    "elapsed": "37s",
+    "result": []
+  },
+  "initializer-ls": {
+    "command": "npm ls --all",
+    "started": "2026-12-27T21:34:31.5439322+07:00",
+    "exit": 0,
+    "elapsed": "1s",
+    "result": []
+  },
+  "initializer-nest": {
+    "command": "npm --prefix validation/nestjs-consumer run check",
+    "started": "2026-12-27T21:38:15.6307075+07:00",
+    "exit": 0,
+    "elapsed": "134s",
+    "result": [
+      "ℹ tests 42",
+      "ℹ pass 42",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  "initializer-next": {
+    "command": "npm --prefix validation/nextjs-consumer run check",
+    "started": "2026-12-27T21:40:29.4232249+07:00",
+    "exit": 0,
+    "elapsed": "124s",
+    "result": [
+      "ℹ tests 4",
+      "ℹ pass 4",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "38 passed (39.9s)"
+    ]
+  },
+  "initializer-original-build": {
+    "command": "npm --prefix validation/angular-consumer run build",
+    "started": "2026-12-27T21:36:28.4866612+07:00",
+    "exit": 1,
+    "elapsed": "38s",
+    "result": [],
+    "errors": 4
+  },
+  "initializer-probe": {
+    "command": "npm run test:e2e -- --config=candidate.config.ts",
+    "started": "2026-12-27T21:43:19.2429493+07:00",
+    "exit": 0,
+    "elapsed": "13s",
+    "result": [
+      "6 passed (10.7s)"
+    ]
+  },
+  "initializer-site": {
+    "command": "npm --prefix site run check",
+    "started": "2026-12-27T21:38:04.5510450+07:00",
+    "exit": 0,
+    "elapsed": "131s",
+    "result": [
+      "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.",
+      "ℹ tests 25",
+      "ℹ pass 25",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "build PASS — 53 trang, 204 file code, data.js 3792 KB → site/dist",
+      "10 skipped",
+      "154 passed (1.7m)"
+    ]
+  },
+  "initializer-sync": {
+    "command": "npm --prefix site run check:sync",
+    "started": "2026-12-27T21:37:17.6648797+07:00",
+    "exit": 0,
+    "elapsed": "1s",
+    "result": [
+      "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example."
+    ]
+  }
+}

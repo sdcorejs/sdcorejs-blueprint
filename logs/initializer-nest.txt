@@ -1,0 +1,11 @@
+[2026-12-27T21:38:15.6307075+07:00] npm --prefix validation/nestjs-consumer run check
+> check
+> npm run build && npm run lint && node --test test/*.test.mjs
+> build
+> node extract.mjs && tsc -p tsconfig.json
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+exit=0 elapsed=134s

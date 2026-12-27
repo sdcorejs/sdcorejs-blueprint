@@ -1,0 +1,16 @@
+{
+  "host": "default",
+  "mode": "update",
+  "state": "stay",
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "path": "/alpha/product/one/update",
+  "dom": "- dialog \"Rời đi khi chưa lưu?\":\n  - heading \"Rời đi khi chưa lưu?\" [level=2]\n  - text: Bạn có thay đổi chưa lưu.\n  - button \"Bỏ thay đổi\"\n  - button \"Ở lại\"",
+  "focus": {
+    "tag": "BUTTON",
+    "text": "Ở lại"
+  },
+  "writes": 0
+}

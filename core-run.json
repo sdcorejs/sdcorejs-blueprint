@@ -1,0 +1,7 @@
+{
+  "conclusion": "success",
+  "event": "pull_request",
+  "head_sha": "814a2337e3ddf4a030b4c97132e58be5e1b3234d",
+  "html_url": "https://github.com/sdcorejs/sdcorejs-angular/actions/runs/52068351504",
+  "repository": "sdcorejs/sdcorejs-angular"
+}

@@ -1,0 +1,3 @@
+[2026-12-27T21:30:10.1966955+07:00] npm ci --prefix validation/nestjs-consumer --include=optional --prefer-offline
+added 350 packages in 1m
+exit=0 elapsed=82s

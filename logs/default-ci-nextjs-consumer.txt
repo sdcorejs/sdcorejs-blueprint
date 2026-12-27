@@ -1,0 +1,3 @@
+[2026-12-27T21:31:32.2773328+07:00] npm ci --prefix validation/nextjs-consumer --include=optional --prefer-offline
+added 33 packages in 3m
+exit=0 elapsed=193s

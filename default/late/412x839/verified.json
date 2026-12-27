@@ -1,0 +1,24 @@
+{
+  "host": "default",
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "chromium": "153.0.8010.12",
+  "served": {
+    "main-CWR5H3XR.js": "3522d09135c475c36c206290d86f36ada8c529804f3ab5d02442d750bec9c590",
+    "chunk-BKQrTc4O.js": "06f9aa9781ece918f8af76f78521e464afa14649f6a8ff4ab726700edaa1e60e"
+  },
+  "heldCatalogRequests": 1,
+  "initialPageRequests": 1,
+  "preservedNodesAndFocus": true,
+  "beforeRelease": "Material labels with focus",
+  "previous": "Trang trước",
+  "next": "Trang sau",
+  "keyboard": "Enter",
+  "pages": [
+    0,
+    1,
+    0
+  ]
+}

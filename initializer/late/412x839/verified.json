@@ -1,0 +1,24 @@
+{
+  "host": "initializer",
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "chromium": "153.0.8010.12",
+  "served": {
+    "main-3GGXQOMB.js": "bb579249c3e67376becc53b983feea8e9f47643383038b544d6c9427253a79b5",
+    "chunk-rCR8toNS.js": "504422e6cea21bfaa06e061d8e7c55aa5542162173347982819d51d9ed1a69f9"
+  },
+  "heldCatalogRequests": 1,
+  "initialPageRequests": 1,
+  "preservedNodesAndFocus": null,
+  "beforeRelease": "no Product request yet",
+  "previous": "Trang trước",
+  "next": "Trang sau",
+  "keyboard": "Enter",
+  "pages": [
+    0,
+    1,
+    0
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "host": "initializer",
+  "browser": "153.0.8010.12",
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "step": "held",
+  "vi": "chunk-rCR8toNS.js",
+  "main": "main-3GGXQOMB.js",
+  "listQueries": [],
+  "focus": {
+    "tag": "BODY",
+    "label": null
+  },
+  "dom": ""
+}

@@ -1,0 +1,90 @@
+{
+  "default-angular": [
+    {
+      "code": "TS2344",
+      "reason": "TS2344: Type '\"rawColumnFilter\" | \"columnOperator\" | \"quickSearch\" | \"pageNumber\" | \"pageSize\" | \"orderBy\" | \"orderDirection\"' does not satisfy the constraint 'keyof SdTableFilterRequest<ProductDto>'.",
+      "source": "generated/src/modules/mdm/features/product/services/product-list.state.ts:10:4:"
+    },
+    {
+      "code": "TS2353",
+      "reason": "TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'Partial<TableFilterValue>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:51:8:"
+    },
+    {
+      "code": "TS2339",
+      "reason": "TS2339: Property 'quickSearch' does not exist on type 'SdTableFilterRequest<ProductDto>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:65:47:"
+    },
+    {
+      "code": "TS2353",
+      "reason": "TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'SdTableOptionFilter<unknown>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:70:14:"
+    }
+  ],
+  "default-original-build": [
+    {
+      "code": "TS2344",
+      "reason": "TS2344: Type '\"rawColumnFilter\" | \"columnOperator\" | \"quickSearch\" | \"pageNumber\" | \"pageSize\" | \"orderBy\" | \"orderDirection\"' does not satisfy the constraint 'keyof SdTableFilterRequest<ProductDto>'.",
+      "source": "generated/src/modules/mdm/features/product/services/product-list.state.ts:10:4:"
+    },
+    {
+      "code": "TS2353",
+      "reason": "TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'Partial<TableFilterValue>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:51:8:"
+    },
+    {
+      "code": "TS2339",
+      "reason": "TS2339: Property 'quickSearch' does not exist on type 'SdTableFilterRequest<ProductDto>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:65:47:"
+    },
+    {
+      "code": "TS2353",
+      "reason": "TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'SdTableOptionFilter<unknown>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:70:14:"
+    }
+  ],
+  "initializer-angular": [
+    {
+      "code": "TS2344",
+      "reason": "TS2344: Type '\"rawColumnFilter\" | \"columnOperator\" | \"quickSearch\" | \"pageNumber\" | \"pageSize\" | \"orderBy\" | \"orderDirection\"' does not satisfy the constraint 'keyof SdTableFilterRequest<ProductDto>'.",
+      "source": "generated/src/modules/mdm/features/product/services/product-list.state.ts:10:4:"
+    },
+    {
+      "code": "TS2353",
+      "reason": "TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'Partial<TableFilterValue>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:51:8:"
+    },
+    {
+      "code": "TS2339",
+      "reason": "TS2339: Property 'quickSearch' does not exist on type 'SdTableFilterRequest<ProductDto>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:65:47:"
+    },
+    {
+      "code": "TS2353",
+      "reason": "TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'SdTableOptionFilter<unknown>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:70:14:"
+    }
+  ],
+  "initializer-original-build": [
+    {
+      "code": "TS2344",
+      "reason": "TS2344: Type '\"rawColumnFilter\" | \"columnOperator\" | \"quickSearch\" | \"pageNumber\" | \"pageSize\" | \"orderBy\" | \"orderDirection\"' does not satisfy the constraint 'keyof SdTableFilterRequest<ProductDto>'.",
+      "source": "generated/src/modules/mdm/features/product/services/product-list.state.ts:10:4:"
+    },
+    {
+      "code": "TS2353",
+      "reason": "TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'Partial<TableFilterValue>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:51:8:"
+    },
+    {
+      "code": "TS2339",
+      "reason": "TS2339: Property 'quickSearch' does not exist on type 'SdTableFilterRequest<ProductDto>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:65:47:"
+    },
+    {
+      "code": "TS2353",
+      "reason": "TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'SdTableOptionFilter<unknown>'. [plugin angular-compiler]",
+      "source": "generated/src/modules/mdm/features/product/pages/list/list.component.ts:70:14:"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "id": 160997136190,
+    "name": "Showcase e2e (Playwright)",
+    "conclusion": "success"
+  },
+  {
+    "id": 160997136393,
+    "name": "Angular compatibility (v21)",
+    "conclusion": "success"
+  },
+  {
+    "id": 160997136423,
+    "name": "Canonical v19 lint, build and coverage",
+    "conclusion": "success"
+  },
+  {
+    "id": 160997136462,
+    "name": "Angular compatibility (v22)",
+    "conclusion": "success"
+  },
+  {
+    "id": 160997136500,
+    "name": "Verify four-line workspace sync",
+    "conclusion": "success"
+  },
+  {
+    "id": 160997136507,
+    "name": "Repository script tests",
+    "conclusion": "success"
+  },
+  {
+    "id": 160997136587,
+    "name": "Angular compatibility (v20)",
+    "conclusion": "success"
+  }
+]

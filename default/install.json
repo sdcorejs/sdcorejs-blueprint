@@ -1,0 +1,96 @@
+{
+  "host": "default",
+  "blueprint": "fb4acb5f0fda9b73e03186b7992714c802ee1880",
+  "previous": "6f57a67f4a9ed0b9477f52a814c79bb3d86c3b23",
+  "tree": "ed0256d6dc1e7570ab27aafa332bbdcfa69fb477",
+  "hostSource": "b78ae149071b4f0581f4323bc76bc20dd791fa2c",
+  "unmodifiedFiles": 261,
+  "trackedFiles": 264,
+  "node": "v24.19.0",
+  "npm": "11.20.0",
+  "os": "10.0.26200",
+  "platform": "win32",
+  "arch": "x64",
+  "package": "4ff5d4ce8b36463a1ca105e38ba72fe9173c020420c3f06bc73e15c3590dd2c0",
+  "lock": "7efbc856fd22a622648279038f39280fb2c913fb2a7f2242b27cf62afe57ad4a",
+  "main": "de0bae07e2d78da72f9d8ee1277b6aa9979d63df4cabe2737f8479f8a14290e8",
+  "core": "22.3.16",
+  "actual": {
+    "@angular/animations": "22.3.4",
+    "@angular/cdk": "22.3.5",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/core": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/material": "22.3.5",
+    "@angular/material-date-fns-adapter": "22.3.5",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@sdcorejs/angular": "22.3.16",
+    "@sdcorejs/utils": "1.3.2",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1",
+    "date-fns": "4.4.0",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/compiler-cli": "22.3.4",
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.19.5",
+    "@vitest/browser-playwright": "4.1.12",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  },
+  "playwrightCoreForE2E": "1.63.0",
+  "browser": {
+    "name": "chromium-headless-shell",
+    "revision": "1243",
+    "installByDefault": true,
+    "browserVersion": "153.0.8010.12",
+    "title": "Chrome Headless Shell"
+  },
+  "proof": {
+    "name": "@sdcorejs/angular",
+    "version": "22.3.16",
+    "sourceSha": "814a2337e3ddf4a030b4c97132e58be5e1b3234d",
+    "sha256": "1e83a74ed2e2611e75be5c7babc17653a24d1f6c8f8be3fdf75c30889e60888c",
+    "integrity": "sha512-++pHcNiRNV0P7wl9p1LPQ4dCB8iPvIVJxJEAKebfVQAbsenYsxgcGnrXv26yb0tylkR4W99sgyBRMLNngV0F3w==",
+    "filename": "sdcorejs-angular-22.3.16.tgz",
+    "dryRun": true,
+    "localBuild": true,
+    "published": false
+  },
+  "modules": [
+    {
+      "file": "fesm2022/sdcorejs-angular-components-table.mjs",
+      "packageSHA256": "bd3a63819659fa23fb460accd4059bdb59b1a3c85106afac21717ecd368f345c",
+      "installedSHA256": "bd3a63819659fa23fb460accd4059bdb59b1a3c85106afac21717ecd368f345c",
+      "source": "versions/v22/projects/sdcorejs-angular/components/table/src/table.component.ts",
+      "githubBlob": "0fe774bdc842d5ea108a04434ed32889a206f54a",
+      "normalizedSHA256": "1a04f1322970471e35029a5dcb1470375d51c4ea23d268b9c2332f0c207cf44a",
+      "matchedAfterNormalizingCRLF": true
+    },
+    {
+      "file": "fesm2022/sdcorejs-angular-i18n.mjs",
+      "packageSHA256": "59930ae182bdf769afc7468a22ba56b055acff8295444e47be688a819d7d5961",
+      "installedSHA256": "59930ae182bdf769afc7468a22ba56b055acff8295444e47be688a819d7d5961",
+      "source": "versions/v22/projects/sdcorejs-angular/i18n/src/i18n.service.ts",
+      "githubBlob": "512b239663f6608eed12299c3a63b0ce8ca13c4c",
+      "normalizedSHA256": "77ff1a3203131f481afda829e6583e801e85e668ffd54e065080e4ed17959ad2",
+      "matchedAfterNormalizingCRLF": true
+    }
+  ],
+  "changedLockEntries": [
+    "",
+    "node_modules/@sdcorejs/angular",
+    "node_modules/@sdcorejs/angular/node_modules/entities",
+    "node_modules/@sdcorejs/angular/node_modules/parse5"
+  ],
+  "parse5": {
+    "previous": "7.3.0",
+    "resolved": "8.1.1",
+    "removedNested": [
+      "entities@6.0.1",
+      "parse5@7.3.0"
+    ]
+  }
+}

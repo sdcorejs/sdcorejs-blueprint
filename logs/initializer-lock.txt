@@ -1,0 +1,3 @@
+[2026-12-27T21:30:20.7793765+07:00] npm install --save-exact --package-lock-only --ignore-scripts --include=optional --engine-strict ./sdcorejs-angular-22.3.16.tgz
+up to date in 36s
+exit=0 elapsed=37s
