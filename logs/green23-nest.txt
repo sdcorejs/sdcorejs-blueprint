@@ -1,0 +1,8 @@
+[2026-12-27T12:57:49.7532662+07:00] npm --prefix validation/nestjs-consumer run test:e2e -- -g Product 101
+> test:e2e
+> playwright test -g Product 101
+Running 12 tests using 1 worker
+    Error: expect(received).toEqual(expected) // deep equality
+  1 failed
+  11 passed (1.3m)
+exit=1 elapsed=80s

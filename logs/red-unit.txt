@@ -1,0 +1,11 @@
+> test
+> npm run prepare:source && ng test --watch=false
+> prepare:source
+> node scripts/prepare.mjs
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+✔ Building...
+Expected: "tải lại trang"
+Received: "Quay lạiCập nhật sản phẩm #TAO Lưu Thông tin chungMã sản phẩmTên sản phẩmTrạng thái Đang hoạt động  keyboard_arrow_down Chưa tải được phiên bản mới. Bản nháp vẫn được giữ lại. Thử tải lại phiên bản mới "
+ Test Files  1 failed | 7 passed (8)
+      Tests  2 failed | 14 passed (16)
+exit=1 (expected before fix)

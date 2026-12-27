@@ -1,0 +1,126 @@
+{
+  "conclusion": "success",
+  "createdAt": "2026-12-27T06:28:48Z",
+  "event": "pull_request",
+  "headSha": "6f57a67f4a9ed0b9477f52a814c79bb3d86c3b23",
+  "jobs": [
+    {
+      "name": "sales",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52068972094/job/160999153679",
+      "conclusion": "success",
+      "startedAt": "2026-12-27T06:28:56Z",
+      "completedAt": "2026-12-27T06:37:22Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run actions/setup-node@v4",
+          "success"
+        ],
+        [
+          "Run npm ci --prefix validation/nestjs-consumer",
+          "success"
+        ],
+        [
+          "Run npm --prefix validation/nestjs-consumer run check",
+          "success"
+        ],
+        [
+          "Run npm ci --prefix validation/angular-consumer",
+          "success"
+        ],
+        [
+          "Run npm ci --prefix validation/nextjs-consumer",
+          "success"
+        ],
+        [
+          "Run npx playwright install --with-deps chromium",
+          "success"
+        ],
+        [
+          "Run npm --prefix validation/angular-consumer run build",
+          "success"
+        ],
+        [
+          "Run npm --prefix validation/nextjs-consumer run build",
+          "success"
+        ],
+        [
+          "Run npm --prefix validation/nestjs-consumer run test:e2e",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-node@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ]
+    },
+    {
+      "name": "image",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52068972094/job/160999153897",
+      "conclusion": "success",
+      "startedAt": "2026-12-27T06:28:55Z",
+      "completedAt": "2026-12-27T06:30:07Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Run actions/setup-node@v4",
+          "success"
+        ],
+        [
+          "Run npm ci --prefix validation/nestjs-consumer --ignore-scripts",
+          "success"
+        ],
+        [
+          "Run npm --prefix validation/nestjs-consumer run check:image -- --scan",
+          "success"
+        ],
+        [
+          "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "success"
+        ],
+        [
+          "Post Run actions/setup-node@v4",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@v4",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ]
+    }
+  ],
+  "name": "NestJS architecture, Product and Sales integration",
+  "status": "completed",
+  "updatedAt": "2026-12-27T06:37:23Z",
+  "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52068972094"
+}

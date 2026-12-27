@@ -1,0 +1,6 @@
+6f57a67f4a9ed0b9477f52a814c79bb3d86c3b23
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52068972094/job/160999153897
+image success
+26.04.1
+node: v24.24.0
+npm: 11.21.3

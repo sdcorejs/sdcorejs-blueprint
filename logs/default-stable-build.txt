@@ -1,0 +1,10 @@
+[2026-12-27T13:09:04.0006701+07:00] npm --prefix validation/angular-consumer run build
+> build
+> npm run prepare:source && ng build --configuration production --stats-json && node scripts/check-bundle.mjs
+> prepare:source
+> node scripts/prepare.mjs
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+✔ Building...
+  code: 'ENOENT',
+exit=1 elapsed=110s
+Old checker requested dist/consumer/stats.json. AOT emitted dist/consumer/browser-stats.json.

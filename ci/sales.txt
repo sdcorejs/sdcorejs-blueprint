@@ -1,0 +1,31 @@
+6f57a67f4a9ed0b9477f52a814c79bb3d86c3b23
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52068972094/job/160999153679
+sales success
+26.04.1
+node: v24.24.0
+npm: 11.21.3
+✔ same UUID in different tenants, owner, role, self-approval and history visibility (147.13831ms)
+✔ lost response and concurrent approval never double count stock, audit or versions (111.223103ms)
+✔ changed price and shortage on line two roll back stock, order and audit (84.29821ms)
+✔ an order blocked by a new price is returned, corrected and approved (236.701593ms)
+✔ an exhausted pool answers 503 for reads and writes, and a write leaves no order (3010.560641ms)
+✔ the directory says when it is cut and keeps every row of the opened order (128.687639ms)
+✔ approve and reject on the same version have exactly one winner (14.149746ms)
+✔ two different orders compete for the same stock with reverse input order (15.397066ms)
+✔ revocation while waiting for the order lock prevents a late write (19.124512ms)
+✔ policy checks role, originator, version and allowed transition independently (3.984117ms)
+✔ duplicate ORM instances are rejected even with identical version numbers (527.650192ms)
+✔ session groups expand into distinct API and UI permissions (52.256783ms)
+✔ two creates share one intent, conflicts do not leak across tenants or recreate archived rows (83.754433ms)
+✔ a rejected update tells a changed session or code from a newer version (36.428048ms)
+✔ both paging formats use the same safe filters, stable order and projection (41.446211ms)
+✔ Core scopes integer keys and audit to the verified tenant even for equal IDs (6.833336ms)
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+ℹ skipped 0
+Checked dist/consumer/stats.json against browser/main-R7JCJAX2.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+Running 24 tests using 1 worker
+Angular served 22.1.6 Core 22.3.1 main main-R7JCJAX2.js SHA256 0fd2791495485d21375f238c931f58fbff93bb905dceb98d0455d7e5041db6ac lock SHA256 ad5500a4593f5d7226ad5f684048e2e5d3005efb2b9a4bec5802545ecb0251d9
+24 passed (38.3s)

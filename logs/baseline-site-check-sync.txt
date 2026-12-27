@@ -1,0 +1,5 @@
+[2026-12-27T13:47:39.9518424+07:00] npm --prefix site run check:sync
+> check:sync
+> node scripts/check-sync.mjs
+check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.
+exit=0 elapsed=2s

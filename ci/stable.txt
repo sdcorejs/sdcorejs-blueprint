@@ -1,0 +1,82 @@
+6f57a67f4a9ed0b9477f52a814c79bb3d86c3b23
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52068972102/job/160999153841
+stable success
+26.04.1
+node: v24.19.0
+npm: 11.17.0
+ℹ tests 20
+ℹ pass 20
+ℹ fail 0
+ℹ skipped 0
+├── @angular/animations@22.3.4
+├── @angular/build@22.3.2
+├── @angular/cdk@22.3.5
+├── @angular/cli@22.3.2
+├── @angular/common@22.3.4
+├── @angular/compiler-cli@22.3.4
+├── @angular/compiler@22.3.4
+├── @angular/core@22.3.4
+├── @angular/forms@22.3.4
+├── @angular/material-date-fns-adapter@22.3.5
+├── @angular/material@22.3.5
+├── @angular/platform-browser@22.3.4
+├── @angular/router@22.3.4
+├── @sdcorejs/angular@22.3.14
+├── @sdcorejs/utils@1.3.2
+├── rxjs@7.8.2
+├── typescript@6.0.3
+Verified stable install {
+manifest: 'cfd03426a3c6fff4c6e0106f2b43d0f1c749ad3674401baf36a40f23701fb696',
+lock: 'b2938a3f20983452dcbfe603df4bc58b2b9de3e767705e27becbd093fa8a35ec'
+Checked dist/consumer/browser-stats.json against browser/main-TUYZ44GG.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+Running 89 tests using 2 workers
+89 passed (49.5s)
+✔ durable writes, replay, isolation, stale versions, session expiry and safe logs (129.697949ms)
+✔ paging keeps tenant totals, literal search and stable numeric ID order (18.268305ms)
+✔ two API processes share approvals, snapshots and session revocation (1857.505363ms)
+✔ Sales author, tenant, replay, versions, stock rollback and audit (204.824844ms)
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+ℹ skipped 0
+Running 38 tests using 1 worker
+38 passed (21.9s)
+✔ same UUID in different tenants, owner, role, self-approval and history visibility (102.231298ms)
+✔ lost response and concurrent approval never double count stock, audit or versions (81.132269ms)
+✔ changed price and shortage on line two roll back stock, order and audit (52.953443ms)
+✔ an order blocked by a new price is returned, corrected and approved (153.791504ms)
+✔ an exhausted pool answers 503 for reads and writes, and a write leaves no order (3012.151857ms)
+✔ the directory says when it is cut and keeps every row of the opened order (113.08221ms)
+✔ approve and reject on the same version have exactly one winner (16.05868ms)
+✔ two different orders compete for the same stock with reverse input order (15.201046ms)
+✔ revocation while waiting for the order lock prevents a late write (20.461798ms)
+✔ policy checks role, originator, version and allowed transition independently (2.681521ms)
+✔ duplicate ORM instances are rejected even with identical version numbers (466.638619ms)
+✔ session groups expand into distinct API and UI permissions (41.910196ms)
+✔ two creates share one intent, conflicts do not leak across tenants or recreate archived rows (78.353268ms)
+✔ a rejected update tells a changed session or code from a newer version (37.196777ms)
+✔ both paging formats use the same safe filters, stable order and projection (58.912115ms)
+✔ Core scopes integer keys and audit to the verified tenant even for equal IDs (7.470389ms)
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+ℹ skipped 0
+Running 24 tests using 1 worker
+Angular served 22.3.4 Core 22.3.14 main main-TUYZ44GG.js SHA256 d65077283839eebdd9302c918049b1b08fce80b1c94f45af0bc2ac5ab54820a6 lock SHA256 b2938a3f20983452dcbfe603df4bc58b2b9de3e767705e27becbd093fa8a35ec
+24 passed (32.2s)
+"typecheck": "PASS",
+"lazyRouteBoundary": "PASS",
+"lint": {
+"cases": 31,
+check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.
+check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.
+✔ React docs and Next.js versions are covered by sync checks (79.435701ms)
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+ℹ skipped 0
+build PASS — 53 trang, 204 file code, data.js 3791 KB → site/dist
+Running 164 tests using 2 workers
+10 skipped
+154 passed (2.0m)

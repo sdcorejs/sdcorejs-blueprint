@@ -1,0 +1,10 @@
+{
+  "width": 1280,
+  "height": 720,
+  "step": 6,
+  "keyboard": "Space",
+  "focus": true,
+  "guidance": "- paragraph:\n  - strong: \"Lưu ý :\"\n  - text: Catalog đồng bộ dùng được ngay. Nếu I18nService có initialize() trả Promise, host chờ bằng provideAppInitializer trước khi tạo bảng. Báo riêng kết quả với host mặc định để kiểm tra trường hợp bản dịch đến muộn.",
+  "checklist": "- region \"Checklist bàn giao\":\n  - heading \"Checklist bàn giao\" [level=2]\n  - text: 1/9\n  - list:\n    - listitem:\n      - checkbox \"Spec nằm cạnh source hoặc integration owner rõ ràng.\"\n    - listitem:\n      - checkbox \"Test nghiệp vụ và support nằm trong module/feature, không phụ thuộc host private.\"\n    - listitem:\n      - checkbox \"E2E root chỉ giữ flow Application/xuyên module.\"\n    - listitem:\n      - checkbox \"Runner không discover nhầm spec/E2E hoặc chạy trùng ngoài chủ đích.\"\n    - listitem:\n      - checkbox \"Fixture/mock không đi vào public entry hoặc production assets.\"\n    - listitem:\n      - checkbox \"Report/coverage/auth output được ignore.\"\n    - listitem:\n      - checkbox \"Tách kết quả baseline và stable, kiểm tra đúng lock, bundle, bốn trang nạp lười và chạy liên ứng dụng trên bản build của từng bộ.\"\n    - listitem:\n      - checkbox \"Mở lạnh trên cả hai viewport, kiểm tra tên hai nút phân trang, bàn phím, lọc, sắp xếp và focus sau khi quay lại. Ghi rõ cách khởi tạo i18n.\" [checked]\n    - listitem:\n      - checkbox \"Ghi rõ suite thực sự đã chạy; code fixture/typecheck không thay bằng chứng E2E.\"\n  - paragraph:\n    - text: Lấy từ\n    - link \"angular/project-structure/testing.md · Nghiệm thu\":\n      - /url: https://github.com/sdcorejs/sdcorejs-blueprint/blob/main/angular/project-structure/testing.md#nghiệm-thu",
+  "overflow": false
+}

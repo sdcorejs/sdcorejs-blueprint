@@ -1,0 +1,22 @@
+[2026-12-27T13:30:27.9130817+07:00] npm --prefix validation/angular-foundation run check
+> check
+> node check.mjs
+exit=0 elapsed=40s
+{
+  "markdownDocuments": 18,
+  "localLinks": 147,
+  "typescriptExamples": 19,
+  "scssExamples": 3,
+  "verificationOnlyComponents": 5,
+  "typecheck": "PASS",
+  "sass": "PASS",
+  "dependencyInjection": "PASS",
+  "httpContract": "PASS",
+  "lazyRouteBoundary": "PASS",
+  "lint": {
+    "samples": 16,
+    "cases": 31,
+    "rules": 12
+  },
+  "coreUiRendering": "NOT RUN in foundation - run validation/angular-consumer separately"
+}

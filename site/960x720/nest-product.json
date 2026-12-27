@@ -1,0 +1,10 @@
+{
+  "width": 960,
+  "height": 720,
+  "step": 4,
+  "keyboard": "Space",
+  "focus": true,
+  "guidance": "- paragraph:\n  - strong: \"Lưu ý :\"\n  - text: Sau 412, lỗi mạng hoặc 5xx khi đọc bản mới chỉ cho thử lại GET. Nếu GET đầu hoặc GET thử lại trả 409, dừng đọc, giữ nháp, mời sao chép và tải lại trang. Đối chiếu dữ liệu và phiên bản trong PostgreSQL trước khi lưu lại.",
+  "checklist": "- region \"Checklist bàn giao\":\n  - heading \"Checklist bàn giao\" [level=2]\n  - text: 1/5\n  - list:\n    - listitem:\n      - checkbox \"Cùng bản ghi mở được từ hai giao diện, giữ mã và trạng thái khi chỉ cập nhật tên.\"\n    - listitem:\n      - checkbox \"Retry lệnh tạo, xung đột khi cập nhật và khi xóa, scope cũ và quyền chỉ đọc được kiểm qua HTTP.\"\n    - listitem:\n      - checkbox \"Sau PUT 412, thử đổi phiên trước GET đầu và trước lần thử lại sau 503. Cả hai GET trả 409, giao diện hướng dẫn tải lại trang và PostgreSQL giữ nguyên dữ liệu cùng phiên bản của người sửa khác.\" [checked]\n    - listitem:\n      - checkbox \"Tạo bị từ chối vì khóa tạo, mã hoặc phiên cũ trả đúng code và không ghi gì.\":\n        - text: Tạo bị từ chối vì khóa tạo, mã hoặc phiên cũ trả đúng\n        - code: code\n        - text: và không ghi gì.\n    - listitem:\n      - checkbox \"Danh sách và tổng số cùng bộ lọc, phân biệt tenant và không hiển thị bản ghi đã xóa.\"\n  - paragraph:\n    - text: Lấy từ\n    - link \"nestjs/product.md · Nghiệm thu\":\n      - /url: https://github.com/sdcorejs/sdcorejs-blueprint/blob/main/nestjs/product.md#nghiệm-thu",
+  "overflow": false
+}

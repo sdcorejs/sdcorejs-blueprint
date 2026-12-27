@@ -1,0 +1,14 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "query": "pageNumber=0&pageSize=20&filters=%5B%7B%22operator%22%3A%22OR%22%2C%22data%22%3A%5B%7B%22field%22%3A%22code%22%2C%22operator%22%3A%22CONTAIN%22%2C%22data%22%3A%2229%22%7D%2C%7B%22field%22%3A%22name%22%2C%22operator%22%3A%22CONTAIN%22%2C%22data%22%3A%2229%22%7D%5D%7D%5D&orders=%5B%7B%22field%22%3A%22code%22%2C%22direction%22%3A%22ASC%22%7D%5D",
+  "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product\n  - text: \"Chi tiết sản phẩm #ALPHA-29\"\n  - link \"Cập nhật\":\n    - /url: /alpha/product/29/update\n- text: Thông tin chung Tên sản phẩm alpha product 29 Trạng thái active\n- status\n- alert",
+  "focus": {
+    "tag": "BODY",
+    "label": null,
+    "text": "HomeAlphaĐơn hàngBetaQuay lạiChi tiết sản phẩ"
+  },
+  "names": []
+}

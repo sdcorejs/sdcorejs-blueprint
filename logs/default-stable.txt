@@ -1,0 +1,14 @@
+[2026-12-27T13:10:53.5254631+07:00] npm --prefix validation/angular-consumer run test:e2e -- -g cold Product
+> test:e2e
+> playwright test -g cold Product
+Running 2 tests using 2 workers
+  x  2 [mdm-chromium] › src\modules\mdm\features\product\e2e\specs\responsive.e2e-spec.ts:4:1 › cold Product list names both page controls and restores a filtered sort with focus (6.4s)
+  x  1 [mdm-mobile] › src\modules\mdm\features\product\e2e\specs\responsive.e2e-spec.ts:4:1 › cold Product list names both page controls and restores a filtered sort with focus (6.7s)
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByRole('button', { name: 'Trang trước', exact: true })
+    Expected: visible
+    Error: expect(locator).toBeVisible() failed
+    Locator: getByRole('button', { name: 'Trang trước', exact: true })
+    Expected: visible
+  2 failed
+exit=1 elapsed=14s

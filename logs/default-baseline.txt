@@ -1,0 +1,8 @@
+[2026-12-27T12:59:43.8830151+07:00] npm --prefix validation/angular-consumer run test:e2e -- -g cold Product
+> test:e2e
+> playwright test -g cold Product
+Running 2 tests using 2 workers
+  ok 2 [mdm-chromium] › src\modules\mdm\features\product\e2e\specs\responsive.e2e-spec.ts:4:1 › cold Product list names both page controls and restores a filtered sort with focus (4.7s)
+  ok 1 [mdm-mobile] › src\modules\mdm\features\product\e2e\specs\responsive.e2e-spec.ts:4:1 › cold Product list names both page controls and restores a filtered sort with focus (5.5s)
+  2 passed (7.4s)
+exit=0 elapsed=9s

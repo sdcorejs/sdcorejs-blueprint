@@ -1,0 +1,135 @@
+{
+  "blueprint": "6f57a67f4a9ed0b9477f52a814c79bb3d86c3b23",
+  "platform": "win32",
+  "arch": "x64",
+  "windows": "10.0.26200",
+  "node": "v24.19.0",
+  "npm": "11.20.0",
+  "apps": {
+    "angular-consumer": {
+      "manifestSHA256": "cfd03426a3c6fff4c6e0106f2b43d0f1c749ad3674401baf36a40f23701fb696",
+      "lockSHA256": "b2938a3f20983452dcbfe603df4bc58b2b9de3e767705e27becbd093fa8a35ec",
+      "installed": {
+        "@angular/animations": "22.3.4",
+        "@angular/cdk": "22.3.5",
+        "@angular/common": "22.3.4",
+        "@angular/compiler": "22.3.4",
+        "@angular/core": "22.3.4",
+        "@angular/forms": "22.3.4",
+        "@angular/material": "22.3.5",
+        "@angular/material-date-fns-adapter": "22.3.5",
+        "@angular/platform-browser": "22.3.4",
+        "@angular/router": "22.3.4",
+        "@sdcorejs/angular": "22.3.14",
+        "@sdcorejs/utils": "1.3.2",
+        "rxjs": "7.8.2",
+        "tslib": "2.9.1",
+        "date-fns": "4.4.0",
+        "@angular/build": "22.3.2",
+        "@angular/cli": "22.3.2",
+        "@angular/compiler-cli": "22.3.4",
+        "@playwright/test": "1.63.0",
+        "@types/node": "24.19.5",
+        "@vitest/browser-playwright": "4.1.12",
+        "typescript": "6.0.3",
+        "vitest": "4.1.12"
+      }
+    },
+    "nestjs-consumer": {
+      "manifestSHA256": "76b995536ed7c235496daa3f72240f90abb824d5ce5cafb9003663d5c36b067d",
+      "lockSHA256": "fd86b10c3e763b132ad440d57f17f49f8ce67d5fa07603d2321f1afa15b219b8",
+      "installed": {
+        "@nestjs/common": "11.2.8",
+        "@nestjs/core": "11.2.8",
+        "@nestjs/platform-express": "11.2.8",
+        "@nestjs/typeorm": "11.0.3",
+        "@sdcorejs/nestjs": "1.4.1",
+        "pg": "8.23.1",
+        "reflect-metadata": "0.2.2",
+        "rxjs": "7.8.2",
+        "typeorm": "0.3.31",
+        "zod": "4.6.7",
+        "@playwright/test": "1.63.0",
+        "@types/express": "5.0.6",
+        "@types/node": "24.19.5",
+        "@typescript-eslint/parser": "8.76.0",
+        "embedded-postgres": "17.12.0-beta.19",
+        "eslint": "10.17.0",
+        "semver": "7.8.6",
+        "typescript": "5.9.3"
+      }
+    },
+    "angular-foundation": {
+      "manifestSHA256": "a73310a4c3cb44246ddf8ec0d3e00e9dbc2ed96204887b7b989af96b936f6451",
+      "lockSHA256": "9825c3066d4b9569779477ca766c48b9049287efc86fa51790320fb0ea571ba1",
+      "installed": {
+        "@angular/common": "22.1.6",
+        "@angular/compiler": "22.1.6",
+        "@angular/core": "22.1.6",
+        "@angular/platform-browser": "22.1.6",
+        "@angular/router": "22.1.6",
+        "@sdcorejs/utils": "1.2.5",
+        "angular-eslint": "22.9.0",
+        "eslint": "10.17.0",
+        "rxjs": "7.8.2",
+        "sass": "1.105.2",
+        "tslib": "2.8.1",
+        "typescript": "6.0.3",
+        "typescript-eslint": "8.77.0"
+      }
+    },
+    "nextjs-consumer": {
+      "manifestSHA256": "4589f88eed20c5475338b0c5a5783e029997d61d2106cb6d613e035ba30d56c2",
+      "lockSHA256": "f0677b79d5cf54c367c1277c204224b2d21058c5b0ec7ecadd54aa226741f89f",
+      "installed": {
+        "@sdcorejs/utils": "1.2.5",
+        "next": "16.5.1",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "server-only": "0.0.1",
+        "@playwright/test": "1.63.0",
+        "@types/node": "24.10.1",
+        "@types/react": "19.3.4",
+        "@types/react-dom": "19.3.0",
+        "typescript": "6.0.3"
+      }
+    },
+    "site": {
+      "manifestSHA256": "b6901f42ea05006fb64b1799c017b8600f6aba587a0467a9d3dbd54c9180a566",
+      "lockSHA256": "04273a8b08a272a5ad4f46f85367b06beaae1c3ce73387cbc543d510e13fe8c7",
+      "installed": {
+        "@fontsource/be-vietnam-pro": "5.3.0",
+        "@fontsource/jetbrains-mono": "5.3.0",
+        "@playwright/test": "1.63.0",
+        "github-slugger": "2.0.0",
+        "shiki": "4.5.0"
+      }
+    }
+  },
+  "browser": [
+    {
+      "name": "chromium",
+      "revision": "1260",
+      "installByDefault": true,
+      "browserVersion": "161.0.8219.4",
+      "title": "Chrome for Testing"
+    },
+    {
+      "name": "chromium-headless-shell",
+      "revision": "1260",
+      "installByDefault": true,
+      "browserVersion": "161.0.8219.4",
+      "title": "Chrome Headless Shell"
+    }
+  ],
+  "publicAPI": {
+    "entry": "@sdcorejs/angular/i18n",
+    "initialize": "initialize(): Promise<void>"
+  },
+  "bundle": {
+    "stats": "browser-stats.json",
+    "statsSHA256": "4676dccfd9ea289db31699108c6ed5e2dfd6d3e84a0a3365b8a14212094dba13",
+    "main": "main-TUYZ44GG.js",
+    "sha256": "d65077283839eebdd9302c918049b1b08fce80b1c94f45af0bc2ac5ab54820a6"
+  }
+}

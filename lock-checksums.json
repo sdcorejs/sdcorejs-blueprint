@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    "original": "ad5500a4593f5d7226ad5f684048e2e5d3005efb2b9a4bec5802545ecb0251d9",
+    "published": "f44427a01f155d513e4bd78f7fb183f2fe67e9760a1ad1b75dc22d327f4f139d",
+    "verifiedAfterRestoringOnePublicMetadataValue": true
+  },
+  "stable": {
+    "original": "b2938a3f20983452dcbfe603df4bc58b2b9de3e767705e27becbd093fa8a35ec",
+    "published": "6c66923d91c7586f839f0b0ba3f45a996b1c84f4a23d15f908fbd289a6282c8e",
+    "verifiedAfterRestoringOnePublicMetadataValue": true
+  },
+  "ci": {
+    "original": "b2938a3f20983452dcbfe603df4bc58b2b9de3e767705e27becbd093fa8a35ec",
+    "published": "6c66923d91c7586f839f0b0ba3f45a996b1c84f4a23d15f908fbd289a6282c8e",
+    "verifiedAfterRestoringOnePublicMetadataValue": true
+  }
+}

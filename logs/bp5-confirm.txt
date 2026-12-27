@@ -1,0 +1,11 @@
+[2026-12-27T13:51:10.7050065+07:00] npm --prefix site run test:e2e -- --project=mobile --grep BP-05 bp-routes --repeat-each=5 --retries=0
+> test:e2e
+> playwright test --project=mobile --grep BP-05 bp-routes --repeat-each=5 --retries=0
+Running 5 tests using 5 workers
+  ok 2 [mobile] › e2e\site.spec.mjs:96:3 › BP-05 bp-routes: deep link, không cuộn ngang, contrast (1.9s)
+  ok 1 [mobile] › e2e\site.spec.mjs:96:3 › BP-05 bp-routes: deep link, không cuộn ngang, contrast (1.8s)
+  ok 3 [mobile] › e2e\site.spec.mjs:96:3 › BP-05 bp-routes: deep link, không cuộn ngang, contrast (1.9s)
+  ok 5 [mobile] › e2e\site.spec.mjs:96:3 › BP-05 bp-routes: deep link, không cuộn ngang, contrast (2.0s)
+  ok 4 [mobile] › e2e\site.spec.mjs:96:3 › BP-05 bp-routes: deep link, không cuộn ngang, contrast (2.0s)
+  5 passed (13.9s)
+exit=0 elapsed=21s

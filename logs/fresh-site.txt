@@ -1,0 +1,2 @@
+[2026-12-27T13:44:28.6086214+07:00] npm ci --prefix site --include=optional
+exit=0 elapsed=24s

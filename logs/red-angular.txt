@@ -1,0 +1,15 @@
+> test:e2e
+> playwright test -g comparison GET 409
+Running 2 tests using 2 workers
+  x  1 [mdm-chromium] › src\modules\mdm\features\product\e2e\specs\save-outcome.e2e-spec.ts:122:3 › update: comparison GET 409 on retry ends reads until reload (7.5s)
+  x  2 [mdm-chromium] › src\modules\mdm\features\product\e2e\specs\save-outcome.e2e-spec.ts:122:3 › update: comparison GET 409 after 412 ends reads until reload (7.5s)
+    Error: expect(locator).toContainText(expected) failed
+    Locator: getByRole('alert')
+    Expected substring: "Sao chép nội dung cần giữ rồi tải lại trang"
+    Received string:    "Chưa tải được phiên bản mới. Bản nháp vẫn được giữ lại."
+    Error: expect(locator).toContainText(expected) failed
+    Locator: getByRole('alert')
+    Expected substring: "Sao chép nội dung cần giữ rồi tải lại trang"
+    Received string:    "Chưa tải được phiên bản mới. Bản nháp vẫn được giữ lại."
+  2 failed
+exit=1 (expected before fix)

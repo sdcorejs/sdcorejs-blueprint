@@ -1,0 +1,56 @@
+[2026-12-27T13:46:58.2669597+07:00] npm --prefix validation/nestjs-consumer run check
+> check
+> npm run build && npm run lint && node --test test/*.test.mjs
+> build
+> node extract.mjs && tsc -p tsconfig.json
+✔ migration is repeatable and Core keeps concurrent request identities separate (15674.7615ms)
+✔ a product with no inventory row is listed with zero availability and cannot be submitted (80.6109ms)
+✔ strict runtime DTO, current prices, content type, size and stale tab (239.6723ms)
+✔ same UUID in different tenants, owner, role, self-approval and history visibility (230.4084ms)
+✔ lost response and concurrent approval never double count stock, audit or versions (172.2808ms)
+✔ changed price and shortage on line two roll back stock, order and audit (90.3877ms)
+✔ an order blocked by a new price is returned, corrected and approved (222.0617ms)
+✔ a stock lock timeout answers 503 with nothing written and the same command then succeeds (3091.7797ms)
+✔ an exhausted pool answers 503 for reads and writes, and a write leaves no order (3066.3696ms)
+✔ the directory says when it is cut and keeps every row of the opened order (260.2655ms)
+✔ approve and reject on the same version have exactly one winner (63.3623ms)
+✔ two different orders compete for the same stock with reverse input order (48.2885ms)
+✔ revocation while waiting for the order lock prevents a late write (74.764ms)
+✔ an audit failure rolls back stock and returns only a safe reference (74.0271ms)
+✔ module imports are constrained in both directions, including aliases and re-exports (818.6094ms)
+✔ the published src tree lists all and only compiled TypeScript sources (14.5178ms)
+✔ an unpatched finding still requires review (2.8883ms)
+✔ reject mismatched, stale, partial or suppressed inventory (2.1379ms)
+✔ config stops on invalid input without leaking the supplied value, migration command is repeatable (15730.6149ms)
+✔ a process that cannot start reports the field or driver code, never the value (2388.3968ms)
+✔ failure keeps the position and drops messages that can quote input (10.5094ms)
+✔ only errors raised before a commit count as busy (35.0517ms)
+✔ liveness ignores the database, readiness needs a connection and every migration (3985.1226ms)
+✔ receipts from the previous release get an age and only expired ones are pruned (771.8499ms)
+✔ policy checks role, originator, version and allowed transition independently (10.449ms)
+✔ outbox failure rolls back all writes and retry of an approval emits exactly one event (130.6503ms)
+✔ HTTP failure then two concurrent workers deliver the same event ID to a loopback receiver (43.9014ms)
+✔ expired lease cannot acknowledge another claim and five attempts stop automatic retries (85.3736ms)
+✔ installed consumer has one compatible dependency tree (124.6218ms)
+✔ contract mirrors are discovered statically and no consumer code executes (1186.4377ms)
+✔ duplicate ORM instances are rejected even with identical version numbers (641.0693ms)
+✔ upgrade preserves old prices and stock, assigns codes and supports repeated migration (15369.7138ms)
+✔ session groups expand into distinct API and UI permissions (355.7387ms)
+✔ permissions are independent of Sales and bound to the current view (210.9698ms)
+✔ two creates share one intent, conflicts do not leak across tenants or recreate archived rows (273.2485ms)
+✔ a rejected create names its cause and stores nothing (127.2597ms)
+✔ a rejected update tells a changed session or code from a newer version (149.2369ms)
+✔ both paging formats use the same safe filters, stable order and projection (245.5653ms)
+✔ favorites belong to an actor, retired products leave Sales, unpriced ones are never sold (158.6855ms)
+✔ archive requires write access and zero stock, and rechecks stock at commit time (79.0365ms)
+✔ Core scopes integer keys and audit to the verified tenant even for equal IDs (18.6594ms)
+✔ required audit and create receipt commit atomically and retry uses the original intent (60.8636ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40004.5983
+exit=0 elapsed=68s

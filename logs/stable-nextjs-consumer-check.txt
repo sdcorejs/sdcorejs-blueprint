@@ -1,0 +1,25 @@
+[2026-12-27T13:55:23.4176100+07:00] npm --prefix validation/nextjs-consumer run check
+> check
+> node --test ../product-api/api.test.mjs ../product-api/sales.test.mjs ../product-api/cluster.test.mjs && npm run build && npm run test:e2e
+✔ durable writes, replay, isolation, stale versions, session expiry and safe logs (4096.3833ms)
+✔ paging keeps tenant totals, literal search and stable numeric ID order (37.8693ms)
+✔ two API processes share approvals, snapshots and session revocation (6809.5356ms)
+ℹ Loopback · 2 API processes · 12 clients · 120 reads/replays · p50 15.7 ms · p95 41.4 ms
+✔ Sales author, tenant, replay, versions, stock rollback and audit (1015.6431ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7121.8565
+> build
+> npm run prepare:source && node build.mjs
+> prepare:source
+> node ../extract-react.mjs next
+> test:e2e
+> playwright test
+Running 38 tests using 1 worker
+  38 passed (57.4s)
+exit=0 elapsed=175s

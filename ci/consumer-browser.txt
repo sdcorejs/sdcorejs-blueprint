@@ -1,0 +1,7 @@
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52068972102/job/160999153842
+Ubuntu
+26.04.1
+Downloading Chrome for Testing 153.0.8010.12 (playwright chromium v1243)
+Downloading Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243)
+Test Files  8 passed (8)
+Tests  16 passed (16)

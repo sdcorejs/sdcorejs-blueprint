@@ -1,0 +1,21 @@
+> test:e2e
+> playwright test -g 101 (get409|retry409)
+Running 4 tests using 1 worker
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  getByRole('button', { name: 'Thử tải lại phiên bản mới' })
+    Expected: 0
+    Received: 1
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  getByRole('button', { name: 'Thử tải lại phiên bản mới' })
+    Expected: 0
+    Received: 1
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  getByRole('button', { name: 'Thử tải lại phiên bản mới' })
+    Expected: 0
+    Received: 1
+    Error: expect(locator).toHaveCount(expected) failed
+    Locator:  getByRole('button', { name: 'Thử tải lại phiên bản mới' })
+    Expected: 0
+    Received: 1
+  4 failed
+exit=1 (expected before fix)

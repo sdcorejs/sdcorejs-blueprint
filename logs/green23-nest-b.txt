@@ -1,0 +1,6 @@
+[2026-12-27T12:59:52.6913513+07:00] npm --prefix validation/nestjs-consumer run test:e2e -- -g Product 101
+> test:e2e
+> playwright test -g Product 101
+Running 12 tests using 1 worker
+  12 passed (2.0m)
+exit=0 elapsed=124s

@@ -1,0 +1,16 @@
+6f57a67f4a9ed0b9477f52a814c79bb3d86c3b23
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52068972102/job/160999153950
+site success
+26.04.1
+node: v24.19.0
+npm: 11.17.0
+check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.
+✔ React docs and Next.js versions are covered by sync checks (95.402767ms)
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+ℹ skipped 0
+build PASS — 53 trang, 204 file code, data.js 3791 KB → site/dist
+Running 164 tests using 2 workers
+10 skipped
+154 passed (2.3m)

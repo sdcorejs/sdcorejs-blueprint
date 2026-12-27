@@ -1,0 +1,40 @@
+{
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "query": "pageNumber=0&pageSize=20&filters=%5B%7B%22operator%22%3A%22OR%22%2C%22data%22%3A%5B%7B%22field%22%3A%22code%22%2C%22operator%22%3A%22CONTAIN%22%2C%22data%22%3A%2229%22%7D%2C%7B%22field%22%3A%22name%22%2C%22operator%22%3A%22CONTAIN%22%2C%22data%22%3A%2229%22%7D%5D%7D%5D&orders=%5B%5D",
+  "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- text: Danh sách sản phẩm\n- link \"Tạo mới\":\n  - /url: /alpha/product/create\n- link \"Tài liệu module\":\n  - /url: /assets/alpha/documents/consumer.txt\n- search \"Tìm kiếm\":\n  - textbox \"Tìm kiếm\":\n    - /placeholder: Tìm theo mã hoặc tên sản phẩm\n    - text: \"29\"\n  - button \"Xóa từ khóa tìm kiếm\"\n- table:\n  - rowgroup:\n    - row \"Mã sản phẩm Tên sản phẩm Trạng thái\":\n      - columnheader \"Mã sản phẩm\":\n        - button \"Mã sản phẩm\"\n      - columnheader \"Tên sản phẩm\":\n        - button \"Tên sản phẩm\"\n      - columnheader \"Trạng thái\":\n        - button \"Trạng thái\"\n  - rowgroup:\n    - row \"ALPHA-29 alpha product 29 active\":\n      - cell \"ALPHA-29\":\n        - link \"ALPHA-29\":\n          - /url: /alpha/product/29\n      - cell \"alpha product 29\"\n      - cell \"active\"\n    - row:\n      - cell\n- button\n- status\n- alert",
+  "focus": {
+    "tag": "INPUT",
+    "label": "Tìm kiếm",
+    "text": ""
+  },
+  "names": [
+    {
+      "ariaLabel": "Xóa từ khóa tìm kiếm",
+      "labelledBy": null,
+      "title": null
+    },
+    {
+      "ariaLabel": null,
+      "labelledBy": null,
+      "title": null
+    },
+    {
+      "ariaLabel": null,
+      "labelledBy": null,
+      "title": null
+    },
+    {
+      "ariaLabel": null,
+      "labelledBy": null,
+      "title": null
+    },
+    {
+      "ariaLabel": null,
+      "labelledBy": null,
+      "title": null
+    }
+  ]
+}

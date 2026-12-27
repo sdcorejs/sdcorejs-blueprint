@@ -1,0 +1,12 @@
+{
+  "head": "6f57a67f4a9ed0b9477f52a814c79bb3d86c3b23",
+  "stableLockGeneratedAt": "6f57a67f4a9ed0b9477f52a814c79bb3d86c3b23",
+  "variants": [
+    "validation/angular-consumer/package.json",
+    "validation/angular-consumer/package-lock.json"
+  ],
+  "tracked": 264,
+  "matched": 262,
+  "stableMatchesDefaultControl": true,
+  "baselineMatchesOriginal": true
+}

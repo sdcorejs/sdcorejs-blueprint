@@ -1,0 +1,182 @@
+{
+  "initial-baseline-site": [
+    "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.",
+    "ℹ tests 25",
+    "ℹ pass 25",
+    "ℹ fail 0",
+    "ℹ skipped 0",
+    "build PASS — 53 trang, 204 file code, data.js 3791 KB → site\\dist",
+    "1 flaky",
+    "10 skipped",
+    "153 passed (2.3m)",
+    "exit=0 elapsed=180s"
+  ],
+  "bp5-confirm": [
+    "5 passed (13.9s)",
+    "exit=0 elapsed=21s"
+  ],
+  "green23-unit": [
+    "Tests  16 passed (16)",
+    "exit=0 elapsed=73s"
+  ],
+  "green23-angular": [
+    "7 passed (6.8s)",
+    "exit=0 elapsed=12s"
+  ],
+  "green23-nest": [
+    "1 failed",
+    "11 passed (1.3m)",
+    "exit=1 elapsed=80s"
+  ],
+  "green23-nest-b": [
+    "12 passed (2.0m)",
+    "exit=0 elapsed=124s"
+  ],
+  "red-unit": [
+    "Tests  2 failed | 14 passed (16)",
+    "exit=1 (expected before fix)"
+  ],
+  "red-angular": [
+    "2 failed",
+    "exit=1 (expected before fix)"
+  ],
+  "red-nest": [
+    "4 failed",
+    "exit=1 (expected before fix)"
+  ],
+  "red-stats": [
+    "ℹ tests 15",
+    "ℹ pass 6",
+    "ℹ fail 9",
+    "ℹ skipped 0",
+    "exit=1 (expected before fix)"
+  ],
+  "default-baseline": [
+    "2 passed (7.4s)",
+    "exit=0 elapsed=9s"
+  ],
+  "default-stable": [
+    "2 failed",
+    "exit=1 elapsed=14s"
+  ],
+  "default-stable-build": [
+    "exit=1 elapsed=110s"
+  ],
+  "final-matrix": [
+    "ℹ tests 20",
+    "ℹ pass 20",
+    "ℹ fail 0",
+    "ℹ skipped 0",
+    "exit=0 elapsed=9s"
+  ],
+  "screens": [
+    "exit=0"
+  ],
+  "setup-stable": [
+    "exit=0 elapsed=396s"
+  ],
+  "site-evidence-build": [
+    "build PASS — 53 trang, 204 file code, data.js 3791 KB → site\\dist",
+    "exit=0 elapsed=15s"
+  ],
+  "fresh-nextjs-consumer": [
+    "exit=0 elapsed=269s"
+  ],
+  "fresh-nestjs-consumer": [
+    "exit=0 elapsed=62s"
+  ],
+  "fresh-angular-foundation": [
+    "exit=0 elapsed=119s"
+  ],
+  "fresh-site": [
+    "exit=0 elapsed=24s"
+  ],
+  "baseline-angular-foundation-check": [
+    "exit=0 elapsed=40s"
+  ],
+  "baseline-angular-consumer-check": [
+    "Tests  16 passed (16)",
+    "Checked dist/consumer/stats.json against browser/main-R7JCJAX2.js",
+    "89 passed (1.5m)",
+    "exit=0 elapsed=652s"
+  ],
+  "baseline-nextjs-consumer-check": [
+    "ℹ tests 4",
+    "ℹ pass 4",
+    "ℹ fail 0",
+    "ℹ skipped 0",
+    "38 passed (37.3s)",
+    "exit=0 elapsed=105s"
+  ],
+  "baseline-nestjs-consumer-check": [
+    "ℹ tests 42",
+    "ℹ pass 42",
+    "ℹ fail 0",
+    "ℹ skipped 0",
+    "exit=0 elapsed=93s"
+  ],
+  "baseline-nestjs-consumer-test-e2e": [
+    "Angular served 22.1.6 Core 22.3.1 main main-R7JCJAX2.js SHA256 0fd2791495485d21375f238c931f58fbff93bb905dceb98d0455d7e5041db6ac lock SHA256 ad5500a4593f5d7226ad5f684048e2e5d3005efb2b9a4bec5802545ecb0251d9",
+    "24 passed (2.3m)",
+    "exit=0 elapsed=141s"
+  ],
+  "baseline-site-check-sync": [
+    "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.",
+    "exit=0 elapsed=2s"
+  ],
+  "baseline-site-check": [
+    "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.",
+    "ℹ tests 25",
+    "ℹ pass 25",
+    "ℹ fail 0",
+    "ℹ skipped 0",
+    "build PASS — 53 trang, 204 file code, data.js 3791 KB → site\\dist",
+    "10 skipped",
+    "154 passed (1.7m)",
+    "exit=0 elapsed=144s"
+  ],
+  "stable-angular-foundation-check": [
+    "exit=0 elapsed=12s"
+  ],
+  "stable-angular-consumer-check": [
+    "Tests  16 passed (16)",
+    "Checked dist/consumer/browser-stats.json against browser/main-TUYZ44GG.js",
+    "89 passed (1.4m)",
+    "exit=0 elapsed=435s"
+  ],
+  "stable-nextjs-consumer-check": [
+    "ℹ tests 4",
+    "ℹ pass 4",
+    "ℹ fail 0",
+    "ℹ skipped 0",
+    "38 passed (57.4s)",
+    "exit=0 elapsed=175s"
+  ],
+  "stable-nestjs-consumer-check": [
+    "ℹ tests 42",
+    "ℹ pass 42",
+    "ℹ fail 0",
+    "ℹ skipped 0",
+    "exit=0 elapsed=68s"
+  ],
+  "stable-nestjs-consumer-test-e2e": [
+    "Angular served 22.3.4 Core 22.3.14 main main-TUYZ44GG.js SHA256 d65077283839eebdd9302c918049b1b08fce80b1c94f45af0bc2ac5ab54820a6 lock SHA256 b2938a3f20983452dcbfe603df4bc58b2b9de3e767705e27becbd093fa8a35ec",
+    "24 passed (2.0m)",
+    "exit=0 elapsed=125s"
+  ],
+  "stable-site-check-sync": [
+    "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.",
+    "exit=0 elapsed=3s"
+  ],
+  "stable-site-check": [
+    "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.",
+    "ℹ tests 25",
+    "ℹ pass 25",
+    "ℹ fail 0",
+    "ℹ skipped 0",
+    "build PASS — 53 trang, 204 file code, data.js 3791 KB → site\\dist",
+    "10 skipped",
+    "154 passed (1.4m)",
+    "exit=0 elapsed=123s"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "device": "Pixel 7",
+  "id": "get409",
+  "states": [
+    {
+      "step": "draft",
+      "viewport": {
+        "width": 412,
+        "height": 839
+      },
+      "http": [],
+      "db": [
+        {
+          "name": "Táo",
+          "version": 1
+        }
+      ],
+      "form": "Táo xanh",
+      "saveEnabled": true,
+      "retryVisible": false,
+      "alert": [],
+      "focus": "INPUT",
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- link \"Quay lại\":\n  - /url: /alpha/product/101\n- text: \"Cập nhật sản phẩm #TAO\"\n- button \"Lưu\"\n- text: Thông tin chung Mã sản phẩm\n- textbox \"Mã sản phẩm\" [disabled]: TAO\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": Táo xanh\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động"
+    },
+    {
+      "step": "session",
+      "viewport": {
+        "width": 412,
+        "height": 839
+      },
+      "http": [
+        {
+          "method": "PUT",
+          "status": 412,
+          "ifMatch": "1",
+          "scope": "original"
+        },
+        {
+          "method": "GET",
+          "status": 409,
+          "scope": "original"
+        }
+      ],
+      "db": [
+        {
+          "name": "Táo đỏ",
+          "version": 2
+        }
+      ],
+      "form": "Táo xanh",
+      "saveEnabled": false,
+      "retryVisible": true,
+      "alert": [
+        "Chưa tải được phiên bản mới. Bản nháp vẫn được giữ lại."
+      ],
+      "focus": "INPUT",
+      "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- link \"Quay lại\":\n  - /url: /alpha/product/101\n- text: \"Cập nhật sản phẩm #TAO\"\n- button \"Lưu\" [disabled]\n- text: Thông tin chung Mã sản phẩm\n- textbox \"Mã sản phẩm\" [disabled]: TAO\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": Táo xanh\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- alert: Chưa tải được phiên bản mới. Bản nháp vẫn được giữ lại.\n- button \"Thử tải lại phiên bản mới\""
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[2026-12-27T13:30:13.5038742+07:00] npm --prefix validation/angular-matrix test
+> test
+> node --test registry.test.mjs ../angular-consumer/scripts/check-bundle.test.mjs
+✔ current stats.json (248.7476ms)
+✔ stale stats.json (281.0879ms)
+✔ current browser-stats.json (263.0785ms)
+✔ stale browser-stats.json (350.1166ms)
+✔ missing stats (263.9743ms)
+✔ two possible sources (181.2681ms)
+✔ invalid JSON (236.5436ms)
+✔ missing public graph (407.8429ms)
+✔ malformed input (288.0996ms)
+✔ missing imports (238.4333ms)
+✔ origin mismatch (259.0881ms)
+✔ missing page (369.5981ms)
+✔ broken static edge (315.8486ms)
+✔ eager module (718.394ms)
+✔ test (393.8396ms)
+✔ JIT (690.8173ms)
+✔ published fixture Angular 22.1.6 / Core 22.3.1 (8.2136ms)
+✔ published fixture Angular 22.3.4 / Core 22.3.14 (1.406ms)
+✔ ignore prereleases, reject deprecated packages, incompatible engines and peers (2.3945ms)
+✔ missing metadata and an incomplete adapter peer contract fail closed (1.5417ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5801.6553
+exit=0 elapsed=9s

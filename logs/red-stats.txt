@@ -1,0 +1,35 @@
+✔ current stats.json (248.2449ms)
+✖ stale stats.json (75.3709ms)
+✖ current browser-stats.json (78.6238ms)
+✖ stale browser-stats.json (67.1211ms)
+✖ missing stats (67.9211ms)
+✖ two possible sources (85.3657ms)
+✖ invalid JSON (99.7743ms)
+✖ missing public graph (95.1569ms)
+✖ missing imports (110.2165ms)
+✖ origin mismatch (88.3402ms)
+✔ missing page (73.5567ms)
+✔ broken static edge (71.7488ms)
+✔ eager module (84.5667ms)
+✔ test (73.004ms)
+✔ JIT (87.2493ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 6
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1526.983
+✖ failing tests:
+✖ stale stats.json (75.3709ms)
+✖ current browser-stats.json (78.6238ms)
+    code: 'ENOENT',
+✖ stale browser-stats.json (67.1211ms)
+✖ missing stats (67.9211ms)
+✖ two possible sources (85.3657ms)
+✖ invalid JSON (99.7743ms)
+✖ missing public graph (95.1569ms)
+✖ missing imports (110.2165ms)
+✖ origin mismatch (88.3402ms)
+exit=1 (expected before fix)

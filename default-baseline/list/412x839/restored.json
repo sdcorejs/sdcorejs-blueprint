@@ -1,0 +1,45 @@
+{
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "query": "pageNumber=0&pageSize=20&filters=%5B%5D&orders=%5B%7B%22field%22%3A%22code%22%2C%22direction%22%3A%22ASC%22%7D%5D",
+  "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- text: Danh sách sản phẩm\n- link \"Tạo mới\":\n  - /url: /alpha/product/create\n- link \"Tài liệu module\":\n  - /url: /assets/alpha/documents/consumer.txt\n- search \"Tìm kiếm\":\n  - textbox \"Tìm kiếm\":\n    - /placeholder: Tìm theo mã hoặc tên sản phẩm\n- table:\n  - rowgroup:\n    - row \"Mã sản phẩm Tên sản phẩm Trạng thái\":\n      - columnheader \"Mã sản phẩm\":\n        - button \"Mã sản phẩm\"\n      - columnheader \"Tên sản phẩm\":\n        - button \"Tên sản phẩm\"\n      - columnheader \"Trạng thái\":\n        - button \"Trạng thái\"\n  - rowgroup:\n    - row \"ALPHA-10 alpha product 10 active\":\n      - cell \"ALPHA-10\":\n        - link \"ALPHA-10\":\n          - /url: /alpha/product/10\n      - cell \"alpha product 10\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-11 alpha product 11 active\":\n      - cell \"ALPHA-11\":\n        - link \"ALPHA-11\":\n          - /url: /alpha/product/11\n      - cell \"alpha product 11\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-12 alpha product 12 active\":\n      - cell \"ALPHA-12\":\n        - link \"ALPHA-12\":\n          - /url: /alpha/product/12\n      - cell \"alpha product 12\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-13 alpha product 13 active\":\n      - cell \"ALPHA-13\":\n        - link \"ALPHA-13\":\n          - /url: /alpha/product/13\n      - cell \"alpha product 13\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-14 alpha product 14 active\":\n      - cell \"ALPHA-14\":\n        - link \"ALPHA-14\":\n          - /url: /alpha/product/14\n      - cell \"alpha product 14\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-15 alpha product 15 active\":\n      - cell \"ALPHA-15\":\n        - link \"ALPHA-15\":\n          - /url: /alpha/product/15\n      - cell \"alpha product 15\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-16 alpha product 16 active\":\n      - cell \"ALPHA-16\":\n        - link \"ALPHA-16\":\n          - /url: /alpha/product/16\n      - cell \"alpha product 16\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-17 alpha product 17 active\":\n      - cell \"ALPHA-17\":\n        - link \"ALPHA-17\":\n          - /url: /alpha/product/17\n      - cell \"alpha product 17\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-18 alpha product 18 active\":\n      - cell \"ALPHA-18\":\n        - link \"ALPHA-18\":\n          - /url: /alpha/product/18\n      - cell \"alpha product 18\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-19 alpha product 19 active\":\n      - cell \"ALPHA-19\":\n        - link \"ALPHA-19\":\n          - /url: /alpha/product/19\n      - cell \"alpha product 19\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-2 alpha product 2 active\":\n      - cell \"ALPHA-2\":\n        - link \"ALPHA-2\":\n          - /url: /alpha/product/2\n      - cell \"alpha product 2\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-20 alpha product 20 active\":\n      - cell \"ALPHA-20\":\n        - link \"ALPHA-20\":\n          - /url: /alpha/product/20\n      - cell \"alpha product 20\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-21 alpha product 21 active\":\n      - cell \"ALPHA-21\":\n        - link \"ALPHA-21\":\n          - /url: /alpha/product/21\n      - cell \"alpha product 21\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-22 alpha product 22 active\":\n      - cell \"ALPHA-22\":\n        - link \"ALPHA-22\":\n          - /url: /alpha/product/22\n      - cell \"alpha product 22\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-23 alpha product 23 active\":\n      - cell \"ALPHA-23\":\n        - link \"ALPHA-23\":\n          - /url: /alpha/product/23\n      - cell \"alpha product 23\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-24 alpha product 24 active\":\n      - cell \"ALPHA-24\":\n        - link \"ALPHA-24\":\n          - /url: /alpha/product/24\n      - cell \"alpha product 24\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-25 alpha product 25 active\":\n      - cell \"ALPHA-25\":\n        - link \"ALPHA-25\":\n          - /url: /alpha/product/25\n      - cell \"alpha product 25\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-26 alpha product 26 active\":\n      - cell \"ALPHA-26\":\n        - link \"ALPHA-26\":\n          - /url: /alpha/product/26\n      - cell \"alpha product 26\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-27 alpha product 27 active\":\n      - cell \"ALPHA-27\":\n        - link \"ALPHA-27\":\n          - /url: /alpha/product/27\n      - cell \"alpha product 27\"\n      - cell \"active\"\n    - row:\n      - cell\n    - row \"ALPHA-28 alpha product 28 active\":\n      - cell \"ALPHA-28\":\n        - link \"ALPHA-28\":\n          - /url: /alpha/product/28\n      - cell \"alpha product 28\"\n      - cell \"active\"\n    - row:\n      - cell\n- button\n- group:\n  - status: 1-20/65\n  - button \"Trang trước\" [disabled]\n  - button \"Trang sau\"\n- status\n- alert",
+  "focus": {
+    "tag": "INPUT",
+    "label": "Tìm kiếm",
+    "text": ""
+  },
+  "names": [
+    {
+      "ariaLabel": null,
+      "labelledBy": null,
+      "title": null
+    },
+    {
+      "ariaLabel": null,
+      "labelledBy": null,
+      "title": null
+    },
+    {
+      "ariaLabel": null,
+      "labelledBy": null,
+      "title": null
+    },
+    {
+      "ariaLabel": null,
+      "labelledBy": null,
+      "title": null
+    },
+    {
+      "ariaLabel": "Trang trước",
+      "labelledBy": null,
+      "title": null
+    },
+    {
+      "ariaLabel": "Trang sau",
+      "labelledBy": null,
+      "title": null
+    }
+  ]
+}

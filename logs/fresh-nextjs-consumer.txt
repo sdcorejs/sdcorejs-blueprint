@@ -1,0 +1,2 @@
+[2026-12-27T13:38:57.5294645+07:00] npm ci --prefix validation/nextjs-consumer --include=optional
+exit=0 elapsed=269s

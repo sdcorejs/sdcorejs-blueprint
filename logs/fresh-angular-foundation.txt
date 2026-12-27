@@ -1,0 +1,2 @@
+[2026-12-27T13:36:58.1366283+07:00] npm ci --prefix validation/angular-foundation --include=optional
+exit=0 elapsed=119s
