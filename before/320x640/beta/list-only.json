@@ -1,0 +1,37 @@
+{
+  "path": "/beta/product",
+  "viewport": [
+    320,
+    640
+  ],
+  "width": 320,
+  "focused": null,
+  "group": {
+    "x": 209.796875,
+    "y": 56.5,
+    "width": 94.203125,
+    "height": 21,
+    "right": 304,
+    "bottom": 77.5
+  },
+  "header": {
+    "x": 0,
+    "y": 37,
+    "width": 320,
+    "height": 60,
+    "right": 320,
+    "bottom": 97
+  },
+  "links": [
+    {
+      "text": "Tài liệu module",
+      "href": "/assets/beta/documents/consumer.txt",
+      "x": 209.796875,
+      "y": 56.5,
+      "width": 94.203125,
+      "height": 21,
+      "right": 304,
+      "bottom": 77.5
+    }
+  ]
+}

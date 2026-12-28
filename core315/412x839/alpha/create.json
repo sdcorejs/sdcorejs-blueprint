@@ -1,0 +1,26 @@
+{
+  "path": "/alpha/product/create",
+  "viewport": [
+    412,
+    839
+  ],
+  "width": 412,
+  "focused": null,
+  "group": {
+    "x": 348.015625,
+    "y": 53,
+    "width": 47.984375,
+    "height": 32,
+    "right": 396,
+    "bottom": 85
+  },
+  "header": {
+    "x": 0,
+    "y": 37,
+    "width": 412,
+    "height": 64,
+    "right": 412,
+    "bottom": 101
+  },
+  "links": []
+}

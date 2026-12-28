@@ -1,0 +1,56 @@
+[
+  {
+    "id": 18069987480,
+    "name": "nestjs-image-inventory",
+    "digest": "sha256:822e927608ca228cb20117b6ad7bffbcc50a2fd459a329920d3eee2cf3044e89",
+    "size_in_bytes": 48740,
+    "expired": false,
+    "run": 52344147538,
+    "head": "3ba3c3b9c7837cf82c7d2eee35a102adcb8de96b"
+  },
+  {
+    "id": 18070991546,
+    "name": "angular-candidate-initializer",
+    "digest": "sha256:45d35887deeb12597a9bc7eff2156c5b6f223dc6a5e892dba2429399bb177ff5",
+    "size_in_bytes": 9067637,
+    "expired": false,
+    "run": 52344147505,
+    "head": "3ba3c3b9c7837cf82c7d2eee35a102adcb8de96b"
+  },
+  {
+    "id": 18070427204,
+    "name": "angular-candidate-default",
+    "digest": "sha256:b3c4647b511397e38d38e3bf51604333c0cc23a3fdc28a002cfdbaedfc0abd03",
+    "size_in_bytes": 9067760,
+    "expired": false,
+    "run": 52344147505,
+    "head": "3ba3c3b9c7837cf82c7d2eee35a102adcb8de96b"
+  },
+  {
+    "id": 18072000649,
+    "name": "angular-consumer-results",
+    "digest": "sha256:e0a2c43abcad896f6bda94a70eade5e8729e7ea961a0214413b38e23d0370be4",
+    "size_in_bytes": 1773813,
+    "expired": false,
+    "run": 52344147487,
+    "head": "3ba3c3b9c7837cf82c7d2eee35a102adcb8de96b"
+  },
+  {
+    "id": 18071470466,
+    "name": "blueprint-site-results",
+    "digest": "sha256:fe1d67ec9b115959dc6141c1b1a1bd5da4762c22d9abd3d55b4a213e156af3f7",
+    "size_in_bytes": 470422,
+    "expired": false,
+    "run": 52344147487,
+    "head": "3ba3c3b9c7837cf82c7d2eee35a102adcb8de96b"
+  },
+  {
+    "id": 18071211637,
+    "name": "angular-stable-results",
+    "digest": "sha256:86bb1e1b4bbfb9c4f3d904ad8d19f9c06e8e6b7a35efcd83a2d5dc32b641cbcf",
+    "size_in_bytes": 9122263,
+    "expired": false,
+    "run": 52344147487,
+    "head": "3ba3c3b9c7837cf82c7d2eee35a102adcb8de96b"
+  }
+]

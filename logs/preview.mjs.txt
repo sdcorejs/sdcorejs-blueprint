@@ -1,0 +1,26 @@
+# Supplemental screenshots on the production build
+
+Keep the two checkouts and evidence lab in separate directories.
+Use ../bp-header for the build under test, and core315/ in the lab for
+the optional detached control at 9e3da517797a3155238f1d43d1b5f60afca5a345
+with only the Product list template and the responsive spec from #33.
+
+The two files capture.spec.ts.txt and capture.config.cjs.txt are copies of
+the local driver and configuration. In the lab, drop the final .txt suffix
+when preparing the run. Use the public server from the checkout at
+validation/angular-consumer/scripts/serve.mjs. Copy it to preview.mjs in the
+lab, replacing ../dist/consumer/browser with
+../bp-header/validation/angular-consumer/dist/consumer/browser and replacing
+4317 with 25117. The original server stays unchanged in the checkout.
+
+Run npm ci --include=optional and npm run build from validation/angular-consumer.
+From the lab, set HEADER_PHASE to before for a clean 5c60827 template or after
+for 3ba3c3b. Run the following using the Playwright installation in the app.
+
+node ../bp-header/validation/angular-consumer/node_modules/@playwright/test/cli.js test -c capture.config.cjs
+
+For the isolated 22.3.15 control, use core315/ instead of ../bp-header/ and
+port 25118 in the copied server and Playwright settings. Resolve the fixture
+import and the test package using ./core315/ as the prefix. Use HEADER_PHASE=core315.
+The test reads only viewport geometry, accessible link text, paths and focus.
+It does not export HTTP headers or browser storage.

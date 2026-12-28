@@ -1,0 +1,176 @@
+{
+  "env": {
+    "platform": "win32",
+    "arch": "x64",
+    "os": "10.0.26200",
+    "node": "v24.19.0",
+    "npm": "11.20.0",
+    "chromium": "153.0.8010.12",
+    "playwright": "1.63.0"
+  },
+  "runs": {
+    "after-build": {
+      "command": "npm --prefix validation/angular-consumer run build",
+      "exit": 0,
+      "elapsed": "50s",
+      "results": [
+        "Checked dist/consumer/stats.json against browser/main-OHA5XYC7.js"
+      ],
+      "headerChecks": 0
+    },
+    "after-screens": {
+      "command": "Playwright supplemental capture - after",
+      "results": [
+        "24 passed (38.1s)"
+      ],
+      "headerChecks": 0
+    },
+    "baseline": {
+      "command": "npm --prefix validation/angular-consumer run check",
+      "exit": 0,
+      "elapsed": "146s",
+      "results": [
+        "Tests  16 passed (16)",
+        "Checked dist/consumer/stats.json against browser/main-OHA5XYC7.js",
+        "95 passed (54.2s)"
+      ],
+      "headerChecks": 6
+    },
+    "before-build": {
+      "command": "npm --prefix validation/angular-consumer run build",
+      "exit": -1073740791,
+      "elapsed": "52s",
+      "results": [],
+      "headerChecks": 0
+    },
+    "before-install": {
+      "command": "npm ci --prefix validation/angular-consumer --include=optional --prefer-offline",
+      "exit": 0,
+      "elapsed": "151s",
+      "results": [],
+      "headerChecks": 0
+    },
+    "before-limited": {
+      "command": "npm --prefix validation/angular-consumer run build",
+      "exit": 0,
+      "elapsed": "97s",
+      "results": [
+        "Checked dist/consumer/stats.json against browser/main-WVHPSNIQ.js"
+      ],
+      "headerChecks": 0
+    },
+    "before-one": {
+      "command": "npm --prefix validation/angular-consumer run build",
+      "exit": 127,
+      "elapsed": "61s",
+      "results": [],
+      "headerChecks": 0
+    },
+    "before-screens": {
+      "command": "Playwright supplemental capture - before",
+      "results": [
+        "24 passed (16.1s)"
+      ],
+      "headerChecks": 0
+    },
+    "before-type": {
+      "command": "npm --prefix validation/angular-consumer run check:e2e-types",
+      "exit": 0,
+      "elapsed": "6s",
+      "results": [],
+      "headerChecks": 0
+    },
+    "core315-build": {
+      "command": "npm --prefix validation/angular-consumer run build",
+      "exit": 0,
+      "elapsed": "82s",
+      "results": [
+        "Checked dist/consumer/stats.json against browser/main-R67BBXHX.js"
+      ],
+      "headerChecks": 0
+    },
+    "core315-e2e": {
+      "command": "npm --prefix validation/angular-consumer run test:e2e -- -g Product header --workers=2",
+      "exit": 0,
+      "elapsed": "9s",
+      "results": [
+        "6 passed (7.8s)"
+      ],
+      "headerChecks": 6
+    },
+    "core315-install": {
+      "command": "npm ci --prefix validation/angular-consumer --include=optional --prefer-offline",
+      "exit": 0,
+      "elapsed": "68s",
+      "results": [],
+      "headerChecks": 0
+    },
+    "core315-screens": {
+      "command": "Playwright supplemental capture - core315",
+      "results": [
+        "24 passed (19.5s)"
+      ],
+      "headerChecks": 0
+    },
+    "core315-type": {
+      "command": "npm --prefix validation/angular-consumer run check:e2e-types",
+      "exit": 0,
+      "elapsed": "6s",
+      "results": [],
+      "headerChecks": 0
+    },
+    "green": {
+      "command": "npm --prefix validation/angular-consumer run test:e2e -- -g Product header --workers=2",
+      "exit": 0,
+      "elapsed": "22s",
+      "results": [
+        "6 passed (21.0s)"
+      ],
+      "headerChecks": 6
+    },
+    "install-matrix": {
+      "command": "npm ci --prefix validation/angular-matrix --prefer-offline",
+      "exit": 0,
+      "elapsed": "4s",
+      "results": [],
+      "headerChecks": 0
+    },
+    "install-site": {
+      "command": "npm ci --prefix site --prefer-offline",
+      "exit": 0,
+      "elapsed": "74s",
+      "results": [],
+      "headerChecks": 0
+    },
+    "matrix": {
+      "command": "npm --prefix validation/angular-matrix test",
+      "exit": 0,
+      "elapsed": "3s",
+      "results": [
+        "ℹ pass 29",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "headerChecks": 0
+    },
+    "red": {
+      "command": "npm --prefix validation/angular-consumer run test:e2e -- -g Product header --workers=1",
+      "exit": 1,
+      "elapsed": "18s",
+      "results": [
+        "4 failed",
+        "2 passed (15.8s)"
+      ],
+      "headerChecks": 2
+    },
+    "site-sync": {
+      "command": "npm --prefix site run check:sync",
+      "exit": 0,
+      "elapsed": "4s",
+      "results": [
+        "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example."
+      ],
+      "headerChecks": 0
+    }
+  }
+}

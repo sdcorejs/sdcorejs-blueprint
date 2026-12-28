@@ -1,0 +1,47 @@
+{
+  "path": "/alpha/product",
+  "viewport": [
+    360,
+    800
+  ],
+  "width": 360,
+  "focused": null,
+  "group": {
+    "x": 173.6875,
+    "y": 53,
+    "width": 170.3125,
+    "height": 61,
+    "right": 344,
+    "bottom": 114
+  },
+  "header": {
+    "x": 0,
+    "y": 37,
+    "width": 360,
+    "height": 93,
+    "right": 360,
+    "bottom": 130
+  },
+  "links": [
+    {
+      "text": "Tạo mới",
+      "href": "/alpha/product/create",
+      "x": 173.6875,
+      "y": 53,
+      "width": 99.109375,
+      "height": 32,
+      "right": 272.796875,
+      "bottom": 85
+    },
+    {
+      "text": "Tài liệu module",
+      "href": "/assets/alpha/documents/consumer.txt",
+      "x": 173.6875,
+      "y": 93,
+      "width": 94.203125,
+      "height": 21,
+      "right": 267.890625,
+      "bottom": 114
+    }
+  ]
+}

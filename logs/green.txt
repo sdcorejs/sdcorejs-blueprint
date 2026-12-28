@@ -1,0 +1,11 @@
+[2026-12-29T00:07:02.4388565+07:00] npm --prefix validation/angular-consumer run test:e2e -- -g Product header --workers=2
+> playwright test -g Product header --workers=2
+Running 6 tests using 2 workers
+  ok 2 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on beta (1.9s)
+  ok 1 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on alpha (1.9s)
+  ok 3 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:105:1 › Product header keeps only module documents with list permission (804ms)
+  ok 4 [mdm-mobile] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on alpha (1.5s)
+  ok 5 [mdm-mobile] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:105:1 › Product header keeps only module documents with list permission (1.8s)
+  ok 6 [mdm-mobile] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on beta (3.4s)
+  6 passed (21.0s)
+exit=0 elapsed=22s

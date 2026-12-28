@@ -1,0 +1,7 @@
+const {devices}=require('../bp-header/validation/angular-consumer/node_modules/@playwright/test')
+module.exports={
+ testDir:__dirname,testMatch:'capture.spec.ts',testIgnore:['**/evidence/**','**/node_modules/**','**/stable/**','**/red/**','**/green/**'],
+ outputDir:'results-'+process.env.HEADER_PHASE,workers:2,retries:0,reporter:'list',use:{baseURL:'http://127.0.0.1:25117'},
+ projects:[[1280,720],[1440,900],[412,839],[390,844],[360,800],[320,640]].map(([width,height])=>({name:width+'x'+height,use:{...devices[width<600?'Pixel 7':'Desktop Chrome'],viewport:{width,height}}})),
+ webServer:{command:'node preview.mjs',url:'http://127.0.0.1:25117',reuseExistingServer:false}
+}

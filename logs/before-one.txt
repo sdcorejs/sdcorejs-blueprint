@@ -1,0 +1,5 @@
+[2026-12-29T00:02:04.6098316+07:00] npm --prefix validation/angular-consumer run build
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+fatal error: all goroutines are asleep - deadlock!
+An unhandled exception occurred: The service was stopped: write UNKNOWN
+exit=127 elapsed=61s

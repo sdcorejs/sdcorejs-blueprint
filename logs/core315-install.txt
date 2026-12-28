@@ -1,0 +1,2 @@
+[2026-12-29T00:06:53.8466611+07:00] npm ci --prefix validation/angular-consumer --include=optional --prefer-offline
+exit=0 elapsed=68s

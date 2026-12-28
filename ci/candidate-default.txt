@@ -1,0 +1,46 @@
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52344147505/job/161894795986
+Ubuntu
+26.04.1
+Image: ubuntu-26.04
+host: 'default',
+blueprint: '0f3ed5e068253d664a34a81ca2bf35dfcc0b969c',
+core: '22.3.16',
+tarball: '1e83a74ed2e2611e75be5c7babc17653a24d1f6c8f8be3fdf75c30889e60888c',
+lock: '81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680',
+main: 'de0bae07e2d78da72f9d8ee1277b6aa9979d63df4cabe2737f8479f8a14290e8'
+v24.19.0
+11.17.0
+├── @angular/build@22.3.2
+├── @angular/cdk@22.3.5
+├── @angular/cli@22.3.2
+├── @angular/core@22.3.4
+├── @angular/material@22.3.5
+├── @playwright/test@1.63.0
+├── @sdcorejs/angular@22.3.16
+├── @sdcorejs/utils@1.3.2
+├── typescript@6.0.3
+81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680  package-lock.json
+4ff5d4ce8b36463a1ca105e38ba72fe9173c020420c3f06bc73e15c3590dd2c0  package.json
+de0bae07e2d78da72f9d8ee1277b6aa9979d63df4cabe2737f8479f8a14290e8  src/main.ts
+1e83a74ed2e2611e75be5c7babc17653a24d1f6c8f8be3fdf75c30889e60888c  sdcorejs-angular-22.3.16.tgz
+Test Files  8 passed (8)
+Tests  16 passed (16)
+Checked dist/consumer/browser-stats.json against browser/main-EBWSCCB5.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+Running 105 tests using 2 workers
+✓   33 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on alpha (1.1s)
+✓   34 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on beta (1.2s)
+✓   35 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:105:1 › Product header keeps only module documents with list permission (1.3s)
+✓   91 [mdm-mobile] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on alpha (1.3s)
+✓   92 [mdm-mobile] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on beta (1.1s)
+✓   93 [mdm-mobile] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:105:1 › Product header keeps only module documents with list permission (981ms)
+105 passed (1.6m)
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+Running 24 tests using 1 worker
+Angular served 22.3.4 Core 22.3.16 main main-EBWSCCB5.js SHA256 046b147fc292542a94f41119377654ffbba7ed71a790c91c3192d2da66851691 lock SHA256 81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680
+24 passed (40.9s)
+SHA256 digest of uploaded artifact zip is b3c4647b511397e38d38e3bf51604333c0cc23a3fdc28a002cfdbaedfc0abd03

@@ -1,0 +1,4 @@
+[2026-12-29T00:00:40.3741331+07:00] npm --prefix validation/angular-consumer run build
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+memory allocation of 232932768 bytes failed
+exit=-1073740791 elapsed=52s

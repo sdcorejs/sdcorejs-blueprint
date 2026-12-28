@@ -1,0 +1,5 @@
+[2026-12-29T00:09:39.9392936+07:00] npm --prefix validation/angular-consumer run build
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+Checked dist/consumer/stats.json against browser/main-R67BBXHX.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+exit=0 elapsed=82s

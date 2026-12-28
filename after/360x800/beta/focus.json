@@ -1,0 +1,47 @@
+{
+  "path": "/beta/product",
+  "viewport": [
+    360,
+    800
+  ],
+  "width": 360,
+  "focused": "Tạo mới",
+  "group": {
+    "x": 173.6875,
+    "y": 53,
+    "width": 170.3125,
+    "height": 61,
+    "right": 344,
+    "bottom": 114
+  },
+  "header": {
+    "x": 0,
+    "y": 37,
+    "width": 360,
+    "height": 93,
+    "right": 360,
+    "bottom": 130
+  },
+  "links": [
+    {
+      "text": "Tài liệu module",
+      "href": "/assets/beta/documents/consumer.txt",
+      "x": 249.796875,
+      "y": 53,
+      "width": 94.203125,
+      "height": 21,
+      "right": 344,
+      "bottom": 74
+    },
+    {
+      "text": "Tạo mới",
+      "href": "/beta/product/create",
+      "x": 244.890625,
+      "y": 82,
+      "width": 99.109375,
+      "height": 32,
+      "right": 344,
+      "bottom": 114
+    }
+  ]
+}

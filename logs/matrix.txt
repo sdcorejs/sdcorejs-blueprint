@@ -1,0 +1,8 @@
+[2026-12-29T00:00:33.7196459+07:00] npm --prefix validation/angular-matrix test
+> node --test registry.test.mjs ../angular-consumer/scripts/check-bundle.test.mjs ../angular-consumer/scripts/core-contract.test.mjs
+ℹ tests 29
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+exit=0 elapsed=3s

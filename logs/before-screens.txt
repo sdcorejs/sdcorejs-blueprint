@@ -1,0 +1,38 @@
+Running 24 tests using 2 workers
+1440x900 alpha 1440 1424 Tạo mới 1222.6875-1321.796875 y53 | Tài liệu module 1329.796875-1424 y58.5
+  ok  1 [1440x900] › capture.spec.ts:6:6 › alpha create (1.6s)
+1280x720 alpha 1280 1264 Tạo mới 1062.6875-1161.796875 y53 | Tài liệu module 1169.796875-1264 y58.5
+  ok  2 [1280x720] › capture.spec.ts:6:6 › alpha create (2.0s)
+  ok  3 [1440x900] › capture.spec.ts:6:6 › alpha list (721ms)
+  ok  4 [1280x720] › capture.spec.ts:6:6 › alpha list (701ms)
+1280x720 beta 1280 1264 Tạo mới 1062.6875-1161.796875 y53 | Tài liệu module 1169.796875-1264 y58.5
+  ok  6 [1280x720] › capture.spec.ts:6:6 › beta create (735ms)
+1440x900 beta 1440 1424 Tạo mới 1222.6875-1321.796875 y53 | Tài liệu module 1329.796875-1424 y58.5
+  ok  5 [1440x900] › capture.spec.ts:6:6 › beta create (1.1s)
+  ok  7 [1280x720] › capture.spec.ts:6:6 › beta list (713ms)
+  ok  8 [1440x900] › capture.spec.ts:6:6 › beta list (1.1s)
+412x839 alpha 412 396 Tạo mới 198.6875-297.796875 y53 | Tài liệu module 198.6875-292.890625 y93
+  ok  9 [412x839] › capture.spec.ts:6:6 › alpha create (777ms)
+  ok 11 [412x839] › capture.spec.ts:6:6 › alpha list (741ms)
+390x844 alpha 390 374 Tạo mới 188.109375-287.21875 y53 | Tài liệu module 188.109375-282.3125 y93
+  ok 10 [390x844] › capture.spec.ts:6:6 › alpha create (854ms)
+412x839 beta 412 396 Tạo mới 198.6875-297.796875 y53 | Tài liệu module 198.6875-292.890625 y93
+  ok 12 [412x839] › capture.spec.ts:6:6 › beta create (704ms)
+  ok 13 [390x844] › capture.spec.ts:6:6 › alpha list (1.2s)
+  ok 14 [412x839] › capture.spec.ts:6:6 › beta list (1.1s)
+390x844 beta 390 374 Tạo mới 188.109375-287.21875 y53 | Tài liệu module 188.109375-282.3125 y93
+  ok 15 [390x844] › capture.spec.ts:6:6 › beta create (671ms)
+  ok 16 [390x844] › capture.spec.ts:6:6 › beta list (677ms)
+360x800 alpha 360 344 Tạo mới 173.6875-272.796875 y53 | Tài liệu module 173.6875-267.890625 y93
+  ok 17 [360x800] › capture.spec.ts:6:6 › alpha create (833ms)
+  ok 18 [360x800] › capture.spec.ts:6:6 › alpha list (768ms)
+320x640 alpha 320 304 Tạo mới 154.453125-253.5625 y53 | Tài liệu module 154.453125-248.65625 y93
+  ok 19 [320x640] › capture.spec.ts:6:6 › alpha create (841ms)
+360x800 beta 360 344 Tạo mới 173.6875-272.796875 y53 | Tài liệu module 173.6875-267.890625 y93
+  ok 20 [360x800] › capture.spec.ts:6:6 › beta create (736ms)
+  ok 21 [320x640] › capture.spec.ts:6:6 › alpha list (1.1s)
+  ok 22 [360x800] › capture.spec.ts:6:6 › beta list (661ms)
+320x640 beta 320 304 Tạo mới 154.453125-253.5625 y53 | Tài liệu module 154.453125-248.65625 y93
+  ok 23 [320x640] › capture.spec.ts:6:6 › beta create (702ms)
+  ok 24 [320x640] › capture.spec.ts:6:6 › beta list (609ms)
+  24 passed (16.1s)

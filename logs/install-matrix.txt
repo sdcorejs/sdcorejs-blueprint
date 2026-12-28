@@ -1,0 +1,2 @@
+[2026-12-29T00:00:29.3124095+07:00] npm ci --prefix validation/angular-matrix --prefer-offline
+exit=0 elapsed=4s

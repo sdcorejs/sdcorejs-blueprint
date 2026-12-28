@@ -1,0 +1,2 @@
+[2026-12-28T23:59:10.8133189+07:00] npm ci --prefix site --prefer-offline
+exit=0 elapsed=74s

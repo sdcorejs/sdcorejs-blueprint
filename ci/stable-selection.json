@@ -1,0 +1,34 @@
+{
+  "checkout": "0f3ed5e068253d664a34a81ca2bf35dfcc0b969c",
+  "verified": true,
+  "source": "https://registry.npmjs.org/",
+  "selected": {
+    "@angular/core": "22.3.4",
+    "@angular/common": "22.3.4",
+    "@angular/compiler": "22.3.4",
+    "@angular/compiler-cli": "22.3.4",
+    "@angular/forms": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@angular/platform-browser": "22.3.4",
+    "@angular/animations": "22.3.4",
+    "@sdcorejs/angular": "22.3.15",
+    "@angular/build": "22.3.2",
+    "@angular/cli": "22.3.2",
+    "@angular/material": "22.3.5",
+    "@angular/cdk": "22.3.5",
+    "@angular/material-date-fns-adapter": "22.3.5",
+    "typescript": "6.0.3",
+    "rxjs": "7.8.2",
+    "@sdcorejs/utils": "1.3.2",
+    "tslib": "2.9.1",
+    "date-fns": "4.4.0"
+  },
+  "sha256": {
+    "manifest": "4cd45c33afb38f86d998013446b7333a7992dade58a7892096707f9c61dffae0",
+    "lock": "1e1eba3bc7ef0111a0f79af7eb63d10e20191a12ec4c8cfea6376e6a9d6a77b3"
+  },
+  "runtime": {
+    "node": "24.19.0",
+    "npm": "11.17.0"
+  }
+}

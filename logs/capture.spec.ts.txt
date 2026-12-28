@@ -1,0 +1,57 @@
+import { test, expect } from '../bp-header/validation/angular-consumer/src/modules/mdm/e2e/fixtures/api.fixture'
+import { writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+const phase=process.env.HEADER_PHASE!
+for (const scope of ['alpha','beta']) for (const access of ['create','list']) {
+ test(scope+' '+access,async({page,api},info)=>{
+   if(access==='list')api.permissions=['MDM_PRODUCT_C_LIST']
+   const root='/'+scope+'/product'
+   await page.goto(root)
+   await expect(page.locator('sd-table')).toContainText(scope.toUpperCase()+'-one')
+   await page.evaluate(()=>document.fonts.ready)
+   const docs=page.getByRole('link',{name:'Tài liệu module',exact:true})
+   const create=page.getByRole('link',{name:'Tạo mới',exact:true})
+   const bar=page.locator('sd-page [headerRight]')
+   await expect(docs).toHaveAttribute('href','/assets/'+scope+'/documents/consumer.txt')
+   await expect(docs).toBeInViewport({ratio:1})
+   expect((await page.request.get((await docs.getAttribute('href'))!)).status()).toEqual(200)
+   const capture=async(step:string)=>{
+     const dir=join(process.cwd(),'evidence',phase,info.project.name,scope)
+     const stem=join(dir,step)
+     const record=await page.evaluate(()=>{
+       const box=(e:Element|null)=>{ if(!e)return null; const {x,y,width,height,right,bottom}=e.getBoundingClientRect(); return {x,y,width,height,right,bottom}}
+       const group=document.querySelector('sd-page [headerRight]')
+       return {path:location.pathname,viewport:[innerWidth,innerHeight],width:document.documentElement.scrollWidth,focused:document.activeElement?.closest('a')?.textContent?.trim()||null,group:box(group),header:box(group?.parentElement||null),links:[...(group?.querySelectorAll('a')||[])].map(a=>({text:a.textContent?.trim(),href:a.getAttribute('href'),...box(a)}))}
+     })
+     await page.screenshot({path:stem+'.png',scale:'css',animations:'disabled'})
+     await writeFile(stem+'.json',JSON.stringify(record,null,2)+'\n')
+     if(step==='actions')console.log(info.project.name,scope,record.header?.right,record.group?.right,record.links.map(l=>l.text+' '+l.x+'-'+l.right+' y'+l.y).join(' | '))
+     expect(record.width).toBeLessThanOrEqual(record.viewport[0])
+     return record
+   }
+   if(access==='list'){
+     await expect(create).toHaveCount(0); await expect(bar.getByRole('link')).toHaveCount(1)
+     await capture('list-only'); return
+   }
+   await expect(create).toHaveAttribute('href',root+'/create')
+   await expect(create).toBeInViewport({ratio:1})
+   await expect(bar.getByRole('link')).toHaveCount(2)
+   const r=await capture('actions')
+   if(phase==='before')return
+   expect(r.links.map(l=>l.text)).toEqual(['Tài liệu module','Tạo mới'])
+   const [a,b]=r.links
+   expect(b.right).toBeCloseTo(r.group!.right,0)
+   expect(b.right).toBeGreaterThanOrEqual(a.right!)
+   expect(a.right!<=b.x!||a.bottom!<=b.y!).toBeTruthy()
+   await docs.focus()
+   await expect(docs).toBeFocused()
+   await capture('documents')
+   await page.keyboard.press('Tab')
+   await expect(create).toBeFocused()
+   await capture('focus')
+   await page.keyboard.press('Enter')
+   await expect(page).toHaveURL(new RegExp(root+'/create$'))
+   await expect(page.getByRole('textbox',{name:'Tên sản phẩm',exact:true})).toBeVisible()
+   await capture('create')
+ })
+}

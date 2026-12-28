@@ -1,0 +1,480 @@
+{
+  "title": "Blueprint #32",
+  "base": "5c6082727887a14bf2c7a6c968dbc5ac0918597c",
+  "head": "3ba3c3b9c7837cf82c7d2eee35a102adcb8de96b",
+  "template": "validation/angular-consumer/src/modules/mdm/features/product/pages/list/list.component.html",
+  "test": "validation/angular-consumer/src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts",
+  "versions": {
+    "before": {
+      "checkout": "5c6082727887a14bf2c7a6c968dbc5ac0918597c",
+      "angular": "22.1.6",
+      "core": "22.3.1",
+      "playwright": "1.63.0",
+      "manifest": "58fb5965b3861fc405aed709b812816d6069a2664e45b651a3adaf4c99dc06b9",
+      "lock": "ad5500a4593f5d7226ad5f684048e2e5d3005efb2b9a4bec5802545ecb0251d9",
+      "main": "main-WVHPSNIQ.js"
+    },
+    "after": {
+      "checkout": "3ba3c3b9c7837cf82c7d2eee35a102adcb8de96b",
+      "angular": "22.1.6",
+      "core": "22.3.1",
+      "playwright": "1.63.0",
+      "manifest": "58fb5965b3861fc405aed709b812816d6069a2664e45b651a3adaf4c99dc06b9",
+      "lock": "ad5500a4593f5d7226ad5f684048e2e5d3005efb2b9a4bec5802545ecb0251d9",
+      "main": "main-OHA5XYC7.js",
+      "mainSHA256": "d0f541b13058d4a223e2137adc8865c10723008c46b10b0992374eab316ffccc",
+      "templateSHA256": "cc0588e8b61f43679ee8b25fcaa446e1a9570262a6eb78be9750217582c7da41",
+      "specSHA256": "8117f8d9fe834708835f57d85416e18218ec11a79d00c63961627f2456414787"
+    },
+    "core315": {
+      "checkout": "9e3da517797a3155238f1d43d1b5f60afca5a345",
+      "angular": "22.1.6",
+      "core": "22.3.15",
+      "playwright": "1.63.0",
+      "manifest": "9e7bf784f7b9bfe29e913ddaa7cb5edd0d9e9a90d8eca0d3e8dd504d8c801bdc",
+      "lock": "5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280",
+      "overlay": [
+        "validation/angular-consumer/src/modules/mdm/features/product/pages/list/list.component.html",
+        "validation/angular-consumer/src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts"
+      ],
+      "main": "main-R67BBXHX.js",
+      "mainSHA256": "0f8a1c7fc4c563a62e19ae0a9091fb7b3fc1fe1b1773e9f56481e27a94b68374",
+      "templateSHA256": "cc0588e8b61f43679ee8b25fcaa446e1a9570262a6eb78be9750217582c7da41",
+      "specSHA256": "8117f8d9fe834708835f57d85416e18218ec11a79d00c63961627f2456414787"
+    }
+  },
+  "metrics": [
+    {
+      "phase": "before",
+      "scope": "alpha",
+      "viewport": [
+        1440,
+        900
+      ],
+      "createRight": 1321.8,
+      "groupRight": 1424,
+      "insetFromScreen": 118.2,
+      "wrapped": false
+    },
+    {
+      "phase": "before",
+      "scope": "beta",
+      "viewport": [
+        1440,
+        900
+      ],
+      "createRight": 1321.8,
+      "groupRight": 1424,
+      "insetFromScreen": 118.2,
+      "wrapped": false
+    },
+    {
+      "phase": "before",
+      "scope": "alpha",
+      "viewport": [
+        1280,
+        720
+      ],
+      "createRight": 1161.8,
+      "groupRight": 1264,
+      "insetFromScreen": 118.2,
+      "wrapped": false
+    },
+    {
+      "phase": "before",
+      "scope": "beta",
+      "viewport": [
+        1280,
+        720
+      ],
+      "createRight": 1161.8,
+      "groupRight": 1264,
+      "insetFromScreen": 118.2,
+      "wrapped": false
+    },
+    {
+      "phase": "before",
+      "scope": "alpha",
+      "viewport": [
+        412,
+        839
+      ],
+      "createRight": 297.8,
+      "groupRight": 396,
+      "insetFromScreen": 114.2,
+      "wrapped": true
+    },
+    {
+      "phase": "before",
+      "scope": "beta",
+      "viewport": [
+        412,
+        839
+      ],
+      "createRight": 297.8,
+      "groupRight": 396,
+      "insetFromScreen": 114.2,
+      "wrapped": true
+    },
+    {
+      "phase": "before",
+      "scope": "alpha",
+      "viewport": [
+        390,
+        844
+      ],
+      "createRight": 287.22,
+      "groupRight": 374,
+      "insetFromScreen": 102.78,
+      "wrapped": true
+    },
+    {
+      "phase": "before",
+      "scope": "beta",
+      "viewport": [
+        390,
+        844
+      ],
+      "createRight": 287.22,
+      "groupRight": 374,
+      "insetFromScreen": 102.78,
+      "wrapped": true
+    },
+    {
+      "phase": "before",
+      "scope": "alpha",
+      "viewport": [
+        360,
+        800
+      ],
+      "createRight": 272.8,
+      "groupRight": 344,
+      "insetFromScreen": 87.2,
+      "wrapped": true
+    },
+    {
+      "phase": "before",
+      "scope": "beta",
+      "viewport": [
+        360,
+        800
+      ],
+      "createRight": 272.8,
+      "groupRight": 344,
+      "insetFromScreen": 87.2,
+      "wrapped": true
+    },
+    {
+      "phase": "before",
+      "scope": "alpha",
+      "viewport": [
+        320,
+        640
+      ],
+      "createRight": 253.56,
+      "groupRight": 304,
+      "insetFromScreen": 66.44,
+      "wrapped": true
+    },
+    {
+      "phase": "before",
+      "scope": "beta",
+      "viewport": [
+        320,
+        640
+      ],
+      "createRight": 253.56,
+      "groupRight": 304,
+      "insetFromScreen": 66.44,
+      "wrapped": true
+    },
+    {
+      "phase": "after",
+      "scope": "alpha",
+      "viewport": [
+        1440,
+        900
+      ],
+      "createRight": 1424,
+      "groupRight": 1424,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "after",
+      "scope": "beta",
+      "viewport": [
+        1440,
+        900
+      ],
+      "createRight": 1424,
+      "groupRight": 1424,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "after",
+      "scope": "alpha",
+      "viewport": [
+        1280,
+        720
+      ],
+      "createRight": 1264,
+      "groupRight": 1264,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "after",
+      "scope": "beta",
+      "viewport": [
+        1280,
+        720
+      ],
+      "createRight": 1264,
+      "groupRight": 1264,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "after",
+      "scope": "alpha",
+      "viewport": [
+        412,
+        839
+      ],
+      "createRight": 396,
+      "groupRight": 396,
+      "insetFromScreen": 16,
+      "wrapped": true
+    },
+    {
+      "phase": "after",
+      "scope": "beta",
+      "viewport": [
+        412,
+        839
+      ],
+      "createRight": 396,
+      "groupRight": 396,
+      "insetFromScreen": 16,
+      "wrapped": true
+    },
+    {
+      "phase": "after",
+      "scope": "alpha",
+      "viewport": [
+        390,
+        844
+      ],
+      "createRight": 374,
+      "groupRight": 374,
+      "insetFromScreen": 16,
+      "wrapped": true
+    },
+    {
+      "phase": "after",
+      "scope": "beta",
+      "viewport": [
+        390,
+        844
+      ],
+      "createRight": 374,
+      "groupRight": 374,
+      "insetFromScreen": 16,
+      "wrapped": true
+    },
+    {
+      "phase": "after",
+      "scope": "alpha",
+      "viewport": [
+        360,
+        800
+      ],
+      "createRight": 344,
+      "groupRight": 344,
+      "insetFromScreen": 16,
+      "wrapped": true
+    },
+    {
+      "phase": "after",
+      "scope": "beta",
+      "viewport": [
+        360,
+        800
+      ],
+      "createRight": 344,
+      "groupRight": 344,
+      "insetFromScreen": 16,
+      "wrapped": true
+    },
+    {
+      "phase": "after",
+      "scope": "alpha",
+      "viewport": [
+        320,
+        640
+      ],
+      "createRight": 304,
+      "groupRight": 304,
+      "insetFromScreen": 16,
+      "wrapped": true
+    },
+    {
+      "phase": "after",
+      "scope": "beta",
+      "viewport": [
+        320,
+        640
+      ],
+      "createRight": 304,
+      "groupRight": 304,
+      "insetFromScreen": 16,
+      "wrapped": true
+    },
+    {
+      "phase": "core315",
+      "scope": "alpha",
+      "viewport": [
+        1440,
+        900
+      ],
+      "createRight": 1424,
+      "groupRight": 1424,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "beta",
+      "viewport": [
+        1440,
+        900
+      ],
+      "createRight": 1424,
+      "groupRight": 1424,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "alpha",
+      "viewport": [
+        1280,
+        720
+      ],
+      "createRight": 1264,
+      "groupRight": 1264,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "beta",
+      "viewport": [
+        1280,
+        720
+      ],
+      "createRight": 1264,
+      "groupRight": 1264,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "alpha",
+      "viewport": [
+        412,
+        839
+      ],
+      "createRight": 396,
+      "groupRight": 396,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "beta",
+      "viewport": [
+        412,
+        839
+      ],
+      "createRight": 396,
+      "groupRight": 396,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "alpha",
+      "viewport": [
+        390,
+        844
+      ],
+      "createRight": 374,
+      "groupRight": 374,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "beta",
+      "viewport": [
+        390,
+        844
+      ],
+      "createRight": 374,
+      "groupRight": 374,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "alpha",
+      "viewport": [
+        360,
+        800
+      ],
+      "createRight": 344,
+      "groupRight": 344,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "beta",
+      "viewport": [
+        360,
+        800
+      ],
+      "createRight": 344,
+      "groupRight": 344,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "alpha",
+      "viewport": [
+        320,
+        640
+      ],
+      "createRight": 304,
+      "groupRight": 304,
+      "insetFromScreen": 16,
+      "wrapped": false
+    },
+    {
+      "phase": "core315",
+      "scope": "beta",
+      "viewport": [
+        320,
+        640
+      ],
+      "createRight": 304,
+      "groupRight": 304,
+      "insetFromScreen": 16,
+      "wrapped": false
+    }
+  ]
+}
