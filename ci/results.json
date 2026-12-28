@@ -4,13 +4,6 @@
   "pull_request": 33,
   "workflows": [
     {
-      "id": 52344147538,
-      "name": "NestJS architecture, Product and Sales integration",
-      "status": "in_progress",
-      "conclusion": null,
-      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52344147538"
-    },
-    {
       "id": 52344147409,
       "name": "React and Next.js Blueprint validation",
       "status": "completed",
@@ -30,144 +23,16 @@
       "status": "completed",
       "conclusion": "success",
       "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52344147487"
+    },
+    {
+      "id": 52344147538,
+      "name": "NestJS architecture, Product and Sales integration",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52344147538"
     }
   ],
   "jobs": [
-    {
-      "id": 161894796379,
-      "name": "image",
-      "status": "completed",
-      "conclusion": "success",
-      "steps": [
-        {
-          "name": "Set up job",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run actions/checkout@v4",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run actions/setup-node@v4",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run npm ci --prefix validation/nestjs-consumer --ignore-scripts",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run npm --prefix validation/nestjs-consumer run check:image -- --scan",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Post Run actions/setup-node@v4",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Post Run actions/checkout@v4",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Complete job",
-          "status": "completed",
-          "conclusion": "success"
-        }
-      ],
-      "run": 52344147538,
-      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52344147538/job/161894796379"
-    },
-    {
-      "id": 161894796820,
-      "name": "sales",
-      "status": "in_progress",
-      "conclusion": null,
-      "steps": [
-        {
-          "name": "Set up job",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run actions/checkout@v4",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run actions/setup-node@v4",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run npm ci --prefix validation/nestjs-consumer",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run npm --prefix validation/nestjs-consumer run check",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run npm ci --prefix validation/angular-consumer",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run npm ci --prefix validation/nextjs-consumer",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "name": "Run npx playwright install --with-deps chromium",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
-          "name": "Run npm --prefix validation/angular-consumer run build",
-          "status": "pending",
-          "conclusion": null
-        },
-        {
-          "name": "Run npm --prefix validation/nextjs-consumer run build",
-          "status": "pending",
-          "conclusion": null
-        },
-        {
-          "name": "Run npm --prefix validation/nestjs-consumer run test:e2e",
-          "status": "pending",
-          "conclusion": null
-        },
-        {
-          "name": "Run actions/upload-artifact@v4",
-          "status": "pending",
-          "conclusion": null
-        },
-        {
-          "name": "Post Run actions/setup-node@v4",
-          "status": "pending",
-          "conclusion": null
-        },
-        {
-          "name": "Post Run actions/checkout@v4",
-          "status": "pending",
-          "conclusion": null
-        }
-      ],
-      "run": 52344147538,
-      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52344147538/job/161894796820"
-    },
     {
       "id": 161894795978,
       "name": "nextjs-consumer",
@@ -717,6 +582,146 @@
       ],
       "run": 52344147487,
       "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52344147487/job/161894796024"
+    },
+    {
+      "id": 161894796379,
+      "name": "image",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix validation/nestjs-consumer --ignore-scripts",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm --prefix validation/nestjs-consumer run check:image -- --scan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "run": 52344147538,
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52344147538/job/161894796379"
+    },
+    {
+      "id": 161894796820,
+      "name": "sales",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix validation/nestjs-consumer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm --prefix validation/nestjs-consumer run check",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix validation/angular-consumer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci --prefix validation/nextjs-consumer",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm --prefix validation/angular-consumer run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm --prefix validation/nextjs-consumer run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm --prefix validation/nestjs-consumer run test:e2e",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "run": 52344147538,
+      "url": "https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52344147538/job/161894796820"
     }
   ]
 }

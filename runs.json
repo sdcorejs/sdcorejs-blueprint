@@ -142,6 +142,15 @@
       "results": [],
       "headerChecks": 0
     },
+    "integration": {
+      "command": "npm --prefix validation/nestjs-consumer run test:e2e",
+      "exit": 0,
+      "elapsed": "57s",
+      "results": [
+        "24 passed (56.3s)"
+      ],
+      "headerChecks": 0
+    },
     "matrix": {
       "command": "npm --prefix validation/angular-matrix test",
       "exit": 0,
@@ -151,6 +160,38 @@
         "ℹ fail 0",
         "ℹ skipped 0"
       ],
+      "headerChecks": 0
+    },
+    "nest-install": {
+      "command": "npm ci --prefix validation/nestjs-consumer --include=optional --prefer-offline",
+      "exit": 0,
+      "elapsed": "40s",
+      "results": [],
+      "headerChecks": 0
+    },
+    "nest": {
+      "command": "npm --prefix validation/nestjs-consumer run check",
+      "exit": 0,
+      "elapsed": "27s",
+      "results": [
+        "ℹ pass 42",
+        "ℹ fail 0",
+        "ℹ skipped 0"
+      ],
+      "headerChecks": 0
+    },
+    "next-build": {
+      "command": "npm --prefix validation/nextjs-consumer run build",
+      "exit": 0,
+      "elapsed": "16s",
+      "results": [],
+      "headerChecks": 0
+    },
+    "next-install": {
+      "command": "npm ci --prefix validation/nextjs-consumer --include=optional --prefer-offline",
+      "exit": 0,
+      "elapsed": "39s",
+      "results": [],
       "headerChecks": 0
     },
     "red": {

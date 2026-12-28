@@ -1,0 +1,2 @@
+[2026-12-29T00:18:52.0307662+07:00] npm --prefix validation/nextjs-consumer run build
+exit=0 elapsed=16s
