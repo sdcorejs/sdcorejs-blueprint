@@ -1,0 +1,7 @@
+{
+  "width": 390,
+  "height": 844,
+  "step": 3,
+  "guidance": "- paragraph:\n  - strong: \"Mẹo :\"\n  - text: Core 22.3.15 dùng\n  - code: filter.search\n  - text: . Khi quay lại từ chi tiết, khôi phục\n  - code: term\n  - text: và\n  - code: filters\n  - text: của\n  - code: search\n  - text: cùng bộ lọc cột, trang và thứ tự sắp xếp.",
+  "overflow": false
+}

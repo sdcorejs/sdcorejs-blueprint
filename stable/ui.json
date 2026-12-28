@@ -1,0 +1,503 @@
+{
+  "host": "stable",
+  "list": {
+    "1280x720": [
+      "cold",
+      "next-focus",
+      "previous-focus",
+      "code",
+      "name",
+      "filtered",
+      "sorted",
+      "detail",
+      "back",
+      "restored"
+    ],
+    "412x839": [
+      "cold",
+      "next-focus",
+      "previous-focus",
+      "code",
+      "name",
+      "filtered",
+      "sorted",
+      "detail",
+      "back",
+      "restored"
+    ]
+  },
+  "route": [
+    {
+      "dim": "1280x720",
+      "mode": "update",
+      "flow": "link",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "412x839",
+      "mode": "update",
+      "flow": "link",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "1280x720",
+      "mode": "create",
+      "flow": "module",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-beta",
+        "2-draft",
+        "3-stay",
+        "3-end"
+      ],
+      "paths": [
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/beta/product",
+        "/beta/product/create",
+        "/beta/product/create",
+        "/beta/product/create"
+      ],
+      "writes": [],
+      "dialogs": 3,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "412x839",
+      "mode": "create",
+      "flow": "module",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-beta",
+        "2-draft",
+        "3-stay",
+        "3-end"
+      ],
+      "paths": [
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/beta/product",
+        "/beta/product/create",
+        "/beta/product/create",
+        "/beta/product/create"
+      ],
+      "writes": [],
+      "dialogs": 3,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "1280x720",
+      "mode": "create",
+      "flow": "back",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-back",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/create",
+        "/alpha/product",
+        "/alpha/product/create",
+        "/alpha/product",
+        "/alpha/product",
+        "/alpha/product/create"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "412x839",
+      "mode": "create",
+      "flow": "back",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-back",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/create",
+        "/alpha/product",
+        "/alpha/product/create",
+        "/alpha/product",
+        "/alpha/product",
+        "/alpha/product/create"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "1280x720",
+      "mode": "update",
+      "flow": "module",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-beta",
+        "2-draft",
+        "3-stay",
+        "3-end"
+      ],
+      "paths": [
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/beta/product",
+        "/beta/product/one/update",
+        "/beta/product/one/update",
+        "/beta/product/one/update"
+      ],
+      "writes": [],
+      "dialogs": 3,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "412x839",
+      "mode": "update",
+      "flow": "module",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-beta",
+        "2-draft",
+        "3-stay",
+        "3-end"
+      ],
+      "paths": [
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/beta/product",
+        "/beta/product/one/update",
+        "/beta/product/one/update",
+        "/beta/product/one/update"
+      ],
+      "writes": [],
+      "dialogs": 3,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "1280x720",
+      "mode": "update",
+      "flow": "forward",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-home",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/one/update",
+        "/",
+        "/alpha/product/one/update",
+        "/",
+        "/",
+        "/alpha/product/one/update"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "412x839",
+      "mode": "update",
+      "flow": "forward",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-home",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/one/update",
+        "/",
+        "/alpha/product/one/update",
+        "/",
+        "/",
+        "/alpha/product/one/update"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "1280x720",
+      "mode": "create",
+      "flow": "link",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "412x839",
+      "mode": "create",
+      "flow": "link",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "1280x720",
+      "mode": "update",
+      "flow": "back",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-back",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/one/update",
+        "/alpha/product/one",
+        "/alpha/product/one/update",
+        "/alpha/product/one",
+        "/alpha/product/one",
+        "/alpha/product/one/update"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "412x839",
+      "mode": "update",
+      "flow": "back",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-back",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/one/update",
+        "/alpha/product/one",
+        "/alpha/product/one/update",
+        "/alpha/product/one",
+        "/alpha/product/one",
+        "/alpha/product/one/update"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "1280x720",
+      "mode": "create",
+      "flow": "forward",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-home",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/create",
+        "/",
+        "/alpha/product/create",
+        "/",
+        "/",
+        "/alpha/product/create"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "412x839",
+      "mode": "create",
+      "flow": "forward",
+      "steps": [
+        "0-draft",
+        "1-stay",
+        "1-kept",
+        "2-discard",
+        "2-home",
+        "2-end"
+      ],
+      "paths": [
+        "/alpha/product/create",
+        "/",
+        "/alpha/product/create",
+        "/",
+        "/",
+        "/alpha/product/create"
+      ],
+      "writes": [],
+      "dialogs": 2,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "1280x720",
+      "mode": "update",
+      "flow": "failed",
+      "steps": [
+        "0-failed",
+        "1-stay",
+        "1-end"
+      ],
+      "paths": [
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one/update"
+      ],
+      "writes": [
+        "PUT"
+      ],
+      "dialogs": 1,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "412x839",
+      "mode": "update",
+      "flow": "failed",
+      "steps": [
+        "0-failed",
+        "1-stay",
+        "1-end"
+      ],
+      "paths": [
+        "/alpha/product/one/update",
+        "/alpha/product/one/update",
+        "/alpha/product/one/update"
+      ],
+      "writes": [
+        "PUT"
+      ],
+      "dialogs": 1,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "1280x720",
+      "mode": "create",
+      "flow": "failed",
+      "steps": [
+        "0-failed",
+        "1-stay",
+        "1-end"
+      ],
+      "paths": [
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product/create"
+      ],
+      "writes": [
+        "POST"
+      ],
+      "dialogs": 1,
+      "nativeDialogs": 0
+    },
+    {
+      "dim": "412x839",
+      "mode": "create",
+      "flow": "failed",
+      "steps": [
+        "0-failed",
+        "1-stay",
+        "1-end"
+      ],
+      "paths": [
+        "/alpha/product/create",
+        "/alpha/product/create",
+        "/alpha/product/create"
+      ],
+      "writes": [
+        "POST"
+      ],
+      "dialogs": 1,
+      "nativeDialogs": 0
+    }
+  ]
+}

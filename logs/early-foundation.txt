@@ -1,0 +1,5 @@
+Broken link in validation/angular-consumer/README.md to ../angular-matrix/candidate.mjs. Run before README update. See baseline-angular-foundation.txt for rerun.
+[2026-12-28T23:26:14.2253923+07:00] npm --prefix validation/angular-foundation run check
+> check
+> node check.mjs
+exit=1 elapsed=14s

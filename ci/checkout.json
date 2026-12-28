@@ -1,0 +1,22 @@
+{
+  "pr": 31,
+  "base": "5c6082727887a14bf2c7a6c968dbc5ac0918597c",
+  "head": "9e3da517797a3155238f1d43d1b5f60afca5a345",
+  "checkout": "bcecebbacc260f2a6f17878c400eb0372e0809e5",
+  "ciTree": "93714959c9b356753300001b0f6e03bac7a84308",
+  "sourceTree": "93714959c9b356753300001b0f6e03bac7a84308",
+  "verifiedParents": [
+    "5c6082727887a14bf2c7a6c968dbc5ac0918597c",
+    "9e3da517797a3155238f1d43d1b5f60afca5a345"
+  ],
+  "note": "GitHub pull request test merge. Source tree equals the head commit. No merge of #31 into main.",
+  "header": {
+    "file": "validation/angular-consumer/src/modules/mdm/features/product/pages/list/list.component.html",
+    "sameBlobAt": [
+      "c82a292",
+      "5c6082727887a14bf2c7a6c968dbc5ac0918597c",
+      "9e3da517797a3155238f1d43d1b5f60afca5a345"
+    ],
+    "blob": "a7e58f06e76960a19789c4789369c32b32cf37d8"
+  }
+}

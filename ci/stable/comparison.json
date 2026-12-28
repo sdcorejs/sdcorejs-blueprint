@@ -1,0 +1,1374 @@
+{
+  "host": "stable",
+  "counts": {
+    "png": 192,
+    "json": 146,
+    "controls": 4,
+    "prompts": 40,
+    "product": 12,
+    "route": 112,
+    "search": 22
+  },
+  "routes": 20,
+  "mismatchesOnComparedFields": 0,
+  "transportDifferences": [],
+  "compared": {
+    "route": "title, viewport, path, writes, prompts, native, and focus at each prompt",
+    "list": "viewport, query, focus at Back and pagination focus steps",
+    "product": "step, viewport, db, form, permissionReads, retryVisible, and ordered HTTP requests except failure per state. Every difference in failure is retained in transportDifferences above."
+  },
+  "index": {
+    "route/1280x720/update/link/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-chromium/0-draft.png",
+      "sha256": "2a221c9323520543e28a9605cab1e22d2bd47e0a5cf73cf3524ab8669515b286"
+    },
+    "route/1280x720/update/link/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-chromium/0-draft.json",
+      "sha256": "9aa08e50575c63b98a6f0be99e62eb6684c2bba325ab8810c04af2c99ad906ed"
+    },
+    "route/1280x720/update/link/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-chromium/1-kept.png",
+      "sha256": "3bb39c27f183b1ada819492ddce3bb0c680a8a59abb84eb2b80054c3cc45b4d8"
+    },
+    "route/1280x720/update/link/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-chromium/1-kept.json",
+      "sha256": "125f9f11c80999832bbbea81b5dfe0357653fe03b00e57b4ffa7abb55f0b077f"
+    },
+    "route/1280x720/update/link/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-chromium/1-stay.png",
+      "sha256": "f88b22fd6d58ed08c9a77b1fdc05ef38c87bffbad34ea8011b64aae6a2355ff3"
+    },
+    "route/1280x720/update/link/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-chromium/1-stay.json",
+      "sha256": "e2fa3c32cacb9186818d0384cdf8e776c11f1df38a02443801092dbc234eb252"
+    },
+    "route/1280x720/update/link/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-chromium/2-discard.png",
+      "sha256": "de4600e81c67213aa7d5f70517bbac03d4f64d2d6fd5f729684de3e395dadd0d"
+    },
+    "route/1280x720/update/link/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-chromium/2-discard.json",
+      "sha256": "6510daae85f1d5c41764b69f4f9c4a075b36048caf9dedf74c9dbb542af8fae7"
+    },
+    "route/1280x720/update/link/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-chromium/2-end.png",
+      "sha256": "548368f436020d5265f62a20101d80a9f6bc1753d24ee80774dc1df06eaae818"
+    },
+    "route/1280x720/update/link/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-chromium/2-end.json",
+      "sha256": "ea8579d8e979b40145d4e89b6cd54819e5e6ca3dbab1f893149bb47e769ff4fc"
+    },
+    "route/412x839/update/link/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-mobile-navigation/0-draft.png",
+      "sha256": "48b2cb88461842b0fc17f7de967e5b162debbefc7af05bb7a5d53c77675091fd"
+    },
+    "route/412x839/update/link/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-mobile-navigation/0-draft.json",
+      "sha256": "ff0e34236b1ec5a00be7be35480ca16f8d6be54e8b2716da1a6efa664e17fc74"
+    },
+    "route/412x839/update/link/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-mobile-navigation/1-kept.png",
+      "sha256": "3cf815592e258d7d33beec92774f1ad728ebda14731372fbe8faa2873124b218"
+    },
+    "route/412x839/update/link/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-mobile-navigation/1-kept.json",
+      "sha256": "388c9acd68b6954c7456bf4d3708464fdfd0654fbfdcac1f54f1704b6ac3e912"
+    },
+    "route/412x839/update/link/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-mobile-navigation/1-stay.png",
+      "sha256": "4b974ed0b5000904744194273713f552509c8c56fff716103a07ced535225d03"
+    },
+    "route/412x839/update/link/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-mobile-navigation/1-stay.json",
+      "sha256": "902fb9e28756b44ede7ff1b38e8cbf136ed650b9ff712ba1d2864471efdb2fca"
+    },
+    "route/412x839/update/link/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-mobile-navigation/2-discard.png",
+      "sha256": "66f8d27cd78528451a4e246ccee8efa77567d5199a7e5f9559b709c71142a8df"
+    },
+    "route/412x839/update/link/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-mobile-navigation/2-discard.json",
+      "sha256": "5e1495d8384ad2deaab0e70450e1213cd9c21798cdb56df8c3fe2789050f7f8a"
+    },
+    "route/412x839/update/link/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-mobile-navigation/2-end.png",
+      "sha256": "3722c7ad12a86cc72cfe536b193094c3122c6af1b5d8f96441e5ac8d8222cf80"
+    },
+    "route/412x839/update/link/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-2591a-hen-discards-without-saving-mdm-mobile-navigation/2-end.json",
+      "sha256": "80b905483a83f1327aa7ccb66a39b7affc4d8d54313c96c51359649e2c4ace8f"
+    },
+    "route/1280x720/create/module/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/0-draft.png",
+      "sha256": "c68c7c5ac022126e4bd1dc2d6f301635a2d841b30cfadc44e89b04abbda591ec"
+    },
+    "route/1280x720/create/module/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/0-draft.json",
+      "sha256": "c11eced7b23701dca906fc2c3e16e6598d6865c76b390842ac02cecdfd02fa26"
+    },
+    "route/1280x720/create/module/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/1-kept.png",
+      "sha256": "88a9f249626670eae9641f54ff3791a006ea92ea61d602a912fc1a81d84ffa33"
+    },
+    "route/1280x720/create/module/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/1-kept.json",
+      "sha256": "df8ccd7ce179c6355dc5f3b5131036ad8d0a24a71ab62debc40d4d1cbbb3d2f0"
+    },
+    "route/1280x720/create/module/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/1-stay.png",
+      "sha256": "274679f4cb77030f541b9fea6b0289c3567cb591ef78dc1086d09e6fca45f149"
+    },
+    "route/1280x720/create/module/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/1-stay.json",
+      "sha256": "54c68bcfd057922556618c64e8cc769e740bc5c654d0903f24a243bff8d3c93c"
+    },
+    "route/1280x720/create/module/2-beta.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/2-beta.png",
+      "sha256": "4440a4a301b1cb1f1a039baf62c94efee190544d46d0ca50563c9f115bf7bf4f"
+    },
+    "route/1280x720/create/module/2-beta.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/2-beta.json",
+      "sha256": "d6d16d15346e9b01980149dab013a25a7ced870e128be0c5ba48555798c28258"
+    },
+    "route/1280x720/create/module/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/2-discard.png",
+      "sha256": "ad233a6becc48e9c731d2ede770dc9068074aac842626c623c28b66a66c29893"
+    },
+    "route/1280x720/create/module/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/2-discard.json",
+      "sha256": "1a9e34cfa92119aa6476192ca43c24c0ff3065678f0aaa1984da4e247df961f9"
+    },
+    "route/1280x720/create/module/2-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/2-draft.png",
+      "sha256": "69f59194ca6f4fcd98bab28b46bdb94b5d3226c6379447c7c35e539cd635c70d"
+    },
+    "route/1280x720/create/module/2-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/2-draft.json",
+      "sha256": "15b895ecdf742da0b86f7552cc3f989dbad1c343f8de31876b7af76c64f7cb6e"
+    },
+    "route/1280x720/create/module/3-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/3-end.png",
+      "sha256": "c1bd80cd726791eb3abdce1e443eac9f64968fd02c01fee92ac5a76d6f6004d7"
+    },
+    "route/1280x720/create/module/3-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/3-end.json",
+      "sha256": "0d6731d347e43cc901cdabefdab82a179193138ca66524d633383f5a41a8e1ec"
+    },
+    "route/1280x720/create/module/3-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/3-stay.png",
+      "sha256": "b1bd44f0ccc88dd2033b98e80fd91028ce8ab8c5167b84be18f37648fe8d4457"
+    },
+    "route/1280x720/create/module/3-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-chromium/3-stay.json",
+      "sha256": "38cc99206a16c4749b19c23a70ab1a861a5f30e21a1ed8b3e3a87a8193dbcb99"
+    },
+    "route/412x839/create/module/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/0-draft.png",
+      "sha256": "c6a76410ffd8c12856c85b44c0b65e30df777fccc3caaead4a24ae8fb36e8931"
+    },
+    "route/412x839/create/module/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/0-draft.json",
+      "sha256": "340242bea3720784079fcf3e55accdb2a3ff292a50c1d6da32caff8b7f80b7e3"
+    },
+    "route/412x839/create/module/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/1-kept.png",
+      "sha256": "0c7ff91cc7837a3888db0c7be07fb881d9886e24cc6557a41b297f312290928f"
+    },
+    "route/412x839/create/module/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/1-kept.json",
+      "sha256": "90d61e90297f89ac026ad326dc36c4c6b1490c621eac629e2980749cdc87db66"
+    },
+    "route/412x839/create/module/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/1-stay.png",
+      "sha256": "19cb04c21933c894a946e80ccf1afceac89532e629dc14a1481295d41e856ea9"
+    },
+    "route/412x839/create/module/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/1-stay.json",
+      "sha256": "07997d3d9190bfe6ba03d4757cf99e9560ebdff814f681b5901f9fddd8de9c0c"
+    },
+    "route/412x839/create/module/2-beta.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/2-beta.png",
+      "sha256": "a460488ba43cc8d9db000169e903c7cf5509d41331651582c659241365e63b15"
+    },
+    "route/412x839/create/module/2-beta.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/2-beta.json",
+      "sha256": "7087b2e3ea8de04f73f8ff4bf1fc81589ad9902a9e5a929629703858fc7ed527"
+    },
+    "route/412x839/create/module/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/2-discard.png",
+      "sha256": "4d1552252e7a421318d3bb20d67fa48b978039fe158eafaf88acf042a1890b0e"
+    },
+    "route/412x839/create/module/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/2-discard.json",
+      "sha256": "36028b799b88a736c60129f5ca82b5077ec334d7cdbd28016dc37e82c912ce87"
+    },
+    "route/412x839/create/module/2-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/2-draft.png",
+      "sha256": "f29b25c03938abb2996dfd240a43b390e9892cc154409c64fe10c2297edc86b6"
+    },
+    "route/412x839/create/module/2-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/2-draft.json",
+      "sha256": "fc5ce2dd43af322d3398d96acce2dac660095c4fb22b448adc9b9a7405eaf726"
+    },
+    "route/412x839/create/module/3-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/3-end.png",
+      "sha256": "a248c2245343df59d7675d7de2f68259b8f56e35ea4a4d5f506633d1066adfda"
+    },
+    "route/412x839/create/module/3-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/3-end.json",
+      "sha256": "15c8e6966d01c1cd6ecf8af6135acf6f26dc5db283ab9130568642338ae32864"
+    },
+    "route/412x839/create/module/3-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/3-stay.png",
+      "sha256": "01520bc91a1919c6920486125119ab642699780544796403ff8c9ba026b1cb45"
+    },
+    "route/412x839/create/module/3-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5382c-n-the-previous-registration-mdm-mobile-navigation/3-stay.json",
+      "sha256": "8e382b5c6ebde2def0624360063fb1caed3187015d47d36e51987aac8e8e3a85"
+    },
+    "route/1280x720/create/back/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/0-draft.png",
+      "sha256": "a7a56eab2c09b53b4d2b624a107221049607ce752b9798651113459b7bff9a97"
+    },
+    "route/1280x720/create/back/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/0-draft.json",
+      "sha256": "b08c453af42863365343a2233e531543d8c37f825939567abee3206dd15f6d62"
+    },
+    "route/1280x720/create/back/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/1-kept.png",
+      "sha256": "a7a56eab2c09b53b4d2b624a107221049607ce752b9798651113459b7bff9a97"
+    },
+    "route/1280x720/create/back/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/1-kept.json",
+      "sha256": "9e92cc78e9a6b6b75e34403dcab4f0201d466324e56aedeb24deb32343fe5a99"
+    },
+    "route/1280x720/create/back/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/1-stay.png",
+      "sha256": "40a86e4938b7643fe6bb86ee4c6e4352fefd1747e324979bc40dd0e9d4dfc031"
+    },
+    "route/1280x720/create/back/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/1-stay.json",
+      "sha256": "8c49ce0c20700134ed84dfde6d75ee0639f6d797b584f2e671dc60977f03a73d"
+    },
+    "route/1280x720/create/back/2-back.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/2-back.png",
+      "sha256": "f0d3c7f0316d852de5d73ededb0aed06d1dfcecb959aa21f2caef35f86fcd366"
+    },
+    "route/1280x720/create/back/2-back.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/2-back.json",
+      "sha256": "39c28b8ebe41d055efcccae67fef95726bb3481910026f13ccead4f169af25ff"
+    },
+    "route/1280x720/create/back/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/2-discard.png",
+      "sha256": "0674ffe4d9f0c642e13099a639d132a74a811f3a4a0252eebbfb0c9e809ccefd"
+    },
+    "route/1280x720/create/back/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/2-discard.json",
+      "sha256": "a334d49bc50ad81fbfd09d09579db151cd3378c6b2f8bc92dd0d0dace1edfeef"
+    },
+    "route/1280x720/create/back/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/2-end.png",
+      "sha256": "7caa47c1cb084ed898c86649eedfe7a3e0d6266f34fcd89d446a1e5042b7fe72"
+    },
+    "route/1280x720/create/back/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-chromium/2-end.json",
+      "sha256": "55fc03cf7325a6131f4c34a4ad59a11d6de1d393ebb0f116c11c6e292c0993e2"
+    },
+    "route/412x839/create/back/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/0-draft.png",
+      "sha256": "ef1e3586edec8c97cb500cb6d1e873bbbaf47f2ce0cadb62ef28aa440a69e8d3"
+    },
+    "route/412x839/create/back/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/0-draft.json",
+      "sha256": "54d43d772a004b8e7496072b53961f8ee6089ec0a9c78f50441d54d57ba54fef"
+    },
+    "route/412x839/create/back/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/1-kept.png",
+      "sha256": "ef1e3586edec8c97cb500cb6d1e873bbbaf47f2ce0cadb62ef28aa440a69e8d3"
+    },
+    "route/412x839/create/back/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/1-kept.json",
+      "sha256": "aecd4b058b0493f7613434e212cea4b15846835f2a2072eab1472de34b0a1162"
+    },
+    "route/412x839/create/back/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/1-stay.png",
+      "sha256": "70e204a05c98e66fb602f82c0523310076dedb0e14d33a07d375171ff5369525"
+    },
+    "route/412x839/create/back/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/1-stay.json",
+      "sha256": "bd52eebe212cfb1e663c486de631ad633d4c70468e46897666d323dd89d9f4fe"
+    },
+    "route/412x839/create/back/2-back.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/2-back.png",
+      "sha256": "d1561c4d8f4c75d997347c82e9dcf31a7d618487007f417e52104bc4b9120589"
+    },
+    "route/412x839/create/back/2-back.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/2-back.json",
+      "sha256": "e458747c3369619181296a355919c137365aec37e2db066ed28f9027c8685b6c"
+    },
+    "route/412x839/create/back/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/2-discard.png",
+      "sha256": "879f15e378831b58c7442271899dda7afa6bad1b353a8b19a6c4dfd23496f11a"
+    },
+    "route/412x839/create/back/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/2-discard.json",
+      "sha256": "aab280ba517a48c34bb1a2bd0ac5a7e6486736ee6f69228709a615b486f5cc20"
+    },
+    "route/412x839/create/back/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/2-end.png",
+      "sha256": "65fb360ab1aa1881b45a0c6714ea3c8f510ff53bba67db1d1ca650c9bd7e6f56"
+    },
+    "route/412x839/create/back/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-54a1c-ard-restores-a-clean-editor-mdm-mobile-navigation/2-end.json",
+      "sha256": "9911a0ac0684889420866b6a66dfa44bbf85a9e2c3ef99ef70eb4007f1be45ea"
+    },
+    "list/1280x720/back.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/back.png",
+      "sha256": "e27922d9923ae78e940c27e803e3062f82a7dc838599f977d2c432b1aa3de0f8"
+    },
+    "list/1280x720/back.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/back.json",
+      "sha256": "9b233af1f2f406f727841ca348a3a997246acb1f76fd6f08225aedfa3091a0c6"
+    },
+    "list/1280x720/code.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/code.png",
+      "sha256": "1a55cbb9a3bbd4ab3b181aaa8cd0141ce2e517fcca8003f93c672b26cb052a28"
+    },
+    "list/1280x720/code.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/code.json",
+      "sha256": "412b48f17a1549a4ebc54a0100775c487b68dba5e91b938a2ef0bfb9a9339bf1"
+    },
+    "list/1280x720/cold.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/cold.png",
+      "sha256": "72628073fcb459785824f36fa5efdda255057be88195d0887d2a2637a370a452"
+    },
+    "list/1280x720/cold.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/cold.json",
+      "sha256": "a6a48eb33c919b9c5efcfe9bccd6f65b46314d0d35461fd20f0df808a186383e"
+    },
+    "list/1280x720/detail.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/detail.png",
+      "sha256": "59e6ddea7614480e3a53268ad5e1e5f83cf4e49d13a779461a8947e146919b3b"
+    },
+    "list/1280x720/detail.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/detail.json",
+      "sha256": "39710a1bf21486444737a1f6a7271c84e73c3b80a27fdb0d14d60f6e799d83b3"
+    },
+    "list/1280x720/filtered.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/filtered.png",
+      "sha256": "04a4a525cb274b95d5246c85d46293e359e0c083f3a529855306f002fe3bd182"
+    },
+    "list/1280x720/filtered.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/filtered.json",
+      "sha256": "8f10c3dc28f72bc280f5f50e2fb63f871067cb8b2f20a967ec4413ea7fd72861"
+    },
+    "list/1280x720/name.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/name.png",
+      "sha256": "680edba3757d961c0f0e00ea90e75acde323291bb4ac2f502b613a64567e8984"
+    },
+    "list/1280x720/name.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/name.json",
+      "sha256": "ef9359b62177d450df6b3ce3d5c5e6c8f152130c5488d79ee3ae8f8e6e3dea98"
+    },
+    "list/1280x720/next-focus.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/next-focus.png",
+      "sha256": "538dab23ac7f9dc481a34c1f264958eedba32d89eaaef37e773ab7d0bc6a118a"
+    },
+    "list/1280x720/next-focus.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/next-focus.json",
+      "sha256": "1db022565ef605f9763923d08f3001849533f4ad711c0bb4b12ec63b036e6be1"
+    },
+    "list/1280x720/previous-focus.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/previous-focus.png",
+      "sha256": "24c8a5f4ce2b781ea26b5a8322502e41f3a6780e684f425e3e21d75c2db1e274"
+    },
+    "list/1280x720/previous-focus.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/previous-focus.json",
+      "sha256": "8ccabe9b2fb6cbc72a18979af94bec6d416017ef05b5563b7714d8910c1b421e"
+    },
+    "list/1280x720/restored.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/restored.png",
+      "sha256": "eef5b1f2f7ddaa7b23fc8454e21ecb22228bd9cd2bc5fbd773a98e51964944ce"
+    },
+    "list/1280x720/restored.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/restored.json",
+      "sha256": "ccde47c7e5ffd1b4ea3f7fd654b316994de3bcc2c346742ef4ad3af9597e9059"
+    },
+    "list/1280x720/sorted.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/sorted.png",
+      "sha256": "776ed82821f7636943cbe41db585f11b16567af65b861018083d7559df2518f1"
+    },
+    "list/1280x720/sorted.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-chromium/sorted.json",
+      "sha256": "805c3d062561e7568ca53e3afef15ac241574c117ac527f81702731b465de73e"
+    },
+    "list/412x839/back.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/back.png",
+      "sha256": "88ebf3b1de86e97a6926dc4dae71792b74f10d84df8f3fb7db508254695356ca"
+    },
+    "list/412x839/back.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/back.json",
+      "sha256": "f5e5561edd521f08bbb2a5ba8aeb70243614df5800ceb9f465c30a52ba41aff7"
+    },
+    "list/412x839/code.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/code.png",
+      "sha256": "6b5c2fb6430ac97e0436a0cb17ce8b4fb736436d3aed87cb375ab83c43170c30"
+    },
+    "list/412x839/code.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/code.json",
+      "sha256": "1f25054b640da9bc811d1b37918709e681fb4db3e80b6831f466b93a24b3fbf7"
+    },
+    "list/412x839/cold.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/cold.png",
+      "sha256": "d042ab7dc4a938620c7692c3d465ac9e5f0ea93f15778a28dc928e1e10f476ea"
+    },
+    "list/412x839/cold.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/cold.json",
+      "sha256": "91bdd5bb8a0b9dfd7080d143b76a3aae3d34e29315495d4c28429973e6012760"
+    },
+    "list/412x839/detail.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/detail.png",
+      "sha256": "4d9ac60565cc0464774ec9891c9ac7adde9e257bab9ad55432ce89972f2ad906"
+    },
+    "list/412x839/detail.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/detail.json",
+      "sha256": "be615498a0aebe0dc17ed9ce67f620484c27669ccd6a518ee231e756ce1f7e00"
+    },
+    "list/412x839/filtered.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/filtered.png",
+      "sha256": "9e3a94d1a27af2f89b53e7b425e6abca66059e23fb7faf406f2fffaff16f8999"
+    },
+    "list/412x839/filtered.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/filtered.json",
+      "sha256": "d6679bcd6a61d9f8d2a62cce2b7f20d0ebe6abea7006a47785b3acc339da2420"
+    },
+    "list/412x839/name.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/name.png",
+      "sha256": "fa14da624586864d5bc3497a1f4eed4be0223ae69f6c7a7b6af236b21bcf4794"
+    },
+    "list/412x839/name.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/name.json",
+      "sha256": "2d49f937b79ae9dc3575e4e6ddf2cdfea915e28b4708c9fdf0368780e7db6045"
+    },
+    "list/412x839/next-focus.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/next-focus.png",
+      "sha256": "5ae3d270dff57e7cbe2b91b76036b0ec92bf69854070c2df20c89584dd2affc6"
+    },
+    "list/412x839/next-focus.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/next-focus.json",
+      "sha256": "82a0c6ea9c62b83392c842bd1234a372b3b04d2fa66507c1a9cf0f9ba10f177b"
+    },
+    "list/412x839/previous-focus.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/previous-focus.png",
+      "sha256": "1b88bdb83b81e95ca86322209b63389eb4f9d93969e2751cc2b10c2b8c6660b4"
+    },
+    "list/412x839/previous-focus.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/previous-focus.json",
+      "sha256": "d4b271e6a3e249fc465da0aafc66d8badaa3c8e9bea1de6e3ff8c39d8cf87ef1"
+    },
+    "list/412x839/restored.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/restored.png",
+      "sha256": "abfccc95f9ba4b809db123779884ca89f862e4c023986f8f44538443a1eb341c"
+    },
+    "list/412x839/restored.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/restored.json",
+      "sha256": "695a85dacfe7dc49b923daedbc2f3f8138a6181a008392524fd4c46109d8c2c9"
+    },
+    "list/412x839/sorted.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/sorted.png",
+      "sha256": "a8664efd267fc814495e563bb6029158c02f666517b06440951ec9d77a446dfb"
+    },
+    "list/412x839/sorted.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-5dc9e--a-filtered-sort-with-focus-mdm-mobile/sorted.json",
+      "sha256": "2a3aff0ab256fc3af9d9b904dca532b4ff57d0a5d3403de2a050479f3d7cf93a"
+    },
+    "route/1280x720/update/module/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/0-draft.png",
+      "sha256": "effffe9a1648df649fc4c662f8c08f64259bde34a98bccd5de9044a7b6e19027"
+    },
+    "route/1280x720/update/module/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/0-draft.json",
+      "sha256": "b06d77b705c88ff7b3b8ccddeb785903daf76882829d263eef7c5f410df5baf6"
+    },
+    "route/1280x720/update/module/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/1-kept.png",
+      "sha256": "4944249fecb785faf13dc32ccd48ca1cf690d5bff0243ec4952997c943ee47c6"
+    },
+    "route/1280x720/update/module/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/1-kept.json",
+      "sha256": "13554095ed91d6d99a94cdcec25a940302ad8cfd61fc4c3ce70ffff4baa52d95"
+    },
+    "route/1280x720/update/module/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/1-stay.png",
+      "sha256": "6839fc7456f1ebaa72942c7f1e444240033e2a79348183e058b5dde4cff2ea3b"
+    },
+    "route/1280x720/update/module/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/1-stay.json",
+      "sha256": "465433d60b5c9991a73a5b490839031ccdfec10f4510a89da639a45f08946f96"
+    },
+    "route/1280x720/update/module/2-beta.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/2-beta.png",
+      "sha256": "4440a4a301b1cb1f1a039baf62c94efee190544d46d0ca50563c9f115bf7bf4f"
+    },
+    "route/1280x720/update/module/2-beta.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/2-beta.json",
+      "sha256": "3510dbe60a8f584a9b27b8ad932f363bf10f6d8677c2e40d85b1566671898847"
+    },
+    "route/1280x720/update/module/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/2-discard.png",
+      "sha256": "aeba1603fb696a0c4e46ec69a3715e3bba99f96624f07cc62964f2bfd05f5360"
+    },
+    "route/1280x720/update/module/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/2-discard.json",
+      "sha256": "56edcde67becf9bd94d61794710f7b0f8de3e85678baf72eea69f5ea9a795534"
+    },
+    "route/1280x720/update/module/2-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/2-draft.png",
+      "sha256": "fa6fd6feef3d481eccda2d3d0c8315eee925ba8d4295d4be18f3a5d8329637d5"
+    },
+    "route/1280x720/update/module/2-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/2-draft.json",
+      "sha256": "a8bee5b098fc3246724d54256e33ae17be14f0a0a49e153eb2f9a8987030a700"
+    },
+    "route/1280x720/update/module/3-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/3-end.png",
+      "sha256": "32c10c5b3d0f28631236f564b49f83147fb99b6e27c8c14c6df97dd8f2111c9d"
+    },
+    "route/1280x720/update/module/3-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/3-end.json",
+      "sha256": "43f3a6edb3e0e9e70e75362ecc4080b4061d27570437ccc75e5543893a76b052"
+    },
+    "route/1280x720/update/module/3-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/3-stay.png",
+      "sha256": "7a7dbfc5372d6344f5f5153c83501da31e2c63e0b9b7b2f4e0c7ccac1dd90664"
+    },
+    "route/1280x720/update/module/3-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-chromium/3-stay.json",
+      "sha256": "b065f00b6317098fdfcd5d5c26293bd908b01a7cacf393211ca0b03564b16f4b"
+    },
+    "route/412x839/update/module/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/0-draft.png",
+      "sha256": "2d90d59eaeb6f9e3b8384e6fa7fcf3dc0ec8555b619ed2a7ee4fda1ae12f735c"
+    },
+    "route/412x839/update/module/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/0-draft.json",
+      "sha256": "f09a3176aa6e091173d2a4454cda168057cc48ccf5bc7ceacfdb9f94d18817d5"
+    },
+    "route/412x839/update/module/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/1-kept.png",
+      "sha256": "de258d15ef8c379e5a0268acd2e14d1fdf9dcfbc222bf6f958fd31f1cf1fbc77"
+    },
+    "route/412x839/update/module/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/1-kept.json",
+      "sha256": "7f1eca528c2b59200fec5c71fa43be168ba41d83dbf9399431f34235acde3cd7"
+    },
+    "route/412x839/update/module/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/1-stay.png",
+      "sha256": "82ffe040c768e583c69ddf169829e4f7022e4ea26bb61cdc320e0833f08fa934"
+    },
+    "route/412x839/update/module/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/1-stay.json",
+      "sha256": "b5ac7717ea921a0caabc6d17fb9e7f54f5a30f02450fdc5b5166813b937d46c4"
+    },
+    "route/412x839/update/module/2-beta.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/2-beta.png",
+      "sha256": "a460488ba43cc8d9db000169e903c7cf5509d41331651582c659241365e63b15"
+    },
+    "route/412x839/update/module/2-beta.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/2-beta.json",
+      "sha256": "186a6458763e44d82d0b0ce298054c174f9ae8ec1aa414c93b24c25a779fce8b"
+    },
+    "route/412x839/update/module/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/2-discard.png",
+      "sha256": "aed91c127f828c6b8128d9ed90a1db9712e9849864b5b4962f25152ae92a47a3"
+    },
+    "route/412x839/update/module/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/2-discard.json",
+      "sha256": "4ce48bf3fb7d8ae853ba31b23a3530664315db83802ea133ce14d4af7d418e13"
+    },
+    "route/412x839/update/module/2-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/2-draft.png",
+      "sha256": "b85251dc7c92547dcdc033e84055b1a8ec746b98c2006ea1c753357ee8862466"
+    },
+    "route/412x839/update/module/2-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/2-draft.json",
+      "sha256": "a8876c90a764a0e080f34a43d9ec55b1f5689218d5064d8ce4b8691839f2d3b0"
+    },
+    "route/412x839/update/module/3-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/3-end.png",
+      "sha256": "f71429da215e26cd21297115d78c3c3d92139029c1e8067c29f8275e559fc1a3"
+    },
+    "route/412x839/update/module/3-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/3-end.json",
+      "sha256": "594547acd04b4763be51acef5a2148c1d122e9b6ecca1e57dfcdfed4829b8a27"
+    },
+    "route/412x839/update/module/3-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/3-stay.png",
+      "sha256": "f71134fcb5b0185f14f748c2e3268a31b2ffddddc7d8aa9bda3b023c338a460d"
+    },
+    "route/412x839/update/module/3-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-69fcd-n-the-previous-registration-mdm-mobile-navigation/3-stay.json",
+      "sha256": "5aa6ce10a1222c6aabeda42454cf53b558ff101069235b2c5146205c3a2d09b7"
+    },
+    "route/1280x720/update/forward/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/0-draft.png",
+      "sha256": "cfc47a339b675ac9777a6653ff8ce4db530ac0a904aa0e0fbdd1be0149e01da0"
+    },
+    "route/1280x720/update/forward/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/0-draft.json",
+      "sha256": "7ed64b6d806815c6ca5e1cac21b0a4b10eafd98f2ef2e8be6d39237fc27e1823"
+    },
+    "route/1280x720/update/forward/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/1-kept.png",
+      "sha256": "cfc47a339b675ac9777a6653ff8ce4db530ac0a904aa0e0fbdd1be0149e01da0"
+    },
+    "route/1280x720/update/forward/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/1-kept.json",
+      "sha256": "901bf2ab4fec6aec3ebfbd2eb2a8b4db6aef7ccf6b487cca895865ccfbe91576"
+    },
+    "route/1280x720/update/forward/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/1-stay.png",
+      "sha256": "feefecc89415c22c671da374a15d7f2827eba27032689f44ca89425a36205402"
+    },
+    "route/1280x720/update/forward/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/1-stay.json",
+      "sha256": "d2f9ec12441240a5e4a17f295c4db750d1c7fa51b72f48bdc52616dbc8ab8d11"
+    },
+    "route/1280x720/update/forward/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/2-discard.png",
+      "sha256": "664c312bf6646c26445aac9811dfd34064cced9a32516bbacc5dcf3454f4c463"
+    },
+    "route/1280x720/update/forward/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/2-discard.json",
+      "sha256": "a7005ac9b9bc56ca92f0f34aad127daf66f33a1283641186aef52ec639781a00"
+    },
+    "route/1280x720/update/forward/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/2-end.png",
+      "sha256": "80085d20ba180ff02cf3dea5ec11ad5e00d0711c282ada6eb82aeaf9eea9a5bb"
+    },
+    "route/1280x720/update/forward/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/2-end.json",
+      "sha256": "a2f34cfe8861243d68e15fb5edee046b96b9c47c0b93a2581c8dee543357ba06"
+    },
+    "route/1280x720/update/forward/2-home.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/2-home.png",
+      "sha256": "b47985595a6a883e22e2ec2463eceb513e4a7a0bf1edf64cd1d4c7dd725dbd67"
+    },
+    "route/1280x720/update/forward/2-home.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-chromium/2-home.json",
+      "sha256": "e754de73030ac5dbd42a01faee2b9801325a334f3ab5963d0077018917f06e50"
+    },
+    "route/412x839/update/forward/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/0-draft.png",
+      "sha256": "4edc02908acd3adc931a7975ec4a329084df4b84b3e4b1f1d962e7fbdb44d6c3"
+    },
+    "route/412x839/update/forward/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/0-draft.json",
+      "sha256": "c49f1b61b33b228a53302cfa7a57c8a46e09f27eac02687b59aafab98290d489"
+    },
+    "route/412x839/update/forward/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/1-kept.png",
+      "sha256": "4edc02908acd3adc931a7975ec4a329084df4b84b3e4b1f1d962e7fbdb44d6c3"
+    },
+    "route/412x839/update/forward/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/1-kept.json",
+      "sha256": "f1165c10802d2977e057aa6f5b968bbc0211fb176f170a77122065964c87d98e"
+    },
+    "route/412x839/update/forward/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/1-stay.png",
+      "sha256": "ecc42f9ed5a1ca4b8fe45ffed20db029a759db0da20781c2d1caec8bc3afa70e"
+    },
+    "route/412x839/update/forward/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/1-stay.json",
+      "sha256": "ac483dd5b84d2c798b496f481bf267296ec50b75888bfdcfec991bec717b9d00"
+    },
+    "route/412x839/update/forward/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/2-discard.png",
+      "sha256": "1e39edb05ed814154707f14865b7da6a1362328ae84f1c7bb422b03491f93e6d"
+    },
+    "route/412x839/update/forward/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/2-discard.json",
+      "sha256": "98c540f28d21dd4749d71ea06e5f2909106ec52bd7a133b62687187aa55e6d21"
+    },
+    "route/412x839/update/forward/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/2-end.png",
+      "sha256": "e01de23a8a9db81a678dcb20a46554e1bab5d3dce40fcd2b5240cc9a2ea0ca93"
+    },
+    "route/412x839/update/forward/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/2-end.json",
+      "sha256": "b7646b4bc53e51221299172bbc1851d782ff4113f0760a114ab6a775f4c2e1c8"
+    },
+    "route/412x839/update/forward/2-home.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/2-home.png",
+      "sha256": "e207f06503205f8f8ba1ce487f987a74c812f411140eee10ece08ba0aa1b7ecc"
+    },
+    "route/412x839/update/forward/2-home.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-77cc7-stores-the-history-position-mdm-mobile-navigation/2-home.json",
+      "sha256": "3a9d5683e52d6e30b90b1a4bb680edd96b55f9708f7ec1a0c42348ff7276aedd"
+    },
+    "route/1280x720/create/link/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-chromium/0-draft.png",
+      "sha256": "560d10f4de2595908b073dce2ce43787fccede816cfcf4405726e06ee68c9cd1"
+    },
+    "route/1280x720/create/link/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-chromium/0-draft.json",
+      "sha256": "fe652b9d4129d72802431a67629db15c50b181538695bc04e80cef21379645b7"
+    },
+    "route/1280x720/create/link/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-chromium/1-kept.png",
+      "sha256": "f5226b84374e4dad67ae3115cb7ec14b345d365e3c18ebec39da0117b3e45264"
+    },
+    "route/1280x720/create/link/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-chromium/1-kept.json",
+      "sha256": "9b16c1a1fd706892638bc20b822b4b53ab7e35d2682f2e03c3891b207bb3cb15"
+    },
+    "route/1280x720/create/link/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-chromium/1-stay.png",
+      "sha256": "fca3de26a1df4ebc03fbc12af43260fea10327c3c8f5fc229b957b5c5b13b216"
+    },
+    "route/1280x720/create/link/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-chromium/1-stay.json",
+      "sha256": "20c21118a7d5c9d72d662d72ac83f15de2f4f6823dc0e4049c01beacee7a3a3f"
+    },
+    "route/1280x720/create/link/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-chromium/2-discard.png",
+      "sha256": "35324714c3c21b8160c68065acc761b16098838d58ad8c1d2baced39269b7a8d"
+    },
+    "route/1280x720/create/link/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-chromium/2-discard.json",
+      "sha256": "5731f587658342fdfae6b4cea010d64230afcd29961bd8a622b33ff0a89c94d6"
+    },
+    "route/1280x720/create/link/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-chromium/2-end.png",
+      "sha256": "72628073fcb459785824f36fa5efdda255057be88195d0887d2a2637a370a452"
+    },
+    "route/1280x720/create/link/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-chromium/2-end.json",
+      "sha256": "10b6dfb19c13c55c68cc8b40412fe6c3439eba41ef276fcdcab12caa759e8011"
+    },
+    "route/412x839/create/link/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-mobile-navigation/0-draft.png",
+      "sha256": "10528dbddcce292786fbfe28d42bda87885a5867ad2fc54846b3a0de144bea04"
+    },
+    "route/412x839/create/link/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-mobile-navigation/0-draft.json",
+      "sha256": "ee32a2c8b54338c8cdfa4a34272bb6df49a6be7a0f1fe16f03ee0d6548d62013"
+    },
+    "route/412x839/create/link/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-mobile-navigation/1-kept.png",
+      "sha256": "c824cde31bb743d3823411efd070a02bdc80ec11f0e5f788862eac8b7c15bc41"
+    },
+    "route/412x839/create/link/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-mobile-navigation/1-kept.json",
+      "sha256": "63af77654b58d756cb96387b26a312dae22f2e6e9e75d7bd1f848463fe8aa548"
+    },
+    "route/412x839/create/link/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-mobile-navigation/1-stay.png",
+      "sha256": "fc47f9a2c41dfe878e7b6106261c14871a41cf6984ab537c51977f8b3865f1e8"
+    },
+    "route/412x839/create/link/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-mobile-navigation/1-stay.json",
+      "sha256": "346a871627ad2230b0955a26e078c5e437719848021351213bf9e9de60a52e0b"
+    },
+    "route/412x839/create/link/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-mobile-navigation/2-discard.png",
+      "sha256": "18ef5f00bcec2406baf79abe0e27937f30701932e4b4daa66f1d05ae73da843e"
+    },
+    "route/412x839/create/link/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-mobile-navigation/2-discard.json",
+      "sha256": "9c694b89d00c7015b15f65b22c5278eb55025fa359294f1e360aa1b0741be5db"
+    },
+    "route/412x839/create/link/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-mobile-navigation/2-end.png",
+      "sha256": "d042ab7dc4a938620c7692c3d465ac9e5f0ea93f15778a28dc928e1e10f476ea"
+    },
+    "route/412x839/create/link/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-82212-hen-discards-without-saving-mdm-mobile-navigation/2-end.json",
+      "sha256": "2e401c1632511e443d6fb265ee7f792b9a8986b8bbc14b1cb60243b393fb0e10"
+    },
+    "route/1280x720/update/back/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/0-draft.png",
+      "sha256": "33e19f4cf96ecab3b6d9e29e422597df6e1def71ec16c63d4c6b414f8f3e4a2c"
+    },
+    "route/1280x720/update/back/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/0-draft.json",
+      "sha256": "069e2e932f7e96662140a4535ac750ab6d2a30b247303b0ea18d9920d361a0f5"
+    },
+    "route/1280x720/update/back/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/1-kept.png",
+      "sha256": "33e19f4cf96ecab3b6d9e29e422597df6e1def71ec16c63d4c6b414f8f3e4a2c"
+    },
+    "route/1280x720/update/back/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/1-kept.json",
+      "sha256": "39971579627d19367fda58b6c07b4e82e9f916c2eed80d296c794d038736afa3"
+    },
+    "route/1280x720/update/back/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/1-stay.png",
+      "sha256": "4c56242c5877a2baffb87a7c055231a9a15bbe0ed7e597905607d2265d94b997"
+    },
+    "route/1280x720/update/back/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/1-stay.json",
+      "sha256": "1815d5373a1d013144e5941e53feb55f2bf4de504da84d400e4a7fb5c429b878"
+    },
+    "route/1280x720/update/back/2-back.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/2-back.png",
+      "sha256": "4f5c584c62f40424fc5b0f56e345e27736db7472d54810df1dcc1172e83dc8bb"
+    },
+    "route/1280x720/update/back/2-back.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/2-back.json",
+      "sha256": "83cef5f8190fc1d4eb84e731bd7b362a37fa717e7be3f9d2c926113f69ca0346"
+    },
+    "route/1280x720/update/back/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/2-discard.png",
+      "sha256": "d06daaf2f37b8255896fba82445add29c2fbb81188e0ca2d8681a4a1d9936bd4"
+    },
+    "route/1280x720/update/back/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/2-discard.json",
+      "sha256": "10c40e3b5ee7039e58f6dc62f159a73189bdd25a591d46a8b172143cd1912f93"
+    },
+    "route/1280x720/update/back/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/2-end.png",
+      "sha256": "046626ed9a00f3f231893204dd432c7b2d80b390f90a3fb83d61f3dc392a0aa7"
+    },
+    "route/1280x720/update/back/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-chromium/2-end.json",
+      "sha256": "b43f8d819a10961026c6ff51ae85ed23adf56255f896f40189a35ea1323011b2"
+    },
+    "route/412x839/update/back/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/0-draft.png",
+      "sha256": "0d407071df51cfd0827f2ab609982a1d06874c9596361d9460096f77fc713b5f"
+    },
+    "route/412x839/update/back/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/0-draft.json",
+      "sha256": "738c567d498e7a8c8b293aa79c728fe716db6a9bb56eadee87ed697dd17d7376"
+    },
+    "route/412x839/update/back/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/1-kept.png",
+      "sha256": "0d407071df51cfd0827f2ab609982a1d06874c9596361d9460096f77fc713b5f"
+    },
+    "route/412x839/update/back/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/1-kept.json",
+      "sha256": "c8e206ab3d635901e33b02d22a9bd9b31d90366bf93ce6dd94edebba8b422e9f"
+    },
+    "route/412x839/update/back/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/1-stay.png",
+      "sha256": "eff909ca75ecb0c8e5ccccfbb1ccd11bdf9959efe49a3b9897aa2df2f62eedc2"
+    },
+    "route/412x839/update/back/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/1-stay.json",
+      "sha256": "ecdc3bc0a83bbc9749dcf4b028f6c908f831076ed4ba9f0b55be92df1b6666fc"
+    },
+    "route/412x839/update/back/2-back.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/2-back.png",
+      "sha256": "6fc41df39d5a47be6337294d316301dc1e29e92b1f79fb64411e70eddde7084f"
+    },
+    "route/412x839/update/back/2-back.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/2-back.json",
+      "sha256": "37735c68fd5bc01bcab205f2f9a542961d2c8a3d44d13653c8f226b0658c0867"
+    },
+    "route/412x839/update/back/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/2-discard.png",
+      "sha256": "5fc05258852689abf2badceb4cdfb0b6c3f2e0e3ae812c917b998f05e9bd9809"
+    },
+    "route/412x839/update/back/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/2-discard.json",
+      "sha256": "5804bc477aa7105e0a511a4836dcd96045bfe442566756e561d2b854c06370fb"
+    },
+    "route/412x839/update/back/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/2-end.png",
+      "sha256": "3e095609beb86d039ac6bd1b31ba5b2b461fceafbb679b3b9788f420c65982dc"
+    },
+    "route/412x839/update/back/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-8de19-ard-restores-a-clean-editor-mdm-mobile-navigation/2-end.json",
+      "sha256": "aad4411775351e3d313824c615e18cf41ce128f6cd410ec86e98ca083d12cbce"
+    },
+    "route/1280x720/update/failed/0-failed.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-chromium/0-failed.png",
+      "sha256": "912e984f7d9bfc387e8c5d89c733c4e45a8490d4418e9aead58f36b744aff513"
+    },
+    "route/1280x720/update/failed/0-failed.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-chromium/0-failed.json",
+      "sha256": "7303a4d458bebacc59be69a5ef0534db692c1b12e6c8a1377a293e94a8b0638c"
+    },
+    "route/1280x720/update/failed/1-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-chromium/1-end.png",
+      "sha256": "7fa2a4cf13a9e78cf6a516b5629b97535125be848d023dd0a0b10115a59939f8"
+    },
+    "route/1280x720/update/failed/1-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-chromium/1-end.json",
+      "sha256": "a41465a6b0593088a81d4a0c065ef7c3321b99c97e941f6757a040dbfc9d6e97"
+    },
+    "route/1280x720/update/failed/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-chromium/1-stay.png",
+      "sha256": "5d4314efae2fef1d81af21359a7bb328b6e21567d5048e1e0ea5f6a2995c959a"
+    },
+    "route/1280x720/update/failed/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-chromium/1-stay.json",
+      "sha256": "080fcaa6f0231482be59bf994303a0b727958bdd34613b1d6a87c6d06a55043c"
+    },
+    "route/412x839/update/failed/0-failed.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-mobile-navigation/0-failed.png",
+      "sha256": "e9ae10fa188485c4208013b3cb6e803c1ab36134968bea58652731885add5142"
+    },
+    "route/412x839/update/failed/0-failed.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-mobile-navigation/0-failed.json",
+      "sha256": "0f2a1e32565672b6316d85b614d7dec795cd4535675d28fb320c0c9b9d4b78f6"
+    },
+    "route/412x839/update/failed/1-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-mobile-navigation/1-end.png",
+      "sha256": "f64fed32c328056114f2f939236e6ba0fcf89902eae30660e8b2d2ad6b7b20db"
+    },
+    "route/412x839/update/failed/1-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-mobile-navigation/1-end.json",
+      "sha256": "bdb20ed08fc0ba2e65988e0a961efc0fffd0ccd5ec0e71606a3cb4e28fdcb6e8"
+    },
+    "route/412x839/update/failed/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-mobile-navigation/1-stay.png",
+      "sha256": "76562ebd10ab32f926153cdbb017c3893b833610b6e85b5d98e17e1635543fbd"
+    },
+    "route/412x839/update/failed/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-90c52-nd-unload-protection-active-mdm-mobile-navigation/1-stay.json",
+      "sha256": "aed308e777014a8f6721436c12cc1dc34605f23882202f575bb52961ae0b1301"
+    },
+    "column/cleared.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-b2800-learing-restores-the-result-mdm-chromium/cleared.png",
+      "sha256": "0792eca7864ebe98ee586724b74576ce14ac2c6129c4a31195ade40f425b24a6"
+    },
+    "column/cleared.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-b2800-learing-restores-the-result-mdm-chromium/cleared.json",
+      "sha256": "fb625e75d15c84bf6390ab18a0550e492e9819069c2d5809e169292d9f2e9116"
+    },
+    "column/combined.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-b2800-learing-restores-the-result-mdm-chromium/combined.png",
+      "sha256": "3da50964ea15fa1d0b7ce7778fa66a568485d8bb9800b3683518fdd79c6b1a31"
+    },
+    "column/combined.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-b2800-learing-restores-the-result-mdm-chromium/combined.json",
+      "sha256": "c91d416689887fa610f11f48c720599f175534433e4be31c396acb361c72953e"
+    },
+    "route/1280x720/create/failed/0-failed.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-chromium/0-failed.png",
+      "sha256": "1209c18e2f0c98260fba7242014efe58f9b6f975ba557a9efb7ab9b6a420541e"
+    },
+    "route/1280x720/create/failed/0-failed.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-chromium/0-failed.json",
+      "sha256": "e67e65caba35645d738851983f985022c92d22d9fdbbae012726a36361135015"
+    },
+    "route/1280x720/create/failed/1-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-chromium/1-end.png",
+      "sha256": "f420e7cb0710745b2f1417db5f03ecc49854fdaab97115100d4b101bb021951a"
+    },
+    "route/1280x720/create/failed/1-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-chromium/1-end.json",
+      "sha256": "19d09485d82c62a0561ac1a001a88daca0e907a892756011e01accfcd98fa763"
+    },
+    "route/1280x720/create/failed/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-chromium/1-stay.png",
+      "sha256": "0be42ed68b1cd33d56ecf95147c7c87b5df5e2a73fbc386fa218450f3d7e220c"
+    },
+    "route/1280x720/create/failed/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-chromium/1-stay.json",
+      "sha256": "2bd27f60dca5e96a44823b851fe6c6b196104088c7d254a52b7d436d4e5fe422"
+    },
+    "route/412x839/create/failed/0-failed.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-mobile-navigation/0-failed.png",
+      "sha256": "02e2120f8b7b852f77f886b5e1b8cf8931843b3d79cae244d90fc199589e40c2"
+    },
+    "route/412x839/create/failed/0-failed.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-mobile-navigation/0-failed.json",
+      "sha256": "e29555d6fe942672a51ec7fb12af0d070979fb0df15e4cf03cd3aa5c5962097c"
+    },
+    "route/412x839/create/failed/1-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-mobile-navigation/1-end.png",
+      "sha256": "f210d9fd771424d30d7364541a0b641cd4e4babad6295f6d3219aec0b0877915"
+    },
+    "route/412x839/create/failed/1-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-mobile-navigation/1-end.json",
+      "sha256": "91c24e9e8426f844dd290ec7419b7ade3f0aaeb8cfdb0c776d68a178e04e3908"
+    },
+    "route/412x839/create/failed/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-mobile-navigation/1-stay.png",
+      "sha256": "acab06e51823dfdc6d0f2e6440a5c83ddd23001025efa9fc9c327869d919ec21"
+    },
+    "route/412x839/create/failed/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-d7356-nd-unload-protection-active-mdm-mobile-navigation/1-stay.json",
+      "sha256": "1ab4a79741d45f8eabd0dea2352af213838a077f6c51b8aafbf656f393c51977"
+    },
+    "route/1280x720/create/forward/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/0-draft.png",
+      "sha256": "3d240913b496dcbb22ece48801ca92c4c1ecf44b1a1ef589a4647a15eab16517"
+    },
+    "route/1280x720/create/forward/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/0-draft.json",
+      "sha256": "72af5ced0d4e74a850bc2067fc36c0d52da69172c12401ec13e623bc486e99c7"
+    },
+    "route/1280x720/create/forward/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/1-kept.png",
+      "sha256": "3d240913b496dcbb22ece48801ca92c4c1ecf44b1a1ef589a4647a15eab16517"
+    },
+    "route/1280x720/create/forward/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/1-kept.json",
+      "sha256": "7d055c0f488989734d1ef96b1d7f9a025eb74dc9bfbf703bfb2ffd046dcfba86"
+    },
+    "route/1280x720/create/forward/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/1-stay.png",
+      "sha256": "9aab62c9352bd71566bb19512492baeb67f72a890190650f96b84aa48e44240c"
+    },
+    "route/1280x720/create/forward/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/1-stay.json",
+      "sha256": "b8f122916d4590c61b30c2adae0885ff09b676f8ae327eff2f2aa829af7f0190"
+    },
+    "route/1280x720/create/forward/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/2-discard.png",
+      "sha256": "8a8281fa8fc7f6867f233a41b1960eb4864d0ad5d56f0c69b1613b3353c1b852"
+    },
+    "route/1280x720/create/forward/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/2-discard.json",
+      "sha256": "1a8755a5825d226ecf49f657e9b6748472adaf1490bf852cdd5dfd57884f3378"
+    },
+    "route/1280x720/create/forward/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/2-end.png",
+      "sha256": "b19dee66c6f5cb83d6aae74459113bf24a4e4da0cb738ce9132e9c724b3d6ff6"
+    },
+    "route/1280x720/create/forward/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/2-end.json",
+      "sha256": "52bc5880785ec2cb79fc8535ceda823cc54b4ac300766f9a67b6fc93d49bc444"
+    },
+    "route/1280x720/create/forward/2-home.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/2-home.png",
+      "sha256": "b47985595a6a883e22e2ec2463eceb513e4a7a0bf1edf64cd1d4c7dd725dbd67"
+    },
+    "route/1280x720/create/forward/2-home.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-chromium/2-home.json",
+      "sha256": "346cf2175f06bc4a51bee2eb9917f7b502e92aef2dd0ca8aac6bae34320b4b46"
+    },
+    "route/412x839/create/forward/0-draft.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/0-draft.png",
+      "sha256": "b949e8b7a9d03d70f3a378ca304f2b400b5ad07a7230c904c416ea271fb628c2"
+    },
+    "route/412x839/create/forward/0-draft.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/0-draft.json",
+      "sha256": "e6f14c040cc1e5a939e2b809f580fc463413525f38fef022b33589b412ed0ea2"
+    },
+    "route/412x839/create/forward/1-kept.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/1-kept.png",
+      "sha256": "b949e8b7a9d03d70f3a378ca304f2b400b5ad07a7230c904c416ea271fb628c2"
+    },
+    "route/412x839/create/forward/1-kept.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/1-kept.json",
+      "sha256": "59c80074bc91e852e18a244d7d7644e3d1a544a3a646d227c3226df9d9e19e07"
+    },
+    "route/412x839/create/forward/1-stay.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/1-stay.png",
+      "sha256": "9771a0518497ea773e27ed9c50251ae5b35748c651e015e72b4aabbbb904867d"
+    },
+    "route/412x839/create/forward/1-stay.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/1-stay.json",
+      "sha256": "872e8c2391a27acdb2d1df16732913903fd834f542423d594d7c8b33d84f0e92"
+    },
+    "route/412x839/create/forward/2-discard.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/2-discard.png",
+      "sha256": "1d5583157d0b9b38650843306f38b1b4394d858fdf89a999ad6417773208339b"
+    },
+    "route/412x839/create/forward/2-discard.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/2-discard.json",
+      "sha256": "dd2006f534e3c3a3afce7543db91e6a684a2f18fb11f4ced3397fd9bc88ab855"
+    },
+    "route/412x839/create/forward/2-end.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/2-end.png",
+      "sha256": "4e95ec0399d0f9bd5801fd6283589cceb03cb2df3a86b65faf5f59e800e466ef"
+    },
+    "route/412x839/create/forward/2-end.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/2-end.json",
+      "sha256": "fd6b0809ab90b7c2d5e2baa6aa7b62dad4e8be44d461bf3da25903d3d6b7fe8c"
+    },
+    "route/412x839/create/forward/2-home.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/2-home.png",
+      "sha256": "e207f06503205f8f8ba1ce487f987a74c812f411140eee10ece08ba0aa1b7ecc"
+    },
+    "route/412x839/create/forward/2-home.json": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-daae7-stores-the-history-position-mdm-mobile-navigation/2-home.json",
+      "sha256": "38e2eb8b9f8e49d6a2501da17c857a1843636236a4b0ba026485451e4665dea8"
+    },
+    "product/Desktop-Chrome/compare/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-compare/draft.png",
+      "sha256": "3a3c9614c0a5c3a0be686d6780f84807e5c553f8aa079b1d50385a0e89d28a4d"
+    },
+    "product/Desktop-Chrome/compare/comparison.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-compare/comparison.png",
+      "sha256": "af59d2ceb196c4e08097ad3eb73f92470f3c8cf89808fd8c0dfe383e10ed7683"
+    },
+    "product/Desktop-Chrome/compare/accepted.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-compare/accepted.png",
+      "sha256": "98a37c45fb3176754be71450972d21b2449748970ba29f5adb576db33fb54303"
+    },
+    "product/Desktop-Chrome/compare/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-compare/saved.png",
+      "sha256": "586449c8f4e9078445aee57c78601726d54e962de91b6a248c2f7876ce17ff42"
+    },
+    "product/Desktop-Chrome/compare/product.json": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-compare/product.json",
+      "sha256": "e8528ed82979e286d5ee51f7ff0999a11cb83a11c72a873ca96d687fcf78ff43"
+    },
+    "product/Desktop-Chrome/get409/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-get409/draft.png",
+      "sha256": "3a3c9614c0a5c3a0be686d6780f84807e5c553f8aa079b1d50385a0e89d28a4d"
+    },
+    "product/Desktop-Chrome/get409/session.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-get409/session.png",
+      "sha256": "ed709ac5ebebb718af3832d0270954782f48a96b153ebf3c3df58f2aa3659715"
+    },
+    "product/Desktop-Chrome/get409/reloaded.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-get409/reloaded.png",
+      "sha256": "99a5d71bbc1c854304d4accd4a01d72e998f2e42c6f68f2a26be41eea50f1ded"
+    },
+    "product/Desktop-Chrome/get409/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-get409/saved.png",
+      "sha256": "586449c8f4e9078445aee57c78601726d54e962de91b6a248c2f7876ce17ff42"
+    },
+    "product/Desktop-Chrome/get409/product.json": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-get409/product.json",
+      "sha256": "7a028e9aa3d6f499e0f35b16cf7b6720c6891b1080693eda87f2f3a1fefbc268"
+    },
+    "product/Desktop-Chrome/offline/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-offline/draft.png",
+      "sha256": "3a3c9614c0a5c3a0be686d6780f84807e5c553f8aa079b1d50385a0e89d28a4d"
+    },
+    "product/Desktop-Chrome/offline/temporary.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-offline/temporary.png",
+      "sha256": "c125e96d82467c5f953dcba3beab5644d6980436ecfa59b44739cd0701eff321"
+    },
+    "product/Desktop-Chrome/offline/comparison.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-offline/comparison.png",
+      "sha256": "53686629edf01e36b8f21a78b07a88732b94c3df00a2796c602f6a14109f41ff"
+    },
+    "product/Desktop-Chrome/offline/accepted.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-offline/accepted.png",
+      "sha256": "0cbff823ecf9e0520388d6e0d83dacbc3d5f51cc3125fe27f342f4b7884061c9"
+    },
+    "product/Desktop-Chrome/offline/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-offline/saved.png",
+      "sha256": "586449c8f4e9078445aee57c78601726d54e962de91b6a248c2f7876ce17ff42"
+    },
+    "product/Desktop-Chrome/offline/product.json": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-offline/product.json",
+      "sha256": "836238d059cb8ed2c9407800f925c6bc9ede23ef7a01fe61a9cb04c4cbbe3427"
+    },
+    "product/Desktop-Chrome/put409/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-put409/draft.png",
+      "sha256": "3a3c9614c0a5c3a0be686d6780f84807e5c553f8aa079b1d50385a0e89d28a4d"
+    },
+    "product/Desktop-Chrome/put409/session.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-put409/session.png",
+      "sha256": "c9ac2c43027063bd39b193451a0f5c26df05df3476de4a65c88a728772e2c75a"
+    },
+    "product/Desktop-Chrome/put409/reloaded.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-put409/reloaded.png",
+      "sha256": "cf1702f2d2220482abd70104f16c69f28f315a8a64477023bbcd283089c0077e"
+    },
+    "product/Desktop-Chrome/put409/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-put409/saved.png",
+      "sha256": "586449c8f4e9078445aee57c78601726d54e962de91b6a248c2f7876ce17ff42"
+    },
+    "product/Desktop-Chrome/put409/product.json": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-put409/product.json",
+      "sha256": "91b5863bc29803bd714be069f9cf21487639f836293c65450d45f74e6d208799"
+    },
+    "product/Desktop-Chrome/retry409/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry409/draft.png",
+      "sha256": "3a3c9614c0a5c3a0be686d6780f84807e5c553f8aa079b1d50385a0e89d28a4d"
+    },
+    "product/Desktop-Chrome/retry409/temporary.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry409/temporary.png",
+      "sha256": "c125e96d82467c5f953dcba3beab5644d6980436ecfa59b44739cd0701eff321"
+    },
+    "product/Desktop-Chrome/retry409/session.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry409/session.png",
+      "sha256": "ed709ac5ebebb718af3832d0270954782f48a96b153ebf3c3df58f2aa3659715"
+    },
+    "product/Desktop-Chrome/retry409/reloaded.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry409/reloaded.png",
+      "sha256": "99a5d71bbc1c854304d4accd4a01d72e998f2e42c6f68f2a26be41eea50f1ded"
+    },
+    "product/Desktop-Chrome/retry409/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry409/saved.png",
+      "sha256": "586449c8f4e9078445aee57c78601726d54e962de91b6a248c2f7876ce17ff42"
+    },
+    "product/Desktop-Chrome/retry409/product.json": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry409/product.json",
+      "sha256": "b7c1e0f71cd7feee911f935a14cb5d2dc84523e37702f6df8eeed2fa2d222d0f"
+    },
+    "product/Desktop-Chrome/retry503/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry503/draft.png",
+      "sha256": "3a3c9614c0a5c3a0be686d6780f84807e5c553f8aa079b1d50385a0e89d28a4d"
+    },
+    "product/Desktop-Chrome/retry503/temporary.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry503/temporary.png",
+      "sha256": "c125e96d82467c5f953dcba3beab5644d6980436ecfa59b44739cd0701eff321"
+    },
+    "product/Desktop-Chrome/retry503/comparison.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry503/comparison.png",
+      "sha256": "53686629edf01e36b8f21a78b07a88732b94c3df00a2796c602f6a14109f41ff"
+    },
+    "product/Desktop-Chrome/retry503/accepted.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry503/accepted.png",
+      "sha256": "0cbff823ecf9e0520388d6e0d83dacbc3d5f51cc3125fe27f342f4b7884061c9"
+    },
+    "product/Desktop-Chrome/retry503/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry503/saved.png",
+      "sha256": "586449c8f4e9078445aee57c78601726d54e962de91b6a248c2f7876ce17ff42"
+    },
+    "product/Desktop-Chrome/retry503/product.json": {
+      "source": "nestjs-consumer/test-results/product-Desktop-Chrome-Product-101-retry503/product.json",
+      "sha256": "65bd8c403bea81cacc9ac0fd3f2ff08b09850bb70b32d9b84bd65bbb9b3e935e"
+    },
+    "product/Pixel-7/compare/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-compare/draft.png",
+      "sha256": "064252366e3aff2640caca5bb1ba5eda6920c539119876212b9ccf8645f14a0d"
+    },
+    "product/Pixel-7/compare/comparison.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-compare/comparison.png",
+      "sha256": "4ddf3fcd2c920f38b966746bcea9f3fb55f77fef6d85b8cbfff2ccd244d6c177"
+    },
+    "product/Pixel-7/compare/accepted.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-compare/accepted.png",
+      "sha256": "a78eb7d5cf573204e764707000378665759c22a2af1043b2b2cdc1f726143ad2"
+    },
+    "product/Pixel-7/compare/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-compare/saved.png",
+      "sha256": "be8a7943ae294da448a76d8c7091ba9182b5068719927db432611224e319b350"
+    },
+    "product/Pixel-7/compare/product.json": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-compare/product.json",
+      "sha256": "f0da54a27ee0ab6c280c97b9736c1288726eee390bfadcc73c3e1a2b618c750f"
+    },
+    "product/Pixel-7/get409/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-get409/draft.png",
+      "sha256": "064252366e3aff2640caca5bb1ba5eda6920c539119876212b9ccf8645f14a0d"
+    },
+    "product/Pixel-7/get409/session.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-get409/session.png",
+      "sha256": "47cd27ce0a58d43646bc952857fd9860ee89ff5c1e214c2076bd66f32d0cf10b"
+    },
+    "product/Pixel-7/get409/reloaded.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-get409/reloaded.png",
+      "sha256": "0d3b0bb700f797bdadab7ab124db740e786f18d767efe0c9959a140d19bbbf73"
+    },
+    "product/Pixel-7/get409/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-get409/saved.png",
+      "sha256": "be8a7943ae294da448a76d8c7091ba9182b5068719927db432611224e319b350"
+    },
+    "product/Pixel-7/get409/product.json": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-get409/product.json",
+      "sha256": "d54393315e73c9f59ea966627e7d437876d89a2ca0245b63a4dd91ca0cc9ac55"
+    },
+    "product/Pixel-7/offline/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-offline/draft.png",
+      "sha256": "064252366e3aff2640caca5bb1ba5eda6920c539119876212b9ccf8645f14a0d"
+    },
+    "product/Pixel-7/offline/temporary.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-offline/temporary.png",
+      "sha256": "12598fec9b45398155e8aa3fd9dad4e27e81e33f456681a87b8d4115f06e7ddf"
+    },
+    "product/Pixel-7/offline/comparison.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-offline/comparison.png",
+      "sha256": "4ddf3fcd2c920f38b966746bcea9f3fb55f77fef6d85b8cbfff2ccd244d6c177"
+    },
+    "product/Pixel-7/offline/accepted.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-offline/accepted.png",
+      "sha256": "92d7d62d131a0c2a879e044710fe400b4dea708a8705c914cb34aee1fe039867"
+    },
+    "product/Pixel-7/offline/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-offline/saved.png",
+      "sha256": "be8a7943ae294da448a76d8c7091ba9182b5068719927db432611224e319b350"
+    },
+    "product/Pixel-7/offline/product.json": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-offline/product.json",
+      "sha256": "d11089cb68abc4456c2112ef09c0b70bb210c36cadb4c20398fb857931ab2536"
+    },
+    "product/Pixel-7/put409/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-put409/draft.png",
+      "sha256": "064252366e3aff2640caca5bb1ba5eda6920c539119876212b9ccf8645f14a0d"
+    },
+    "product/Pixel-7/put409/session.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-put409/session.png",
+      "sha256": "dcddf910c1dbbfe09dddd7d7a9f8b0bfd61272c25489ead7c5fd217908edce4d"
+    },
+    "product/Pixel-7/put409/reloaded.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-put409/reloaded.png",
+      "sha256": "041929bb4d2255096419eb2b472e3aa128993698ab158bf5cffb5161e3e5d950"
+    },
+    "product/Pixel-7/put409/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-put409/saved.png",
+      "sha256": "be8a7943ae294da448a76d8c7091ba9182b5068719927db432611224e319b350"
+    },
+    "product/Pixel-7/put409/product.json": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-put409/product.json",
+      "sha256": "4e1119b41aa1913868f528d340520110f4b827efdbe8107b512bc159f3ded90e"
+    },
+    "product/Pixel-7/retry409/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry409/draft.png",
+      "sha256": "064252366e3aff2640caca5bb1ba5eda6920c539119876212b9ccf8645f14a0d"
+    },
+    "product/Pixel-7/retry409/temporary.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry409/temporary.png",
+      "sha256": "12598fec9b45398155e8aa3fd9dad4e27e81e33f456681a87b8d4115f06e7ddf"
+    },
+    "product/Pixel-7/retry409/session.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry409/session.png",
+      "sha256": "47cd27ce0a58d43646bc952857fd9860ee89ff5c1e214c2076bd66f32d0cf10b"
+    },
+    "product/Pixel-7/retry409/reloaded.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry409/reloaded.png",
+      "sha256": "0d3b0bb700f797bdadab7ab124db740e786f18d767efe0c9959a140d19bbbf73"
+    },
+    "product/Pixel-7/retry409/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry409/saved.png",
+      "sha256": "be8a7943ae294da448a76d8c7091ba9182b5068719927db432611224e319b350"
+    },
+    "product/Pixel-7/retry409/product.json": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry409/product.json",
+      "sha256": "32553a4af951d96a10738ce09b901a528278538dd56a31be07e21a48935fe0b3"
+    },
+    "product/Pixel-7/retry503/draft.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry503/draft.png",
+      "sha256": "064252366e3aff2640caca5bb1ba5eda6920c539119876212b9ccf8645f14a0d"
+    },
+    "product/Pixel-7/retry503/temporary.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry503/temporary.png",
+      "sha256": "12598fec9b45398155e8aa3fd9dad4e27e81e33f456681a87b8d4115f06e7ddf"
+    },
+    "product/Pixel-7/retry503/comparison.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry503/comparison.png",
+      "sha256": "4ddf3fcd2c920f38b966746bcea9f3fb55f77fef6d85b8cbfff2ccd244d6c177"
+    },
+    "product/Pixel-7/retry503/accepted.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry503/accepted.png",
+      "sha256": "a78eb7d5cf573204e764707000378665759c22a2af1043b2b2cdc1f726143ad2"
+    },
+    "product/Pixel-7/retry503/saved.png": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry503/saved.png",
+      "sha256": "be8a7943ae294da448a76d8c7091ba9182b5068719927db432611224e319b350"
+    },
+    "product/Pixel-7/retry503/product.json": {
+      "source": "nestjs-consumer/test-results/product-Pixel-7-Product-101-retry503/product.json",
+      "sha256": "0e452c9e80605c2f45dcb91aac4d0e56241305f70bce374276ef22e03abd64bb"
+    },
+    "list/1280x720/form.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-98329-s-required-controls-visible-mdm-chromium/form.png",
+      "sha256": "7caa47c1cb084ed898c86649eedfe7a3e0d6266f34fcd89d446a1e5042b7fe72"
+    },
+    "list/412x839/form.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-98329-s-required-controls-visible-mdm-mobile/form.png",
+      "sha256": "65fb360ab1aa1881b45a0c6714ea3c8f510ff53bba67db1d1ca650c9bd7e6f56"
+    },
+    "list/1280x720/list.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-a1919-ination-inside-the-viewport-mdm-chromium/list.png",
+      "sha256": "72628073fcb459785824f36fa5efdda255057be88195d0887d2a2637a370a452"
+    },
+    "list/412x839/list.png": {
+      "source": "angular-consumer/test-results/features-product-e2e-specs-a1919-ination-inside-the-viewport-mdm-mobile/list.png",
+      "sha256": "d042ab7dc4a938620c7692c3d465ac9e5f0ea93f15778a28dc928e1e10f476ea"
+    }
+  }
+}

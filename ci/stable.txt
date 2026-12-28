@@ -1,0 +1,65 @@
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52337029081/job/161870381201
+Ubuntu
+26.04.1
+Image: ubuntu-26.04
+ℹ tests 29
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+├── @angular/build@22.3.2
+├── @angular/cdk@22.3.5
+├── @angular/cli@22.3.2
+├── @angular/core@22.3.4
+├── @angular/material@22.3.5
+├── @playwright/test@1.63.0
+├── @sdcorejs/angular@22.3.15
+├── @sdcorejs/utils@1.3.2
+├── typescript@6.0.3
+manifest: '4cd45c33afb38f86d998013446b7333a7992dade58a7892096707f9c61dffae0',
+lock: '1e1eba3bc7ef0111a0f79af7eb63d10e20191a12ec4c8cfea6376e6a9d6a77b3'
+Test Files  8 passed (8)
+Tests  16 passed (16)
+Checked dist/consumer/browser-stats.json against browser/main-6SDBD6LJ.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+Running 99 tests using 2 workers
+99 passed (1.5m)
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+Running 38 tests using 1 worker
+38 passed (25.9s)
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+Running 24 tests using 1 worker
+Angular served 22.3.4 Core 22.3.15 main main-6SDBD6LJ.js SHA256 1f9ee51bfde86a356859b2d9dd642fa4ef12047ea3bd7f3b3efaf7a5e9a2ac6d lock SHA256 1e1eba3bc7ef0111a0f79af7eb63d10e20191a12ec4c8cfea6376e6a9d6a77b3
+24 passed (38.2s)
+"markdownDocuments": 18,
+"localLinks": 152,
+"typescriptExamples": 19,
+"scssExamples": 3,
+"typecheck": "PASS",
+"sass": "PASS",
+"dependencyInjection": "PASS",
+"httpContract": "PASS",
+"lazyRouteBoundary": "PASS",
+"samples": 16,
+"cases": 31,
+"rules": 12
+check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.
+check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+build PASS — 53 trang, 204 file code, data.js 3792 KB → site/dist
+Running 164 tests using 2 workers
+10 skipped
+154 passed (2.5m)
+SHA256 digest of uploaded artifact zip is 2df8d003ce34460200aef0c7fbefffb7ccd14b8a89f31a4ed92871c472e31d3b

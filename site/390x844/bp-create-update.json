@@ -1,0 +1,7 @@
+{
+  "width": 390,
+  "height": 844,
+  "step": 4,
+  "guidance": "- paragraph:\n  - strong: \"Lưu ý :\"\n  - text: Core 22.3.15 mở hộp thoại “Ở lại” hoặc “Bỏ thay đổi” khi điều hướng nội bộ. Registry chung tự bật và tắt\n  - code: beforeunload\n  - text: theo trạng thái dirty. Không thêm listener riêng ở từng trang.",
+  "overflow": false
+}

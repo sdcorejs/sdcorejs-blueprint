@@ -1,0 +1,312 @@
+{
+  "baseline-angular-foundation": {
+    "command": "npm --prefix validation/angular-foundation run check",
+    "started": "2026-12-28T23:27:00.6931085+07:00",
+    "exit": 0,
+    "elapsed": "9s",
+    "result": []
+  },
+  "baseline-angular-matrix": {
+    "command": "npm --prefix validation/angular-matrix test",
+    "started": "2026-12-28T23:25:02.0769320+07:00",
+    "exit": 0,
+    "elapsed": "2s",
+    "result": [
+      "ℹ tests 29",
+      "ℹ pass 29",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  "baseline-angular": {
+    "command": "npm --prefix validation/angular-consumer run check",
+    "started": "2026-12-28T23:25:03.8213421+07:00",
+    "exit": 0,
+    "elapsed": "167s",
+    "result": [
+      "Tests  16 passed (16)",
+      "Checked dist/consumer/stats.json against browser/main-F2LHRU7I.js",
+      "PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.",
+      "99 passed (1.5m)"
+    ]
+  },
+  "baseline-install": {
+    "command": "npm ci --prefix validation/angular-consumer --strict-peer-deps --include=optional --engine-strict --prefer-offline",
+    "started": "2026-12-28T23:21:22.4352809+07:00",
+    "exit": 0,
+    "elapsed": "69s",
+    "result": []
+  },
+  "baseline-integration": {
+    "command": "npm --prefix validation/nestjs-consumer run test:e2e",
+    "started": "2026-12-28T23:29:52.7702411+07:00",
+    "exit": 0,
+    "elapsed": "67s",
+    "result": [
+      "Angular served 22.1.6 Core 22.3.15 main main-F2LHRU7I.js SHA256 5ffdfb908f726279ee57f20ced9bebae65865e94e29a482e2d9ac6f7aee8bfbc lock SHA256 5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280",
+      "24 passed (1.1m)"
+    ]
+  },
+  "baseline-ls": {
+    "command": "npm --prefix validation/angular-consumer ls --all",
+    "started": "2026-12-28T23:22:31.3895397+07:00",
+    "exit": 0,
+    "elapsed": "1s",
+    "result": []
+  },
+  "baseline-nestjs-consumer": {
+    "command": "npm --prefix validation/nestjs-consumer run check",
+    "started": "2026-12-28T23:29:06.5201432+07:00",
+    "exit": 0,
+    "elapsed": "46s",
+    "result": [
+      "ℹ tests 42",
+      "ℹ pass 42",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  "baseline-nextjs-consumer": {
+    "command": "npm --prefix validation/nextjs-consumer run check",
+    "started": "2026-12-28T23:27:51.0274394+07:00",
+    "exit": 0,
+    "elapsed": "75s",
+    "result": [
+      "ℹ tests 4",
+      "ℹ pass 4",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "38 passed (24.7s)"
+    ]
+  },
+  "baseline-react-foundation": {
+    "command": "npm --prefix validation/react-foundation run check",
+    "started": "2026-12-28T23:25:04.8611671+07:00",
+    "exit": 0,
+    "elapsed": "3s",
+    "result": [
+      "ℹ tests 11",
+      "ℹ pass 11",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  "baseline-react-spa": {
+    "command": "npm --prefix validation/react-spa run check",
+    "started": "2026-12-28T23:25:07.9060203+07:00",
+    "exit": 0,
+    "elapsed": "10s",
+    "result": [
+      "6 passed (4.9s)"
+    ]
+  },
+  "baseline-select": {
+    "command": "npm install --prefix validation/angular-consumer --ignore-scripts --package-lock-only --save-exact --include=optional --engine-strict --strict-peer-deps --prefer-offline @sdcorejs/angular@22.3.15",
+    "started": "2026-12-28T23:21:01.6145517+07:00",
+    "exit": 0,
+    "elapsed": "21s",
+    "result": []
+  },
+  "baseline-site": {
+    "command": "npm --prefix site run check",
+    "started": "2026-12-28T23:27:09.9044090+07:00",
+    "exit": 0,
+    "elapsed": "87s",
+    "result": [
+      "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.",
+      "ℹ tests 25",
+      "ℹ pass 25",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "build PASS — 53 trang, 204 file code, data.js 3792 KB → site/dist",
+      "10 skipped",
+      "154 passed (1.2m)"
+    ]
+  },
+  "ci-angular-foundation": {
+    "command": "npm ci --prefix validation/angular-foundation --include=optional --prefer-offline",
+    "started": "2026-12-28T23:21:22.9199600+07:00",
+    "exit": 0,
+    "elapsed": "68s",
+    "result": []
+  },
+  "ci-angular-matrix": {
+    "command": "npm ci --prefix validation/angular-matrix --include=optional --prefer-offline",
+    "started": "2026-12-28T23:21:21.7546941+07:00",
+    "exit": 0,
+    "elapsed": "1s",
+    "result": []
+  },
+  "ci-nestjs-consumer": {
+    "command": "npm ci --prefix validation/nestjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-28T23:22:32.6204019+07:00",
+    "exit": 0,
+    "elapsed": "31s",
+    "result": []
+  },
+  "ci-nextjs-consumer": {
+    "command": "npm ci --prefix validation/nextjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-28T23:23:03.5389902+07:00",
+    "exit": 0,
+    "elapsed": "35s",
+    "result": []
+  },
+  "ci-react-foundation": {
+    "command": "npm ci --prefix validation/react-foundation --include=optional --prefer-offline",
+    "started": "2026-12-28T23:22:30.8346134+07:00",
+    "exit": 0,
+    "elapsed": "2s",
+    "result": []
+  },
+  "ci-react-spa": {
+    "command": "npm ci --prefix validation/react-spa --include=optional --prefer-offline",
+    "started": "2026-12-28T23:22:32.7333015+07:00",
+    "exit": 0,
+    "elapsed": "11s",
+    "result": []
+  },
+  "ci-site": {
+    "command": "npm ci --prefix site --include=optional --prefer-offline",
+    "started": "2026-12-28T23:21:06.1898690+07:00",
+    "exit": 0,
+    "elapsed": "16s",
+    "result": []
+  },
+  "early-foundation": {
+    "command": "npm --prefix validation/angular-foundation run check",
+    "started": "2026-12-28T23:26:14.2253923+07:00",
+    "exit": 1,
+    "elapsed": "14s",
+    "result": []
+  },
+  "site-sync-verify": {
+    "command": "npm --prefix site run check:sync",
+    "started": "2026-12-28T23:27:09.5959845+07:00",
+    "exit": 0,
+    "elapsed": "0s",
+    "result": [
+      "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example."
+    ]
+  },
+  "site-sync": {
+    "command": "npm --prefix site run sync:accept",
+    "started": "2026-12-28T23:26:08.2782671+07:00",
+    "exit": 0,
+    "elapsed": "1s",
+    "result": []
+  },
+  "stable-angular-foundation": {
+    "command": "npm --prefix validation/angular-foundation run check",
+    "started": "2026-12-28T23:32:56.5071368+07:00",
+    "exit": 0,
+    "elapsed": "3s",
+    "result": []
+  },
+  "stable-angular": {
+    "command": "npm --prefix validation/angular-consumer run check",
+    "started": "2026-12-28T23:30:28.9747501+07:00",
+    "exit": 0,
+    "elapsed": "143s",
+    "result": [
+      "Tests  16 passed (16)",
+      "Checked dist/consumer/browser-stats.json against browser/main-6SDBD6LJ.js",
+      "PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.",
+      "99 passed (1.5m)"
+    ]
+  },
+  "stable-ci-angular-foundation": {
+    "command": "npm ci --prefix validation/angular-foundation --include=optional --prefer-offline",
+    "started": "2026-12-28T23:32:25.7266332+07:00",
+    "exit": 0,
+    "elapsed": "28s",
+    "result": []
+  },
+  "stable-ci-nestjs-consumer": {
+    "command": "npm ci --prefix validation/nestjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-28T23:31:11.5388147+07:00",
+    "exit": 0,
+    "elapsed": "34s",
+    "result": []
+  },
+  "stable-ci-nextjs-consumer": {
+    "command": "npm ci --prefix validation/nextjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-28T23:31:45.7703137+07:00",
+    "exit": 0,
+    "elapsed": "40s",
+    "result": []
+  },
+  "stable-ci-site": {
+    "command": "npm ci --prefix site --include=optional --prefer-offline",
+    "started": "2026-12-28T23:32:53.5055161+07:00",
+    "exit": 0,
+    "elapsed": "3s",
+    "result": []
+  },
+  "stable-integration": {
+    "command": "npm --prefix validation/nestjs-consumer run test:e2e",
+    "started": "2026-12-28T23:34:53.1143898+07:00",
+    "exit": 0,
+    "elapsed": "47s",
+    "result": [
+      "Angular served 22.3.4 Core 22.3.15 main main-6SDBD6LJ.js SHA256 1f9ee51bfde86a356859b2d9dd642fa4ef12047ea3bd7f3b3efaf7a5e9a2ac6d lock SHA256 1e1eba3bc7ef0111a0f79af7eb63d10e20191a12ec4c8cfea6376e6a9d6a77b3",
+      "24 passed (46.8s)"
+    ]
+  },
+  "stable-nestjs-consumer": {
+    "command": "npm --prefix validation/nestjs-consumer run check",
+    "started": "2026-12-28T23:34:16.7148744+07:00",
+    "exit": 0,
+    "elapsed": "36s",
+    "result": [
+      "ℹ tests 42",
+      "ℹ pass 42",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  "stable-nextjs-consumer": {
+    "command": "npm --prefix validation/nextjs-consumer run check",
+    "started": "2026-12-28T23:32:59.7441507+07:00",
+    "exit": 0,
+    "elapsed": "77s",
+    "result": [
+      "ℹ tests 4",
+      "ℹ pass 4",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "38 passed (1.0m)"
+    ]
+  },
+  "stable-select": {
+    "command": "npm --prefix validation/angular-matrix run stable -- ../<lab>/stable",
+    "started": "2026-12-28T23:29:07.3355449+07:00",
+    "exit": 0,
+    "elapsed": "82s",
+    "result": []
+  },
+  "stable-site-sync": {
+    "command": "npm --prefix site run check:sync",
+    "started": "2026-12-28T23:33:05.7869936+07:00",
+    "exit": 0,
+    "elapsed": "0s",
+    "result": [
+      "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example."
+    ]
+  },
+  "stable-site": {
+    "command": "npm --prefix site run check",
+    "started": "2026-12-28T23:33:06.1632168+07:00",
+    "exit": 0,
+    "elapsed": "89s",
+    "result": [
+      "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.",
+      "ℹ tests 25",
+      "ℹ pass 25",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "build PASS — 53 trang, 204 file code, data.js 3792 KB → site/dist",
+      "10 skipped",
+      "154 passed (1.2m)"
+    ]
+  }
+}

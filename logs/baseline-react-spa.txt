@@ -1,0 +1,10 @@
+[2026-12-28T23:25:07.9060203+07:00] npm --prefix validation/react-spa run check
+> check
+> npm run build && npm run test:e2e
+> build
+> node ../extract-react.mjs spa && tsc --noEmit && vite build
+> test:e2e
+> playwright test
+Running 6 tests using 1 worker
+  6 passed (4.9s)
+exit=0 elapsed=10s

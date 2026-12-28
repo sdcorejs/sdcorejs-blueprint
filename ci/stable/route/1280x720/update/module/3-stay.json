@@ -1,0 +1,16 @@
+{
+  "title": "update: module navigation shares the guard and tears down the previous registration",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "path": "/beta/product/one/update",
+  "dom": "- dialog \"Rời đi khi chưa lưu?\":\n  - heading \"Rời đi khi chưa lưu?\" [level=2]\n  - text: Bạn có thay đổi chưa lưu.\n  - button \"Ở lại\"\n  - button \"Bỏ thay đổi\"",
+  "writes": [],
+  "prompts": 3,
+  "native": [],
+  "focus": {
+    "tag": "BUTTON",
+    "text": "Ở lại"
+  }
+}

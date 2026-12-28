@@ -1,0 +1,7 @@
+{
+  "width": 390,
+  "height": 844,
+  "step": 4,
+  "guidance": "- paragraph:\n  - strong: \"Lưu ý :\"\n  - text: Với Core 22.3.15, khai báo tìm nhanh ở\n  - code: filter.search\n  - text: . Thêm bộ lọc bổ sung vào\n  - code: filter.search.filters\n  - text: khi cần.",
+  "overflow": false
+}

@@ -1,0 +1,9 @@
+[2026-12-28T23:25:04.8611671+07:00] npm --prefix validation/react-foundation run check
+> check
+> node ../extract-react.mjs foundation && tsc -p tsconfig.json && node --test foundation.test.mjs
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+exit=0 elapsed=3s
