@@ -134,7 +134,7 @@
         },
         {
           "kind": "tip",
-          "text": "Điều hướng nội bộ trên Core {core} dùng `window.confirm`. Với hộp thoại trong trang của gói thử ở #28, chọn “Ở lại” hoặc “Bỏ thay đổi” theo role và tên. Chờ chọn xong mới kiểm tra URL và nháp. Reload và đóng tab vẫn dùng `beforeunload`."
+          "text": "Điều hướng nội bộ trên Core {core} dùng `window.confirm`. Bản Core mới hơn có thể mở hộp thoại trong trang. Khi đó chọn “Ở lại” hoặc “Bỏ thay đổi” theo role và tên. Chờ chọn xong mới kiểm tra URL và nháp. Reload và đóng tab vẫn dùng `beforeunload`."
         }
       ]
     },

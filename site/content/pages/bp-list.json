@@ -118,6 +118,10 @@
           "kind": "info",
           "text": "`PagingReq.pageNumber` của Core {core} bắt đầu từ 0. Nút sort cần cả `sort: { enable: true }` trong table option và `sortable: true` trên từng cột.",
           "ref": "angular/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo"
+        },
+        {
+          "kind": "info",
+          "text": "Mẫu bảng theo Core {core} dùng `quickSearch`. Bản Core mới hơn có thể gộp `quickSearch` và `externalFilters` vào `search`. Đối chiếu kiểu của bản cài trước khi chép mẫu."
         }
       ]
     },

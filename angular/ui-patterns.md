@@ -151,6 +151,8 @@ filter: {
 }
 ```
 
+Hai mẫu bảng trong trang này theo Core 22.3.1. Từ Core 22.3.15, đổi `quickSearch` thành `search` và chuyển các mục `externalFilters` vào `search.filters`. Xem [cách Core chuyển bộ lọc thành request](project-structure/services.md#core-filters--pagingreq--http-request).
+
 Giữ mặc định inline filter của Core/consumer. Chỉ thêm `hideInlineFilter: false` khi cần ghi đè cấu hình hiện hữu đang ẩn inline filter. Tương tự, không khai báo sẵn `paginate`, `rowKey` hoặc `config` nếu màn hình chưa cần thay đổi mặc định. Khi cần giữ selection/identity qua lần fetch mới, khai báo `rowKey` theo contract của Core; không suy luận rằng mặc định luôn là trường `id`.
 
 ### List đơn giản — TS và HTML

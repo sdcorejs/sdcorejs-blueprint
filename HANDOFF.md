@@ -14,6 +14,7 @@ PR [#27](https://github.com/sdcorejs/sdcorejs-blueprint/pull/27) đã vào `main
 - Lỗi biên dịch thuộc API tìm kiếm. Bản thử dùng `search` ở cấu hình, snapshot và bước phục hồi. Mười ca rời trang trước đây chờ native confirm khi Core đã mở hộp thoại trong trang. Kiểm tra theo role, đợi focus ban đầu rồi dùng Tab và Enter. Chỉ xét URL cuối sau khi trả lời. Giữ kiểm tra `beforeunload` riêng.
 - Windows x64, Node 24.19.0, npm 11.20.0. Lượt đầu mỗi host đạt 16 unit, 99 E2E Angular và 24 ca liên ứng dụng với NestJS/PostgreSQL. Khi xem ảnh có lúc Core đặt lại focus sau lệnh focus của test. Đã chuyển sang bàn phím và kiểm lại 20/20 ca điều hướng trên bản mặc định. Foundation đạt, 20 test ma trận và bundle đạt. Site đạt 25 unit, 154 E2E, bỏ qua 10 ca mobile theo cấu hình. Đối chiếu kết quả chạy lại, liên ứng dụng, hash bundle, ảnh và CI ở #28 theo đúng SHA của PR.
 - **Đồng bộ Markdown ↔ UI** gồm `angular/project-structure/services.md` → `bp-services` và `angular/project-structure/testing.md` → `bp-testing`. Đã cập nhật checklist và `site/page-map.json`. Việc nâng phiên bản phát hành nằm ngoài lượt này.
+- Số 22.3.16 chỉ đặt cho gói dry-run. Changelog của Core ghi thay đổi này ở 3.15, nên bản phát hành sẽ là 22.3.15. `core-contract.ts` chọn API mới từ 22.3.15 trở lên, có test cho các mốc. Đến 28/12/2026, npm mới có 22.3.14, nên chưa kiểm được bản phát hành.
 
 ### Kiểm chứng #23 và #24 trong PR #26
 
@@ -58,6 +59,7 @@ Ticket ở repo khác: [sdcorejs-angular#239](https://github.com/sdcorejs/sdcore
 
 Chưa có issue:
 
+- **Khi Core 22.3.15 có trên npm:** job `stable` tự chọn bản này. Đọc kết quả, gỡ workflow ứng viên và `candidate.mjs`, rồi quyết định nâng bộ khóa. Khi nâng, đổi hai mẫu bảng trong `angular/ui-patterns.md` sang `search`.
 - **Gửi lại sau khi lần sửa đầu đã ghi:** API trả 412 và form báo “Sản phẩm đã thay đổi”, dù bản mới chính là nội dung vừa lưu. Dữ liệu không mất.
 - **Bài Next.js `a previous version draft is compared explicitly within the same record`:** có thể trượt khi trang danh sách chậm khoảng 2,5 giây, vì vượt 5 giây chờ của `expect`.
 - **Hết thời gian chờ của pool:** API nhận biết theo thông báo của `pg` vì lỗi này không có mã. Chạy lại bài cạn pool khi nâng `pg`.
@@ -83,7 +85,7 @@ Khi máy tải cao, PostgreSQL tạm có thể khởi động quá 45 giây. Ch�
 
 ### Nhánh
 
-Các nhánh của đợt này đã xóa sau khi merge, vì mọi commit đều nằm trong `main`. Khi cần, dựng lại bằng `git branch <tên> <commit>`:
+Các nhánh sau đã xóa sau khi merge, vì mọi commit đều nằm trong `main`. Khi cần, dựng lại bằng `git branch <tên> <commit>`:
 
 | Nhánh | Commit cuối |
 | --- | --- |
@@ -94,10 +96,14 @@ Các nhánh của đợt này đã xóa sau khi merge, vì mọi commit đều n
 | `claude/brave-hermann-688b23` | `c30597f` |
 | `fix/save-outcome-and-test-flakes` | `d161067` |
 | `claude/angry-panini-897736` | `b3180d7` |
+| `codex/blueprint-23-24` | `6f57a67` |
+| `docs/minimal-runtime` | `56de52a` |
+| `feat/blueprint-production-patterns` | `451c324` |
+| `feat/nestjs-blueprint` | `1133b18` |
+| `feat/nestjs-migration-1.4.1` | `9792552` |
+| `feat/react-nextjs-blueprint` | `b8b177f` |
 
-Nhánh `codex/blueprint-23-24` (`6f57a67`) đã nằm trong `main` nhưng chưa xóa. Giữ nhánh `evidence/blueprint-23-24-6f57a67`: log và ảnh dẫn trong #23, #24 nằm ở đó, không có trong `main`.
-
-Năm nhánh cũ hơn trên GitHub cũng đã nằm trong `main` nhưng chưa xóa: `docs/minimal-runtime`, `feat/blueprint-production-patterns`, `feat/nestjs-blueprint`, `feat/nestjs-migration-1.4.1`, `feat/react-nextjs-blueprint`.
+Giữ các nhánh `evidence/…`. Chúng chứa log, ảnh và file mà issue, PR hoặc workflow ứng viên dẫn tới, không có trong `main`.
 
 ## Form sửa Product tách 409 khỏi 412 — 25/12/2026
 

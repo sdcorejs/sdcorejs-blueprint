@@ -602,10 +602,10 @@
         "example:src/modules/mdm/services/base-api.service.ts": "sha256-48cda26aab516c96",
         "example:src/modules/mdm/utils/resource-url.ts": "sha256-c6cd1413b632fcfa",
         "section:angular/project-structure/README.md#service-và-model": "sha256-5e3c2b595343e776",
-        "section:angular/project-structure/services.md": "sha256-533ed8bc7a7a00ab",
-        "section:angular/project-structure/services.md#base-api-service": "sha256-0fc5d365818462b9",
+        "section:angular/project-structure/services.md": "sha256-e9b4c47126e51e53",
+        "section:angular/project-structure/services.md#base-api-service": "sha256-fcb317a09f23fbc4",
         "section:angular/project-structure/services.md#convention-tên-file-class-và-hàm": "sha256-cf90c3fd20ba8dc5",
-        "section:angular/project-structure/services.md#core-filters--pagingreq--http-request": "sha256-a04175063c17d1f3",
+        "section:angular/project-structure/services.md#core-filters--pagingreq--http-request": "sha256-755e5a0d6e47a52d",
         "section:angular/project-structure/services.md#delete-approve-và-reject-cho-một-hoặc-nhiều-bản-ghi": "sha256-9c0dadbd34292aff",
         "section:angular/project-structure/services.md#feature-api-service": "sha256-2538e5923bef6b7d",
         "section:angular/project-structure/services.md#helper-dùng-chung-trong-module": "sha256-a1040ac1a75e3a79",
@@ -819,7 +819,7 @@
         "block:angular/project-structure/testing.md#integration-spec[0]": "sha256-940a6d099b6806d4",
         "block:angular/project-structure/testing.md#unitcomponentservice-spec[0]": "sha256-b003f1c88f60e3c0",
         "section:angular/project-structure/README.md#test-và-test-support": "sha256-5933a567227de0f7",
-        "section:angular/project-structure/testing.md": "sha256-a26afcd7519e99ba",
+        "section:angular/project-structure/testing.md": "sha256-104da7cf327b7869",
         "section:angular/project-structure/testing.md#config-và-runner-discovery": "sha256-94a8026dde94cbbf",
         "section:angular/project-structure/testing.md#e2e-theo-owner": "sha256-ad6f5b7519ed5c0c",
         "section:angular/project-structure/testing.md#integration-spec": "sha256-58eace0c7f458673",
@@ -911,9 +911,9 @@
         "section:angular/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo": "sha256-7e9924e48f4a0df9",
         "section:angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail": "sha256-826a67706359894e",
         "section:angular/ui-patterns.md#header-có-nhiều-action-và-menu": "sha256-ef39fbc7a6040407",
-        "section:angular/ui-patterns.md#list--bố-cục-chuẩn": "sha256-c758313b483841ca",
+        "section:angular/ui-patterns.md#list--bố-cục-chuẩn": "sha256-f96a6500e95d86a1",
         "section:angular/ui-patterns.md#list-đơn-giản--ts-và-html": "sha256-e6e858a4527e9c9e",
-        "section:angular/ui-patterns.md#search-và-filter": "sha256-44e4b1aedef52b20"
+        "section:angular/ui-patterns.md#search-và-filter": "sha256-2d6db2b019a9e7fc"
       }
     },
     "bp-detail": {
