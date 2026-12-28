@@ -5,6 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { SdTable, SdTableCellDefDirective, type SdTableOption } from '@sdcorejs/angular/components/table';
 import { SdPageComponent } from '@sdcorejs/angular/modules/layout';
 import { SdPermissionDirective, SdPermissionService } from '@sdcorejs/angular/modules/permission';
+import { searchKey } from '../../services/table-search-key';
 import { ProductListState } from '../../services/product-list.state';
 import { ProductService } from '../../services/product.service';
 import type { ProductDto } from '../../services/product.model';
@@ -48,7 +49,7 @@ export class ListComponent {
       restored = true;
       table.filterRegister.value.set({
         columnOperator: snapshot.columnOperator, columnFilter: snapshot.rawColumnFilter,
-        quickSearch: snapshot.quickSearch, notReload: true,
+        [searchKey]: snapshot[searchKey], notReload: true,
       });
       pager.pageSize = snapshot.pageSize;
       pager.pageIndex = snapshot.pageNumber;
@@ -62,12 +63,14 @@ export class ListComponent {
   protected readonly tableOption: SdTableOption<ProductDto> = {
     type: 'server',
     items: (filter, req) => {
-      const { rawColumnFilter, columnOperator, quickSearch, pageNumber, pageSize, orderBy, orderDirection } = filter;
-      this.#state.query = structuredClone({ rawColumnFilter, columnOperator, quickSearch, pageNumber, pageSize, orderBy, orderDirection });
+      const { rawColumnFilter, columnOperator, pageNumber, pageSize, orderBy, orderDirection } = filter;
+      this.#state.query = structuredClone({
+        rawColumnFilter, columnOperator, [searchKey]: filter[searchKey], pageNumber, pageSize, orderBy, orderDirection,
+      });
       return firstValueFrom(this.#service.list(req));
     },
     sort: { enable: true },
-    filter: { quickSearch: { containFields: ['code', 'name'], placeholder: 'Tìm theo mã hoặc tên sản phẩm' } },
+    filter: { [searchKey]: { containFields: ['code', 'name'], placeholder: 'Tìm theo mã hoặc tên sản phẩm' } },
     columns: [
       { field: 'code', title: 'Mã sản phẩm', type: 'string', width: '180px', sortable: true },
       { field: 'name', title: 'Tên sản phẩm', type: 'string', minWidth: '240px', sortable: true },

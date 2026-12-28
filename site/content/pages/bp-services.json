@@ -135,6 +135,10 @@
           "kind": "warn",
           "text": "Không viết thêm bộ duyệt/đổi operator của Core trong từng page/service.",
           "quote": "Không viết thêm bộ duyệt/đổi operator của Core trong từng page/service."
+        },
+        {
+          "kind": "tip",
+          "text": "Bộ khóa Core {core} dùng `filter.quickSearch`. Gói thử ở #28 dùng `filter.search`. Lưu và phục hồi cả `term` và `filters` theo cùng khóa để Back giữ truy vấn."
         }
       ]
     },

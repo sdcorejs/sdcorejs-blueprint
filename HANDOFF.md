@@ -1,12 +1,19 @@
 # Handoff — SDCoreJS Blueprint
 
-Cập nhật ngày 27/12/2026, Asia/Saigon.
+Cập nhật ngày 28/12/2026, Asia/Saigon.
 
-## Trạng thái hiện tại — 27/12/2026
+## Trạng thái hiện tại — 28/12/2026
 
 Đọc mục này trước. Các mục sau là nhật ký từng đợt, giữ lại để tra cứu. Chỗ nào khác nhau thì theo mục này.
 
-PR #26 đã vào `main` tại `fb4acb5`. Bốn workflow trên commit này đều đạt, đủ 11 job, và site đã triển khai từ đó. PR tiếp theo chỉ sửa tài liệu.
+PR [#27](https://github.com/sdcorejs/sdcorejs-blueprint/pull/27) đã vào `main` tại `c82a292` sau PR #26. Bốn workflow của `main` đều đạt ở commit này.
+
+### Kiểm tra riêng Core 22.3.16 trong [#28](https://github.com/sdcorejs/sdcorejs-blueprint/issues/28)
+
+- [Cách chạy](validation/angular-consumer/README.md#gói-thử-core-22316) và [workflow ứng viên](.github/workflows/angular-candidate.yml) dùng hai bản sao độc lập. Tệp do Core #239 cung cấp là bản dry-run. Giữ nguyên manifest, lock, bootstrap của hai bộ gốc và cách chọn stable.
+- Lỗi biên dịch thuộc API tìm kiếm. Bản thử dùng `search` ở cấu hình, snapshot và bước phục hồi. Mười ca rời trang trước đây chờ native confirm khi Core đã mở hộp thoại trong trang. Kiểm tra theo role, đợi focus ban đầu rồi dùng Tab và Enter. Chỉ xét URL cuối sau khi trả lời. Giữ kiểm tra `beforeunload` riêng.
+- Windows x64, Node 24.19.0, npm 11.20.0. Lượt đầu mỗi host đạt 16 unit, 99 E2E Angular và 24 ca liên ứng dụng với NestJS/PostgreSQL. Khi xem ảnh có lúc Core đặt lại focus sau lệnh focus của test. Đã chuyển sang bàn phím và kiểm lại 20/20 ca điều hướng trên bản mặc định. Foundation đạt, 20 test ma trận và bundle đạt. Site đạt 25 unit, 154 E2E, bỏ qua 10 ca mobile theo cấu hình. Đối chiếu kết quả chạy lại, liên ứng dụng, hash bundle, ảnh và CI ở #28 theo đúng SHA của PR.
+- **Đồng bộ Markdown ↔ UI** gồm `angular/project-structure/services.md` → `bp-services` và `angular/project-structure/testing.md` → `bp-testing`. Đã cập nhật checklist và `site/page-map.json`. Việc nâng phiên bản phát hành nằm ngoài lượt này.
 
 ### Kiểm chứng #23 và #24 trong PR #26
 

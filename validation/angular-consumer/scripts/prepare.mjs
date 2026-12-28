@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { tableSearchKey } from './core-contract.ts';
 import { orderModel } from '../../order-model.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,6 +46,9 @@ for (const file of walk(path.join(root, 'src'))) {
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.copyFileSync(file, destination);
 }
+// Emit one literal so the compiler checks the option, request and restored value against the same key.
+const product = path.join(generated, 'src/modules/mdm/features/product/services');
+fs.writeFileSync(path.join(product, 'table-search-key.ts'), `export const searchKey = '${tableSearchKey}';\n`);
 // The locked build runs prepare immediately before ng. Dist may still contain a previous build.
 fs.writeFileSync(path.join(generated, '.bundle-start'), '');
 console.log('Node ' + process.version + ': prepared ' + examples.size + ' Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).');

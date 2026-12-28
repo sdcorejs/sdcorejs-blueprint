@@ -131,6 +131,10 @@
           "kind": "tip",
           "text": "`mdm/e2e/playwright.config.ts` cho phép chạy suite module độc lập với root config.",
           "ref": "angular/project-structure/testing.md#config-và-runner-discovery"
+        },
+        {
+          "kind": "tip",
+          "text": "Điều hướng nội bộ trên Core {core} dùng `window.confirm`. Với hộp thoại trong trang của gói thử ở #28, chọn “Ở lại” hoặc “Bỏ thay đổi” theo role và tên. Chờ chọn xong mới kiểm tra URL và nháp. Reload và đóng tab vẫn dùng `beforeunload`."
         }
       ]
     },
