@@ -98,7 +98,7 @@
         },
         {
           "kind": "info",
-          "text": "Core {core} dùng registry chung và tự bật/tắt listener `beforeunload` theo dirty; không tạo thêm listener/service song song trong mỗi feature."
+          "text": "Core {core} mở hộp thoại “Ở lại” hoặc “Bỏ thay đổi” khi điều hướng nội bộ. Registry chung tự bật và tắt `beforeunload` theo trạng thái dirty. Không thêm listener riêng ở từng trang."
         },
         {
           "kind": "info",

@@ -11,7 +11,7 @@ test('create validates, preserves draft on failed save, then saves only SaveReq 
   await page.getByRole('textbox', { name: 'Mã sản phẩm' }).fill('NEW-001');
   await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('New product');
   api.failSave = true;
-  // SdButton 22.3.1 intentionally throttles repeated clicks for 300 ms.
+  // SdButton intentionally throttles repeated clicks for 300 ms.
   await page.clock.runFor(301);
   await page.getByRole('button', { name: 'Lưu', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Chưa xác nhận');
