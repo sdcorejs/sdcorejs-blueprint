@@ -37,6 +37,12 @@ PR [#27](https://github.com/sdcorejs/sdcorejs-blueprint/pull/27) đã vào `main
 
 Sáu PR đầu đạt đủ 8 kiểm tra CI trước khi merge. PR #26 đạt đủ 9, thêm job `stable`. CI chạy trên Linux với Node 24, gồm image NestJS và bộ liên ứng dụng. Vì vậy các dòng “chưa chạy Node 24, Linux, image” trong nhật ký của các PR này đã được CI xác nhận.
 
+### Header danh sách Product · [#32](https://github.com/sdcorejs/sdcorejs-blueprint/issues/32) · 29/12/2026
+
+- [Template](validation/angular-consumer/src/modules/mdm/features/product/pages/list/list.component.html) đặt “Tài liệu module” trước “Tạo mới” theo [quy ước header](angular/ui-patterns.md#header-có-nhiều-action-và-menu). Dùng `justify-content-end` để căn phải cả khi các liên kết xuống dòng. Giữ quyền tạo và đường dẫn riêng từng module.
+- [Playwright](validation/angular-consumer/src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts) kiểm vị trí thực tế, Tab, Enter, đường dẫn Alpha/Beta và quyền chỉ xem trên Chromium desktop và Pixel 7 giả lập. Trên Core 22.3.1, trước sửa 4 ca vị trí thất bại và 2 ca chỉ xem đạt. Sau sửa cả 6 ca đạt. Đã kiểm thêm ảnh từ 320 đến 1440 px với API Product giả lập.
+- **Đồng bộ Markdown ↔ UI**. Quy tắc ở `angular/ui-patterns.md` và trang `bp-list` đã khớp. Chỉ sửa consumer kiểm chứng. Giữ nguyên bộ khóa, stable và workflow. Xem ảnh, kết quả CI theo SHA và giới hạn kiểm thử ở [#32](https://github.com/sdcorejs/sdcorejs-blueprint/issues/32).
+
 ### Quyết định đang có hiệu lực
 
 - **Kết quả lưu chưa rõ:** hết thời gian chờ, mất kết nối và 5xx đều coi là chưa xác nhận. Giữ bản nháp, không tự gửi lại. Người dùng gửi lại với cùng khóa tạo hoặc cùng phiên bản.

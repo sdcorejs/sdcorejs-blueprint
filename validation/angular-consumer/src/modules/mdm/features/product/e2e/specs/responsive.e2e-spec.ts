@@ -71,6 +71,48 @@ test('cold Product list names both page controls and restores a filtered sort wi
   await capture('restored');
 });
 
+for (const mount of ['alpha', 'beta']) {
+  test(`Product header keeps Create rightmost after module documents on ${mount}`, async ({ page, api }, info) => {
+    await page.goto(`/${mount}/product`);
+    const actions = page.locator('sd-page [headerRight]');
+    const docs = actions.getByRole('link', { name: 'Tài liệu module' });
+    const create = actions.getByRole('link', { name: 'Tạo mới' });
+    await expect(docs).toHaveAttribute('href', `/assets/${mount}/documents/consumer.txt`);
+    await expect(create).toHaveAttribute('href', `/${mount}/product/create`);
+    await expect(page.locator('sd-table')).toContainText(mount.toUpperCase() + '-one');
+    await page.evaluate(() => document.fonts.ready);
+    await expect(docs).toBeInViewport({ ratio: 1 });
+    await expect(create).toBeInViewport({ ratio: 1 });
+    await page.screenshot({ path: info.outputPath('header.png'), scale: 'css' });
+
+    const group = await actions.boundingBox();
+    const first = await docs.boundingBox();
+    const last = await create.boundingBox();
+    if (!group || !first || !last) throw new Error('Missing Product header actions');
+    expect(last.x + last.width).toBeCloseTo(group.x + group.width, 0);
+    // On narrow screens the primary link can wrap onto its own row.
+    expect(first.x + first.width <= last.x || first.y + first.height <= last.y).toBe(true);
+    await expect(actions.getByRole('link')).toHaveText(['Tài liệu module', 'Tạo mới']);
+    await docs.focus();
+    await page.keyboard.press('Tab');
+    await expect(create).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(`/${mount}/product/create`);
+    await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toBeVisible();
+  });
+}
+
+test('Product header keeps only module documents with list permission', async ({ page, api }, info) => {
+  api.permissions = ['MDM_PRODUCT_C_LIST'];
+  await page.goto('/alpha/product');
+  await expect(page.locator('sd-table')).toContainText('ALPHA-one');
+  const docs = page.getByRole('link', { name: 'Tài liệu module' });
+  await expect(docs).toHaveAttribute('href', '/assets/alpha/documents/consumer.txt');
+  await expect(docs).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('link', { name: 'Tạo mới' })).toHaveCount(0);
+  await page.screenshot({ path: info.outputPath('header-list-only.png'), scale: 'css' });
+});
+
 test('Core list owns scroll and keeps pagination inside the viewport', async ({ page, api }) => {
   await page.goto('/alpha/product');
   await expect(page.locator('sd-table')).toContainText('ALPHA-one');
