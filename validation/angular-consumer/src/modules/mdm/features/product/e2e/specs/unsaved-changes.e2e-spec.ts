@@ -1,3 +1,4 @@
+import { routeConfirmation } from '../../../../e2e/fixtures/route-confirmation';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../../../../e2e/fixtures/api.fixture';
 
@@ -28,61 +29,57 @@ async function expectUnloadProtection(page: Page, dirty: boolean): Promise<void>
 }
 
 for (const editor of editors) {
-  test(editor.mode + ': page Back cancels without losing draft, then discards without saving', async ({ page, api }) => {
+  test(editor.mode + ': page Back cancels without losing draft, then discards without saving', { tag: '@route-confirm' }, async ({ page, api }) => {
+    const route = routeConfirmation(page, api);
     await page.clock.install();
     await enterEditor(page, editor.mode);
     await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Unsaved draft');
-    const dialogs: string[] = [];
-    const cancelled = page.waitForEvent('dialog').then(async dialog => { dialogs.push(dialog.type()); await dialog.dismiss(); });
-    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
-    await cancelled;
+    await route.capture('draft');
+    await route.navigate(() => page.getByRole('link', { name: 'Quay lại', exact: true }).click(), 'Ở lại');
     await expect(page).toHaveURL(editor.url);
     await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Unsaved draft');
+    await route.capture('kept');
     await expect(page.getByRole('status').filter({ hasText: 'Đang tải trang' })).toHaveCount(0);
     await page.clock.runFor(301);
-    const discarded = page.waitForEvent('dialog').then(async dialog => { dialogs.push(dialog.type()); await dialog.accept(); });
-    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
-    await discarded;
+    await route.navigate(() => page.getByRole('link', { name: 'Quay lại', exact: true }).click(), 'Bỏ thay đổi');
     await expect(page).toHaveURL(editor.backUrl);
-    expect(dialogs).toEqual(['confirm', 'confirm']);
-    expect(api.requests.filter(request => request.method !== 'GET')).toHaveLength(0);
+    await route.verify(2);
   });
 
-  test(editor.mode + ': browser Back can be cancelled and retried, and Forward restores a clean editor', async ({ page, api }) => {
+  test(editor.mode + ': browser Back can be cancelled and retried, and Forward restores a clean editor', { tag: '@route-confirm' }, async ({ page, api }) => {
+    const route = routeConfirmation(page, api);
     await enterEditor(page, editor.mode);
     const name = page.getByRole('textbox', { name: 'Tên sản phẩm' });
     await name.fill('History draft');
-    const dialogs: string[] = [];
-    page.once('dialog', async dialog => { dialogs.push(dialog.type()); await dialog.dismiss(); });
-    await page.goBack();
+    await route.capture('draft');
+    await route.navigate(() => page.goBack(), 'Ở lại');
     await expect(page).toHaveURL(editor.url);
     await expect(name).toHaveValue('History draft');
-    page.once('dialog', async dialog => { dialogs.push(dialog.type()); await dialog.accept(); });
-    await page.goBack();
+    await route.capture('kept');
+    await route.navigate(() => page.goBack(), 'Bỏ thay đổi');
     await expect(page).toHaveURL(editor.backUrl);
+    await route.capture('back');
     await page.goForward();
     await expect(page).toHaveURL(editor.url);
     await expect(name).toHaveValue(editor.initialName);
-    expect(dialogs).toEqual(['confirm', 'confirm']);
-    expect(api.requests.filter(request => request.method !== 'GET')).toHaveLength(0);
+    await route.verify(2);
   });
 
-  test(editor.mode + ': module navigation shares the guard and tears down the previous registration', async ({ page, api }) => {
+  test(editor.mode + ': module navigation shares the guard and tears down the previous registration', { tag: '@route-confirm' }, async ({ page, api }) => {
+    const route = routeConfirmation(page, api);
     await page.clock.install();
     await enterEditor(page, editor.mode);
     await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Alpha draft');
-    const dialogs: string[] = [];
-    const cancelled = page.waitForEvent('dialog').then(async dialog => { dialogs.push(dialog.type()); await dialog.dismiss(); });
-    await page.getByRole('link', { name: 'Beta', exact: true }).click();
-    await cancelled;
+    await route.capture('draft');
+    await route.navigate(() => page.getByRole('link', { name: 'Beta', exact: true }).click(), 'Ở lại');
     await expect(page).toHaveURL(editor.url);
     await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Alpha draft');
+    await route.capture('kept');
     await expect(page.getByRole('status').filter({ hasText: 'Đang tải trang' })).toHaveCount(0);
     await page.clock.runFor(301);
-    const discarded = page.waitForEvent('dialog').then(async dialog => { dialogs.push(dialog.type()); await dialog.accept(); });
-    await page.getByRole('link', { name: 'Beta', exact: true }).click();
-    await discarded;
+    await route.navigate(() => page.getByRole('link', { name: 'Beta', exact: true }).click(), 'Bỏ thay đổi');
     await expect(page).toHaveURL('/beta/product');
+    await route.capture('beta');
     if (editor.mode === 'create') {
       await page.getByRole('link', { name: 'Tạo mới', exact: true }).click();
     } else {
@@ -90,52 +87,48 @@ for (const editor of editors) {
       await page.getByRole('link', { name: 'Cập nhật', exact: true }).click();
     }
     await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Beta draft');
-    const betaCancelled = page.waitForEvent('dialog').then(async dialog => { dialogs.push(dialog.type()); await dialog.dismiss(); });
-    await page.getByRole('link', { name: 'Quay lại', exact: true }).click();
-    await betaCancelled;
+    await route.capture('draft');
+    await route.navigate(() => page.getByRole('link', { name: 'Quay lại', exact: true }).click(), 'Ở lại');
     await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Beta draft');
-    expect(dialogs).toEqual(['confirm', 'confirm', 'confirm']);
-    expect(api.requests.filter(request => request.method !== 'GET')).toHaveLength(0);
+    await route.verify(3);
   });
 
-  test(editor.mode + ': browser Forward cancellation restores the history position', async ({ page, api }) => {
+  test(editor.mode + ': browser Forward cancellation restores the history position', { tag: '@route-confirm' }, async ({ page, api }) => {
+    const route = routeConfirmation(page, api);
     await enterEditor(page, editor.mode);
     await page.getByRole('link', { name: 'Home', exact: true }).click();
     await expect(page).toHaveURL('/');
     await page.goBack();
     await expect(page).toHaveURL(editor.url);
     await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Forward draft');
-    const dialogs: string[] = [];
-    page.once('dialog', async dialog => { dialogs.push(dialog.type()); await dialog.dismiss(); });
-    await page.goForward();
+    await route.capture('draft');
+    await route.navigate(() => page.goForward(), 'Ở lại');
     await expect(page).toHaveURL(editor.url);
     await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Forward draft');
-    page.once('dialog', async dialog => { dialogs.push(dialog.type()); await dialog.accept(); });
-    await page.goForward();
+    await route.capture('kept');
+    await route.navigate(() => page.goForward(), 'Bỏ thay đổi');
     await expect(page).toHaveURL('/');
+    await route.capture('home');
     await page.goBack();
     await expect(page).toHaveURL(editor.url);
     await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue(editor.initialName);
-    expect(dialogs).toEqual(['confirm', 'confirm']);
+    await route.verify(2);
   });
 
-  test(editor.mode + ': failed save keeps both route and unload protection active', async ({ page, api }) => {
+  test(editor.mode + ': failed save keeps both route and unload protection active', { tag: '@route-confirm' }, async ({ page, api }) => {
+    const route = routeConfirmation(page, api);
     await enterEditor(page, editor.mode);
     if (editor.mode === 'create') await page.getByRole('textbox', { name: 'Mã sản phẩm' }).fill('NEW-001');
     await page.getByRole('textbox', { name: 'Tên sản phẩm' }).fill('Failed save draft');
     api.failSave = true;
     await page.getByRole('button', { name: 'Lưu', exact: true }).click();
     await expect(page.getByRole('alert').filter({ hasText: 'Chưa xác nhận' })).toBeVisible();
-    const dialog = page.waitForEvent('dialog');
-    const back = page.getByRole('link', { name: 'Quay lại', exact: true }).click();
-    const confirmation = await dialog;
-    expect(confirmation.type()).toBe('confirm');
-    await confirmation.dismiss();
-    await back;
+    await route.capture('failed');
+    await route.navigate(() => page.getByRole('link', { name: 'Quay lại', exact: true }).click(), 'Ở lại');
     await expect(page).toHaveURL(editor.url);
     await expect(page.getByRole('textbox', { name: 'Tên sản phẩm' })).toHaveValue('Failed save draft');
     await expectUnloadProtection(page, true);
-    expect(api.requests.filter(request => request.method !== 'GET')).toHaveLength(1);
+    await route.verify(1, [editor.mode === 'create' ? 'POST' : 'PUT']);
   });
 
   test(editor.mode + ': reload uses native beforeunload and cancellation retains the draft', async ({ page, api }) => {

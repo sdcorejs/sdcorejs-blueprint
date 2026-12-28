@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test registry.test.mjs ../angular-consumer/scripts/check-bundle.test.mjs",
+    "test": "node --test registry.test.mjs ../angular-consumer/scripts/check-bundle.test.mjs ../angular-consumer/scripts/core-contract.test.mjs",
     "stable": "node stable.mjs"
   },
   "dependencies": {

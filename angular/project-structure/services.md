@@ -97,7 +97,9 @@ Với `sd-table` server, callback `items` đã nhận `PagingReq<T>` ở tham s�
 items: (_, req) => firstValueFrom(productService.list(req))
 ```
 
-Core chịu trách nhiệm đổi quick search, column/external filter và sort thành `PagingReq`; base service chịu trách nhiệm mapping sang wire format BE. Không viết thêm bộ duyệt/đổi operator của Core trong từng page/service. Nếu caller chỉ có `SdTableFilterRequest`, dùng public helper `SdConvertToPagingReq` từ `@sdcorejs/angular/components/table` với metadata `columns`, `externalFilters`, `quickSearch` tương ứng trước khi gọi service; không convert lần hai một `PagingReq` đã có. Mapping tên field khác BE cần adapter tường minh theo contract entity và kiểm tra cả filter lẫn sort, không suy tên field từ label UI.
+Với bảng server, Core chuyển điều kiện tìm kiếm, bộ lọc và sắp xếp thành `PagingReq`. Base service chuyển request sang định dạng HTTP của backend. Không viết thêm bộ duyệt/đổi operator của Core trong từng page/service. Nếu đã nhận `PagingReq`, chuyển thẳng cho service. Khi chỉ có `SdTableFilterRequest`, dùng `SdConvertToPagingReq` từ `@sdcorejs/angular/components/table` với metadata đúng phiên bản. Mapping tên field khác BE cần adapter tường minh theo contract entity và kiểm tra cả filter lẫn sort, không suy tên field từ label UI.
+
+Tới Core 22.3.14, bảng dùng `filter.quickSearch`. Từ 22.3.15, Core gộp tìm nhanh và bộ lọc ngoài vào `filter.search` theo [changelog 3.15](https://github.com/sdcorejs/sdcorejs-angular/blob/60b2a5ce1d8a668d4fbd35f4ac5669aa4e68725e/CHANGELOG.md). Blueprint đã kiểm API mới bằng [gói thử 22.3.16](https://github.com/sdcorejs/sdcorejs-angular/issues/239#issuecomment-8114597162). Khi gọi helper, đối chiếu kiểu tham số của bản cài. Tới 22.3.14, helper nhận `columns`, `externalFilters` và `quickSearch`. Từ 22.3.15, helper nhận `columns` và `search` cho phần lọc. Trong [consumer Product](../../validation/angular-consumer/README.md), cấu hình bảng, yêu cầu lọc và trạng thái phục hồi cùng dùng một khóa. Khi mở chi tiết rồi quay lại, khôi phục cả từ khóa `term` và các giá trị `filters` cùng bộ lọc cột, trang và thứ tự sắp xếp.
 
 API mẫu giữ `GET /products`: `pageNumber`/`pageSize` là query scalar, `filters`/`orders`/`fields` là JSON trong từng query parameter do `HttpParams` encode. `pageNumber` bắt đầu từ **0**, không đổi thành `pageIndex`. Đây là lựa chọn transport của consumer kiểm chứng, không phải wire format do `PagingReq` áp đặt. API có endpoint POST search hoặc serializer sẵn có thì gửi `PagingReq` theo contract đó và tái sử dụng client hiện hữu; không tạo stack HTTP thứ hai. Backend phải parse/validate các field/operator được phép, paging và quyền dữ liệu theo API thật.
 
@@ -291,7 +293,7 @@ Các lời gọi trên chỉ minh họa tham số; caller phải subscribe hoặ
 - Root injector không được vô tình chứa feature service.
 - ID chứa ký tự đặc biệt được encode đúng một segment.
 - Query được truyền qua HttpParams; `PagingReq` giữ nhóm filter lồng nhau, sort, fields, `0`/`false` và không mutate input; body mutation giữ đúng SaveReq.
-- Browser quick search, column filter, sort và đổi trang gửi đúng request rồi render kết quả tương ứng. Fixture HTTP không thay kiểm chứng parser/backend thật.
+- Tìm riêng theo mã và tên, kết hợp lọc cột, sắp xếp và đổi trang gửi đúng request. Back từ chi tiết giữ truy vấn và focus ở dòng vừa mở. Xóa tìm kiếm trả lại danh sách và tên hai nút phân trang. Kiểm tra backend thật riêng với fixture HTTP.
 - Lỗi HTTP được giữ để consumer xử lý.
 - Khi lưu mà hết thời gian chờ, mất kết nối hoặc nhận 5xx, form giữ bản nháp, báo chưa xác nhận và không tự gửi lại. Lần gửi lại dùng cùng khóa hoặc cùng phiên bản. Với 4xx, form báo không lưu được.
 - Khi tạo nhận 409, form hướng dẫn theo `code`, dùng câu chung khi thiếu hoặc lạ `code` và giữ nội dung đã nhập.

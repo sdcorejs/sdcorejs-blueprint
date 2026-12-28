@@ -33,7 +33,7 @@ jobs:
           cache: npm
           cache-dependency-path: validation/angular-consumer/package-lock.json
       - run: npm ci --include=optional
-      - run: node --test scripts/check-bundle.test.mjs
+      - run: node --test scripts/check-bundle.test.mjs scripts/core-contract.test.mjs
       - run: node --version && npm --version && npm ls --depth=0 && sha256sum package*.json
       - run: npx playwright install --with-deps chromium
       - run: npm run check

@@ -1,3 +1,4 @@
+import { writeFile } from 'node:fs/promises';
 import { test, expect, type Api } from '../../../../e2e/fixtures/api.fixture';
 
 const latestListQuery = (api: Api) => api.requests.filter(request => request.url.pathname === '/api/alpha/products').at(-1)?.url.searchParams;
@@ -67,7 +68,14 @@ test('pagination sends the next zero-based page', async ({ page, api }) => {
   await expect(page.locator('sd-table')).not.toContainText('ALPHA-one');
 });
 
-test('column filter combines with quick search and clearing restores the result', async ({ page, api }) => {
+test('column filter combines with quick search and clearing restores the result', async ({ page, api }, info) => {
+  const capture = async (step: string) => {
+    await page.screenshot({ path: info.outputPath(step + '.png'), fullPage: true });
+    await writeFile(info.outputPath(step + '.json'), JSON.stringify({
+      viewport: page.viewportSize(), query: latestListQuery(api)?.toString(),
+      dom: await page.locator('body').ariaSnapshot(),
+    }, null, 2));
+  };
   await page.goto('/alpha/product');
   await expect(page.locator('sd-table')).toContainText('ALPHA-one');
   await page.getByRole('button', { name: 'Trang sau', exact: true }).click();
@@ -84,12 +92,14 @@ test('column filter combines with quick search and clearing restores the result'
   await search.press('Enter');
   await expect.poll(() => JSON.parse(latestListQuery(api)?.get('filters') ?? 'null')).toEqual([column, quickSearchFilter('29')]);
   await expect(page.locator('sd-table').getByRole('link')).toHaveText(['ALPHA-29']);
+  await capture('combined');
   await codeFilter.fill('');
   await codeFilter.press('Enter');
   await search.fill('');
   await search.press('Enter');
   await expect.poll(() => JSON.parse(latestListQuery(api)?.get('filters') ?? 'null')).toEqual([]);
   await expect(page.locator('sd-table').getByRole('link')).toHaveCount(20);
+  await capture('cleared');
 });
 
 test('server sort sends ASC/DESC orders and retains them while paging', async ({ page, api }) => {

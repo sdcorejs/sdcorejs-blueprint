@@ -47,6 +47,38 @@ Core 22.3.1 nạp catalog đồng bộ, không có `initialize()`. Core 22.3.14 
 
 Suite module độc lập: terminal thứ nhất chạy `npm run serve`, terminal thứ hai chạy `npm run test:e2e:module`. Có thể đặt `BASE_URL` để dùng host kiểm chứng tương thích khác. Root config không discover lại module tests trong project Application.
 
+### Gói thử Core 22.3.16
+
+[Blueprint #28](https://github.com/sdcorejs/sdcorejs-blueprint/issues/28) kiểm riêng [tarball do Core #239 cung cấp](https://github.com/sdcorejs/sdcorejs-angular/issues/239#issuecomment-8114597162). Số 22.3.16 chỉ đặt cho gói dry-run. Theo changelog, bản phát hành mang thay đổi này là 22.3.15. Gói dựng từ [814a2337](https://github.com/sdcorejs/sdcorejs-angular/commit/814a2337e3ddf4a030b4c97132e58be5e1b3234d). Không cài vào checkout gốc hay thư mục stable.
+
+Từ một checkout sạch, dùng Node theo `.node-version`. Chạy từng host trong thư mục mới, không dùng lại dist, node_modules hay server. [Script](../angular-matrix/candidate.mjs) kiểm SHA-256 của tarball, manifest và lock ghim tại [lượt thử #24](https://github.com/sdcorejs/sdcorejs-blueprint/blob/9e7bbb16f26a3d30c07c3ce502bc102893ab7c14/README.md), đối chiếu integrity SHA-512 rồi chép source đã được Git quản lý. Dùng trực tiếp lock đã lọc trường liên hệ của glob, SHA-256 `81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680`. Chỉ bản `default` dùng bootstrap đối chứng từ `b78ae14`.
+
+```sh
+# Chạy ở gốc repo, lần đầu với default, lần sau với initializer.
+node validation/angular-matrix/candidate.mjs default ../blueprint-default
+node validation/angular-matrix/candidate.mjs initializer ../blueprint-initializer
+
+# Chạy tuần tự trong từng bản sao.
+cd ../blueprint-default
+npm ci --prefix validation/angular-consumer --include=optional --engine-strict --strict-peer-deps
+npm --prefix validation/angular-consumer ls --all
+(cd validation/angular-consumer && npx playwright install chromium)
+npm --prefix validation/angular-consumer run check
+npm ci --prefix validation/nestjs-consumer --include=optional
+npm ci --prefix validation/nextjs-consumer --include=optional
+npm --prefix validation/nextjs-consumer run build
+npm --prefix validation/nestjs-consumer run check
+npm --prefix validation/nestjs-consumer run test:e2e
+```
+
+[CI riêng](../../.github/workflows/angular-candidate.yml) chạy hai host trên hai máy. Kiểm tên main, hash HTTP và lock ở log `Angular served` của từng host. Lưu ảnh và JSON từ `test-results` của Angular và Nest. Để hoàn tác, bỏ hai thư mục thử sau khi lưu kết quả. Không đưa lock hay gói thử vào baseline, stable hoặc nguồn sinh dự án.
+
+Tarball nằm ở nhánh `evidence/239-814a2337` của sdcorejs-angular, manifest và lock nằm ở nhánh `evidence/blueprint-24-core239-814a2337` của repo này. Giữ cả hai nhánh khi workflow còn chạy. Khi 22.3.15 có trên npm và job `stable` đạt với bản đó, gỡ workflow, `candidate.mjs` và mục này.
+
+- [Quy ước kiểm chứng](scripts/core-contract.ts) chọn theo Core đã cài. Bước `prepare:source` sinh một khóa có kiểu literal ở thư mục Product trong `generated/`. Tới 22.3.14 dùng `quickSearch` và native confirm. Từ 22.3.15 dùng `search` và hộp thoại trong trang. [Test](scripts/core-contract.test.mjs) giữ mốc này. TypeScript kiểm khóa này khi cấu hình bảng, lấy snapshot và phục hồi trạng thái. Khi Core đổi tiếp một trong hai điểm này, thêm mốc mới vào file và test.
+- Khi điều hướng, hai bộ gốc đợi native confirm. Bản thử kiểm tra role dialog, tên nút, focus và Enter. Đợi lựa chọn xong rồi kiểm URL, lịch sử, nháp, số hộp thoại và số lần ghi. Chạy thêm 10 ca `@route-confirm` trên Pixel 7 ở bản thử. Reload và đóng tab vẫn đi qua `beforeunload` trên desktop. Không đổi adapter của ứng dụng để làm test đạt.
+- API Product của Playwright là fixture. Bộ liên ứng dụng dùng NestJS và PostgreSQL nhúng. Báo riêng từng bộ, từng host, từng SHA và kết quả local/CI.
+
 ## Nguồn và ownership
 
 | Vị trí | Vai trò |

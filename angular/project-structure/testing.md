@@ -158,6 +158,8 @@ E2E của module nhận baseURL/auth/test data setup qua cấu hình test hoặc
 
 Consumer hiện có dirty guard, save failure, direct URL và keyboard select cùng subset [UI patterns](../ui-patterns.md). Suite thay đổi chưa lưu kiểm tra cả create/update với page Back, module navigation, browser Back/Forward, reload và đóng tab thật qua `runBeforeUnload`; Hủy giữ draft, Thoát không tự lưu, form sạch/hoàn tác/lưu thành công không còn prompt. Selection, workspace tab nhiều editor, drawer/focus restoration và các flow chưa có trong coverage README vẫn cần suite riêng.
 
+Kiểm tra đúng loại xác nhận của bản Core đang chạy. Khi điều hướng nội bộ, Core tới 22.3.14 mở `window.confirm`. Từ 22.3.15, Core mở hộp thoại trong trang, đã kiểm bằng [gói thử 22.3.16](../../validation/angular-consumer/README.md#gói-thử-core-22316). Tìm hộp thoại và nút “Ở lại”, “Bỏ thay đổi” theo role và tên. Với Back hoặc Forward, URL có thể đã đổi khi hộp thoại còn mở. Chờ người dùng chọn rồi mới kiểm tra URL cuối, vị trí lịch sử, bản nháp và số lần ghi. Với reload và đóng tab, tiếp tục kiểm tra `beforeunload` của trình duyệt.
+
 ## Config và runner discovery
 
 | File | Trách nhiệm |
@@ -226,6 +228,7 @@ coverage/, test-results/, playwright-report/, blob-report/ và e2e/.auth/ (nếu
 - [ ] Report/coverage/auth output được ignore.
 - [ ] Tách kết quả baseline và stable, kiểm tra đúng lock, bundle, bốn trang nạp lười và chạy liên ứng dụng trên bản build của từng bộ.
 - [ ] Mở lạnh trên cả hai viewport, kiểm tra tên hai nút phân trang, bàn phím, lọc, sắp xếp và focus sau khi quay lại. Ghi rõ cách khởi tạo i18n.
+- [ ] Thử cả tạo và sửa. Ở lại giữ nháp và lịch sử, bỏ thay đổi đi đúng đích, không ghi thêm sau khi lưu lỗi. Kiểm tra riêng reload, đóng tab và form đã hoàn tác.
 - [ ] Ghi rõ suite thực sự đã chạy; code fixture/typecheck không thay bằng chứng E2E.
 
 ## Nguồn

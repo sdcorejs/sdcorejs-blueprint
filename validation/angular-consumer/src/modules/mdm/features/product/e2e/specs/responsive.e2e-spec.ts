@@ -39,10 +39,16 @@ test('cold Product list names both page controls and restores a filtered sort wi
   await previous.press('Enter');
   await expect(rows.first()).toHaveText('ALPHA-one');
   expect(query()?.get('pageNumber')).toBe('0');
-  await search.fill('29');
-  await search.press('Enter');
-  await expect(rows).toHaveText(['ALPHA-29']);
-  await capture('filtered');
+  // Each value matches a single field. A numeric term alone would match both.
+  for (const [step, term] of [['code', 'ALPHA-29'], ['name', 'product 29'], ['filtered', '29']]) {
+    await search.fill(term);
+    await search.press('Enter');
+    await expect.poll(() => JSON.parse(query()?.get('filters') ?? '[]')).toEqual([{
+      operator: 'OR', data: ['code', 'name'].map(field => ({ field, operator: 'CONTAIN', data: term })),
+    }]);
+    await expect(rows).toHaveText(['ALPHA-29']);
+    await capture(step);
+  }
   await page.getByRole('button', { name: 'Mã sản phẩm', exact: true }).press('Enter');
   await expect.poll(() => query()?.get('orders')).toContain('ASC');
   await expect(rows).toHaveText(['ALPHA-29']);
