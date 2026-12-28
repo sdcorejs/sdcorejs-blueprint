@@ -1,0 +1,2 @@
+up to date in 5s
+exit=0 elapsed=5s

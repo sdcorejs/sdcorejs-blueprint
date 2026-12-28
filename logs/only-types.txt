@@ -1,0 +1,4 @@
+[2026-12-28T22:48:56.5588978+07:00] npm --prefix validation/angular-consumer run check:e2e-types
+> check:e2e-types
+> tsc -p tsconfig.e2e.json
+exit=0 elapsed=11s

@@ -1,0 +1,18 @@
+{
+  "title": "create: failed save keeps both route and unload protection active",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "path": "/alpha/product/create",
+  "dom": "- dialog \"Rời đi khi chưa lưu?\":\n  - heading \"Rời đi khi chưa lưu?\" [level=2]\n  - text: Bạn có thay đổi chưa lưu.\n  - button \"Ở lại\"\n  - button \"Bỏ thay đổi\"",
+  "writes": [
+    "POST"
+  ],
+  "prompts": 1,
+  "native": [],
+  "focus": {
+    "tag": "BUTTON",
+    "text": "Ở lại"
+  }
+}

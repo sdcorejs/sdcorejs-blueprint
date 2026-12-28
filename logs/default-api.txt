@@ -1,0 +1,7 @@
+[2026-12-28T22:51:09.0589057+07:00] npm --prefix validation/nestjs-consumer run test:e2e
+> test:e2e
+> playwright test
+Running 24 tests using 1 worker
+Angular served 22.3.4 Core 22.3.15 main main-G7ZPD4MW.js SHA256 1a86ff83e37e552ad82e7e760dc8812fe8a4c11cb0f750dd823ab51f0436fbe6 lock SHA256 1e1eba3bc7ef0111a0f79af7eb63d10e20191a12ec4c8cfea6376e6a9d6a77b3
+  24 passed (1.0m)
+exit=0 elapsed=63s

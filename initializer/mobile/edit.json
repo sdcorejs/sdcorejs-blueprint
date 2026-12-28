@@ -1,0 +1,17 @@
+{
+  "step": "edit",
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "dom": "- dialog \"Mã sản phẩm\":\n  - heading \"Mã sản phẩm\" [level=2]\n  - button \"Xóa\"\n  - text: Chứa Giá trị\n  - textbox \"Giá trị\": ALPHA-2\n  - button \"Quay lại\"\n  - button \"Áp dụng\"",
+  "path": "/alpha/product",
+  "requests": [
+    "?pageNumber=0&pageSize=20&filters=%5B%5D&orders=%5B%5D"
+  ],
+  "focus": {
+    "tag": "INPUT",
+    "label": null,
+    "text": ""
+  }
+}

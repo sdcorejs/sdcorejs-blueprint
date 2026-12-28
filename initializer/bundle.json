@@ -1,0 +1,53 @@
+{
+  "host": "initializer",
+  "main": "main-6SDBD6LJ.js",
+  "mainSHA256": "1f9ee51bfde86a356859b2d9dd642fa4ef12047ea3bd7f3b3efaf7a5e9a2ac6d",
+  "vi": "chunk-DdhetUDC.js",
+  "viSHA256": "a31cdde0782bafe8bc42093f35a6a76b7bbe3b77b63f16e612dfe5acc30799e9",
+  "stats": "browser-stats.json",
+  "statsSHA256": "7e28296d1d20af94074bbfa78935a237f6714409e7270c0f663109adbc5a6e90",
+  "indexSHA256": "d950398c12295951751ab75c9f8456b9981c924309018629d505420d9f2f5c89",
+  "modules": [
+    {
+      "entry": "node_modules/@sdcorejs/angular/fesm2022/sdcorejs-angular-components-table.mjs",
+      "chunks": [
+        {
+          "chunk": "chunk-LKSbvsWz.js",
+          "bytes": 534268
+        }
+      ]
+    },
+    {
+      "entry": "node_modules/@sdcorejs/angular/fesm2022/sdcorejs-angular-i18n.mjs",
+      "chunks": [
+        {
+          "chunk": "main-6SDBD6LJ.js",
+          "bytes": 4843
+        }
+      ]
+    },
+    {
+      "entry": "node_modules/@sdcorejs/angular/fesm2022/sdcorejs-angular-services-unsaved-changes.mjs",
+      "chunks": [
+        {
+          "chunk": "chunk-D2DCa8ov.js",
+          "bytes": 6009
+        }
+      ]
+    },
+    {
+      "entry": "node_modules/@sdcorejs/angular/fesm2022/sdcorejs-angular-i18n-locales-vi.mjs",
+      "chunks": [
+        {
+          "chunk": "chunk-DdhetUDC.js",
+          "bytes": 116577
+        }
+      ]
+    }
+  ],
+  "lockSHA256": "1e1eba3bc7ef0111a0f79af7eb63d10e20191a12ec4c8cfea6376e6a9d6a77b3",
+  "mainSourceSHA256": "23da97800eaa30cdf7f7762fb587cd158584d0411dfbf4d3f64916adaf361534",
+  "checkedSourceFiles": 166,
+  "unchangedMarkdownExamples": true,
+  "searchKey": "search"
+}

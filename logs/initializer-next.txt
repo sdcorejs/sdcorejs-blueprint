@@ -1,0 +1,17 @@
+[2026-12-28T22:44:59.5217701+07:00] npm --prefix validation/nextjs-consumer run check
+> check
+> node --test ../product-api/api.test.mjs ../product-api/sales.test.mjs ../product-api/cluster.test.mjs && npm run build && npm run test:e2e
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+> build
+> npm run prepare:source && node build.mjs
+> prepare:source
+> node ../extract-react.mjs next
+> test:e2e
+> playwright test
+Running 38 tests using 1 worker
+  38 passed (30.4s)
+exit=0 elapsed=67s

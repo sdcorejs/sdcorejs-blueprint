@@ -1,0 +1,2 @@
+up to date in 38s
+exit=0 elapsed=38s

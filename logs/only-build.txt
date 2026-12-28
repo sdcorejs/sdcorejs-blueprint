@@ -1,0 +1,20 @@
+[2026-12-28T22:49:51.0881891+07:00] npm --prefix validation/angular-consumer run build
+> build
+> npm run prepare:source && ng build --configuration production --stats-json && node scripts/check-bundle.mjs
+> prepare:source
+> node scripts/prepare.mjs
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+Application bundle generation complete. [42.431 seconds] - 2026-12-28T15:50:49.220Z
+▲ [WARNING] Deprecation [plugin angular-sass]
+▲ [WARNING] Deprecation [plugin angular-sass]
+▲ [WARNING] Deprecation [plugin angular-sass]
+▲ [WARNING] Module 'prismjs' used by '@sdcorejs/angular/fesm2022/sdcorejs-angular-components-code-editor.mjs' is not ESM
+▲ [WARNING] Module 'prismjs/components/prism-typescript' used by '@sdcorejs/angular/fesm2022/sdcorejs-angular-components-code-editor.mjs' is not ESM
+▲ [WARNING] Module 'prismjs/components/prism-json' used by '@sdcorejs/angular/fesm2022/sdcorejs-angular-components-code-editor.mjs' is not ESM
+▲ [WARNING] Module 'prismjs/components/prism-css' used by '@sdcorejs/angular/fesm2022/sdcorejs-angular-components-code-editor.mjs' is not ESM
+▲ [WARNING] Module 'prismjs/components/prism-scss' used by '@sdcorejs/angular/fesm2022/sdcorejs-angular-components-code-editor.mjs' is not ESM
+▲ [WARNING] Module 'prismjs/components/prism-markup' used by '@sdcorejs/angular/fesm2022/sdcorejs-angular-components-code-editor.mjs' is not ESM
+▲ [WARNING] Module 'exceljs' used by '@sdcorejs/angular/fesm2022/sdcorejs-angular-services-excel.mjs' is not ESM
+Checked dist/consumer/stats.json against browser/main-F2LHRU7I.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+exit=0 elapsed=59s

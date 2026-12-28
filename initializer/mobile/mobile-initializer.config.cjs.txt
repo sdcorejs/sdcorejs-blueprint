@@ -1,0 +1,2 @@
+const {devices}=require('./initializer/validation/angular-consumer/node_modules/@playwright/test')
+module.exports={testDir:__dirname,testMatch:'mobile-initializer.spec.ts',testIgnore:['**/pr/**','**/main/**','**/main-*/**','**/sources/**','**/default/**','**/initializer/**','**/evidence/**','**/node_modules/**'],outputDir:'mobile-initializer',workers:1,retries:0,reporter:'list',use:{...devices['Pixel 7'],baseURL:'http://127.0.0.1:24838'},webServer:{command:'node preview-initializer.mjs',url:'http://127.0.0.1:24838',reuseExistingServer:false}}

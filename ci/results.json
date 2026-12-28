@@ -1,0 +1,165 @@
+{
+  "pr": 29,
+  "source": "a3f6a79ffb25cb5d334dcf21567d92cb8fbd44ef",
+  "base": "c82a292008f2e85db75d4c0e7e4c74f8353d844f",
+  "run": 52243194246,
+  "job": {
+    "id": 161835329774,
+    "name": "stable",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run npm ci --prefix validation/angular-matrix --include=optional",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run npm --prefix validation/angular-matrix test",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run npm --prefix validation/angular-matrix run stable -- stable",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run npx playwright install --with-deps chromium",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check stable consumer and its production output",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check both frontends against NestJS and PostgreSQL",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check foundation and site from the same sources",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/setup-node@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "otherJobs": [
+    {
+      "id": 161835332538,
+      "name": "foundation",
+      "conclusion": "success"
+    },
+    {
+      "id": 161835333684,
+      "name": "site",
+      "conclusion": "success"
+    },
+    {
+      "id": 161835427266,
+      "name": "consumer",
+      "conclusion": "success"
+    }
+  ],
+  "publishRun": 52282776714,
+  "publishJobs": [
+    {
+      "id": 161730264069,
+      "name": "Canonical v19 lint, build and coverage",
+      "conclusion": "success"
+    },
+    {
+      "id": 161730266418,
+      "name": "Verify release source and contracts",
+      "conclusion": "success"
+    },
+    {
+      "id": 161738312803,
+      "name": "Build immutable package (v21)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161738312818,
+      "name": "Build immutable package (v22)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161738312854,
+      "name": "Build immutable package (v20)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161738312863,
+      "name": "Build immutable package (v19)",
+      "conclusion": "success"
+    },
+    {
+      "id": 161740615586,
+      "name": "Verify all four retained packages",
+      "conclusion": "success"
+    },
+    {
+      "id": 161741311028,
+      "name": "Publish the verified transaction",
+      "conclusion": "success"
+    },
+    {
+      "id": 161759531508,
+      "name": "Publish verified docs and static page",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 18063392040,
+      "name": "angular-stable-results",
+      "created_at": "2026-12-28T15:40:50Z",
+      "size_in_bytes": 8947529,
+      "digest": "sha256:409cdaa5a2fcec3434d2e7a68e4291d343f57a9a4a7a59199d2c17aa9af6c046"
+    },
+    {
+      "id": 18029296471,
+      "name": "angular-stable-results",
+      "created_at": "2026-12-28T07:02:32Z",
+      "size_in_bytes": 3593821,
+      "digest": "sha256:2eef6922ddb3027d73ee3c3215e307f9486d2f6827f21210f62a8ab938f8e052"
+    }
+  ]
+}

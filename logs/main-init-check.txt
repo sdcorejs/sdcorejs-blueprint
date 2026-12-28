@@ -1,0 +1,23 @@
+[2026-12-28T22:36:32.2992762+07:00] npm --prefix validation/angular-consumer run check
+> check
+> npm run check:e2e-types && npm run test && npm run build && npm run test:e2e
+> check:e2e-types
+> tsc -p tsconfig.e2e.json
+> test
+> npm run prepare:source && ng test --watch=false
+> prepare:source
+> node scripts/prepare.mjs
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+Application bundle generation failed. [9.839 seconds] - 2026-12-28T15:37:19.104Z
+▲ [WARNING] Deprecation [plugin angular-sass]
+▲ [WARNING] Deprecation [plugin angular-sass]
+▲ [WARNING] Deprecation [plugin angular-sass]
+X [ERROR] TS2344: Type '"rawColumnFilter" | "columnOperator" | "quickSearch" | "pageNumber" | "pageSize" | "orderBy" | "orderDirection"' does not satisfy the constraint 'keyof SdTableFilterRequest<ProductDto>'.
+generated/src/modules/mdm/features/product/services/product-list.state.ts:10:4:
+X [ERROR] TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'Partial<TableFilterValue>'. [plugin angular-compiler]
+generated/src/modules/mdm/features/product/pages/list/list.component.ts:51:8:
+X [ERROR] TS2339: Property 'quickSearch' does not exist on type 'SdTableFilterRequest<ProductDto>'. [plugin angular-compiler]
+generated/src/modules/mdm/features/product/pages/list/list.component.ts:65:47:
+X [ERROR] TS2353: Object literal may only specify known properties, and 'quickSearch' does not exist in type 'SdTableOptionFilter<unknown>'. [plugin angular-compiler]
+generated/src/modules/mdm/features/product/pages/list/list.component.ts:70:14:
+exit=1 elapsed=50s

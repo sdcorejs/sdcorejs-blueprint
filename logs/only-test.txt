@@ -1,0 +1,13 @@
+[2026-12-28T22:49:07.2778194+07:00] npm --prefix validation/angular-consumer run test
+> test
+> npm run prepare:source && ng test --watch=false
+> prepare:source
+> node scripts/prepare.mjs
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+Application bundle generation complete. [4.550 seconds] - 2026-12-28T15:49:14.976Z
+▲ [WARNING] Deprecation [plugin angular-sass]
+▲ [WARNING] Deprecation [plugin angular-sass]
+▲ [WARNING] Deprecation [plugin angular-sass]
+ Test Files  8 passed (8)
+      Tests  16 passed (16)
+exit=0 elapsed=44s

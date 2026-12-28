@@ -1,0 +1,54 @@
+{
+  "default": {
+    "playwrightTest": "1.63.0",
+    "playwright": "1.63.0",
+    "playwrightCore": "1.63.0",
+    "browserVersion": "153.0.8010.12",
+    "metadata": {
+      "name": "chromium-headless-shell",
+      "revision": "1243",
+      "installByDefault": true,
+      "browserVersion": "153.0.8010.12",
+      "title": "Chrome Headless Shell"
+    }
+  },
+  "initializer": {
+    "playwrightTest": "1.63.0",
+    "playwright": "1.63.0",
+    "playwrightCore": "1.63.0",
+    "browserVersion": "153.0.8010.12",
+    "metadata": {
+      "name": "chromium-headless-shell",
+      "revision": "1243",
+      "installByDefault": true,
+      "browserVersion": "153.0.8010.12",
+      "title": "Chrome Headless Shell"
+    }
+  },
+  "main-default": {
+    "playwrightTest": "1.63.0",
+    "playwright": "1.63.0",
+    "playwrightCore": "1.63.0",
+    "browserVersion": "153.0.8010.12",
+    "metadata": {
+      "name": "chromium-headless-shell",
+      "revision": "1243",
+      "installByDefault": true,
+      "browserVersion": "153.0.8010.12",
+      "title": "Chrome Headless Shell"
+    }
+  },
+  "main-init": {
+    "playwrightTest": "1.63.0",
+    "playwright": "1.63.0",
+    "playwrightCore": "1.63.0",
+    "browserVersion": "153.0.8010.12",
+    "metadata": {
+      "name": "chromium-headless-shell",
+      "revision": "1243",
+      "installByDefault": true,
+      "browserVersion": "153.0.8010.12",
+      "title": "Chrome Headless Shell"
+    }
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "main-init": {
+    "blueprint": "c82a292008f2e85db75d4c0e7e4c74f8353d844f",
+    "host": "initializer",
+    "actual": {
+      "@angular/animations": "22.3.4",
+      "@angular/cdk": "22.3.5",
+      "@angular/common": "22.3.4",
+      "@angular/compiler": "22.3.4",
+      "@angular/core": "22.3.4",
+      "@angular/forms": "22.3.4",
+      "@angular/material": "22.3.5",
+      "@angular/material-date-fns-adapter": "22.3.5",
+      "@angular/platform-browser": "22.3.4",
+      "@angular/router": "22.3.4",
+      "@sdcorejs/angular": "22.3.15",
+      "@sdcorejs/utils": "1.3.2",
+      "rxjs": "7.8.2",
+      "tslib": "2.9.1",
+      "date-fns": "4.4.0",
+      "@angular/build": "22.3.2",
+      "@angular/cli": "22.3.2",
+      "@angular/compiler-cli": "22.3.4",
+      "@playwright/test": "1.63.0",
+      "@types/node": "24.19.5",
+      "@vitest/browser-playwright": "4.1.12",
+      "typescript": "6.0.3",
+      "vitest": "4.1.12"
+    },
+    "node": "v24.19.0",
+    "npm": "11.20.0",
+    "os": "10.0.26200",
+    "platform": "win32",
+    "arch": "x64",
+    "browser": {
+      "name": "chromium-headless-shell",
+      "revision": "1243",
+      "installByDefault": true,
+      "browserVersion": "153.0.8010.12",
+      "title": "Chrome Headless Shell"
+    },
+    "package": "4cd45c33afb38f86d998013446b7333a7992dade58a7892096707f9c61dffae0",
+    "lock": "1e1eba3bc7ef0111a0f79af7eb63d10e20191a12ec4c8cfea6376e6a9d6a77b3",
+    "main": "23da97800eaa30cdf7f7762fb587cd158584d0411dfbf4d3f64916adaf361534",
+    "modules": [
+      {
+        "file": "fesm2022/sdcorejs-angular-components-table.mjs",
+        "packageSHA256": "0c0e683e854801b561ffe7b4bc068386b07e7cd5df9dd728e672e7cbba550514",
+        "installedSHA256": "0c0e683e854801b561ffe7b4bc068386b07e7cd5df9dd728e672e7cbba550514"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-i18n.mjs",
+        "packageSHA256": "d09ee62db9e8eee5eb1e951aebb51d91822ff4cbb5f5d67e701a0990bdd800e9",
+        "installedSHA256": "d09ee62db9e8eee5eb1e951aebb51d91822ff4cbb5f5d67e701a0990bdd800e9"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-services-unsaved-changes.mjs",
+        "packageSHA256": "741d31a106ab1b3f00e4eeee34ff1c8ac2d234034dc5a17222b4a8b9f3d5d7c1",
+        "installedSHA256": "741d31a106ab1b3f00e4eeee34ff1c8ac2d234034dc5a17222b4a8b9f3d5d7c1"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-i18n-locales-vi.mjs",
+        "packageSHA256": "407781f0b79232ff0666759d0c1dc48f725f05d2f479854325d6858faddab42e",
+        "installedSHA256": "407781f0b79232ff0666759d0c1dc48f725f05d2f479854325d6858faddab42e"
+      }
+    ],
+    "registryIntegrity": "sha512-SERWUSqVe9/tTJ9yTf5PBbQC5G9DcktCfWvwC1y4So3J21vU6AfRVDKveJdY/+J/xeX1O6r6mcXm0zAUMXsXvw==",
+    "verifiedFiles": 162
+  },
+  "main-default": {
+    "blueprint": "c82a292008f2e85db75d4c0e7e4c74f8353d844f",
+    "host": "default",
+    "actual": {
+      "@angular/animations": "22.3.4",
+      "@angular/cdk": "22.3.5",
+      "@angular/common": "22.3.4",
+      "@angular/compiler": "22.3.4",
+      "@angular/core": "22.3.4",
+      "@angular/forms": "22.3.4",
+      "@angular/material": "22.3.5",
+      "@angular/material-date-fns-adapter": "22.3.5",
+      "@angular/platform-browser": "22.3.4",
+      "@angular/router": "22.3.4",
+      "@sdcorejs/angular": "22.3.15",
+      "@sdcorejs/utils": "1.3.2",
+      "rxjs": "7.8.2",
+      "tslib": "2.9.1",
+      "date-fns": "4.4.0",
+      "@angular/build": "22.3.2",
+      "@angular/cli": "22.3.2",
+      "@angular/compiler-cli": "22.3.4",
+      "@playwright/test": "1.63.0",
+      "@types/node": "24.19.5",
+      "@vitest/browser-playwright": "4.1.12",
+      "typescript": "6.0.3",
+      "vitest": "4.1.12"
+    },
+    "node": "v24.19.0",
+    "npm": "11.20.0",
+    "os": "10.0.26200",
+    "platform": "win32",
+    "arch": "x64",
+    "browser": {
+      "name": "chromium-headless-shell",
+      "revision": "1243",
+      "installByDefault": true,
+      "browserVersion": "153.0.8010.12",
+      "title": "Chrome Headless Shell"
+    },
+    "package": "4cd45c33afb38f86d998013446b7333a7992dade58a7892096707f9c61dffae0",
+    "lock": "1e1eba3bc7ef0111a0f79af7eb63d10e20191a12ec4c8cfea6376e6a9d6a77b3",
+    "main": "de0bae07e2d78da72f9d8ee1277b6aa9979d63df4cabe2737f8479f8a14290e8",
+    "modules": [
+      {
+        "file": "fesm2022/sdcorejs-angular-components-table.mjs",
+        "packageSHA256": "0c0e683e854801b561ffe7b4bc068386b07e7cd5df9dd728e672e7cbba550514",
+        "installedSHA256": "0c0e683e854801b561ffe7b4bc068386b07e7cd5df9dd728e672e7cbba550514"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-i18n.mjs",
+        "packageSHA256": "d09ee62db9e8eee5eb1e951aebb51d91822ff4cbb5f5d67e701a0990bdd800e9",
+        "installedSHA256": "d09ee62db9e8eee5eb1e951aebb51d91822ff4cbb5f5d67e701a0990bdd800e9"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-services-unsaved-changes.mjs",
+        "packageSHA256": "741d31a106ab1b3f00e4eeee34ff1c8ac2d234034dc5a17222b4a8b9f3d5d7c1",
+        "installedSHA256": "741d31a106ab1b3f00e4eeee34ff1c8ac2d234034dc5a17222b4a8b9f3d5d7c1"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-i18n-locales-vi.mjs",
+        "packageSHA256": "407781f0b79232ff0666759d0c1dc48f725f05d2f479854325d6858faddab42e",
+        "installedSHA256": "407781f0b79232ff0666759d0c1dc48f725f05d2f479854325d6858faddab42e"
+      }
+    ],
+    "registryIntegrity": "sha512-SERWUSqVe9/tTJ9yTf5PBbQC5G9DcktCfWvwC1y4So3J21vU6AfRVDKveJdY/+J/xeX1O6r6mcXm0zAUMXsXvw==",
+    "verifiedFiles": 162
+  },
+  "initializer": {
+    "blueprint": "a3f6a79ffb25cb5d334dcf21567d92cb8fbd44ef",
+    "host": "initializer",
+    "actual": {
+      "@angular/animations": "22.3.4",
+      "@angular/cdk": "22.3.5",
+      "@angular/common": "22.3.4",
+      "@angular/compiler": "22.3.4",
+      "@angular/core": "22.3.4",
+      "@angular/forms": "22.3.4",
+      "@angular/material": "22.3.5",
+      "@angular/material-date-fns-adapter": "22.3.5",
+      "@angular/platform-browser": "22.3.4",
+      "@angular/router": "22.3.4",
+      "@sdcorejs/angular": "22.3.15",
+      "@sdcorejs/utils": "1.3.2",
+      "rxjs": "7.8.2",
+      "tslib": "2.9.1",
+      "date-fns": "4.4.0",
+      "@angular/build": "22.3.2",
+      "@angular/cli": "22.3.2",
+      "@angular/compiler-cli": "22.3.4",
+      "@playwright/test": "1.63.0",
+      "@types/node": "24.19.5",
+      "@vitest/browser-playwright": "4.1.12",
+      "typescript": "6.0.3",
+      "vitest": "4.1.12"
+    },
+    "node": "v24.19.0",
+    "npm": "11.20.0",
+    "os": "10.0.26200",
+    "platform": "win32",
+    "arch": "x64",
+    "browser": {
+      "name": "chromium-headless-shell",
+      "revision": "1243",
+      "installByDefault": true,
+      "browserVersion": "153.0.8010.12",
+      "title": "Chrome Headless Shell"
+    },
+    "package": "4cd45c33afb38f86d998013446b7333a7992dade58a7892096707f9c61dffae0",
+    "lock": "1e1eba3bc7ef0111a0f79af7eb63d10e20191a12ec4c8cfea6376e6a9d6a77b3",
+    "main": "23da97800eaa30cdf7f7762fb587cd158584d0411dfbf4d3f64916adaf361534",
+    "modules": [
+      {
+        "file": "fesm2022/sdcorejs-angular-components-table.mjs",
+        "packageSHA256": "0c0e683e854801b561ffe7b4bc068386b07e7cd5df9dd728e672e7cbba550514",
+        "installedSHA256": "0c0e683e854801b561ffe7b4bc068386b07e7cd5df9dd728e672e7cbba550514"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-i18n.mjs",
+        "packageSHA256": "d09ee62db9e8eee5eb1e951aebb51d91822ff4cbb5f5d67e701a0990bdd800e9",
+        "installedSHA256": "d09ee62db9e8eee5eb1e951aebb51d91822ff4cbb5f5d67e701a0990bdd800e9"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-services-unsaved-changes.mjs",
+        "packageSHA256": "741d31a106ab1b3f00e4eeee34ff1c8ac2d234034dc5a17222b4a8b9f3d5d7c1",
+        "installedSHA256": "741d31a106ab1b3f00e4eeee34ff1c8ac2d234034dc5a17222b4a8b9f3d5d7c1"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-i18n-locales-vi.mjs",
+        "packageSHA256": "407781f0b79232ff0666759d0c1dc48f725f05d2f479854325d6858faddab42e",
+        "installedSHA256": "407781f0b79232ff0666759d0c1dc48f725f05d2f479854325d6858faddab42e"
+      }
+    ],
+    "registryIntegrity": "sha512-SERWUSqVe9/tTJ9yTf5PBbQC5G9DcktCfWvwC1y4So3J21vU6AfRVDKveJdY/+J/xeX1O6r6mcXm0zAUMXsXvw==",
+    "verifiedFiles": 166
+  },
+  "default": {
+    "blueprint": "a3f6a79ffb25cb5d334dcf21567d92cb8fbd44ef",
+    "host": "default",
+    "actual": {
+      "@angular/animations": "22.3.4",
+      "@angular/cdk": "22.3.5",
+      "@angular/common": "22.3.4",
+      "@angular/compiler": "22.3.4",
+      "@angular/core": "22.3.4",
+      "@angular/forms": "22.3.4",
+      "@angular/material": "22.3.5",
+      "@angular/material-date-fns-adapter": "22.3.5",
+      "@angular/platform-browser": "22.3.4",
+      "@angular/router": "22.3.4",
+      "@sdcorejs/angular": "22.3.15",
+      "@sdcorejs/utils": "1.3.2",
+      "rxjs": "7.8.2",
+      "tslib": "2.9.1",
+      "date-fns": "4.4.0",
+      "@angular/build": "22.3.2",
+      "@angular/cli": "22.3.2",
+      "@angular/compiler-cli": "22.3.4",
+      "@playwright/test": "1.63.0",
+      "@types/node": "24.19.5",
+      "@vitest/browser-playwright": "4.1.12",
+      "typescript": "6.0.3",
+      "vitest": "4.1.12"
+    },
+    "node": "v24.19.0",
+    "npm": "11.20.0",
+    "os": "10.0.26200",
+    "platform": "win32",
+    "arch": "x64",
+    "browser": {
+      "name": "chromium-headless-shell",
+      "revision": "1243",
+      "installByDefault": true,
+      "browserVersion": "153.0.8010.12",
+      "title": "Chrome Headless Shell"
+    },
+    "package": "4cd45c33afb38f86d998013446b7333a7992dade58a7892096707f9c61dffae0",
+    "lock": "1e1eba3bc7ef0111a0f79af7eb63d10e20191a12ec4c8cfea6376e6a9d6a77b3",
+    "main": "de0bae07e2d78da72f9d8ee1277b6aa9979d63df4cabe2737f8479f8a14290e8",
+    "modules": [
+      {
+        "file": "fesm2022/sdcorejs-angular-components-table.mjs",
+        "packageSHA256": "0c0e683e854801b561ffe7b4bc068386b07e7cd5df9dd728e672e7cbba550514",
+        "installedSHA256": "0c0e683e854801b561ffe7b4bc068386b07e7cd5df9dd728e672e7cbba550514"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-i18n.mjs",
+        "packageSHA256": "d09ee62db9e8eee5eb1e951aebb51d91822ff4cbb5f5d67e701a0990bdd800e9",
+        "installedSHA256": "d09ee62db9e8eee5eb1e951aebb51d91822ff4cbb5f5d67e701a0990bdd800e9"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-services-unsaved-changes.mjs",
+        "packageSHA256": "741d31a106ab1b3f00e4eeee34ff1c8ac2d234034dc5a17222b4a8b9f3d5d7c1",
+        "installedSHA256": "741d31a106ab1b3f00e4eeee34ff1c8ac2d234034dc5a17222b4a8b9f3d5d7c1"
+      },
+      {
+        "file": "fesm2022/sdcorejs-angular-i18n-locales-vi.mjs",
+        "packageSHA256": "407781f0b79232ff0666759d0c1dc48f725f05d2f479854325d6858faddab42e",
+        "installedSHA256": "407781f0b79232ff0666759d0c1dc48f725f05d2f479854325d6858faddab42e"
+      }
+    ],
+    "registryIntegrity": "sha512-SERWUSqVe9/tTJ9yTf5PBbQC5G9DcktCfWvwC1y4So3J21vU6AfRVDKveJdY/+J/xeX1O6r6mcXm0zAUMXsXvw==",
+    "verifiedFiles": 166
+  }
+}
