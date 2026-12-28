@@ -1,0 +1,16 @@
+{
+  "host": "initializer",
+  "device": "Pixel 7",
+  "states": [
+    "trigger",
+    "open",
+    "edit",
+    "pending",
+    "column",
+    "combined",
+    "cleared"
+  ],
+  "result": "1 passed (10.4s)",
+  "source": "Playwright, separate run outside the 99 cases",
+  "port": 24818
+}

@@ -1,0 +1,42 @@
+candidate (default)
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52200945320/job/161422332998
+success
+
+Ubuntu
+Image: ubuntu-26.04
+host: 'default',
+blueprint: '6267e36d2355ea1ab107a3b9155a07f0fdd3f52d',
+core: '22.3.16',
+tarball: '1e83a74ed2e2611e75be5c7babc17653a24d1f6c8f8be3fdf75c30889e60888c',
+lock: '81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680',
+main: 'de0bae07e2d78da72f9d8ee1277b6aa9979d63df4cabe2737f8479f8a14290e8'
+v24.19.0
+11.17.0
+├── @angular/build@22.3.2
+├── @angular/cdk@22.3.5
+├── @angular/cli@22.3.2
+├── @angular/core@22.3.4
+├── @angular/material@22.3.5
+├── @playwright/test@1.63.0
+├── @sdcorejs/angular@22.3.16
+├── @sdcorejs/utils@1.3.2
+├── typescript@6.0.3
+81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680  package-lock.json
+4ff5d4ce8b36463a1ca105e38ba72fe9173c020420c3f06bc73e15c3590dd2c0  package.json
+de0bae07e2d78da72f9d8ee1277b6aa9979d63df4cabe2737f8479f8a14290e8  src/main.ts
+1e83a74ed2e2611e75be5c7babc17653a24d1f6c8f8be3fdf75c30889e60888c  sdcorejs-angular-22.3.16.tgz
+Test Files  8 passed (8)
+Tests  16 passed (16)
+Checked dist/consumer/browser-stats.json against browser/main-WLSSX7IK.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+Running 99 tests using 2 workers
+99 passed (1.2m)
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+Running 24 tests using 1 worker
+Angular served 22.3.4 Core 22.3.16 main main-WLSSX7IK.js SHA256 5a071d5bf5ad45714f6f7675604c073d39b90d3056267cb5d64d226f10797efe lock SHA256 81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680
+24 passed (31.2s)
+SHA256 digest of uploaded artifact zip is a2fd6d87da2e2ac44a2765dffada7e1c84b92c84c0937053789768c9aeb1c6f0

@@ -1,0 +1,16 @@
+{
+  "title": "update: browser Forward cancellation restores the history position",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "path": "/",
+  "dom": "- dialog \"Rời đi khi chưa lưu?\":\n  - heading \"Rời đi khi chưa lưu?\" [level=2]\n  - text: Bạn có thay đổi chưa lưu.\n  - button \"Ở lại\"\n  - button \"Bỏ thay đổi\"",
+  "writes": [],
+  "prompts": 2,
+  "native": [],
+  "focus": {
+    "tag": "BUTTON",
+    "text": "Bỏ thay đổi"
+  }
+}

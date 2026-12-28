@@ -1,0 +1,8 @@
+react-spa
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52200945267/job/161422333005
+success
+
+Ubuntu
+Image: ubuntu-26.04
+Running 6 tests using 1 worker
+6 passed (3.6s)

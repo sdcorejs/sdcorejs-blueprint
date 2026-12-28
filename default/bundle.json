@@ -1,0 +1,35 @@
+{
+  "host": "default",
+  "main": "main-WLSSX7IK.js",
+  "mainSHA256": "5a071d5bf5ad45714f6f7675604c073d39b90d3056267cb5d64d226f10797efe",
+  "vi": "chunk-P7xtEAfi.js",
+  "viSHA256": "c85cb47b565e57e55894cdb0fbc779fe108db839edfd884557dea71993cd3c4e",
+  "stats": "browser-stats.json",
+  "statsSHA256": "2db32fb47b6480eb44a08202674de31a4b18dcb66ff952b5ef2df1c6b60fe852",
+  "indexSHA256": "7bb45149e6b7cd9d081a098e46045a916c599de94f7ece24b7b5b78f4b80b24a",
+  "modules": [
+    {
+      "entry": "node_modules/@sdcorejs/angular/fesm2022/sdcorejs-angular-components-table.mjs",
+      "chunks": [
+        {
+          "chunk": "chunk-BQMftQtR.js",
+          "bytes": 532417
+        }
+      ]
+    },
+    {
+      "entry": "node_modules/@sdcorejs/angular/fesm2022/sdcorejs-angular-i18n.mjs",
+      "chunks": [
+        {
+          "chunk": "chunk-CJ3BAmeZ.js",
+          "bytes": 4397
+        }
+      ]
+    }
+  ],
+  "lockSHA256": "81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680",
+  "mainSourceSHA256": "de0bae07e2d78da72f9d8ee1277b6aa9979d63df4cabe2737f8479f8a14290e8",
+  "checkedSourceFiles": 165,
+  "unchangedMarkdownExamples": true,
+  "searchKey": "search"
+}

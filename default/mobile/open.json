@@ -1,0 +1,17 @@
+{
+  "step": "open",
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "dom": "- dialog \"Bộ lọc\":\n  - heading \"Bộ lọc\" [level=2]\n  - button \"Xóa tất cả\" [disabled]\n  - list:\n    - listitem:\n      - button \"Mã sản phẩm Tất cả\"\n    - listitem:\n      - button \"Tên sản phẩm Tất cả\"\n    - listitem:\n      - button \"Trạng thái Tất cả\"\n  - button \"Hủy\"\n  - button \"Áp dụng\"",
+  "path": "/alpha/product",
+  "requests": [
+    "?pageNumber=0&pageSize=20&filters=%5B%5D&orders=%5B%5D"
+  ],
+  "focus": {
+    "tag": "H2",
+    "label": null,
+    "text": "Bộ lọc"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "width": 1440,
+  "height": 900,
+  "step": 5,
+  "keyboard": "Space",
+  "focus": true,
+  "guidance": "- paragraph:\n  - strong: \"Mẹo :\"\n  - text: Điều hướng nội bộ trên Core 22.3.1 dùng\n  - code: window.confirm\n  - text: \". Với hộp thoại trong trang của gói thử ở #28, chọn “Ở lại” hoặc “Bỏ thay đổi” theo role và tên. Chờ chọn xong mới kiểm tra URL và nháp. Reload và đóng tab vẫn dùng\"\n  - code: beforeunload\n  - text: .",
+  "checklist": "- region \"Checklist bàn giao\":\n  - heading \"Checklist bàn giao\" [level=2]\n  - text: 1/10\n  - list:\n    - listitem:\n      - checkbox \"Spec nằm cạnh source hoặc integration owner rõ ràng.\"\n    - listitem:\n      - checkbox \"Test nghiệp vụ và support nằm trong module/feature, không phụ thuộc host private.\"\n    - listitem:\n      - checkbox \"E2E root chỉ giữ flow Application/xuyên module.\"\n    - listitem:\n      - checkbox \"Runner không discover nhầm spec/E2E hoặc chạy trùng ngoài chủ đích.\"\n    - listitem:\n      - checkbox \"Fixture/mock không đi vào public entry hoặc production assets.\"\n    - listitem:\n      - checkbox \"Report/coverage/auth output được ignore.\"\n    - listitem:\n      - checkbox \"Tách kết quả baseline và stable, kiểm tra đúng lock, bundle, bốn trang nạp lười và chạy liên ứng dụng trên bản build của từng bộ.\"\n    - listitem:\n      - checkbox \"Mở lạnh trên cả hai viewport, kiểm tra tên hai nút phân trang, bàn phím, lọc, sắp xếp và focus sau khi quay lại. Ghi rõ cách khởi tạo i18n.\"\n    - listitem:\n      - checkbox \"Thử cả tạo và sửa. Ở lại giữ nháp và lịch sử, bỏ thay đổi đi đúng đích, không ghi thêm sau khi lưu lỗi. Kiểm tra riêng reload, đóng tab và form đã hoàn tác.\" [checked]\n    - listitem:\n      - checkbox \"Ghi rõ suite thực sự đã chạy; code fixture/typecheck không thay bằng chứng E2E.\"\n  - paragraph:\n    - text: Lấy từ\n    - link \"angular/project-structure/testing.md · Nghiệm thu\":\n      - /url: https://github.com/sdcorejs/sdcorejs-blueprint/blob/main/angular/project-structure/testing.md#nghiệm-thu",
+  "overflow": false
+}

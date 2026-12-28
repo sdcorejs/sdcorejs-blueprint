@@ -1,0 +1,4 @@
+[2026-12-28T08:05:57.2100683+07:00] npm --prefix site run sync:accept
+> node scripts/check-sync.mjs --accept
+Đã ghi dấu đồng bộ cho 53 trang vào site/page-map.json và sơ đồ thư mục vào site/content/map/.
+exit=0 elapsed=1s

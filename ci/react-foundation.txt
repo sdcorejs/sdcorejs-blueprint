@@ -1,0 +1,11 @@
+react-foundation
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52200945267/job/161422333924
+success
+
+Ubuntu
+Image: ubuntu-26.04
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0

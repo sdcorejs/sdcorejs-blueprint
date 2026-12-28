@@ -1,0 +1,25 @@
+[2026-12-28T08:11:39.3688947+07:00] npm --prefix validation/angular-consumer run test:e2e -- --config=<diagnostic>/navigation.config.cjs
+> test:e2e
+Running 20 tests using 2 workers
+  ok  1 [desktop] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:32:3 › create: page Back cancels without losing draft, then discards without saving @route-confirm (2.3s)
+  ok  2 [desktop] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:49:3 › create: browser Back can be cancelled and retried, and Forward restores a clean editor @route-confirm (2.4s)
+  ok  4 [desktop] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:96:3 › create: browser Forward cancellation restores the history position @route-confirm (1.8s)
+  ok  3 [desktop] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:68:3 › create: module navigation shares the guard and tears down the previous registration @route-confirm (2.3s)
+  ok  5 [desktop] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:118:3 › create: failed save keeps both route and unload protection active @route-confirm (1.3s)
+  ok  6 [desktop] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:32:3 › update: page Back cancels without losing draft, then discards without saving @route-confirm (2.4s)
+  ok  7 [desktop] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:49:3 › update: browser Back can be cancelled and retried, and Forward restores a clean editor @route-confirm (2.6s)
+  ok  8 [desktop] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:68:3 › update: module navigation shares the guard and tears down the previous registration @route-confirm (3.3s)
+  ok  9 [desktop] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:96:3 › update: browser Forward cancellation restores the history position @route-confirm (2.6s)
+  ok 10 [desktop] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:118:3 › update: failed save keeps both route and unload protection active @route-confirm (2.0s)
+  ok 11 [pixel7] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:32:3 › create: page Back cancels without losing draft, then discards without saving @route-confirm (3.3s)
+  ok 12 [pixel7] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:49:3 › create: browser Back can be cancelled and retried, and Forward restores a clean editor @route-confirm (3.6s)
+  ok 13 [pixel7] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:68:3 › create: module navigation shares the guard and tears down the previous registration @route-confirm (4.5s)
+  ok 14 [pixel7] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:96:3 › create: browser Forward cancellation restores the history position @route-confirm (3.4s)
+  ok 15 [pixel7] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:118:3 › create: failed save keeps both route and unload protection active @route-confirm (2.1s)
+  ok 16 [pixel7] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:32:3 › update: page Back cancels without losing draft, then discards without saving @route-confirm (4.3s)
+  ok 17 [pixel7] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:49:3 › update: browser Back can be cancelled and retried, and Forward restores a clean editor @route-confirm (4.0s)
+  ok 19 [pixel7] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:96:3 › update: browser Forward cancellation restores the history position @route-confirm (3.9s)
+  ok 18 [pixel7] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:68:3 › update: module navigation shares the guard and tears down the previous registration @route-confirm (5.8s)
+  ok 20 [pixel7] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:118:3 › update: failed save keeps both route and unload protection active @route-confirm (2.6s)
+  20 passed (36.7s)
+exit=0 elapsed=40s

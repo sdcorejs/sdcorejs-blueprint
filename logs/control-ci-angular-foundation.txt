@@ -1,0 +1,3 @@
+[2026-12-28T07:57:27.7428498+07:00] npm ci --prefix validation/angular-foundation --include=optional --prefer-offline
+added 171 packages in 1m
+exit=0 elapsed=74s

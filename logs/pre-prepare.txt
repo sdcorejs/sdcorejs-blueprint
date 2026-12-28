@@ -1,0 +1,5 @@
+[2026-12-28T08:00:02.4424068+07:00] npm --prefix validation/angular-consumer run prepare:source
+> prepare:source
+> node scripts/prepare.mjs
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+exit=0 elapsed=2s

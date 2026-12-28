@@ -1,0 +1,2 @@
+const {devices}=require('./default/validation/angular-consumer/node_modules/@playwright/test')
+module.exports={testDir:__dirname,testMatch:'mobile-default.spec.ts',testIgnore:['**/default/**','**/initializer/**','**/evidence/**','**/node_modules/**'],outputDir:'mobile-default',workers:1,retries:0,reporter:'list',use:{...devices['Pixel 7'],baseURL:'http://127.0.0.1:24817'},webServer:{command:'node preview.mjs',url:'http://127.0.0.1:24817',reuseExistingServer:false}}

@@ -1,0 +1,5 @@
+[2026-12-28T08:05:27.9024647+07:00] npm --prefix site run sync:accept
+> node scripts/check-sync.mjs --accept
+  - steps[2].callouts[2].text: phiên bản viết cứng “Core 22.3”; dùng biến phiên bản của framework (quy tắc 10)
+  - steps[4].callouts[3].text: phiên bản viết cứng “Core 22.3”; dùng biến phiên bản của framework (quy tắc 10)
+exit=1 elapsed=3s

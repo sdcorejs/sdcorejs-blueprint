@@ -1,0 +1,6 @@
+[2026-12-28T08:05:04.5658619+07:00] npm --prefix validation/nextjs-consumer run build
+> build
+> npm run prepare:source && node build.mjs
+> prepare:source
+> node ../extract-react.mjs next
+exit=0 elapsed=52s

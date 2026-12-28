@@ -1,0 +1,17 @@
+sales
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52200945192/job/161422332460
+success
+
+Ubuntu
+Image: ubuntu-26.04
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+Checked dist/consumer/stats.json against browser/main-WVHPSNIQ.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+Running 24 tests using 1 worker
+Angular served 22.1.6 Core 22.3.1 main main-WVHPSNIQ.js SHA256 059f87d4e8728d1e368daa258787c4dc9f81993e53ef5f907cd426595b0101ac lock SHA256 ad5500a4593f5d7226ad5f684048e2e5d3005efb2b9a4bec5802545ecb0251d9
+24 passed (38.5s)
+SHA256 digest of uploaded artifact zip is 8370633d3b5ac05cc4282f7624c47904635a302bfea079fe3bcf06b07aa6403e

@@ -1,0 +1,5 @@
+[2026-12-28T08:06:28.5768795+07:00] npm --prefix site run build
+> build
+> node scripts/build.mjs
+build PASS — 53 trang, 204 file code, data.js 3792 KB → site/dist
+exit=0 elapsed=8s

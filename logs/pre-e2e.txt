@@ -1,0 +1,29 @@
+[2026-12-28T08:01:40.5128212+07:00] npm --prefix validation/angular-consumer run test:e2e -- -g @route-confirm|cold Product|column filter combines
+> test:e2e
+> playwright test -g @route-confirm|cold Product|column filter combines
+Running 23 tests using 2 workers
+  ok  1 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/list.e2e-spec.ts:70:1 › column filter combines with quick search and clearing restores the result (5.8s)
+  ok  3 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:32:3 › create: page Back cancels without losing draft, then discards without saving @route-confirm (1.8s)
+  ok  2 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:4:1 › cold Product list names both page controls and restores a filtered sort with focus (8.6s)
+  ok  4 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:48:3 › create: browser Back can be cancelled and retried, and Forward restores a clean editor @route-confirm (1.6s)
+  ok  6 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:92:3 › create: browser Forward cancellation restores the history position @route-confirm (1.7s)
+  ok  5 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:66:3 › create: module navigation shares the guard and tears down the previous registration @route-confirm (2.7s)
+  ok  7 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:113:3 › create: failed save keeps both route and unload protection active @route-confirm (1.3s)
+  ok  8 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:32:3 › update: page Back cancels without losing draft, then discards without saving @route-confirm (2.4s)
+  ok  9 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:48:3 › update: browser Back can be cancelled and retried, and Forward restores a clean editor @route-confirm (2.3s)
+  ok 11 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:92:3 › update: browser Forward cancellation restores the history position @route-confirm (2.4s)
+  ok 10 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:66:3 › update: module navigation shares the guard and tears down the previous registration @route-confirm (3.4s)
+  ok 12 [mdm-chromium] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:113:3 › update: failed save keeps both route and unload protection active @route-confirm (1.8s)
+  ok 13 [mdm-mobile-navigation] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:32:3 › create: page Back cancels without losing draft, then discards without saving @route-confirm (3.3s)
+  ok 15 [mdm-mobile-navigation] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:48:3 › create: browser Back can be cancelled and retried, and Forward restores a clean editor @route-confirm (3.9s)
+  ok 14 [mdm-mobile] › src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts:4:1 › cold Product list names both page controls and restores a filtered sort with focus (7.9s)
+  ok 16 [mdm-mobile-navigation] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:66:3 › create: module navigation shares the guard and tears down the previous registration @route-confirm (4.6s)
+  ok 18 [mdm-mobile-navigation] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:113:3 › create: failed save keeps both route and unload protection active @route-confirm (2.1s)
+  ok 17 [mdm-mobile-navigation] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:92:3 › create: browser Forward cancellation restores the history position @route-confirm (3.5s)
+  ok 19 [mdm-mobile-navigation] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:32:3 › update: page Back cancels without losing draft, then discards without saving @route-confirm (3.8s)
+  ok 20 [mdm-mobile-navigation] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:48:3 › update: browser Back can be cancelled and retried, and Forward restores a clean editor @route-confirm (4.0s)
+  ok 21 [mdm-mobile-navigation] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:66:3 › update: module navigation shares the guard and tears down the previous registration @route-confirm (5.4s)
+  ok 22 [mdm-mobile-navigation] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:92:3 › update: browser Forward cancellation restores the history position @route-confirm (4.2s)
+  ok 23 [mdm-mobile-navigation] › src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts:113:3 › update: failed save keeps both route and unload protection active @route-confirm (2.9s)
+  23 passed (54.0s)
+exit=0 elapsed=58s

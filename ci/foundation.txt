@@ -1,0 +1,6 @@
+foundation
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52200945271/job/161422333210
+success
+
+Ubuntu
+Image: ubuntu-26.04

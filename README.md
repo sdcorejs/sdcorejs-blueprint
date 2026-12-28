@@ -1,0 +1,62 @@
+# Blueprint #28 · Kiểm chứng Core 22.3.16
+
+[Issue #28](https://github.com/sdcorejs/sdcorejs-blueprint/issues/28) · [PR #29](https://github.com/sdcorejs/sdcorejs-blueprint/pull/29) · [Mã 3862635](https://github.com/sdcorejs/sdcorejs-blueprint/commit/38626354a39b888aabf33a506ed0a086d1f7c6ee) · [806 ảnh và dữ liệu](gallery.md) · [Lệnh local](commands.json) · [Kết quả CI](ci/results.json) · [SHA-256](SHA256SUMS.txt)
+
+**4/4 tiêu chí đạt** vào 28/12/2026 theo giờ Việt Nam. PR đang mở tại lúc kiểm tra. Kết quả áp dụng cho đúng tarball dưới đây. Chưa thay baseline, stable, guard hay phát hành gói.
+
+## Nghiệm thu
+
+| AC | Kết quả | Bằng chứng |
+|---|---|---|
+| 1 · Search | Đạt. Cùng khóa có kiểu ở cấu hình, snapshot, lưu và khôi phục. Đã kiểm theo mã, tên, lọc cột, phân trang, sắp xếp, chi tiết, Back, xóa tìm kiếm. AOT và kiểm tra module lazy đều đạt. | [Cấu hình](https://github.com/sdcorejs/sdcorejs-blueprint/blob/38626354a39b888aabf33a506ed0a086d1f7c6ee/validation/angular-consumer/src/modules/mdm/features/product/pages/list/list.component.ts) · [Kiểu](https://github.com/sdcorejs/sdcorejs-blueprint/blob/38626354a39b888aabf33a506ed0a086d1f7c6ee/validation/angular-consumer/src/modules/mdm/features/product/services/product-list.state.ts) · [Back giữ focus](default/list/1280x720/back.json) · [Hai tên sau khi xóa](initializer/list/412x839/restored.json) |
+| 2 · Rời trang | Đạt. 5 luồng × 2 loại form × 2 viewport = 20 ca trên mỗi host, nằm trong 99 E2E. Kiểm cả nháp, lịch sử, focus, số hộp thoại và số lần ghi. 6 ca liên quan reload, đóng tab, form sạch và hoàn tác vẫn chạy. | [Fixture](https://github.com/sdcorejs/sdcorejs-blueprint/blob/38626354a39b888aabf33a506ed0a086d1f7c6ee/validation/angular-consumer/src/modules/mdm/e2e/fixtures/route-confirmation.ts) · [Spec](https://github.com/sdcorejs/sdcorejs-blueprint/blob/38626354a39b888aabf33a506ed0a086d1f7c6ee/validation/angular-consumer/src/modules/mdm/features/product/e2e/specs/unsaved-changes.e2e-spec.ts) · [URL mặc định](default/ui.json) · [URL có initializer](initializer/ui.json) |
+| 3 · Phân loại lỗi | Đạt. 4 lỗi biên dịch là lỗi tương thích API. 10 ca điều hướng ban đầu chờ sai cơ chế xác nhận. Sau lựa chọn chưa tái hiện mất nháp, sai lịch sử hoặc ghi thừa. | [Lỗi biên dịch](https://github.com/sdcorejs/sdcorejs-blueprint/blob/9e7bbb16f26a3d30c07c3ce502bc102893ab7c14/compatibility.json) · [79/89 ban đầu](https://github.com/sdcorejs/sdcorejs-blueprint/blob/9e7bbb16f26a3d30c07c3ce502bc102893ab7c14/default/unsaved/summary.json) · [Kiểm tra độc lập trước sửa](https://github.com/sdcorejs/sdcorejs-blueprint/blob/23722bcb3622ffb29f49975300f6e8d3f35c7ae1/README.md) · [Dữ liệu trước khi chọn](initializer/route/412x839/update/back/1-stay.json) · [Sau khi chọn](initializer/route/412x839/update/back/1-kept.json) |
+| 4 · Chạy đủ hai host | Đạt. Hai thư mục, hai bootstrap và hai dist riêng. SHA-256 của main qua HTTP và lock khớp theo từng host giữa local và CI. | [Bundle mặc định](default/bundle.json) · [Bundle initializer](initializer/bundle.json) · [Trước](before.json) · [Sau](after.json) · [CI gói thử](https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52200945320) |
+
+## Kết quả cuối
+
+Số liệu trong mỗi ô theo thứ tự **đạt / lỗi / bỏ qua**. Mọi hàng đều đạt kiểm tra kiểu E2E, AOT production, đồ thị bundle và build Next.js. Các lần chạy lại và chẩn đoán được tách khỏi tổng.
+
+| Môi trường | Host | Unit Angular | E2E Angular | Nest | E2E liên ứng dụng | Log |
+|---|---|---|---|---|---|---|
+| Local | Mặc định | 16/0/0 | 99/0/0 | 42/0/0 | 24/0/0 | [Angular](logs/default-angular.txt) · [Nest](logs/default-nest.txt) · [Next](logs/default-next.txt) · [HTTP](logs/default-api.txt) |
+| Local | Có initializer | 16/0/0 | 99/0/0 | 42/0/0 | 24/0/0 | [Angular](logs/initializer-angular.txt) · [Nest](logs/initializer-nest.txt) · [Next](logs/initializer-next.txt) · [HTTP](logs/initializer-api.txt) |
+| CI | Mặc định | 16/0/0 | 99/0/0 | 42/0/0 | 24/0/0 | [Job](https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52200945320/job/161422332998) · [Log](ci/default.txt) · [Ảnh](ci-default.md) |
+| CI | Có initializer | 16/0/0 | 99/0/0 | 42/0/0 | 24/0/0 | [Job](https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52200945320/job/161422332511) · [Log](ci/initializer.txt) · [Ảnh](ci-initializer.md) |
+
+[11 job của 4 workflow](https://github.com/sdcorejs/sdcorejs-blueprint/pull/29/checks) đạt. Actions chạy [commit kiểm tra tạm](ci/checkout.json) `6267e36` từ base `c82a292` và head `3862635`. Cây Git `48576ad16e7f120a82a1d1c8f1fa1251b4648179` trùng head. Thao tác này không ghi vào main.
+
+- [Baseline](ci/consumer.txt) chạy Core 22.3.1 và [stable](ci/stable.txt) chạy 22.3.14. Mỗi bộ đạt 16 unit, 89 E2E Angular và 24 ca liên ứng dụng, xem thêm [Sales](ci/sales.txt). [Matrix](logs/matrix.txt) đạt 20/20. [Foundation](logs/foundation.txt) đạt.
+- Site [local](logs/site-check.txt) và [CI](ci/site.txt) đạt 25/25 kiểm tra Node và 154/164 E2E với 10 ca mobile bỏ qua theo cấu hình, 0 lỗi. [Đồng bộ](logs/sync-final.txt) đạt cho 53 trang và 109 ví dụ. Ảnh trang hướng dẫn và checklist ở 1440×900, 1280×720, 412×839 và 390×844 có focus bàn phím và không tràn ngang.
+
+## Nguồn gói và cách chạy
+
+[Core #239](https://github.com/sdcorejs/sdcorejs-angular/issues/239#issuecomment-8114597162) dẫn tới [PR #240](https://github.com/sdcorejs/sdcorejs-angular/pull/240), [nguồn 814a2337](https://github.com/sdcorejs/sdcorejs-angular/commit/814a2337e3ddf4a030b4c97132e58be5e1b3234d) và [manifest](https://github.com/sdcorejs/sdcorejs-angular/blob/826844e82aa5abc293628a296779f5a636a5b99b/package-proof.json). [Tarball](https://raw.githubusercontent.com/sdcorejs/sdcorejs-angular/826844e82aa5abc293628a296779f5a636a5b99b/sdcorejs-angular-22.3.16.tgz) do Core đóng gói dry-run, 7.388.921 byte. Không có chứng thực rằng GitHub Actions đã build tarball này. Không dùng bản npm thay thế.
+
+```text
+SHA-256 tarball   1e83a74ed2e2611e75be5c7babc17653a24d1f6c8f8be3fdf75c30889e60888c
+SHA-256 lock      81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680
+main-WLSSX7IK.js  5a071d5bf5ad45714f6f7675604c073d39b90d3056267cb5d64d226f10797efe
+main-TXF5QYCC.js  f64dc9b8a1f794fb514f23d77a2d9a0649201b290c34b7bb4d78443365d6baf0
+```
+
+1. Lấy [mã PR](https://github.com/sdcorejs/sdcorejs-blueprint/commit/38626354a39b888aabf33a506ed0a086d1f7c6ee) trong checkout sạch. Dùng Node 24.19.0 và [hướng dẫn từng lệnh](https://github.com/sdcorejs/sdcorejs-blueprint/blob/38626354a39b888aabf33a506ed0a086d1f7c6ee/validation/angular-consumer/README.md#gói-thử-core-22316). Tạo thư mục mới cho `default` và `initializer` bằng [candidate.mjs](https://github.com/sdcorejs/sdcorejs-blueprint/blob/38626354a39b888aabf33a506ed0a086d1f7c6ee/validation/angular-matrix/candidate.mjs). Script kiểm SHA-256 trước cài và xác nhận integrity SHA-512 với lock. Dùng trực tiếp [lock đã lọc thông tin liên hệ](https://github.com/sdcorejs/sdcorejs-blueprint/blob/9e7bbb16f26a3d30c07c3ce502bc102893ab7c14/default/package-lock.json).
+2. Host [mặc định](default/install.json) dùng [bootstrap b78ae14](https://github.com/sdcorejs/sdcorejs-blueprint/blob/b78ae149071b4f0581f4323bc76bc20dd791fa2c/validation/angular-consumer/src/main.ts). Host [có initializer](initializer/install.json) dùng [bootstrap của PR](https://github.com/sdcorejs/sdcorejs-blueprint/blob/38626354a39b888aabf33a506ed0a086d1f7c6ee/validation/angular-consumer/src/main.ts). Các bản cài dùng `npm ci` với strict peers, `npm ls --all` và gói Core thật. Khóa `search` và hộp thoại trong trang chỉ áp dụng cho đúng 22.3.16. Hai bộ đối chứng tiếp tục dùng `quickSearch` và native confirm.
+3. Tại mỗi bản sao chạy Angular `check`, build Next.js, Nest `check`, rồi Nest `test:e2e`. So dòng `Angular served` với file main, hash và lock của chính host đó. [CI](https://github.com/sdcorejs/sdcorejs-blueprint/blob/38626354a39b888aabf33a506ed0a086d1f7c6ee/.github/workflows/angular-candidate.yml) dùng hai máy khác nhau. Local chạy tuần tự các bộ dùng chung cổng. Sau điều chỉnh focus, đã đồng bộ lại source, chạy lại trọn Angular và 24 ca HTTP trên mỗi dist, giữ kết quả Nest và Next từ cùng nguồn không đổi.
+4. So [ảnh mặc định](default.md), [ảnh initializer](initializer.md), [CI mặc định](ci-default.md) và [CI initializer](ci-initializer.md). [Bảng so mặc định](ci/default/comparison.json) và [bảng so initializer](ci/initializer/comparison.json) có tên tệp artifact và hash cho cả 676 tệp tải lại từ CI. Các bảng so theo trường dữ liệu, không yêu cầu ảnh khác hệ điều hành giống nhau từng pixel.
+
+## Diễn giải
+
+- Tìm riêng `ALPHA-29` và `product 29` gửi điều kiện OR trên mã và tên. Với `29`, sắp xếp tăng dần và quay lại từ chi tiết giữ truy vấn và focus trên `ALPHA-29`. Xóa tìm kiếm trả lại 20 dòng và “Trang trước”, “Trang sau”. Lọc cột + tìm kiếm được kiểm trong E2E desktop. [Lượt bổ sung mobile](gallery.md) đạt 1/1 trên mỗi host ngoài 99 ca. Lọc mã `ALPHA-2` còn 11 dòng, thêm `29` còn 1 dòng, xóa cả hai trả lại 20.
+- Với Quay lại, Back, Forward, chuyển Alpha → Beta và lưu lỗi, test đợi đúng hộp thoại, xác nhận focus ở “Ở lại”, dùng Tab khi cần và Enter. URL có thể đổi ngay khi popstate trong lúc hộp thoại còn mở. Kiểm URL cuối sau khi chọn. Mỗi lượt có 2 hộp thoại cho Quay lại, Back và Forward, 3 khi đổi module, 1 sau lỗi lưu. Chỉ ca lưu lỗi có một POST hoặc PUT ban đầu. Không tăng timeout hay bỏ ca. Các kiểm tra native khi tải lại và đóng tab có trong log Angular.
+- Các lần chạy [đầu](logs/initial-default-angular.txt) đã đạt, nhưng thao tác focus chủ động có thể che việc Core đặt lại focus. Sau [lượt bàn phím riêng](logs/focused-keyboard.txt), bộ cuối dùng Tab và Enter, kiểm focus trước và sau khi chụp. Cả 40 lựa chọn trên mỗi host khớp ở CI và local. Chỉ lưu ảnh lượt cuối.
+- Lượt HTTP mặc định sau sửa bàn phím [đạt 23/24](logs/buffer-default-api.txt), Chromium báo `ERR_NO_BUFFER_SPACE` lúc mở `/sales/order` trên loopback. [Chạy lại đủ 24 ca](logs/default-api.txt) với cùng hash đã đạt. Lượt [đồng bộ tài liệu đầu](logs/sync-accept.txt) bắt được hai chuỗi phiên bản viết cứng, đã dùng biến `{core}` và [chạy lại](logs/site-accept.txt). Script chụp bổ sung mobile ban đầu dùng sai cổng chờ initializer, đã dùng 24818 nhất quán. Các lần thăm dò này không cộng vào kết quả.
+- Trong trace Product 409/412 có 4 request HTTP 200 được ghi thêm `net::ERR_ABORTED` ở một trong hai môi trường. Gồm [GET compare CI](ci/default/product/Desktop-Chrome/compare/product.json), [GET retry409 local](default/product/Pixel-7/retry409/product.json), [PUT put409 CI](ci/initializer/product/Desktop-Chrome/put409/product.json) và [GET get409 CI](ci/initializer/product/Pixel-7/get409/product.json). Hai GET có mặt trong cả hai snapshot liên tiếp. Giữ riêng cờ này trong `transportDifferences`. Thứ tự request, phương thức, status, phạm vi phiên, If-Match, form và DB theo từng bước khớp. Chưa xác định nguyên nhân cờ hủy. Không thấy thêm lần ghi hoặc sai phiên bản đã lưu.
+
+## Đối chứng và giới hạn
+
+[Trước](before.json) và [sau](after.json) trùng [mốc #24](https://github.com/sdcorejs/sdcorejs-blueprint/blob/9e7bbb16f26a3d30c07c3ce502bc102893ab7c14/before.json) cho manifest, lock và bootstrap của cả hai bộ local. [Job stable](https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52200945271/job/161422332716) dựng lock mới bằng [cơ chế hiện có](https://github.com/sdcorejs/sdcorejs-blueprint/blob/38626354a39b888aabf33a506ed0a086d1f7c6ee/validation/angular-matrix/stable.mjs). [So sánh artifact](ci/stable-lock.json) cho thấy cùng manifest, cùng Core 22.3.14, 714 mục mỗi lock. Ba gói gián tiếp đổi phiên bản, URL và integrity là `prosemirror-changeset` 2.5.0 → 2.5.1, `prosemirror-transform` 1.13.1 → 1.14.0 và `prosemirror-view` 1.45.0 → 1.46.0. Không ghi lock CI vào bản đối chứng.
+
+- Windows 11 x64, npm 11.20.0 và Ubuntu 26.04 CI, npm 11.17.0. Node 24.19.0, Angular 22.3.4, Material/CDK 22.3.5, TypeScript 6.0.3, Playwright 1.63.0, Chromium 153.0.8010.12 local. Desktop 1280×720 và Pixel 7 mô phỏng 412×839 cho các luồng Product.
+- Angular E2E dùng fixture HTTP và dữ liệu giả. Bộ liên ứng dụng chạy Next.js, NestJS, PostgreSQL nhúng và trình duyệt thật trên máy kiểm thử, có phiên thử và mô phỏng lỗi mạng hoặc 503. Chưa thử điện thoại vật lý, trình đọc màn hình, IdP hoặc dịch vụ sản xuất.
+- Trên mobile, [nút mở bộ lọc](default/mobile/trigger.json) có biểu tượng `filter_alt` và thiếu tên trợ năng trong snapshot. Đã dùng biểu tượng để định vị riêng ở bước thăm dò này. Hai nút phân trang và các lựa chọn rời trang đều được kiểm bằng role và tên. Việc đặt tên nút lọc nằm ngoài #28.

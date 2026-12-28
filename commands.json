@@ -1,0 +1,341 @@
+{
+  "buffer-default-api": {
+    "command": "npm --prefix validation/nestjs-consumer run test:e2e",
+    "started": "2026-12-28T08:23:05.8179966+07:00",
+    "exit": 1,
+    "elapsed": "113s",
+    "result": [
+      "Angular served 22.3.4 Core 22.3.16 main main-WLSSX7IK.js SHA256 5a071d5bf5ad45714f6f7675604c073d39b90d3056267cb5d64d226f10797efe lock SHA256 81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680",
+      "1 failed",
+      "23 passed (1.8m)"
+    ]
+  },
+  "control-ci-angular-consumer": {
+    "command": "npm ci --prefix validation/angular-consumer --include=optional --prefer-offline",
+    "started": "2026-12-28T07:58:41.7436407+07:00",
+    "exit": 0,
+    "elapsed": "223s",
+    "result": []
+  },
+  "control-ci-angular-foundation": {
+    "command": "npm ci --prefix validation/angular-foundation --include=optional --prefer-offline",
+    "started": "2026-12-28T07:57:27.7428498+07:00",
+    "exit": 0,
+    "elapsed": "74s",
+    "result": []
+  },
+  "control-ci-angular-matrix": {
+    "command": "npm ci --prefix validation/angular-matrix --include=optional --prefer-offline",
+    "started": "2026-12-28T07:57:23.8982035+07:00",
+    "exit": 0,
+    "elapsed": "4s",
+    "result": []
+  },
+  "control-ci-site": {
+    "command": "npm ci --prefix site --include=optional --prefer-offline",
+    "started": "2026-12-28T07:56:53.3383445+07:00",
+    "exit": 0,
+    "elapsed": "31s",
+    "result": []
+  },
+  "default-angular": {
+    "command": "npm --prefix validation/angular-consumer run check",
+    "started": "2026-12-28T08:15:33.4798614+07:00",
+    "exit": 0,
+    "elapsed": "225s",
+    "result": [
+      "Tests  16 passed (16)",
+      "Checked dist/consumer/browser-stats.json against browser/main-WLSSX7IK.js",
+      "PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.",
+      "99 passed (1.8m)"
+    ]
+  },
+  "default-api": {
+    "command": "npm --prefix validation/nestjs-consumer run test:e2e",
+    "started": "2026-12-28T08:26:31.4274242+07:00",
+    "exit": 0,
+    "elapsed": "72s",
+    "result": [
+      "Angular served 22.3.4 Core 22.3.16 main main-WLSSX7IK.js SHA256 5a071d5bf5ad45714f6f7675604c073d39b90d3056267cb5d64d226f10797efe lock SHA256 81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680",
+      "24 passed (1.2m)"
+    ]
+  },
+  "default-ci-angular": {
+    "command": "npm ci --prefix validation/angular-consumer --include=optional --engine-strict --strict-peer-deps --prefer-offline",
+    "started": "2026-12-28T07:56:26.2548391+07:00",
+    "exit": 0,
+    "elapsed": "132s",
+    "result": []
+  },
+  "default-ci-nestjs-consumer": {
+    "command": "npm ci --prefix validation/nestjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-28T07:58:49.4486934+07:00",
+    "exit": 0,
+    "elapsed": "136s",
+    "result": []
+  },
+  "default-ci-nextjs-consumer": {
+    "command": "npm ci --prefix validation/nextjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-28T08:01:05.3751158+07:00",
+    "exit": 0,
+    "elapsed": "157s",
+    "result": []
+  },
+  "default-ls": {
+    "command": "npm --prefix validation/angular-consumer ls --all",
+    "started": "2026-12-28T07:58:38.0965667+07:00",
+    "exit": 0,
+    "elapsed": "11s",
+    "result": []
+  },
+  "default-nest": {
+    "command": "npm --prefix validation/nestjs-consumer run check",
+    "started": "2026-12-28T08:03:42.8710990+07:00",
+    "exit": 0,
+    "elapsed": "86s",
+    "result": [
+      "ℹ tests 42",
+      "ℹ pass 42",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  "default-next": {
+    "command": "npm --prefix validation/nextjs-consumer run build",
+    "started": "2026-12-28T08:05:08.6996073+07:00",
+    "exit": 0,
+    "elapsed": "48s",
+    "result": []
+  },
+  "focused-keyboard": {
+    "command": "npm --prefix validation/angular-consumer run test:e2e -- --config=<diagnostic>/navigation.config.cjs",
+    "started": "2026-12-28T08:11:39.3688947+07:00",
+    "exit": 0,
+    "elapsed": "40s",
+    "result": [
+      "20 passed (36.7s)"
+    ]
+  },
+  "foundation": {
+    "command": "npm --prefix validation/angular-foundation run check",
+    "started": "2026-12-28T08:02:24.2616900+07:00",
+    "exit": 0,
+    "elapsed": "42s",
+    "result": []
+  },
+  "initial-default-angular": {
+    "command": "npm --prefix validation/angular-consumer run check",
+    "started": "2026-12-28T08:03:33.7560765+07:00",
+    "exit": 0,
+    "elapsed": "286s",
+    "result": [
+      "Tests  16 passed (16)",
+      "Checked dist/consumer/browser-stats.json against browser/main-WLSSX7IK.js",
+      "PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.",
+      "99 passed (2.4m)"
+    ]
+  },
+  "initial-default-api": {
+    "command": "npm --prefix validation/nestjs-consumer run test:e2e",
+    "started": "2026-12-28T08:12:04.4153558+07:00",
+    "exit": 0,
+    "elapsed": "110s",
+    "result": [
+      "Angular served 22.3.4 Core 22.3.16 main main-WLSSX7IK.js SHA256 5a071d5bf5ad45714f6f7675604c073d39b90d3056267cb5d64d226f10797efe lock SHA256 81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680",
+      "24 passed (1.8m)"
+    ]
+  },
+  "initial-initializer-angular": {
+    "command": "npm --prefix validation/angular-consumer run check",
+    "started": "2026-12-28T08:08:25.6913725+07:00",
+    "exit": 0,
+    "elapsed": "219s",
+    "result": [
+      "Tests  16 passed (16)",
+      "Checked dist/consumer/browser-stats.json against browser/main-TXF5QYCC.js",
+      "PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.",
+      "99 passed (1.6m)"
+    ]
+  },
+  "initial-initializer-api": {
+    "command": "npm --prefix validation/nestjs-consumer run test:e2e",
+    "started": "2026-12-28T08:13:54.8469060+07:00",
+    "exit": 0,
+    "elapsed": "94s",
+    "result": [
+      "Angular served 22.3.4 Core 22.3.16 main main-TXF5QYCC.js SHA256 f64dc9b8a1f794fb514f23d77a2d9a0649201b290c34b7bb4d78443365d6baf0 lock SHA256 81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680",
+      "24 passed (1.5m)"
+    ]
+  },
+  "initializer-angular": {
+    "command": "npm --prefix validation/angular-consumer run check",
+    "started": "2026-12-28T08:19:22.6424371+07:00",
+    "exit": 0,
+    "elapsed": "223s",
+    "result": [
+      "Tests  16 passed (16)",
+      "Checked dist/consumer/browser-stats.json against browser/main-TXF5QYCC.js",
+      "PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.",
+      "99 passed (1.6m)"
+    ]
+  },
+  "initializer-api": {
+    "command": "npm --prefix validation/nestjs-consumer run test:e2e",
+    "started": "2026-12-28T08:24:59.1752611+07:00",
+    "exit": 0,
+    "elapsed": "85s",
+    "result": [
+      "Angular served 22.3.4 Core 22.3.16 main main-TXF5QYCC.js SHA256 f64dc9b8a1f794fb514f23d77a2d9a0649201b290c34b7bb4d78443365d6baf0 lock SHA256 81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680",
+      "24 passed (1.4m)"
+    ]
+  },
+  "initializer-ci-angular": {
+    "command": "npm ci --prefix validation/angular-consumer --include=optional --engine-strict --strict-peer-deps --prefer-offline",
+    "started": "2026-12-28T07:56:26.2674166+07:00",
+    "exit": 0,
+    "elapsed": "131s",
+    "result": []
+  },
+  "initializer-ci-nestjs-consumer": {
+    "command": "npm ci --prefix validation/nestjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-28T07:58:49.4661481+07:00",
+    "exit": 0,
+    "elapsed": "150s",
+    "result": []
+  },
+  "initializer-ci-nextjs-consumer": {
+    "command": "npm ci --prefix validation/nextjs-consumer --include=optional --prefer-offline",
+    "started": "2026-12-28T08:01:19.6943371+07:00",
+    "exit": 0,
+    "elapsed": "155s",
+    "result": []
+  },
+  "initializer-ls": {
+    "command": "npm --prefix validation/angular-consumer ls --all",
+    "started": "2026-12-28T07:58:37.7087941+07:00",
+    "exit": 0,
+    "elapsed": "12s",
+    "result": []
+  },
+  "initializer-nest": {
+    "command": "npm --prefix validation/nestjs-consumer run check",
+    "started": "2026-12-28T08:03:55.1225664+07:00",
+    "exit": 0,
+    "elapsed": "69s",
+    "result": [
+      "ℹ tests 42",
+      "ℹ pass 42",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  "initializer-next": {
+    "command": "npm --prefix validation/nextjs-consumer run build",
+    "started": "2026-12-28T08:05:04.5658619+07:00",
+    "exit": 0,
+    "elapsed": "52s",
+    "result": []
+  },
+  "matrix": {
+    "command": "npm --prefix validation/angular-matrix test",
+    "started": "2026-12-28T08:03:06.2429456+07:00",
+    "exit": 0,
+    "elapsed": "4s",
+    "result": [
+      "ℹ tests 20",
+      "ℹ pass 20",
+      "ℹ fail 0",
+      "ℹ skipped 0"
+    ]
+  },
+  "pre-build": {
+    "command": "npm --prefix validation/angular-consumer run build",
+    "started": "2026-12-28T08:00:27.0281738+07:00",
+    "exit": 0,
+    "elapsed": "73s",
+    "result": [
+      "Checked dist/consumer/browser-stats.json against browser/main-WLSSX7IK.js",
+      "PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle."
+    ]
+  },
+  "pre-e2e": {
+    "command": "npm --prefix validation/angular-consumer run test:e2e -- -g @route-confirm|cold Product|column filter combines",
+    "started": "2026-12-28T08:01:40.5128212+07:00",
+    "exit": 0,
+    "elapsed": "58s",
+    "result": [
+      "23 passed (54.0s)"
+    ]
+  },
+  "pre-prepare": {
+    "command": "npm --prefix validation/angular-consumer run prepare:source",
+    "started": "2026-12-28T08:00:02.4424068+07:00",
+    "exit": 0,
+    "elapsed": "2s",
+    "result": []
+  },
+  "pre-types": {
+    "command": "npm --prefix validation/angular-consumer run check:e2e-types",
+    "started": "2026-12-28T07:59:47.6129265+07:00",
+    "exit": 0,
+    "elapsed": "15s",
+    "result": []
+  },
+  "site-accept": {
+    "command": "npm --prefix site run sync:accept",
+    "started": "2026-12-28T08:05:57.2100683+07:00",
+    "exit": 0,
+    "elapsed": "1s",
+    "result": []
+  },
+  "site-build": {
+    "command": "npm --prefix site run build",
+    "started": "2026-12-28T08:06:28.5768795+07:00",
+    "exit": 0,
+    "elapsed": "8s",
+    "result": [
+      "build PASS — 53 trang, 204 file code, data.js 3792 KB → site/dist"
+    ]
+  },
+  "site-check": {
+    "command": "npm --prefix site run check",
+    "started": "2026-12-28T08:06:45.7863827+07:00",
+    "exit": 0,
+    "elapsed": "123s",
+    "result": [
+      "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.",
+      "ℹ tests 25",
+      "ℹ pass 25",
+      "ℹ fail 0",
+      "ℹ skipped 0",
+      "build PASS — 53 trang, 204 file code, data.js 3792 KB → site/dist",
+      "10 skipped",
+      "154 passed (1.4m)"
+    ]
+  },
+  "site-sync": {
+    "command": "npm --prefix site run check:sync",
+    "started": "2026-12-28T08:05:58.4019082+07:00",
+    "exit": 0,
+    "elapsed": "1s",
+    "result": [
+      "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example."
+    ]
+  },
+  "sync-accept": {
+    "command": "npm --prefix site run sync:accept",
+    "started": "2026-12-28T08:05:27.9024647+07:00",
+    "exit": 1,
+    "elapsed": "3s",
+    "result": []
+  },
+  "sync-final": {
+    "command": "npm --prefix site run check:sync",
+    "started": "2026-12-28T08:14:36.9187835+07:00",
+    "exit": 0,
+    "elapsed": "2s",
+    "result": [
+      "check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example."
+    ]
+  }
+}

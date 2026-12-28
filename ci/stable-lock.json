@@ -1,0 +1,57 @@
+{
+  "run": 52200945271,
+  "job": 161422332716,
+  "artifact": {
+    "id": 18012407144,
+    "digest": "sha256:7c0d78cfab767d95f048e9efb86d53eef11f3dbcd6188de53281c769cd561c0b"
+  },
+  "historicalLocal": {
+    "package": "cfd03426a3c6fff4c6e0106f2b43d0f1c749ad3674401baf36a40f23701fb696",
+    "lock": "b2938a3f20983452dcbfe603df4bc58b2b9de3e767705e27becbd093fa8a35ec",
+    "core": "22.3.14"
+  },
+  "ci": {
+    "package": "cfd03426a3c6fff4c6e0106f2b43d0f1c749ad3674401baf36a40f23701fb696",
+    "lock": "9f1a4993ae2850e1c64b929c02f89578e22cc747536d22ac561a4496bc542223",
+    "core": "22.3.14"
+  },
+  "topLevel": [],
+  "packages": {
+    "local": 714,
+    "ci": 714,
+    "changed": 3,
+    "versions": 3
+  },
+  "changes": [
+    {
+      "pkg": "node_modules/prosemirror-changeset",
+      "before": "2.5.0",
+      "ci": "2.5.1",
+      "fields": [
+        "integrity",
+        "resolved",
+        "version"
+      ]
+    },
+    {
+      "pkg": "node_modules/prosemirror-transform",
+      "before": "1.13.1",
+      "ci": "1.14.0",
+      "fields": [
+        "integrity",
+        "resolved",
+        "version"
+      ]
+    },
+    {
+      "pkg": "node_modules/prosemirror-view",
+      "before": "1.45.0",
+      "ci": "1.46.0",
+      "fields": [
+        "integrity",
+        "resolved",
+        "version"
+      ]
+    }
+  ]
+}

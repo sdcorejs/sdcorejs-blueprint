@@ -1,0 +1,10 @@
+[2026-12-28T08:23:05.8179966+07:00] npm --prefix validation/nestjs-consumer run test:e2e
+> test:e2e
+> playwright test
+Running 24 tests using 1 worker
+Angular served 22.3.4 Core 22.3.16 main main-WLSSX7IK.js SHA256 5a071d5bf5ad45714f6f7675604c073d39b90d3056267cb5d64d226f10797efe lock SHA256 81ae263ca3222167db4d50673f1f140ebafd8d20aa0d4386d61453271cf08680
+order.spec.mjs:26 Next.js -> Angular -> NestJS -> PostgreSQL
+page.goto /sales/order (loopback port 4321), net::ERR_NO_BUFFER_SPACE
+  1 failed
+  23 passed (1.8m)
+exit=1 elapsed=113s

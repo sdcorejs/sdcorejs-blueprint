@@ -1,0 +1,10 @@
+[2026-12-28T08:00:27.0281738+07:00] npm --prefix validation/angular-consumer run build
+> build
+> npm run prepare:source && ng build --configuration production --stats-json && node scripts/check-bundle.mjs
+> prepare:source
+> node scripts/prepare.mjs
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+Application bundle generation complete. [53.858 seconds] - 2026-12-28T01:01:38.074Z
+Checked dist/consumer/browser-stats.json against browser/main-WLSSX7IK.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+exit=0 elapsed=73s
