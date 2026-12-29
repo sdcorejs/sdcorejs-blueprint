@@ -6,15 +6,14 @@ Cập nhật ngày 28/12/2026, Asia/Saigon.
 
 Đọc mục này trước. Các mục sau là nhật ký từng đợt, giữ lại để tra cứu. Chỗ nào khác nhau thì theo mục này.
 
-PR [#27](https://github.com/sdcorejs/sdcorejs-blueprint/pull/27) đã vào `main` tại `c82a292` sau PR #26. Bốn workflow của `main` đều đạt ở commit này.
+[PR #29](https://github.com/sdcorejs/sdcorejs-blueprint/pull/29) đã vào `main` tại [5c60827](https://github.com/sdcorejs/sdcorejs-blueprint/commit/5c6082727887a14bf2c7a6c968dbc5ac0918597c). [#28](https://github.com/sdcorejs/sdcorejs-blueprint/issues/28#issuecomment-8155915322) lưu kết quả đối chiếu bản phát hành trên hai host.
 
-### Kiểm tra riêng Core 22.3.16 trong [#28](https://github.com/sdcorejs/sdcorejs-blueprint/issues/28)
+### Nâng baseline lên Core 22.3.15 trong [#30](https://github.com/sdcorejs/sdcorejs-blueprint/issues/30)
 
-- [Cách chạy](validation/angular-consumer/README.md#gói-thử-core-22316) và [workflow ứng viên](.github/workflows/angular-candidate.yml) dùng hai bản sao độc lập. Tệp do Core #239 cung cấp là bản dry-run. Giữ nguyên manifest, lock, bootstrap của hai bộ gốc và cách chọn stable.
-- Lỗi biên dịch thuộc API tìm kiếm. Bản thử dùng `search` ở cấu hình, snapshot và bước phục hồi. Mười ca rời trang trước đây chờ native confirm khi Core đã mở hộp thoại trong trang. Kiểm tra theo role, đợi focus ban đầu rồi dùng Tab và Enter. Chỉ xét URL cuối sau khi trả lời. Giữ kiểm tra `beforeunload` riêng.
-- Windows x64, Node 24.19.0, npm 11.20.0. Lượt đầu mỗi host đạt 16 unit, 99 E2E Angular và 24 ca liên ứng dụng với NestJS/PostgreSQL. Khi xem ảnh có lúc Core đặt lại focus sau lệnh focus của test. Đã chuyển sang bàn phím và kiểm lại 20/20 ca điều hướng trên bản mặc định. Foundation đạt, 20 test ma trận và bundle đạt. Site đạt 25 unit, 154 E2E, bỏ qua 10 ca mobile theo cấu hình. Đối chiếu kết quả chạy lại, liên ứng dụng, hash bundle, ảnh và CI ở #28 theo đúng SHA của PR.
-- **Đồng bộ Markdown ↔ UI** gồm `angular/project-structure/services.md` → `bp-services` và `angular/project-structure/testing.md` → `bp-testing`. Đã cập nhật checklist và `site/page-map.json`. Việc nâng phiên bản phát hành nằm ngoài lượt này.
-- Số 22.3.16 chỉ đặt cho gói dry-run. Changelog của Core ghi thay đổi này ở 3.15, nên bản phát hành sẽ là 22.3.15. `core-contract.ts` chọn API mới từ 22.3.15 trở lên, có test cho các mốc. Đến 28/12/2026, npm mới có 22.3.14, nên chưa kiểm được bản phát hành.
+- Khóa `@sdcorejs/angular@22.3.15` từ npm cùng Angular 22.1.6. Bỏ workflow và script thử tarball của Core #239. Giữ initializer của host, các test hợp đồng theo phiên bản và [cách chạy stable độc lập](validation/angular-consumer/README.md#kiểm-tra-tương-thích-angular).
+- Mẫu bảng dùng `filter.search`. Điều hướng nội bộ mở hộp thoại trong trang. Kiểm URL và lịch sử sau khi chọn. Reload và đóng tab vẫn kiểm `beforeunload` của trình duyệt.
+- **Đồng bộ Markdown ↔ UI** gồm `angular/ui-patterns.md` → `bp-list`, `bp-create-update`, `angular/project-structure/services.md` → `bp-services` và `angular/project-structure/testing.md` → `bp-testing`. Đã cập nhật `site/page-map.json`.
+- Đã cài sạch với peer và engine nghiêm ngặt trên Windows x64, Node 24.19.0 và npm 11.20.0. Đạt 29 test ma trận, bundle và hợp đồng, 16 test Angular. Xem kết quả đầy đủ, phiên bản stable, CI và ảnh theo SHA ở [#30](https://github.com/sdcorejs/sdcorejs-blueprint/issues/30). Dùng PR riêng để review thay đổi bộ khóa.
 
 ### Kiểm chứng #23 và #24 trong PR #26
 
@@ -65,7 +64,6 @@ Ticket ở repo khác: [sdcorejs-angular#239](https://github.com/sdcorejs/sdcore
 
 Chưa có issue:
 
-- **Khi Core 22.3.15 có trên npm:** job `stable` tự chọn bản này. Đọc kết quả, gỡ workflow ứng viên và `candidate.mjs`, rồi quyết định nâng bộ khóa. Khi nâng, đổi hai mẫu bảng trong `angular/ui-patterns.md` sang `search`.
 - **Gửi lại sau khi lần sửa đầu đã ghi:** API trả 412 và form báo “Sản phẩm đã thay đổi”, dù bản mới chính là nội dung vừa lưu. Dữ liệu không mất.
 - **Bài Next.js `a previous version draft is compared explicitly within the same record`:** có thể trượt khi trang danh sách chậm khoảng 2,5 giây, vì vượt 5 giây chờ của `expect`.
 - **Hết thời gian chờ của pool:** API nhận biết theo thông báo của `pg` vì lỗi này không có mã. Chạy lại bài cạn pool khi nâng `pg`.

@@ -143,15 +143,14 @@ Fragment option dưới đây minh họa ưu tiên quick search + inline filter,
 
 ```ts
 filter: {
-  quickSearch: {
+  search: {
     containFields: ['code', 'name'],
     placeholder: 'Tìm theo mã hoặc tên',
   },
-  // Thêm externalFilters theo nhu cầu nghiệp vụ.
 }
 ```
 
-Hai mẫu bảng trong trang này theo Core 22.3.1. Từ Core 22.3.15, đổi `quickSearch` thành `search` và chuyển các mục `externalFilters` vào `search.filters`. Xem [cách Core chuyển bộ lọc thành request](project-structure/services.md#core-filters--pagingreq--http-request).
+Hai mẫu dùng `filter.search` của Core 22.3.15. Khai báo các bộ lọc bổ sung trong `filter.search.filters` khi cần. Xem [cách Core chuyển bộ lọc thành request](project-structure/services.md#core-filters--pagingreq--http-request).
 
 Giữ mặc định inline filter của Core/consumer. Chỉ thêm `hideInlineFilter: false` khi cần ghi đè cấu hình hiện hữu đang ẩn inline filter. Tương tự, không khai báo sẵn `paginate`, `rowKey` hoặc `config` nếu màn hình chưa cần thay đổi mặc định. Khi cần giữ selection/identity qua lần fetch mới, khai báo `rowKey` theo contract của Core; không suy luận rằng mặc định luôn là trường `id`.
 
@@ -216,7 +215,7 @@ export class ListComponent {
     type: 'server',
     items: (_, req) => firstValueFrom(this.#productService.list(req)),
     filter: {
-      quickSearch: {
+      search: {
         containFields: ['code', 'name'],
         placeholder: 'Tìm theo mã hoặc tên sản phẩm',
       },
@@ -266,7 +265,7 @@ export class ListComponent {
 </sd-page>
 ```
 
-Mã sản phẩm chính là hyperlink; khi thiếu quyền detail chỉ hiện mã dạng text một lần. Directive kiểm soát link; Core 22.3.1 chưa có `sdPermissionElse`, nên `canOpenDetail` được chuẩn bị trong TS sau khi guard nạp quyền để chọn text fallback. Mẫu giả định bộ quyền ổn định trong lần activation; consumer đổi bộ quyền giữa phiên phải cập nhật trạng thái hoặc tạo lại page theo luồng quyền của host. Table quản lý luồng loading, empty, error và phân trang theo Core. Không bắt lỗi API rồi trả danh sách rỗng giả thành công. Với option khởi tạo đồng bộ như trên, không cần `@if (tableOption)`; chỉ thêm khi option thực sự được chuẩn bị bất đồng bộ.
+Mã sản phẩm chính là hyperlink; khi thiếu quyền detail chỉ hiện mã dạng text một lần. Directive kiểm soát link; Core 22.3.15 chưa có `sdPermissionElse`, nên `canOpenDetail` được chuẩn bị trong TS sau khi guard nạp quyền để chọn text fallback. Mẫu giả định bộ quyền ổn định trong lần activation; consumer đổi bộ quyền giữa phiên phải cập nhật trạng thái hoặc tạo lại page theo luồng quyền của host. Table quản lý luồng loading, empty, error và phân trang theo Core. Không bắt lỗi API rồi trả danh sách rỗng giả thành công. Với option khởi tạo đồng bộ như trên, không cần `@if (tableOption)`; chỉ thêm khi option thực sự được chuẩn bị bất đồng bộ.
 
 ### Header có nhiều action và menu
 
@@ -308,11 +307,11 @@ Fragment thay cho vùng `headerRight`, minh họa gom sớm Nhập/Xuất khi m�
 
 ### Đối chiếu Core và mẫu tham khảo
 
-Đã đối chiếu @sdcorejs/angular 22.3.1 đang cài trong portal-template: sd-page có headerLeft/headerRight; sd-card/sd-card-group dùng cho card; sd-tab-group có headerClass/headerStyle/bodyClass/bodyStyle; sd-table có filter.quickSearch, filter.externalFilters và filter.hideInlineFilter. Khi triển khai với version khác, đối chiếu public API thực tế.
+Trong `SdTableOption` của Core 22.3.15, `filter.search` cấu hình tìm kiếm và `filter.hideInlineFilter` điều khiển bộ lọc trong cột. Khi dùng phiên bản khác, đối chiếu kiểu từ `@sdcorejs/angular/components/table` của bản cài.
 
-Consumer AOT/browser đã xác minh `PagingReq.pageNumber` của Core 22.3.1 bắt đầu từ **0**. Giữ nguyên `pageNumber`, `pageSize`, `filters`, `orders` và `fields` khi chuyển sang API; transport theo [Services](project-structure/services.md#core-filters--pagingreq--http-request). Chỉ bật filter/sort mà API đích hỗ trợ. Trên mobile, có thể dùng `minWidth` của cột khi nội dung bị ép quá hẹp; giữ cuộn ngang bên trong table, không dùng CSS che overflow.
+Consumer AOT/browser đã xác minh `PagingReq.pageNumber` của Core bắt đầu từ **0**. Giữ nguyên `pageNumber`, `pageSize`, `filters`, `orders` và `fields` khi chuyển sang API; transport theo [Services](project-structure/services.md#core-filters--pagingreq--http-request). Chỉ bật filter/sort mà API đích hỗ trợ. Trên mobile, có thể dùng `minWidth` của cột khi nội dung bị ép quá hẹp; giữ cuộn ngang bên trong table, không dùng CSS che overflow.
 
-Để hiện nút sort ở Core 22.3.1, cần cả `sort: { enable: true }` trong table option và `sortable: true` trên từng cột được phép sort. Chỉ bật sort cấp table chưa tạo nút sort; consumer có E2E kiểm tra ASC/DESC và giữ orders khi đổi trang.
+Để hiện nút sort, cần cả `sort: { enable: true }` trong table option và `sortable: true` trên từng cột được phép sort. Chỉ bật sort cấp table chưa tạo nút sort; consumer có E2E kiểm tra ASC/DESC và giữ orders khi đổi trang.
 
 sd-page hiện có wrapper overflow-y: auto; sd-tab-group bọc các lớp body của Material. Vì vậy chỉ nhìn utility trong HTML chưa chứng minh được chỉ table cuộn. Khi tích hợp cần đo hành vi trên browser và xử lý đúng owner layout nếu có lỗi; không thêm overflow-hidden hoặc sửa overflow toàn cục của mọi page để phục vụ một list.
 
@@ -645,10 +644,10 @@ Fragment mã giả dùng cho create/update, `form`/`model` theo contract consume
 **Ghép với Core UI:**
 
 - Page sở hữu draft và cách so sánh baseline; đăng ký `SdUnsavedChangesService.register({ id, scope, isDirty, ... })` từ `@sdcorejs/angular/services/unsaved-changes`, hủy registration bằng `DestroyRef` khi page thực sự bị destroy.
-- Route create/update gắn `canDeactivate: [sdUnsavedChangesGuard]`. Core 22.3.1 dùng registry chung và tự bật/tắt listener `beforeunload` theo dirty; không tạo thêm listener/service song song trong mỗi feature.
+- Route create/update gắn `canDeactivate: [sdUnsavedChangesGuard]`. Core dùng registry chung và tự bật/tắt listener `beforeunload` theo dirty; không tạo thêm listener/service song song trong mỗi feature.
 - `sdUnsavedChangesGuard` mặc định kiểm tra **toàn registry**. Consumer một page hoạt động dùng được trực tiếp. Application có nhiều editor/tab đồng thời phải dùng scope ổn định theo **instance editor**, rồi gọi `confirmLeave({ scope, reason: 'navigation' })` từ guard phù hợp; không dùng cùng `id`/`scope` cho hai draft độc lập.
 - Đóng tab workspace dùng `createSdUnsavedChangesCloseGuard(service, { scope })`; với Core tab-router, gắn vào `SD_TAB.beforeClose`. Tab bị ẩn nhưng còn giữ draft vẫn phải duy trì registration. Consumer hiện chưa có workspace tab nên chưa kiểm chứng browser flow này.
-- Confirmation adapter có thể tùy biến hộp thoại **trong ứng dụng**. Core mặc định dùng `window.confirm`: đồng ý tương ứng discard, hủy tương ứng cancel. Không suy rằng adapter này thay được hộp thoại unload của trình duyệt.
+- Khi điều hướng nội bộ, Core 22.3.15 mặc định mở hộp thoại trong trang. “Ở lại” giữ bản nháp và “Bỏ thay đổi” cho phép rời trang. Host có thể thay adapter xác nhận trong ứng dụng. Hộp thoại `beforeunload` do trình duyệt quản lý.
 
 **Giới hạn trình duyệt:** đóng/reload tab dùng thông báo và nhãn nút do browser quyết định, không tùy biến được bằng `SdConfirmService` hay nội dung Angular. Browser thường yêu cầu tương tác trước đó; `beforeunload` không bảo đảm chạy khi ứng dụng bị kill/crash hoặc trên một số luồng mobile. Không hứa confirm trong mọi trường hợp và không dùng unload để chờ API lưu bất đồng bộ. Đây là giới hạn nền tảng, theo [MDN beforeunload](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeunload_event); lưu nháp tự động là yêu cầu riêng khi nghiệp vụ cần.
 

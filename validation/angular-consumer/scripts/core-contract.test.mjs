@@ -24,7 +24,7 @@ for (const version of ['22.3.1', '22.3.9', '22.3.14']) {
   });
 }
 
-// 22.3.15 is the release that ships the change. 22.3.16 is only the number of the dry-run package.
+// Cover the first release with the new contract and later patch, minor and major versions.
 for (const version of ['22.3.15', '22.3.16', '22.3.100', '22.4.0', '22.10.0', '23.0.0']) {
   test('Core ' + version + ' uses search and the in-page dialog', async t => {
     assert.deepEqual(await contract(t, version), { tableSearchKey: 'search', inPageConfirmation: true });
