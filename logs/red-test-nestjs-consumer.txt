@@ -1,0 +1,4 @@
+4e3bb2be17f3604af1bd564f77c2dbaf78684f00
+AssertionError: Kiểm tra đơn at 1280px is not at the right edge
+AssertionError: Kiểm tra đơn at 1280px is not at the right edge
+2 failed

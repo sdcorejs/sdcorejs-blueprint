@@ -1,0 +1,27 @@
+{
+  "width": 390,
+  "height": 844,
+  "scrollWidth": 390,
+  "actions": [
+    {
+      "label": "Tài liệu module",
+      "tag": "A",
+      "disabled": false,
+      "focused": false,
+      "x": 279.796875,
+      "y": 56.5,
+      "width": 94.203125,
+      "height": 21,
+      "right": 374,
+      "bottom": 77.5,
+      "container": {
+        "x": 279.796875,
+        "y": 56.5,
+        "width": 94.203125,
+        "height": 21,
+        "right": 374,
+        "bottom": 77.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "width": 1280,
+  "height": 720,
+  "scrollWidth": 1280,
+  "group": {
+    "x": 999.421875,
+    "y": 16,
+    "right": 1264,
+    "bottom": 48,
+    "width": 264.578125,
+    "height": 32
+  },
+  "actions": [
+    {
+      "label": "more_horiz  Thao tác khác  expand_more",
+      "x": 999.421875,
+      "y": 16,
+      "right": 1156.890625,
+      "bottom": 48,
+      "width": 157.46875,
+      "height": 32
+    },
+    {
+      "label": "Tạo mới",
+      "x": 1164.890625,
+      "y": 16,
+      "right": 1264,
+      "bottom": 48,
+      "width": 99.109375,
+      "height": 32
+    }
+  ]
+}

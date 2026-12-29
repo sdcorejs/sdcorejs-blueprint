@@ -1,0 +1,16 @@
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52449427173/job/162251606754
+Ubuntu
+26.04.1
+Image: ubuntu-26.04
+"markdownDocuments": 18,
+"localLinks": 153,
+"typescriptExamples": 19,
+"scssExamples": 3,
+"typecheck": "PASS",
+"sass": "PASS",
+"dependencyInjection": "PASS",
+"httpContract": "PASS",
+"lazyRouteBoundary": "PASS",
+"samples": 16,
+"cases": 31,
+"rules": 12

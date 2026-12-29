@@ -1,0 +1,8 @@
+[2026-12-29T11:37:48.5993492+07:00] node --test scripts/check-bundle.test.mjs scripts/core-contract.test.mjs
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+exit=0 elapsed=1s

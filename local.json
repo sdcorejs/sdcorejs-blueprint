@@ -1,0 +1,144 @@
+{
+  "head": "f465facf4d4453f5eb6a90487c89da72cd3197be",
+  "consumerCode": "1eda92bb948d33b9c3bf370ebb7b93610407386d",
+  "runs": {
+    "consumer-contract": {
+      "command": "[2026-12-29T11:37:48.5993492+07:00] node --test scripts/check-bundle.test.mjs scripts/core-contract.test.mjs",
+      "exit": 0,
+      "seconds": 1,
+      "totals": [
+        "ℹ pass 25"
+      ]
+    },
+    "foundation-final": {
+      "command": "[2026-12-29T11:31:33.1689475+07:00] npm --prefix validation/angular-foundation run check",
+      "exit": 0,
+      "seconds": 4,
+      "totals": []
+    },
+    "matrix": {
+      "command": "[2026-12-29T11:21:50.6061350+07:00] npm --prefix validation/angular-matrix run test",
+      "exit": 0,
+      "seconds": 1,
+      "totals": [
+        "ℹ pass 29"
+      ]
+    },
+    "angular": {
+      "command": "[2026-12-29T11:21:51.9292877+07:00] npm --prefix validation/angular-consumer run check",
+      "exit": 0,
+      "seconds": 179,
+      "totals": [
+        "Tests  20 passed (20)",
+        "105 passed (2.0m)"
+      ]
+    },
+    "react-foundation": {
+      "command": "[2026-12-29T11:21:12.4665784+07:00] npm --prefix validation/react-foundation run check",
+      "exit": 0,
+      "seconds": 4,
+      "totals": [
+        "ℹ pass 11"
+      ]
+    },
+    "spa": {
+      "command": "[2026-12-29T11:21:04.6129572+07:00] npm --prefix validation/react-spa run check",
+      "exit": 0,
+      "seconds": 8,
+      "totals": [
+        "7 passed (5.0s)"
+      ]
+    },
+    "next": {
+      "command": "[2026-12-29T11:21:16.0750045+07:00] npm --prefix validation/nextjs-consumer run check",
+      "exit": 0,
+      "seconds": 42,
+      "totals": [
+        "ℹ pass 4",
+        "39 passed (26.7s)"
+      ]
+    },
+    "nest": {
+      "command": "[2026-12-29T11:22:55.0434704+07:00] npm --prefix validation/nestjs-consumer run check",
+      "exit": 0,
+      "seconds": 68,
+      "totals": [
+        "ℹ pass 42"
+      ]
+    },
+    "integration": {
+      "command": "[2026-12-29T11:24:52.1182759+07:00] npm --prefix validation/nestjs-consumer run test:e2e",
+      "exit": 0,
+      "seconds": 48,
+      "totals": [
+        "24 passed (47.3s)"
+      ]
+    },
+    "site-final-sync": {
+      "command": "[2026-12-29T11:30:55.0110260+07:00] npm --prefix site run check:sync",
+      "exit": 0,
+      "seconds": 0,
+      "totals": []
+    },
+    "site-final-build": {
+      "command": "[2026-12-29T11:30:55.3248280+07:00] npm --prefix site run build",
+      "exit": 0,
+      "seconds": 2,
+      "totals": []
+    },
+    "site-final": {
+      "command": "[2026-12-29T11:31:30.1736687+07:00] npm --prefix site run check",
+      "exit": 0,
+      "seconds": 74,
+      "totals": [
+        "ℹ pass 25",
+        "10 skipped",
+        "156 passed (1.0m)"
+      ]
+    },
+    "site-signals": {
+      "command": "[2026-12-29T11:30:57.3886468+07:00] npm --prefix site run test:e2e -- -g ảnh Signals --reporter=list",
+      "exit": 0,
+      "seconds": 2,
+      "totals": [
+        "2 passed (1.5s)"
+      ]
+    }
+  },
+  "before": {
+    "red-test-nextjs-consumer": {
+      "target": "4e3bb2be17f3604af1bd564f77c2dbaf78684f00",
+      "expectedFailures": 1
+    },
+    "red-test-react-spa": {
+      "target": "4e3bb2be17f3604af1bd564f77c2dbaf78684f00",
+      "expectedFailures": 1
+    },
+    "red-test-nestjs-consumer": {
+      "target": "4e3bb2be17f3604af1bd564f77c2dbaf78684f00",
+      "expectedFailures": 2
+    },
+    "red-examples": {
+      "target": "4e3bb2be17f3604af1bd564f77c2dbaf78684f00",
+      "expectedFailures": 2
+    },
+    "red-signals": {
+      "target": "1eda92bb948d33b9c3bf370ebb7b93610407386d",
+      "expectedFailures": 2
+    }
+  },
+  "screenshots": {
+    "capture-before": {
+      "completed": 30
+    },
+    "capture-after": {
+      "completed": 30
+    },
+    "capture-states": {
+      "completed": 30
+    },
+    "capture-product": {
+      "completed": 12
+    }
+  }
+}

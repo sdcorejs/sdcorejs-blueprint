@@ -1,0 +1,6048 @@
+{
+  "units": "CSS pixels",
+  "tolerance": 1,
+  "devices": [
+    "1280x720",
+    "1440x900",
+    "390x844",
+    "320x640",
+    "360x800",
+    "412x839"
+  ],
+  "rows": [
+    {
+      "path": "after/1280x720/angular/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/angular/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/angular/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/angular/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/angular/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/angular/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/angular/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/angular/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/angular/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/angular/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/angular/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/angular/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/angular/create",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/angular/create",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/angular/create",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/angular/create",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/angular/create",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/angular/create",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/angular/update",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/angular/update",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/angular/update",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/angular/update",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/angular/update",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/angular/update",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/angular/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 713.859375,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1104,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/angular/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 793.859375,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1184,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/angular/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 201.578125,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/angular/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 201.578125,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/angular/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 201.578125,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/angular/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 201.578125,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/angular/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 335.359375,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1104,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/angular/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 415.359375,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1184,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/angular/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 175.359375,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/angular/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 175.359375,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/angular/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 175.359375,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/angular/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 175.359375,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/angular/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 260.609375,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1104,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/angular/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 340.609375,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1184,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/angular/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 100.609375,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/angular/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 100.609375,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/angular/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 100.609375,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/angular/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 100.609375,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/angular/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 1280
+      },
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "after/1440x900/angular/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 1440
+      },
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "after/390x844/angular/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 390
+      },
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "after/320x640/angular/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 320
+      },
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "after/360x800/angular/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 360
+      },
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "after/412x839/angular/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 412
+      },
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "after/1280x720/next/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 97.75,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/next/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 97.75,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/next/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 97.75,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/next/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 97.75,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/next/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 97.75,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/next/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 97.75,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/next/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 65.328125,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/next/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 65.328125,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/next/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 65.328125,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/next/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 65.328125,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/next/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 65.328125,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/next/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 65.328125,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/next/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 314.515625,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/next/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 314.515625,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/next/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 314.515625,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/next/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 47.765625,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/next/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 314.515625,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/next/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 314.515625,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/next/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 314.515625,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/next/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 314.515625,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/next/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 314.515625,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/next/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 47.765625,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/next/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 314.515625,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/next/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 314.515625,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/next/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 314.515625,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/next/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 314.515625,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/next/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 314.515625,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/next/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 47.765625,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/next/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 314.515625,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/next/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 314.515625,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/next/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 314.515625,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/next/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 314.515625,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/next/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 314.515625,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/next/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 47.765625,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/next/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 314.515625,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/next/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 314.515625,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/next/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 510.5625,
+        "groupRight": 1270,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1256,
+        "groupRight": 1256,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/next/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 510.5625,
+        "groupRight": 1430,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1416,
+        "groupRight": 1416,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/next/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 190.015625,
+        "groupRight": 380,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 366,
+        "groupRight": 366,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/next/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 190.015625,
+        "groupRight": 310,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 296,
+        "groupRight": 296,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/next/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 190.015625,
+        "groupRight": 350,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 336,
+        "groupRight": 336,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/next/draft",
+      "primary": "Kiểm tra đơn",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 190.015625,
+        "groupRight": 402,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 388,
+        "groupRight": 388,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/next/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 167.078125,
+        "groupRight": 1270,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1256,
+        "groupRight": 1256,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/next/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 167.078125,
+        "groupRight": 1430,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1416,
+        "groupRight": 1416,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/next/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 167.078125,
+        "groupRight": 380,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 366,
+        "groupRight": 366,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/next/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 167.078125,
+        "groupRight": 310,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 296,
+        "groupRight": 296,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/next/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 167.078125,
+        "groupRight": 350,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 336,
+        "groupRight": 336,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/next/review",
+      "primary": "Gửi duyệt",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 167.078125,
+        "groupRight": 402,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 388,
+        "groupRight": 388,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/next/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 102.109375,
+        "groupRight": 1270,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1256,
+        "groupRight": 1256,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/next/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 102.109375,
+        "groupRight": 1430,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1416,
+        "groupRight": 1416,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/next/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 102.109375,
+        "groupRight": 380,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 366,
+        "groupRight": 366,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/next/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 102.109375,
+        "groupRight": 310,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 296,
+        "groupRight": 296,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/next/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 102.109375,
+        "groupRight": 350,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 336,
+        "groupRight": 336,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/next/approval",
+      "primary": "Duyệt đơn",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 102.109375,
+        "groupRight": 402,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 388,
+        "groupRight": 388,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/next/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 1280
+      },
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "after/1440x900/next/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 1440
+      },
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "after/390x844/next/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 390
+      },
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "after/320x640/next/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 320
+      },
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "after/360x800/next/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 360
+      },
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "after/412x839/next/approved",
+      "primary": null,
+      "before": {
+        "scrollWidth": 412
+      },
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "after/1280x720/spa/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 97.75,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/spa/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 97.75,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/spa/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 97.75,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/spa/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 97.75,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/spa/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 97.75,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/spa/list",
+      "primary": "Tạo sản phẩm",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 97.75,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/spa/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 65.328125,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/spa/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 65.328125,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/spa/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 65.328125,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/spa/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 65.328125,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/spa/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 65.328125,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/spa/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 65.328125,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/spa/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 314.515625,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/spa/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 314.515625,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/spa/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 314.515625,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/spa/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 47.765625,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/spa/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 314.515625,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/spa/create-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 314.515625,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/spa/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 314.515625,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/spa/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 314.515625,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/spa/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 314.515625,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/spa/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 47.765625,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/spa/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 314.515625,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/spa/create-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 314.515625,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/spa/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 314.515625,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/spa/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 314.515625,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/spa/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 314.515625,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/spa/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 47.765625,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/spa/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 314.515625,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/spa/update-initial",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 314.515625,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/spa/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 314.515625,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/spa/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 314.515625,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/spa/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 314.515625,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/spa/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 47.765625,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/spa/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 314.515625,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/spa/update-dirty",
+      "primary": "Lưu",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 314.515625,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": false,
+        "last": false,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/fragments/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/fragments/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/fragments/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/fragments/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/fragments/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/fragments/list",
+      "primary": "Tạo mới",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/fragments/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1264,
+        "groupRight": 1264,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/fragments/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1424,
+        "groupRight": 1424,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/fragments/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 120.59375,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/fragments/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 120.59375,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/fragments/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 120.59375,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": false,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/fragments/detail",
+      "primary": "Cập nhật",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1280x720/fragments/drawer",
+      "primary": "Cập nhật đơn hàng",
+      "before": {
+        "scrollWidth": 1280,
+        "primaryRight": 1254,
+        "groupRight": 1254,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1254,
+        "groupRight": 1254,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/1440x900/fragments/drawer",
+      "primary": "Cập nhật đơn hàng",
+      "before": {
+        "scrollWidth": 1440,
+        "primaryRight": 1414,
+        "groupRight": 1414,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1414,
+        "groupRight": 1414,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/390x844/fragments/drawer",
+      "primary": "Cập nhật đơn hàng",
+      "before": {
+        "scrollWidth": 390,
+        "primaryRight": 381.578125,
+        "groupRight": 381.578125,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 366,
+        "groupRight": 366,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/320x640/fragments/drawer",
+      "primary": "Cập nhật đơn hàng",
+      "before": {
+        "scrollWidth": 320,
+        "primaryRight": 381.578125,
+        "groupRight": 381.578125,
+        "clipped": true,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 296,
+        "groupRight": 296,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/360x800/fragments/drawer",
+      "primary": "Cập nhật đơn hàng",
+      "before": {
+        "scrollWidth": 360,
+        "primaryRight": 381.578125,
+        "groupRight": 381.578125,
+        "clipped": true,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 336,
+        "groupRight": 336,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "after/412x839/fragments/drawer",
+      "primary": "Cập nhật đơn hàng",
+      "before": {
+        "scrollWidth": 412,
+        "primaryRight": 388,
+        "groupRight": 388,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      },
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 388,
+        "groupRight": 388,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/angular/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "states/1440x900/angular/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "states/390x844/angular/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "states/320x640/angular/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "states/360x800/angular/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "states/412x839/angular/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "states/1280x720/angular/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "states/1440x900/angular/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "states/390x844/angular/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "states/320x640/angular/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "states/360x800/angular/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "states/412x839/angular/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "states/1280x720/angular/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1104,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/angular/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1184,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/angular/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/angular/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/angular/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/angular/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/angular/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1104,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/angular/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1184,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/angular/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/angular/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/angular/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/angular/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/angular/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "states/1440x900/angular/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "states/390x844/angular/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "states/320x640/angular/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "states/360x800/angular/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "states/412x839/angular/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "states/1280x720/angular/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1104,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/angular/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1184,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/angular/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/angular/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/angular/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/angular/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/angular/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1104,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/angular/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1184,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/angular/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/angular/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/angular/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/angular/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/angular/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "states/1440x900/angular/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "states/390x844/angular/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "states/320x640/angular/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "states/360x800/angular/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "states/412x839/angular/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "states/1280x720/angular/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1104,
+        "groupRight": 1104,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/angular/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1184,
+        "groupRight": 1184,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/angular/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 374,
+        "groupRight": 374,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/angular/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 304,
+        "groupRight": 304,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/angular/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 344,
+        "groupRight": 344,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/angular/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 396,
+        "groupRight": 396,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "states/1440x900/next/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "states/390x844/next/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "states/320x640/next/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "states/360x800/next/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "states/412x839/next/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "states/1280x720/next/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "states/1440x900/next/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "states/390x844/next/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "states/320x640/next/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "states/360x800/next/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "states/412x839/next/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "states/1280x720/next/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1256,
+        "groupRight": 1256,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1416,
+        "groupRight": 1416,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 366,
+        "groupRight": 366,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 296,
+        "groupRight": 296,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 336,
+        "groupRight": 336,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/draft-focus",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 388,
+        "groupRight": 388,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1256,
+        "groupRight": 1256,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1416,
+        "groupRight": 1416,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 366,
+        "groupRight": 366,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 296,
+        "groupRight": 296,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 336,
+        "groupRight": 336,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/review-focus",
+      "primary": "Gửi duyệt",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 388,
+        "groupRight": 388,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "states/1440x900/next/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "states/390x844/next/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "states/320x640/next/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "states/360x800/next/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "states/412x839/next/submitted",
+      "primary": null,
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "states/1280x720/next/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1256,
+        "groupRight": 1256,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1416,
+        "groupRight": 1416,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 366,
+        "groupRight": 366,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 296,
+        "groupRight": 296,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 336,
+        "groupRight": 336,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/approval-focus",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 388,
+        "groupRight": 388,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1256,
+        "groupRight": 1256,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1416,
+        "groupRight": 1416,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 366,
+        "groupRight": 366,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 296,
+        "groupRight": 296,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 336,
+        "groupRight": 336,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/busy",
+      "primary": "Duyệt đơn",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 388,
+        "groupRight": 388,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/next/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "states/1440x900/next/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "states/390x844/next/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "states/320x640/next/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "states/360x800/next/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "states/412x839/next/returned",
+      "primary": null,
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "states/1280x720/next/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1256,
+        "groupRight": 1256,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/next/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1416,
+        "groupRight": 1416,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/next/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 366,
+        "groupRight": 366,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/next/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 296,
+        "groupRight": 296,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/next/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 336,
+        "groupRight": 336,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/next/reopened",
+      "primary": "Kiểm tra đơn",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 388,
+        "groupRight": 388,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/spa/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "states/1440x900/spa/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "states/390x844/spa/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "states/320x640/spa/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "states/360x800/spa/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "states/412x839/spa/read-list",
+      "primary": null,
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "states/1280x720/spa/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "path": "states/1440x900/spa/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 1440
+      }
+    },
+    {
+      "path": "states/390x844/spa/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 390
+      }
+    },
+    {
+      "path": "states/320x640/spa/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 320
+      }
+    },
+    {
+      "path": "states/360x800/spa/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 360
+      }
+    },
+    {
+      "path": "states/412x839/spa/read-detail",
+      "primary": null,
+      "after": {
+        "scrollWidth": 412
+      }
+    },
+    {
+      "path": "states/1280x720/spa/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/spa/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/spa/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/spa/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/spa/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/spa/edit-focus",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/spa/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/spa/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/spa/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/spa/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/spa/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/spa/update-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/spa/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/spa/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/spa/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/spa/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/spa/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/spa/discarded",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/spa/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/spa/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/spa/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/spa/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/spa/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/spa/create-focus",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/spa/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/spa/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/spa/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/spa/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/spa/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/spa/create-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/spa/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/spa/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/spa/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/spa/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/spa/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/spa/created",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/spa/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/spa/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/spa/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/spa/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/spa/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/spa/update-pending",
+      "primary": "Đang lưu…",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/spa/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/spa/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/spa/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/spa/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/spa/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/spa/updated",
+      "primary": "Cập nhật",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1280x720/spa/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1280,
+        "primaryRight": 1272,
+        "groupRight": 1272,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/1440x900/spa/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 1440,
+        "primaryRight": 1432,
+        "groupRight": 1432,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/390x844/spa/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 390,
+        "primaryRight": 382,
+        "groupRight": 382,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/320x640/spa/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 320,
+        "primaryRight": 312,
+        "groupRight": 312,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/360x800/spa/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 360,
+        "primaryRight": 352,
+        "groupRight": 352,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    },
+    {
+      "path": "states/412x839/spa/conflict",
+      "primary": "Lưu",
+      "after": {
+        "scrollWidth": 412,
+        "primaryRight": 404,
+        "groupRight": 404,
+        "clipped": false,
+        "aligned": true,
+        "last": true,
+        "ordered": true
+      }
+    }
+  ],
+  "totals": {
+    "groupsAfter": 318,
+    "focused": 72,
+    "orderBusy": 12,
+    "productBusy": 24,
+    "conflict": 12,
+    "primaryClippedBefore": 2,
+    "primaryNotLastBefore": 42,
+    "primaryMisalignedBefore": 111
+  }
+}

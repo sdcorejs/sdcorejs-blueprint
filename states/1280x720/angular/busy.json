@@ -1,0 +1,47 @@
+{
+  "width": 1280,
+  "height": 720,
+  "scrollWidth": 1280,
+  "actions": [
+    {
+      "label": "Trả lại đơn",
+      "tag": "BUTTON",
+      "disabled": true,
+      "focused": false,
+      "x": 934,
+      "y": 327.1875,
+      "width": 82.1875,
+      "height": 37.78125,
+      "right": 1016.1875,
+      "bottom": 364.96875,
+      "container": {
+        "x": 176,
+        "y": 327.1875,
+        "width": 928,
+        "height": 37.78125,
+        "right": 1104,
+        "bottom": 364.96875
+      }
+    },
+    {
+      "label": "Duyệt đơn",
+      "tag": "BUTTON",
+      "disabled": true,
+      "focused": false,
+      "x": 1024.1875,
+      "y": 327.1875,
+      "width": 79.8125,
+      "height": 37.78125,
+      "right": 1104,
+      "bottom": 364.96875,
+      "container": {
+        "x": 176,
+        "y": 327.1875,
+        "width": 928,
+        "height": 37.78125,
+        "right": 1104,
+        "bottom": 364.96875
+      }
+    }
+  ]
+}

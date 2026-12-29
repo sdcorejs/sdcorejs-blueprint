@@ -1,0 +1,47 @@
+{
+  "width": 360,
+  "height": 800,
+  "scrollWidth": 360,
+  "actions": [
+    {
+      "label": "Sửa đơn",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": false,
+      "x": 24,
+      "y": 293.46875,
+      "width": 68.5,
+      "height": 21,
+      "right": 92.5,
+      "bottom": 314.46875,
+      "container": {
+        "x": 10,
+        "y": 105.875,
+        "width": 340,
+        "height": 220.59375,
+        "right": 350,
+        "bottom": 326.46875
+      }
+    },
+    {
+      "label": "Gửi duyệt",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": true,
+      "x": 92.5,
+      "y": 293.46875,
+      "width": 74.578125,
+      "height": 21,
+      "right": 167.078125,
+      "bottom": 314.46875,
+      "container": {
+        "x": 10,
+        "y": 105.875,
+        "width": 340,
+        "height": 220.59375,
+        "right": 350,
+        "bottom": 326.46875
+      }
+    }
+  ]
+}

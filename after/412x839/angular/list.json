@@ -1,0 +1,27 @@
+{
+  "width": 412,
+  "height": 839,
+  "scrollWidth": 412,
+  "actions": [
+    {
+      "label": "Tạo mới",
+      "tag": "A",
+      "disabled": false,
+      "focused": false,
+      "x": 296.890625,
+      "y": 93,
+      "width": 99.109375,
+      "height": 32,
+      "right": 396,
+      "bottom": 125,
+      "container": {
+        "x": 194.6875,
+        "y": 93,
+        "width": 201.3125,
+        "height": 32,
+        "right": 396,
+        "bottom": 125
+      }
+    }
+  ]
+}

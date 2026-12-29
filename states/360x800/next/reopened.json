@@ -1,0 +1,47 @@
+{
+  "width": 360,
+  "height": 800,
+  "scrollWidth": 360,
+  "actions": [
+    {
+      "label": "Lưu nháp",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": false,
+      "x": 161.984375,
+      "y": 358.46875,
+      "width": 73.109375,
+      "height": 21,
+      "right": 235.09375,
+      "bottom": 379.46875,
+      "container": {
+        "x": 24,
+        "y": 358.46875,
+        "width": 312,
+        "height": 21,
+        "right": 336,
+        "bottom": 379.46875
+      }
+    },
+    {
+      "label": "Kiểm tra đơn",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": false,
+      "x": 243.09375,
+      "y": 358.46875,
+      "width": 92.90625,
+      "height": 21,
+      "right": 336,
+      "bottom": 379.46875,
+      "container": {
+        "x": 24,
+        "y": 358.46875,
+        "width": 312,
+        "height": 21,
+        "right": 336,
+        "bottom": 379.46875
+      }
+    }
+  ]
+}

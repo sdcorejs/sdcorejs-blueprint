@@ -1,0 +1,4 @@
+[2026-12-29T11:21:04.6129572+07:00] npm --prefix validation/react-spa run check
+Running 7 tests using 1 worker
+7 passed (5.0s)
+exit=0 elapsed=8s

@@ -1,0 +1,6 @@
+[2026-12-29T11:30:57.3886468+07:00] npm --prefix site run test:e2e -- -g ảnh Signals --reporter=list
+Running 2 tests using 2 workers
+ok 2 [desktop] › e2e\site.spec.mjs:647:1 › ảnh Signals ghi rõ thứ tự nút cũ bên cạnh hình minh họa (484ms)
+ok 1 [mobile] › e2e\site.spec.mjs:647:1 › ảnh Signals ghi rõ thứ tự nút cũ bên cạnh hình minh họa (520ms)
+2 passed (1.5s)
+exit=0 elapsed=2s

@@ -1,0 +1,47 @@
+{
+  "width": 360,
+  "height": 800,
+  "scrollWidth": 360,
+  "actions": [
+    {
+      "label": "Cập nhật",
+      "tag": "A",
+      "disabled": false,
+      "focused": false,
+      "x": 294.671875,
+      "y": 105.875,
+      "width": 57.328125,
+      "height": 17,
+      "right": 352,
+      "bottom": 122.875,
+      "container": {
+        "x": 8,
+        "y": 105.875,
+        "width": 344,
+        "height": 18,
+        "right": 352,
+        "bottom": 123.875
+      }
+    },
+    {
+      "label": "Kiểm tra tồn kho",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": false,
+      "x": 8,
+      "y": 123.875,
+      "width": 113.0625,
+      "height": 21,
+      "right": 121.0625,
+      "bottom": 144.875,
+      "container": {
+        "x": 8,
+        "y": 123.875,
+        "width": 344,
+        "height": 21,
+        "right": 352,
+        "bottom": 144.875
+      }
+    }
+  ]
+}

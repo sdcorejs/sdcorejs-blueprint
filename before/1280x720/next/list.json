@@ -1,0 +1,47 @@
+{
+  "width": 1280,
+  "height": 720,
+  "scrollWidth": 1280,
+  "actions": [
+    {
+      "label": "Tạo sản phẩm",
+      "tag": "A",
+      "disabled": false,
+      "focused": false,
+      "x": 8,
+      "y": 105.875,
+      "width": 89.75,
+      "height": 17,
+      "right": 97.75,
+      "bottom": 122.875,
+      "container": {
+        "x": 8,
+        "y": 47.4375,
+        "width": 1264,
+        "height": 290.4375,
+        "right": 1272,
+        "bottom": 337.875
+      }
+    },
+    {
+      "label": "Lọc",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": false,
+      "x": 270.765625,
+      "y": 123.875,
+      "width": 37.5,
+      "height": 21,
+      "right": 308.265625,
+      "bottom": 144.875,
+      "container": {
+        "x": 8,
+        "y": 123.875,
+        "width": 1264,
+        "height": 21,
+        "right": 1272,
+        "bottom": 144.875
+      }
+    }
+  ]
+}

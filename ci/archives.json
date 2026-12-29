@@ -1,0 +1,47 @@
+[
+  {
+    "id": 18113393749,
+    "name": "nestjs-image-inventory",
+    "digest": "sha256:005e2d0143e79cc5a8edc47435c91dc0b6e22364d90c6836e3299fa888e7eb07",
+    "size_in_bytes": 48728,
+    "expired": false,
+    "run": 52449427221,
+    "head": "f465facf4d4453f5eb6a90487c89da72cd3197be"
+  },
+  {
+    "id": 18113389187,
+    "name": "product-baseline-results",
+    "digest": "sha256:09614b61f0529aa058f43289066272394eda68e1e82379861fb54dcb4db93434",
+    "size_in_bytes": 2139203,
+    "expired": false,
+    "run": 52449427221,
+    "head": "f465facf4d4453f5eb6a90487c89da72cd3197be"
+  },
+  {
+    "id": 18115280909,
+    "name": "angular-consumer-results",
+    "digest": "sha256:70fc916058cb5929f390419b79751c0d04ef8067eebff5e1458b07c012ac15b1",
+    "size_in_bytes": 7317647,
+    "expired": false,
+    "run": 52449427173,
+    "head": "f465facf4d4453f5eb6a90487c89da72cd3197be"
+  },
+  {
+    "id": 18113948185,
+    "name": "blueprint-site-results",
+    "digest": "sha256:e93fec836d8079f8845f20c03636758bbb2d7443fc53cf7a9f49653df56e0f69",
+    "size_in_bytes": 489314,
+    "expired": false,
+    "run": 52449427173,
+    "head": "f465facf4d4453f5eb6a90487c89da72cd3197be"
+  },
+  {
+    "id": 18113379678,
+    "name": "angular-stable-results",
+    "digest": "sha256:e2a18fec84dfc87b0321b4812e768ec64c984df7fb19bbd3183d4c25277fe56b",
+    "size_in_bytes": 9151763,
+    "expired": false,
+    "run": 52449427173,
+    "head": "f465facf4d4453f5eb6a90487c89da72cd3197be"
+  }
+]

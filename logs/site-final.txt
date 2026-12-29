@@ -1,0 +1,25 @@
+[2026-12-29T11:31:30.1736687+07:00] npm --prefix site run check
+check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+build PASS — 53 trang, 204 file code, data.js 3807 KB → site\dist
+Running 166 tests using 6 workers
+ok  82 [desktop] › e2e\site.spec.mjs:647:1 › ảnh Signals ghi rõ thứ tự nút cũ bên cạnh hình minh họa (703ms)
+-  137 [mobile] › e2e\site.spec.mjs:153:3 › tiêu đề trang không bị cắt khi mở trang (1440×900)
+-  138 [mobile] › e2e\site.spec.mjs:153:3 › tiêu đề trang không bị cắt khi mở trang (1280×720)
+-  139 [mobile] › e2e\site.spec.mjs:153:3 › tiêu đề trang không bị cắt khi mở trang (1100×640)
+-  142 [mobile] › e2e\site.spec.mjs:224:3 › không cuộn ngang trên sơ đồ thư mục, cột bước, rail ở mọi bước (1440px)
+-  141 [mobile] › e2e\site.spec.mjs:186:1 › ← → giữ tiêu đề bước trong vùng nhìn thấy
+-  143 [mobile] › e2e\site.spec.mjs:224:3 › không cuộn ngang trên sơ đồ thư mục, cột bước, rail ở mọi bước (1280px)
+-  144 [mobile] › e2e\site.spec.mjs:224:3 › không cuộn ngang trên sơ đồ thư mục, cột bước, rail ở mọi bước (1100px)
+-  145 [mobile] › e2e\site.spec.mjs:224:3 › không cuộn ngang trên sơ đồ thư mục, cột bước, rail ở mọi bước (960px)
+-  146 [mobile] › e2e\site.spec.mjs:224:3 › không cuộn ngang trên sơ đồ thư mục, cột bước, rail ở mọi bước (390px)
+-  151 [mobile] › e2e\site.spec.mjs:339:1 › cây thư mục ARIA và tab dùng được bằng bàn phím
+ok 165 [mobile] › e2e\site.spec.mjs:647:1 › ảnh Signals ghi rõ thứ tự nút cũ bên cạnh hình minh họa (884ms)
+10 skipped
+156 passed (1.0m)
+exit=0 elapsed=74s

@@ -1,0 +1,27 @@
+{
+  "width": 1440,
+  "height": 900,
+  "scrollWidth": 1440,
+  "actions": [
+    {
+      "label": "Lưu",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": false,
+      "x": 274.75,
+      "y": 105.875,
+      "width": 39.765625,
+      "height": 21,
+      "right": 314.515625,
+      "bottom": 126.875,
+      "container": {
+        "x": 8,
+        "y": 105.875,
+        "width": 1424,
+        "height": 21,
+        "right": 1432,
+        "bottom": 126.875
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+[2026-12-29T11:24:52.1182759+07:00] npm --prefix validation/nestjs-consumer run test:e2e
+Running 24 tests using 1 worker
+Angular served 22.1.6 Core 22.3.15 main main-DP4GLPOA.js SHA256 8aa58ad5e31e6e89ef72180d3c2498770e31ffa3fb71c3ac65e1526691d224a1 lock SHA256 5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280
+24 passed (47.3s)
+exit=0 elapsed=48s

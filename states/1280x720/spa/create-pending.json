@@ -1,0 +1,47 @@
+{
+  "width": 1280,
+  "height": 720,
+  "scrollWidth": 1280,
+  "actions": [
+    {
+      "label": "Bỏ bản nháp",
+      "tag": "BUTTON",
+      "disabled": true,
+      "focused": false,
+      "x": 1088.1875,
+      "y": 126.875,
+      "width": 91.609375,
+      "height": 21,
+      "right": 1179.796875,
+      "bottom": 147.875,
+      "container": {
+        "x": 8,
+        "y": 126.875,
+        "width": 1264,
+        "height": 21,
+        "right": 1272,
+        "bottom": 147.875
+      }
+    },
+    {
+      "label": "Đang lưu…",
+      "tag": "BUTTON",
+      "disabled": true,
+      "focused": true,
+      "x": 1187.796875,
+      "y": 126.875,
+      "width": 84.203125,
+      "height": 21,
+      "right": 1272,
+      "bottom": 147.875,
+      "container": {
+        "x": 8,
+        "y": 126.875,
+        "width": 1264,
+        "height": 21,
+        "right": 1272,
+        "bottom": 147.875
+      }
+    }
+  ]
+}

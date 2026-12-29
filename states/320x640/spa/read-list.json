@@ -1,0 +1,27 @@
+{
+  "width": 320,
+  "height": 640,
+  "scrollWidth": 320,
+  "actions": [
+    {
+      "label": "Lọc",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": false,
+      "x": 270.765625,
+      "y": 105.875,
+      "width": 37.5,
+      "height": 21,
+      "right": 308.265625,
+      "bottom": 126.875,
+      "container": {
+        "x": 8,
+        "y": 105.875,
+        "width": 304,
+        "height": 21,
+        "right": 312,
+        "bottom": 126.875
+      }
+    }
+  ]
+}

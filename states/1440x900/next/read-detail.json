@@ -1,0 +1,27 @@
+{
+  "width": 1440,
+  "height": 900,
+  "scrollWidth": 1440,
+  "actions": [
+    {
+      "label": "Kiểm tra tồn kho",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": false,
+      "x": 8,
+      "y": 105.875,
+      "width": 113.0625,
+      "height": 21,
+      "right": 121.0625,
+      "bottom": 126.875,
+      "container": {
+        "x": 8,
+        "y": 105.875,
+        "width": 1424,
+        "height": 21,
+        "right": 1432,
+        "bottom": 126.875
+      }
+    }
+  ]
+}

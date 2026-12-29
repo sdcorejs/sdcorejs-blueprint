@@ -1,0 +1,4 @@
+4e3bb2be17f3604af1bd564f77c2dbaf78684f00
+× keeps the primary headerRight action visible and rightmost at 320px 1246ms
+× keeps the primary sdFooterRight action visible and rightmost at 320px 1169ms
+Tests  2 failed | 2 passed (4)

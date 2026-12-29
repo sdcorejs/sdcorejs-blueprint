@@ -1,0 +1,47 @@
+{
+  "width": 1440,
+  "height": 900,
+  "scrollWidth": 1440,
+  "actions": [
+    {
+      "label": "Bỏ bản nháp",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": false,
+      "x": 1292.625,
+      "y": 126.875,
+      "width": 91.609375,
+      "height": 21,
+      "right": 1384.234375,
+      "bottom": 147.875,
+      "container": {
+        "x": 8,
+        "y": 126.875,
+        "width": 1424,
+        "height": 21,
+        "right": 1432,
+        "bottom": 147.875
+      }
+    },
+    {
+      "label": "Lưu",
+      "tag": "BUTTON",
+      "disabled": false,
+      "focused": true,
+      "x": 1392.234375,
+      "y": 126.875,
+      "width": 39.765625,
+      "height": 21,
+      "right": 1432,
+      "bottom": 147.875,
+      "container": {
+        "x": 8,
+        "y": 126.875,
+        "width": 1424,
+        "height": 21,
+        "right": 1432,
+        "bottom": 147.875
+      }
+    }
+  ]
+}

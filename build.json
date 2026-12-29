@@ -1,0 +1,26 @@
+{
+  "baseline": "4e3bb2be17f3604af1bd564f77c2dbaf78684f00",
+  "consumerCode": "1eda92bb948d33b9c3bf370ebb7b93610407386d",
+  "head": "f465facf4d4453f5eb6a90487c89da72cd3197be",
+  "tree": "e9831beffa7fd5759e0bcbb5e76b0da9ff9872ec",
+  "lastCommitChanged": [
+    "HANDOFF.md",
+    "angular/conventions/signals.md",
+    "site/e2e/site.spec.mjs",
+    "site/page-map.json"
+  ],
+  "versions": {
+    "@angular/core": "22.1.6",
+    "@sdcorejs/angular": "22.3.15",
+    "@playwright/test": "1.63.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  },
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v24.19.0",
+  "chromium": "153.0.8010.12",
+  "main": "main-DP4GLPOA.js",
+  "mainSHA256": "8aa58ad5e31e6e89ef72180d3c2498770e31ffa3fb71c3ac65e1526691d224a1",
+  "lock": "5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280"
+}

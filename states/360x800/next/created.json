@@ -1,0 +1,27 @@
+{
+  "width": 360,
+  "height": 800,
+  "scrollWidth": 360,
+  "actions": [
+    {
+      "label": "Cập nhật",
+      "tag": "A",
+      "disabled": false,
+      "focused": false,
+      "x": 294.671875,
+      "y": 107.375,
+      "width": 57.328125,
+      "height": 18,
+      "right": 352,
+      "bottom": 125.375,
+      "container": {
+        "x": 8,
+        "y": 105.875,
+        "width": 344,
+        "height": 21,
+        "right": 352,
+        "bottom": 126.875
+      }
+    }
+  ]
+}

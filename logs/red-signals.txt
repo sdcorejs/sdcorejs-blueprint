@@ -1,0 +1,10 @@
+1eda92bb948d33b9c3bf370ebb7b93610407386d
+Expected: "Ảnh cũ"
+Error: element(s) not found
+Expected: "Ảnh cũ"
+Error: element(s) not found
+Expected: "Ảnh cũ"
+Error: element(s) not found
+Expected: "Ảnh cũ"
+Error: element(s) not found
+2 failed

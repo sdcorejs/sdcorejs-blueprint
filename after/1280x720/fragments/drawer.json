@@ -1,0 +1,42 @@
+{
+  "width": 1280,
+  "height": 720,
+  "scrollWidth": 1280,
+  "group": {
+    "x": 896.421875,
+    "y": 666,
+    "right": 1254,
+    "bottom": 698,
+    "width": 357.578125,
+    "height": 32
+  },
+  "actions": [
+    {
+      "label": "close  Từ chối",
+      "x": 896.421875,
+      "y": 666,
+      "right": 989.703125,
+      "bottom": 698,
+      "width": 93.28125,
+      "height": 32
+    },
+    {
+      "label": "check  Duyệt",
+      "x": 997.703125,
+      "y": 666,
+      "right": 1080.046875,
+      "bottom": 698,
+      "width": 82.34375,
+      "height": 32
+    },
+    {
+      "label": "edit  Cập nhật đơn hàng",
+      "x": 1088.046875,
+      "y": 666,
+      "right": 1254,
+      "bottom": 698,
+      "width": 165.953125,
+      "height": 32
+    }
+  ]
+}

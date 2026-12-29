@@ -1,0 +1,42 @@
+{
+  "width": 1280,
+  "height": 720,
+  "scrollWidth": 1280,
+  "group": {
+    "x": 886.25,
+    "y": 16,
+    "right": 1264,
+    "bottom": 48,
+    "width": 377.75,
+    "height": 32
+  },
+  "actions": [
+    {
+      "label": "more_horiz  Thao tác khác  expand_more",
+      "x": 886.25,
+      "y": 16,
+      "right": 1043.71875,
+      "bottom": 48,
+      "width": 157.46875,
+      "height": 32
+    },
+    {
+      "label": "Xuất dữ liệu",
+      "x": 1051.71875,
+      "y": 16,
+      "right": 1151.40625,
+      "bottom": 48,
+      "width": 99.6875,
+      "height": 32
+    },
+    {
+      "label": "Cập nhật",
+      "x": 1159.40625,
+      "y": 16,
+      "right": 1264,
+      "bottom": 48,
+      "width": 104.59375,
+      "height": 32
+    }
+  ]
+}
