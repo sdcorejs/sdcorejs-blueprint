@@ -90,12 +90,12 @@
         3
       ],
       "lines": [
-        71,
         73,
         75,
-        76,
         77,
-        78
+        78,
+        79,
+        80
       ]
     },
     {
@@ -110,35 +110,37 @@
         7,
         8,
         11,
-        13,
         14,
         15,
         16,
-        20,
-        21
+        17,
+        21,
+        22
       ]
     },
     {
       "title": "Xác nhận",
       "ref": "react/project-structure/order-editor.md#form-và-drawer",
-      "text": "Gửi nội dung tệp văn bản cùng đơn. Quay lại bước nhập, lưu nháp hoặc gửi duyệt. Người duyệt mở lại đơn qua liên kết để duyệt hoặc trả lại.",
+      "text": "Gửi nội dung tệp văn bản cùng đơn. Quay lại bước nhập, lưu nháp hoặc gửi duyệt. Người duyệt mở lại đơn qua liên kết để duyệt hoặc trả lại. Đặt Trả lại đơn trước Duyệt đơn. Nút chính nằm bên phải ở mỗi bước và đứng cuối thứ tự Tab của nhóm.",
       "file": "source-4",
       "focus": [
         5
       ],
       "lines": [
-        48,
+        12,
         49,
-        51,
+        50,
         52,
+        53,
         56,
         57,
+        58,
         59,
-        60,
+        61,
         62,
-        63,
         64,
-        70
+        65,
+        72
       ]
     }
   ],

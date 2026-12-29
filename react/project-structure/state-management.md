@@ -16,6 +16,8 @@ Tính giá trị suy ra ngay khi render. Không chép props sang state để đ�
 
 Form nhận action từ cha. Gắn lỗi trường với ô nhập qua aria-describedby. Khi xung đột, hiển thị dữ liệu mới và khóa thao tác ghi đến khi người dùng đối chiếu. Nếu lấy tên mới thất bại, giữ khóa ghi và cho phép mở detail trong tab khác để kiểm tra. Với React độc lập, truyền hàm async gọi API của SPA. Với Next.js, truyền tham chiếu [Server Action](../nextjs/actions.md). Ô nhập có label, trạng thái gửi và lỗi được thông báo. Dùng `key` theo ID khi chuyển bản ghi để React khởi tạo lại bản nháp. Không mutate DTO hoặc xóa bản nháp khi API từ chối.
 
+Căn nhóm nút về bên phải trên hàng riêng. Khi có thay đổi, đặt Bỏ bản nháp trước Lưu để nút gửi form ở cuối nhóm trong cả bố cục và thứ tự Tab.
+
 <!-- example: src/modules/mdm/features/product/components/product-form.tsx -->
 ```tsx
 import { useActionState, useEffect, useId, useState } from 'react';
@@ -105,8 +107,10 @@ export function ProductForm(props: Props) {
           aria-invalid={state.invalidName || undefined} aria-describedby={state.error ? message : undefined}
           readOnly={pending} onChange={event => edit(event.target.value)} />
       </label>
-      <button type="submit" disabled={pending || !!state.conflict}>{pending ? 'Đang lưu…' : 'Lưu'}</button>
-      {dirty && !state.conflict && <button type="button" disabled={pending} onClick={() => edit(initialName)}>Bỏ bản nháp</button>}
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
+        {dirty && !state.conflict && <button type="button" disabled={pending} onClick={() => edit(initialName)}>Bỏ bản nháp</button>}
+        <button type="submit" disabled={pending || !!state.conflict}>{pending ? 'Đang lưu…' : 'Lưu'}</button>
+      </div>
       {older.map(draft => <section key={draft.key} aria-label="Đối chiếu bản nháp">
         <p>Bản nháp v{draft.version} · {draft.name}</p>
         <p>Giá trị khi mở · {initialName}</p>

@@ -45,7 +45,7 @@
     {
       "title": "Form dùng chung",
       "ref": "react/project-structure/state-management.md#form-dùng-chung",
-      "text": "Sau lỗi, ưu tiên nội dung action trả về khi dựng HTML. Hiện cả hai giá trị khi xung đột, khóa lưu cho tới khi người dùng đối chiếu.",
+      "text": "Sau lỗi, ưu tiên nội dung action trả về khi dựng HTML. Hiện cả hai giá trị khi xung đột, khóa lưu cho tới khi người dùng đối chiếu. Khi sửa tên, Bỏ bản nháp đứng trước Lưu. Căn nhóm nút về bên phải trên hàng riêng.",
       "focus": [
         1
       ],
@@ -55,7 +55,11 @@
         16,
         17,
         18,
-        19
+        19,
+        88,
+        89,
+        90,
+        115
       ]
     },
     {

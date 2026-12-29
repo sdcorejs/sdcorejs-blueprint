@@ -69,13 +69,13 @@
       "ref": "angular/ui-patterns.md#detail-có-duyệttừ-chốicập-nhật",
       "text": "Mỗi action có `*sdPermission` riêng; trạng thái nghiệp vụ (`canApprove`, `canReject`, `canUpdate`) là điều kiện bổ sung, không thay thế permission. Bộ Từ chối/Duyệt/Cập nhật có thể đặt cùng footer; màn hẹp cho xuống dòng.",
       "file": "drawer-footer",
-      "lines": [11, 12, 14, 19, 21, 26, 28],
+      "lines": [11, 12, 13, 15, 20, 22, 27, 29],
       "focus": [2],
-      "result": "Đúng action theo quyền và trạng thái.",
+      "result": "Trong drawer phủ viewport, trừ lề và đệm footer để Cập nhật đơn hàng xuống dòng mà vẫn sát phải.",
       "callouts": [
         {
           "kind": "tip",
-          "text": "Action chính và nghiệp vụ tại `sdFooterRight`, utility `d-flex align-items-center gap-8 flex-wrap`; `sdFooterLeft` chỉ khi có thông tin/tác vụ cần thiết.",
+          "text": "Action chính và nghiệp vụ tại `sdFooterRight`, utility `d-flex align-items-center justify-content-end gap-8 flex-wrap`; `sdFooterLeft` chỉ khi có thông tin/tác vụ cần thiết.",
           "ref": "angular/ui-patterns.md#phạm-vi-và-bố-cục"
         },
         {
@@ -115,7 +115,7 @@
     }
   ],
   "do": {
-    "text": "<div sdFooterRight class=\"d-flex align-items-center gap-8 flex-wrap\">",
+    "text": "<div sdFooterRight class=\"d-flex align-items-center justify-content-end gap-8 flex-wrap\">",
     "ref": "angular/ui-patterns.md#phạm-vi-và-bố-cục"
   },
   "dont": {
@@ -124,7 +124,7 @@
     "quote": "Không bọc toàn bộ drawer bằng container cuộn riêng hoặc thêm overflow-hidden ở feature."
   },
   "lint": [
-    { "status": "external", "note": "Chuẩn bị entity, mọi đường đóng qua dirty guard, kết quả về caller và focus — kiểm chứng khi triển khai; consumer chưa kiểm chứng drawer" }
+    { "status": "external", "note": "Chuẩn bị entity, mọi đường đóng qua dirty guard, kết quả về caller và focus — kiểm chứng khi triển khai; test trình duyệt chỉ kiểm tra bố cục nhóm nút" }
   ],
   "demo": null
 }

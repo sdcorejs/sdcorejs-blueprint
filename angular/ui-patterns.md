@@ -240,7 +240,7 @@ export class ListComponent {
 
 ```html
 <sd-page title="Danh sách sản phẩm">
-  <div headerRight class="d-flex align-items-center gap-8 flex-wrap">
+  <div headerRight class="d-flex align-items-center justify-content-end gap-8 flex-wrap">
     <a
       *sdPermission="'MDM_PRODUCT_C_CREATE'"
       mat-flat-button
@@ -269,7 +269,7 @@ Mã sản phẩm chính là hyperlink; khi thiếu quyền detail chỉ hiện m
 
 ### Header có nhiều action và menu
 
-- Dùng một wrapper `headerRight`, bên trong là các button; utility `d-flex align-items-center gap-8 flex-wrap` quản lý khoảng cách/xuống dòng.
+- Dùng một wrapper `headerRight`, bên trong là các button; utility `d-flex align-items-center justify-content-end gap-8 flex-wrap` giữ nút chính sát mép phải cả khi xuống dòng. Đặt nút chính cuối nhóm trong DOM để thứ tự Tab khớp với hình ảnh.
 - Một action chính dùng `type="fill"`, hoặc `mat-flat-button` khi là liên kết, đặt ngoài cùng bên phải; action phụ dùng kiểu nhẹ hơn và giữ thứ tự nhất quán.
 - Ba button ngắn như Nhập dữ liệu, Xuất dữ liệu, Tạo mới có thể hiển thị trực tiếp. Khi có hơn ba tác vụ, bắt buộc giữ hai tác vụ ưu tiên và gom từ tác vụ thứ ba bằng `SdButtonItem`; không dùng xuống dòng để giữ hơn ba mục cấp ngoài. Có thể gom sớm khi thiếu không gian.
 - Menu có permission riêng do consumer quy định. Không suy quyền hiển thị menu bằng OR các quyền con. Mỗi action bên trong vẫn áp dụng permission nghiệp vụ tương ứng.
@@ -278,7 +278,7 @@ Mã sản phẩm chính là hyperlink; khi thiếu quyền detail chỉ hiện m
 Fragment thay cho vùng `headerRight`, minh họa gom sớm Nhập/Xuất khi màn hẹp; thêm `SdButtonItem` từ `@sdcorejs/angular/components/button` vào imports. `onImport`/`onExport` là event handler nghiệp vụ của consumer:
 
 ```html
-<div headerRight class="d-flex align-items-center gap-8 flex-wrap">
+<div headerRight class="d-flex align-items-center justify-content-end gap-8 flex-wrap">
   <sd-button
     *sdPermission="'MDM_PRODUCT_C_MENU'"
     title="Thao tác khác"
@@ -348,7 +348,7 @@ Entity chính đã tải và kiểm tra quyền theo [Routes](project-structure/
 Ví dụ detail có bốn tác vụ đã được phép: Cập nhật, Xuất, In và Lưu trữ. Hai tác vụ ưu tiên ở ngoài; In/Lưu trữ nằm trong popover. Vị trí action chính ngoài cùng bên phải giữ convention header; “thứ ba” là thứ tự ưu tiên, không phải tọa độ trái/phải. Đây là fragment minh họa; chỉ triển khai tác vụ có trong đặc tả, với điều kiện trạng thái và handler của consumer:
 
 ```html
-<div headerRight class="d-flex align-items-center gap-8 flex-wrap">
+<div headerRight class="d-flex align-items-center justify-content-end gap-8 flex-wrap">
   <sd-button *sdPermission="'MDM_PRODUCT_C_MENU'" title="Thao tác khác" prefixIcon="more_horiz">
     <sd-button-item *sdPermission="'MDM_PRODUCT_C_PRINT'" (click)="onPrint()">In</sd-button-item>
     <sd-button-item *sdPermission="'MDM_PRODUCT_C_DELETE'" (click)="onArchive()">Lưu trữ</sd-button-item>
@@ -667,7 +667,7 @@ Drawer phục vụ xem/sửa/tạo trong ngữ cảnh hiện tại của list ho
 | Header phải | `sdHeaderRight` dành cho tác vụ phụ/menu khi cần; giữ nút X mặc định của Core |
 | Body detail | Các `sd-section` xếp dọc, chứa `sd-view` hoặc `sd-section-item`; có thể có tabs/related records phù hợp độ rộng |
 | Body create/update | Các `sd-section` chứa field/wrapper, có `sd-inform`/tip khi cần; tránh form hai cột section chính/phụ |
-| Footer | Action chính và nghiệp vụ tại `sdFooterRight`, utility `d-flex align-items-center gap-8 flex-wrap`; `sdFooterLeft` chỉ khi có thông tin/tác vụ cần thiết |
+| Footer | Action chính và nghiệp vụ tại `sdFooterRight`, utility `d-flex align-items-center justify-content-end gap-8 flex-wrap`; `sdFooterLeft` chỉ khi có thông tin/tác vụ cần thiết |
 | Đóng/quay lại | X là đường đóng drawer, không thêm nút Đóng/Hủy thường trực lặp lại; page mới dùng back ở `headerLeft` |
 
 Header/footer giữ khả dụng khi body dài; Core quản lý cuộn body, backdrop và focus. Không bọc toàn bộ drawer bằng container cuộn riêng hoặc thêm `overflow-hidden` ở feature. Tab nếu có nằm sát header, cùng nền, padding chỉ ở body tab. Mobile drawer vừa khung; kiểm tra label dài, action xuống dòng và keyboard, không ép toàn bộ nội dung theo chiều rộng desktop.
@@ -704,7 +704,8 @@ Fragment cho detail drawer; `canApprove`, `canReject`, `canUpdate` là computed/
 </sd-section>
 
 <!-- Chiếu vùng này vào sd-side-drawer của DetailSideDrawerComponent. -->
-<div sdFooterRight class="d-flex align-items-center gap-8 flex-wrap">
+<div sdFooterRight class="d-flex align-items-center justify-content-end gap-8 flex-wrap"
+     style="max-inline-size: calc(100vw - 2 * var(--sd-side-drawer-inset, 10px) - max(16px, env(safe-area-inset-left)) - max(16px, env(safe-area-inset-right)))">
   @if (canReject()) {
     <sd-button
       *sdPermission="'CRM_ORDER_C_REJECT'"
@@ -728,6 +729,8 @@ Fragment cho detail drawer; `canApprove`, `canReject`, `canUpdate` là computed/
   }
 </div>
 ```
+
+Trong ví dụ drawer phủ viewport này, Core 22.3.15 giữ chiều rộng của vùng bên phải theo nội dung. Giới hạn nhóm theo chiều rộng viewport, trừ hai lề drawer và đệm hai bên footer để nút Cập nhật đơn hàng có thể xuống dòng và vẫn sát phải. Với drawer trong một container hoặc có thêm vùng bên trái, tính theo chỗ trống thực tế của footer.
 
 `requestedBy` được lấy qua pipe detail của entity tương ứng; handler gọi service và error handling của consumer. Fragment chỉ minh họa vị trí/permission, chưa phải implementation hoàn chỉnh hay API cho một Order có sẵn trong repo.
 

@@ -1,12 +1,19 @@
 # Handoff — SDCoreJS Blueprint
 
-Cập nhật ngày 28/12/2026, Asia/Saigon.
+Cập nhật ngày 29/12/2026, Asia/Saigon.
 
-## Trạng thái hiện tại — 28/12/2026
+## Trạng thái hiện tại — 29/12/2026
 
 Đọc mục này trước. Các mục sau là nhật ký từng đợt, giữ lại để tra cứu. Chỗ nào khác nhau thì theo mục này.
 
 [PR #29](https://github.com/sdcorejs/sdcorejs-blueprint/pull/29) đã vào `main` tại [5c60827](https://github.com/sdcorejs/sdcorejs-blueprint/commit/5c6082727887a14bf2c7a6c968dbc5ac0918597c). [#28](https://github.com/sdcorejs/sdcorejs-blueprint/issues/28#issuecomment-8155915322) lưu kết quả đối chiếu bản phát hành trên hai host.
+
+### Vị trí hành động chính · [#34](https://github.com/sdcorejs/sdcorejs-blueprint/issues/34)
+
+- Rà soát từ [4e3bb2b](https://github.com/sdcorejs/sdcorejs-blueprint/commit/4e3bb2be17f3604af1bd564f77c2dbaf78684f00) sau #31 và #33. Giữ nguyên bốn màn Product của Angular, bộ khóa Core 22.3.15 và cấu hình stable.
+- Căn cuối nhóm trong Sales Angular và Next.js. Đặt Trả lại đơn trước Duyệt đơn. Trên SPA và Next.js, căn phải liên kết tạo và cập nhật, giữ Lưu sau Bỏ bản nháp. Chi tiết Next.js đặt Yêu thích trước Cập nhật. Giữ nguyên handler và quyền.
+- **Đồng bộ Markdown ↔ UI** gồm các mẫu header và footer trong `angular/ui-patterns.md` cùng các trang `bp-list`, `bp-detail`, `bp-drawer`. Sales và Product đồng bộ với `bp-order`, `react-order`, `react-state`, `react-spa` và `next-rendering`. Đã tạo lại bản đồ site. Kiểm thử trình duyệt biên dịch hai nhóm nút từ Markdown trong host riêng, chỉ kiểm bố cục của fragment.
+- Trước sửa, hai mẫu Core bị sai bố cục ở 320 px. Các kiểm tra mới cũng phát hiện lỗi trên cả hai host React và hai chiều tích hợp Sales. Sau sửa trên Windows x64, Node 24.19.0, Chromium, đạt 20 test Angular, 105 E2E, 11 test React, 7 E2E SPA, 4 test API Next.js, 39 E2E Next.js, 42 test NestJS và 24 E2E tích hợp. Site đạt 25 test và 154 E2E, bỏ qua 10 ca theo cấu hình. Xem ảnh, CI theo SHA và giới hạn kiểm thử ở [#34](https://github.com/sdcorejs/sdcorejs-blueprint/issues/34). PR riêng chờ review.
 
 ### Nâng baseline lên Core 22.3.15 trong [#30](https://github.com/sdcorejs/sdcorejs-blueprint/issues/30)
 

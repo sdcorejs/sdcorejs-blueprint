@@ -188,7 +188,7 @@
   "locks": {
     "block:react/project-structure/README.md#application-module-và-feature[0]": "sha256-9ded5272ad03d760",
     "example:src/app/api/product/[id]/stock/route.ts": "sha256-c67c18bb22c35814",
-    "example:src/app/mdm/product/page.tsx": "sha256-b734568c270c9279",
+    "example:src/app/mdm/product/page.tsx": "sha256-f5a32008807b67b4",
     "example:src/modules/mdm/features/product/components/stock-check.tsx": "sha256-53ef65e90be9bc09",
     "example:src/modules/mdm/features/product/index.ts": "sha256-ce26ddc252c37618",
     "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-a67f3c951ee1fc0a",

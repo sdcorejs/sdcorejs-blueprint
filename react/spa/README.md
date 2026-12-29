@@ -121,6 +121,8 @@ export async function editor({ params, request }: LoaderFunctionArgs) {
 
 Giữ query đã áp dụng trong URL. Dùng form, DTO, service, kiểm tra tồn kho từ Foundation. Với tạo mới, giữ cùng khóa khi phục hồi draft. Với sửa, dùng phiên bản được tải cùng bản ghi. Khi xung đột, khóa ghi và cho phép đối chiếu ở tab mới nếu không đọc được tên hiện tại. Sau khi lưu, form xóa draft và mở URL chi tiết. Không dùng Server Action trong SPA.
 
+Đặt liên kết Tạo sản phẩm trên danh sách và Cập nhật trên chi tiết ở bên phải dưới tiêu đề. Form dùng chung giữ Lưu ở cuối nhóm nút.
+
 <!-- example: src/spa/pages.tsx -->
 ```tsx
 import { Link, Form, useLoaderData } from 'react-router';
@@ -134,7 +136,7 @@ export function ProductList() {
     '?' + new URLSearchParams({ q, sort: direction, page: String(n) });
   return <>
     <h1>Danh sách sản phẩm</h1>
-    {canWrite && <Link to="create">Tạo sản phẩm</Link>}
+    {canWrite && <div style={{ textAlign: 'right' }}><Link to="create">Tạo sản phẩm</Link></div>}
     <Form method="get" key={q}>
       <label>Tìm theo tên <input name="q" type="search" maxLength={80} defaultValue={q} /></label>
       <input type="hidden" name="sort" value={sort} />
@@ -153,7 +155,7 @@ export function ProductDetail() {
   const { scope, product, canWrite } = useLoaderData<typeof detail>();
   return <>
     <h1>{product.name}</h1>
-    {canWrite && <Link to="update">Cập nhật</Link>}
+    {canWrite && <div style={{ textAlign: 'right' }}><Link to="update">Cập nhật</Link></div>}
     <StockCheck key={scope + product.id} scope={scope} endpoint={'/api/products/' + product.id + '/stock'} />
   </>;
 }
