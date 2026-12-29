@@ -15,6 +15,8 @@ Trạng thái: bản nháp, chờ review. Áp dụng cho component standalone d�
 
 ## Mẫu
 
+Khi ghép hai nút của ví dụ, đặt Focus số lượng trước Thêm hàng trong DOM. Thêm hàng là hành động chính ở bên phải, theo [thứ tự hành động](../ui-patterns.md#header-có-nhiều-action-và-menu).
+
 <!-- example: src/modules/mdm/features/order/components/order-line/order-line.component.ts -->
 ```ts
 import { Component, ElementRef, computed, input, model, output, viewChild } from '@angular/core';

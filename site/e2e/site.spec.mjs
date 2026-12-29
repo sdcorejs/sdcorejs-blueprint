@@ -644,6 +644,17 @@ test('code không dùng ligature: === hiện đúng ba ký tự', async ({ page 
   expect(await page.locator('.ex-code .code-lines code').evaluate(element => getComputedStyle(element).fontVariantLigatures)).toBe('none');
 });
 
+test('ảnh Signals ghi rõ thứ tự nút cũ bên cạnh hình minh họa', async ({ page }) => {
+  await page.goto('#/bp-signals');
+  const figure = page.locator('.demo-figure');
+  await figure.scrollIntoViewIfNeeded();
+  await expect(figure.locator('.badge.stale')).toHaveText('Ảnh cũ');
+  const caption = figure.locator('.figure-caption');
+  await expect(caption).toContainText('Thêm hàng');
+  await expect(caption).toContainText('Focus số lượng');
+  await expect(caption).toBeInViewport();
+});
+
 test('ảnh minh họa đủ lớn để ghim không đè nhau, số trong chú thích đọc được', async ({ page }) => {
   for (const id of data.order.filter(key => data.pages[key].hero?.type === 'shot')) {
     await page.goto(`#/${id}`);

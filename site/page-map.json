@@ -1088,10 +1088,10 @@
         "example:src/modules/mdm/features/order/components/order-line/order-line.component.ts": "sha256-b21b3eed92b0093c",
         "section:angular/conventions/eslint.md#eslint-cho-quy-ước-blueprint": "sha256-3775221115fccca4",
         "section:angular/conventions/naming.md#quy-tắc": "sha256-0d2eb03aa0e67d46",
-        "section:angular/conventions/signals.md": "sha256-88116045c4a59f27",
+        "section:angular/conventions/signals.md": "sha256-c1ad3a8c042e2c58",
         "section:angular/conventions/signals.md#đúng--sai": "sha256-d6c4116bbd7a4e72",
         "section:angular/conventions/signals.md#kiểm-tra-tự-động": "sha256-becc3cd68f0bd7fc",
-        "section:angular/conventions/signals.md#mẫu": "sha256-12e7296e57b75304",
+        "section:angular/conventions/signals.md#mẫu": "sha256-2b21aa10df0e0da9",
         "section:angular/conventions/signals.md#nghiệm-thu": "sha256-6ef6615535756b5f",
         "section:angular/conventions/signals.md#quy-tắc": "sha256-a01145b8a41ff5c0"
       }
@@ -2317,7 +2317,8 @@
     "assets/img/signals-demo.png": {
       "source": "portal-template · /instruction/modern-angular/signals (gói blueprint-handoff)",
       "capturedAt": "2026-11-05",
-      "stale": false
+      "stale": true,
+      "staleNote": "Ảnh minh họa luồng dữ liệu Signals. Thứ tự cũ đặt Thêm hàng trước Focus số lượng. Khi áp dụng, đặt Thêm hàng cuối nhóm, bên phải."
     },
     "assets/img/spacing-demo.png": {
       "source": "portal-template · /instruction/coding-convention/scss (gói blueprint-handoff)",
