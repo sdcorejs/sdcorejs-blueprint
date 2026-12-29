@@ -1,7 +1,7 @@
 <sd-page title="Danh sách sản phẩm">
-  <div headerRight class="d-flex align-items-center gap-8 flex-wrap">
-    <a *sdPermission="'MDM_PRODUCT_C_CREATE'" mat-flat-button color="primary" [routerLink]="['create']">Tạo mới</a>
+  <div headerRight class="d-flex align-items-center justify-content-end gap-8 flex-wrap">
     <a [href]="assetUrl">Tài liệu module</a>
+    <a *sdPermission="'MDM_PRODUCT_C_CREATE'" mat-flat-button color="primary" [routerLink]="['create']">Tạo mới</a>
   </div>
   <div class="h-full p-8">
     <sd-table autoId="product-list" [option]="tableOption">
