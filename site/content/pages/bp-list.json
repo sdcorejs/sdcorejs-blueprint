@@ -121,7 +121,7 @@
         },
         {
           "kind": "info",
-          "text": "Mẫu bảng theo Core {core} dùng `quickSearch`. Bản Core mới hơn có thể gộp `quickSearch` và `externalFilters` vào `search`. Đối chiếu kiểu của bản cài trước khi chép mẫu."
+          "text": "Với Core {core}, khai báo tìm nhanh ở `filter.search`. Thêm bộ lọc bổ sung vào `filter.search.filters` khi cần."
         }
       ]
     },

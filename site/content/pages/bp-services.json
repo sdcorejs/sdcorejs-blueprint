@@ -138,7 +138,7 @@
         },
         {
           "kind": "tip",
-          "text": "Bộ khóa Core {core} dùng `filter.quickSearch`. Bản Core mới hơn có thể dùng `filter.search`, nên đối chiếu kiểu của bản cài. Lưu và phục hồi cả `term` và `filters` theo cùng khóa để Back giữ truy vấn."
+          "text": "Core {core} dùng `filter.search`. Khi quay lại từ chi tiết, khôi phục `term` và `filters` của `search` cùng bộ lọc cột, trang và thứ tự sắp xếp."
         }
       ]
     },
