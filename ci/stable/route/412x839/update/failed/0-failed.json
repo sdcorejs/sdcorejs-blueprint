@@ -1,0 +1,18 @@
+{
+  "title": "update: failed save keeps both route and unload protection active",
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "path": "/alpha/product/one/update",
+  "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- banner:\n  - link \"Quay lại\":\n    - /url: /alpha/product/one\n  - text: \"Cập nhật sản phẩm #ALPHA-one\"\n  - button \"Lưu\"\n- heading \"Thông tin chung\" [level=2]\n- text: Mã sản phẩm\n- textbox \"Mã sản phẩm\" [disabled]: ALPHA-one\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": Failed save draft\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- alert: Chưa xác nhận được kết quả lưu. Dữ liệu đã nhập được giữ lại. Bấm Lưu để gửi lại.\n- status\n- alert",
+  "writes": [
+    "PUT"
+  ],
+  "prompts": 0,
+  "native": [],
+  "focus": {
+    "tag": "BODY",
+    "text": "HomeAlphaĐơn hàngBetaQuay lạiCập nhật sản phẩm #ALPHA-one Lư"
+  }
+}

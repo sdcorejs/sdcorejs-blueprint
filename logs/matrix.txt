@@ -1,0 +1,8 @@
+[2026-12-29T08:31:43.7773773+07:00] npm --prefix validation/angular-matrix test
+ℹ tests 29
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+exit=0 elapsed=2s

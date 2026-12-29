@@ -1,0 +1,8 @@
+[2026-12-29T08:31:47.0207900+07:00] npm --prefix validation/react-foundation run check
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+exit=0 elapsed=12s

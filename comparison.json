@@ -1,0 +1,14 @@
+{
+  "compared": "CI baseline vs stable",
+  "fields": {
+    "route": "title viewport path writes prompts native and dialog focus",
+    "list": "viewport query focus",
+    "product": "step viewport db form permissionReads retryVisible saveEnabled and ordered HTTP method status ifMatch scope when present"
+  },
+  "counts": {
+    "route": 112,
+    "list": 22,
+    "product": 12
+  },
+  "differences": []
+}

@@ -1,0 +1,5 @@
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52425784279/job/162172794478
+Ubuntu
+26.04.1
+Image: ubuntu-26.04
+SHA256 digest of uploaded artifact zip is 602c66507d80213f961092bb5103b02fe1ccceec4b72ece2078475c2957a7bad

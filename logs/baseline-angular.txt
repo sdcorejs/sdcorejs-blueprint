@@ -1,0 +1,16 @@
+[2026-12-29T08:33:15.9530464+07:00] npm --prefix validation/angular-consumer run check
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+Test Files  8 passed (8)
+Tests  16 passed (16)
+Node v24.19.0: prepared 22 Markdown examples plus consumer UI/guard/resolver composition (3 explicit entry overrides).
+Checked dist/consumer/stats.json against browser/main-R67BBXHX.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+Running 105 tests using 2 workers
+ok  33 [mdm-chromium] › src\modules\mdm\features\product\e2e\specs\responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on alpha (1.1s)
+ok  34 [mdm-chromium] › src\modules\mdm\features\product\e2e\specs\responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on beta (1.1s)
+ok  35 [mdm-chromium] › src\modules\mdm\features\product\e2e\specs\responsive.e2e-spec.ts:105:1 › Product header keeps only module documents with list permission (1.4s)
+ok  91 [mdm-mobile] › src\modules\mdm\features\product\e2e\specs\responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on alpha (1.1s)
+ok  92 [mdm-mobile] › src\modules\mdm\features\product\e2e\specs\responsive.e2e-spec.ts:75:3 › Product header keeps Create rightmost after module documents on beta (1.0s)
+ok  93 [mdm-mobile] › src\modules\mdm\features\product\e2e\specs\responsive.e2e-spec.ts:105:1 › Product header keeps only module documents with list permission (1.4s)
+105 passed (1.5m)
+exit=0 elapsed=243s

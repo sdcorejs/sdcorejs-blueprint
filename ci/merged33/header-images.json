@@ -1,0 +1,110 @@
+{
+  "ci/merged33/baseline/1280x720/list-only.png": {
+    "archive": 18106091124,
+    "source": "test-results/features-product-e2e-specs-48bfe-uments-with-list-permission-mdm-chromium/header-list-only.png",
+    "scope": "list-only",
+    "angular": "22.1.6",
+    "core": "22.3.15",
+    "lock": "5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280",
+    "sha256": "4f3f269d505733ef46ba6e3df8b9817414ecb020a99707f07d4787112f40cd8e"
+  },
+  "ci/merged33/baseline/412x839/list-only.png": {
+    "archive": 18106091124,
+    "source": "test-results/features-product-e2e-specs-48bfe-uments-with-list-permission-mdm-mobile/header-list-only.png",
+    "scope": "list-only",
+    "angular": "22.1.6",
+    "core": "22.3.15",
+    "lock": "5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280",
+    "sha256": "e3bbf614317e4302c7c9da38c3e6c73c7a55f12799699d67a0f11c5ae07b4b3d"
+  },
+  "ci/merged33/baseline/1280x720/beta.png": {
+    "archive": 18106091124,
+    "source": "test-results/features-product-e2e-specs-4fa7a-er-module-documents-on-beta-mdm-chromium/header.png",
+    "scope": "beta",
+    "angular": "22.1.6",
+    "core": "22.3.15",
+    "lock": "5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280",
+    "sha256": "bd821e85b4d8919f1be78ab70be4e2b14be61bd682c28259e785d30795b87265"
+  },
+  "ci/merged33/baseline/412x839/beta.png": {
+    "archive": 18106091124,
+    "source": "test-results/features-product-e2e-specs-4fa7a-er-module-documents-on-beta-mdm-mobile/header.png",
+    "scope": "beta",
+    "angular": "22.1.6",
+    "core": "22.3.15",
+    "lock": "5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280",
+    "sha256": "5dfaf80f1968582bdfbbb6756cc640911b63d7199a7481d2997f532d2a9b7090"
+  },
+  "ci/merged33/baseline/1280x720/alpha.png": {
+    "archive": 18106091124,
+    "source": "test-results/features-product-e2e-specs-c0bae-r-module-documents-on-alpha-mdm-chromium/header.png",
+    "scope": "alpha",
+    "angular": "22.1.6",
+    "core": "22.3.15",
+    "lock": "5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280",
+    "sha256": "7c32b70153dd6e8054b0281603a4e669cd8f64d6abe201ab35b9188110948d8a"
+  },
+  "ci/merged33/baseline/412x839/alpha.png": {
+    "archive": 18106091124,
+    "source": "test-results/features-product-e2e-specs-c0bae-r-module-documents-on-alpha-mdm-mobile/header.png",
+    "scope": "alpha",
+    "angular": "22.1.6",
+    "core": "22.3.15",
+    "lock": "5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280",
+    "sha256": "30bfcc0ab9b0f275e32e4ae30e00c6436d9af838d938ed15fd3118e552233847"
+  },
+  "ci/merged33/stable/1280x720/list-only.png": {
+    "archive": 18105906753,
+    "source": "test-results/features-product-e2e-specs-48bfe-uments-with-list-permission-mdm-chromium/header-list-only.png",
+    "scope": "list-only",
+    "angular": "22.3.4",
+    "core": "22.3.15",
+    "lock": "22ca0d8bba64ca1568ffdd77c5625422061eed811577f407b89ca1e754967a4e",
+    "sha256": "4f3f269d505733ef46ba6e3df8b9817414ecb020a99707f07d4787112f40cd8e"
+  },
+  "ci/merged33/stable/412x839/list-only.png": {
+    "archive": 18105906753,
+    "source": "test-results/features-product-e2e-specs-48bfe-uments-with-list-permission-mdm-mobile/header-list-only.png",
+    "scope": "list-only",
+    "angular": "22.3.4",
+    "core": "22.3.15",
+    "lock": "22ca0d8bba64ca1568ffdd77c5625422061eed811577f407b89ca1e754967a4e",
+    "sha256": "e3bbf614317e4302c7c9da38c3e6c73c7a55f12799699d67a0f11c5ae07b4b3d"
+  },
+  "ci/merged33/stable/1280x720/beta.png": {
+    "archive": 18105906753,
+    "source": "test-results/features-product-e2e-specs-4fa7a-er-module-documents-on-beta-mdm-chromium/header.png",
+    "scope": "beta",
+    "angular": "22.3.4",
+    "core": "22.3.15",
+    "lock": "22ca0d8bba64ca1568ffdd77c5625422061eed811577f407b89ca1e754967a4e",
+    "sha256": "bd821e85b4d8919f1be78ab70be4e2b14be61bd682c28259e785d30795b87265"
+  },
+  "ci/merged33/stable/412x839/beta.png": {
+    "archive": 18105906753,
+    "source": "test-results/features-product-e2e-specs-4fa7a-er-module-documents-on-beta-mdm-mobile/header.png",
+    "scope": "beta",
+    "angular": "22.3.4",
+    "core": "22.3.15",
+    "lock": "22ca0d8bba64ca1568ffdd77c5625422061eed811577f407b89ca1e754967a4e",
+    "sha256": "5dfaf80f1968582bdfbbb6756cc640911b63d7199a7481d2997f532d2a9b7090"
+  },
+  "ci/merged33/stable/1280x720/alpha.png": {
+    "archive": 18105906753,
+    "source": "test-results/features-product-e2e-specs-c0bae-r-module-documents-on-alpha-mdm-chromium/header.png",
+    "scope": "alpha",
+    "angular": "22.3.4",
+    "core": "22.3.15",
+    "lock": "22ca0d8bba64ca1568ffdd77c5625422061eed811577f407b89ca1e754967a4e",
+    "sha256": "7c32b70153dd6e8054b0281603a4e669cd8f64d6abe201ab35b9188110948d8a"
+  },
+  "ci/merged33/stable/412x839/alpha.png": {
+    "archive": 18105906753,
+    "source": "test-results/features-product-e2e-specs-c0bae-r-module-documents-on-alpha-mdm-mobile/header.png",
+    "scope": "alpha",
+    "angular": "22.3.4",
+    "core": "22.3.15",
+    "lock": "22ca0d8bba64ca1568ffdd77c5625422061eed811577f407b89ca1e754967a4e",
+    "sha256": "30bfcc0ab9b0f275e32e4ae30e00c6436d9af838d938ed15fd3118e552233847"
+  }
+}

@@ -1,0 +1,15 @@
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52425681709/job/162172450549
+Ubuntu
+26.04.1
+Image: ubuntu-26.04
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+Checked dist/consumer/stats.json against browser/main-F2LHRU7I.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+Running 24 tests using 1 worker
+Angular served 22.1.6 Core 22.3.15 main main-F2LHRU7I.js SHA256 5ffdfb908f726279ee57f20ced9bebae65865e94e29a482e2d9ac6f7aee8bfbc lock SHA256 5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280
+24 passed (36.2s)
+SHA256 digest of uploaded artifact zip is 998856fdbb75c72bc3a0d8649eed7ccec65d6a609e82502ae34498cfd8a323c1

@@ -1,0 +1,16 @@
+{
+  "title": "update: module navigation shares the guard and tears down the previous registration",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "path": "/beta/product/one/update",
+  "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- banner:\n  - link \"Quay lại\":\n    - /url: /beta/product/one\n  - text: \"Cập nhật sản phẩm #BETA-one\"\n  - button \"Lưu\"\n- heading \"Thông tin chung\" [level=2]\n- text: Mã sản phẩm\n- textbox \"Mã sản phẩm\" [disabled]: BETA-one\n- text: Tên sản phẩm\n- textbox \"Tên sản phẩm\": Beta draft\n- text: Trạng thái\n- combobox \"Trạng thái\": Đang hoạt động\n- status\n- alert",
+  "writes": [],
+  "prompts": 3,
+  "native": [],
+  "focus": {
+    "tag": "A",
+    "text": "Quay lại"
+  }
+}

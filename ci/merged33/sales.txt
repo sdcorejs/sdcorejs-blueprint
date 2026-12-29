@@ -1,0 +1,15 @@
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52427258742/job/162177729685
+Ubuntu
+26.04.1
+Image: ubuntu-26.04
+ℹ tests 42
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+Checked dist/consumer/stats.json against browser/main-R67BBXHX.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+Running 24 tests using 1 worker
+Angular served 22.1.6 Core 22.3.15 main main-R67BBXHX.js SHA256 0f8a1c7fc4c563a62e19ae0a9091fb7b3fc1fe1b1773e9f56481e27a94b68374 lock SHA256 5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280
+24 passed (34.3s)
+SHA256 digest of uploaded artifact zip is 39b9d995f51b1561cd7ea638e1bda6a52159cc5085aaca4f77a4baf1da8ef61b

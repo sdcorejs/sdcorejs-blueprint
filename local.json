@@ -1,0 +1,156 @@
+{
+  "head": "92b5953a573811fcdfb6150dc59f868edc55eb73",
+  "playwright": "1.63.0",
+  "chromium": "153.0.8010.12",
+  "runs": {
+    "angular-foundation": {
+      "command": "[2026-12-29T08:34:16.8962628+07:00] npm --prefix validation/angular-foundation run check",
+      "exit": 0,
+      "seconds": 9,
+      "totals": []
+    },
+    "baseline-angular": {
+      "command": "[2026-12-29T08:33:15.9530464+07:00] npm --prefix validation/angular-consumer run check",
+      "exit": 0,
+      "seconds": 243,
+      "totals": [
+        "Tests  16 passed (16)",
+        "105 passed (1.5m)"
+      ]
+    },
+    "baseline-deps": {
+      "command": "[2026-12-29T08:33:04.9902465+07:00] npm --prefix validation/angular-consumer ls --all",
+      "exit": 0,
+      "seconds": 11,
+      "totals": []
+    },
+    "baseline-install": {
+      "command": "[2026-12-29T08:31:35.6550266+07:00] npm ci --prefix validation/angular-consumer --strict-peer-deps --include=optional --engine-strict --prefer-offline",
+      "exit": 0,
+      "seconds": 89,
+      "totals": []
+    },
+    "header": {
+      "passed": 24,
+      "projects": 6,
+      "permissions": [
+        "create",
+        "list-only"
+      ],
+      "scopes": [
+        "alpha",
+        "beta"
+      ]
+    },
+    "install-angular-foundation": {
+      "command": "[2026-12-29T08:33:45.0355696+07:00] npm ci --prefix validation/angular-foundation --include=optional --prefer-offline",
+      "exit": 0,
+      "seconds": 27,
+      "totals": []
+    },
+    "install-angular-matrix": {
+      "command": "[2026-12-29T08:31:42.1697275+07:00] npm ci --prefix validation/angular-matrix --include=optional --prefer-offline",
+      "exit": 0,
+      "seconds": 2,
+      "totals": []
+    },
+    "install-nestjs-consumer": {
+      "command": "[2026-12-29T08:32:28.6994807+07:00] npm ci --prefix validation/nestjs-consumer --include=optional --prefer-offline",
+      "exit": 0,
+      "seconds": 40,
+      "totals": []
+    },
+    "install-nextjs-consumer": {
+      "command": "[2026-12-29T08:33:08.4777222+07:00] npm ci --prefix validation/nextjs-consumer --include=optional --prefer-offline",
+      "exit": 0,
+      "seconds": 37,
+      "totals": []
+    },
+    "install-react-foundation": {
+      "command": "[2026-12-29T08:31:45.4789882+07:00] npm ci --prefix validation/react-foundation --include=optional --prefer-offline",
+      "exit": 0,
+      "seconds": 2,
+      "totals": []
+    },
+    "install-react-spa": {
+      "command": "[2026-12-29T08:31:59.0082512+07:00] npm ci --prefix validation/react-spa --include=optional --prefer-offline",
+      "exit": 0,
+      "seconds": 15,
+      "totals": []
+    },
+    "install-site": {
+      "command": "[2026-12-29T08:32:13.6514999+07:00] npm ci --prefix site --include=optional --prefer-offline",
+      "exit": 0,
+      "seconds": 13,
+      "totals": []
+    },
+    "integration": {
+      "command": "[2026-12-29T08:39:27.6199433+07:00] npm --prefix validation/nestjs-consumer run test:e2e",
+      "exit": 0,
+      "seconds": 125,
+      "totals": [
+        "24 passed (1.9m)"
+      ]
+    },
+    "matrix": {
+      "command": "[2026-12-29T08:31:43.7773773+07:00] npm --prefix validation/angular-matrix test",
+      "exit": 0,
+      "seconds": 2,
+      "totals": [
+        "ℹ pass 29"
+      ]
+    },
+    "nest": {
+      "command": "[2026-12-29T08:35:46.1087467+07:00] npm --prefix validation/nestjs-consumer run check",
+      "exit": 0,
+      "seconds": 75,
+      "totals": [
+        "ℹ pass 42"
+      ]
+    },
+    "next": {
+      "command": "[2026-12-29T08:37:21.4651465+07:00] npm --prefix validation/nextjs-consumer run check",
+      "exit": 0,
+      "seconds": 126,
+      "totals": [
+        "ℹ pass 4",
+        "38 passed (1.2m)"
+      ]
+    },
+    "react-foundation": {
+      "command": "[2026-12-29T08:31:47.0207900+07:00] npm --prefix validation/react-foundation run check",
+      "exit": 0,
+      "seconds": 12,
+      "totals": [
+        "ℹ pass 11"
+      ]
+    },
+    "react-spa": {
+      "command": "[2026-12-29T08:32:56.2804181+07:00] npm --prefix validation/react-spa run check",
+      "exit": 0,
+      "seconds": 19,
+      "totals": [
+        "6 passed (5.1s)"
+      ]
+    },
+    "site-screens": {
+      "guidanceChecks": 16
+    },
+    "site-sync": {
+      "command": "[2026-12-29T08:32:26.8886854+07:00] npm --prefix site run check:sync",
+      "exit": 0,
+      "seconds": 2,
+      "totals": []
+    },
+    "site": {
+      "command": "[2026-12-29T08:38:06.0254763+07:00] npm --prefix site run check",
+      "exit": 0,
+      "seconds": 118,
+      "totals": [
+        "ℹ pass 25",
+        "10 skipped",
+        "154 passed (1.4m)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "head": "92b5953a573811fcdfb6150dc59f868edc55eb73",
+  "manifest": "9e7bf784f7b9bfe29e913ddaa7cb5edd0d9e9a90d8eca0d3e8dd504d8c801bdc",
+  "lock": "5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280",
+  "main": "main-R67BBXHX.js",
+  "mainSHA256": "0f8a1c7fc4c563a62e19ae0a9091fb7b3fc1fe1b1773e9f56481e27a94b68374",
+  "versions": {
+    "@angular/animations": "22.1.6",
+    "@angular/cdk": "22.1.6",
+    "@angular/common": "22.1.6",
+    "@angular/compiler": "22.1.6",
+    "@angular/core": "22.1.6",
+    "@angular/forms": "22.1.6",
+    "@angular/material": "22.1.6",
+    "@angular/material-date-fns-adapter": "22.1.6",
+    "@angular/platform-browser": "22.1.6",
+    "@angular/router": "22.1.6",
+    "@sdcorejs/angular": "22.3.15",
+    "@sdcorejs/utils": "1.2.5",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1",
+    "@angular/build": "22.1.7",
+    "@angular/cli": "22.1.7",
+    "@angular/compiler-cli": "22.1.6",
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.19.2",
+    "@vitest/browser-playwright": "4.1.12",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
+  },
+  "changedFiles": [
+    "HANDOFF.md",
+    "validation/angular-consumer/src/modules/mdm/features/product/e2e/specs/responsive.e2e-spec.ts",
+    "validation/angular-consumer/src/modules/mdm/features/product/pages/list/list.component.html"
+  ],
+  "registry": "https://registry.npmjs.org/@sdcorejs/angular/-/angular-22.3.15.tgz",
+  "integrity": "sha512-SERWUSqVe9/tTJ9yTf5PBbQC5G9DcktCfWvwC1y4So3J21vU6AfRVDKveJdY/+J/xeX1O6r6mcXm0zAUMXsXvw==",
+  "source": "814bae709528b6b48b680c12ccd61ec4f23e794a",
+  "publication": "https://github.com/sdcorejs/sdcorejs-angular/actions/runs/52282776714/job/161741311028",
+  "tarballSHA256": "a5990cb60681616d92cb5571b5b61c1e913a76f8c4b9318812efd32be84fd1a5",
+  "modules": [
+    {
+      "file": "fesm2022/sdcorejs-angular-components-table.mjs",
+      "installedSHA256": "0c0e683e854801b561ffe7b4bc068386b07e7cd5df9dd728e672e7cbba550514",
+      "matchedTarball": true
+    },
+    {
+      "file": "fesm2022/sdcorejs-angular-i18n.mjs",
+      "installedSHA256": "d09ee62db9e8eee5eb1e951aebb51d91822ff4cbb5f5d67e701a0990bdd800e9",
+      "matchedTarball": true
+    },
+    {
+      "file": "fesm2022/sdcorejs-angular-services-unsaved-changes.mjs",
+      "installedSHA256": "741d31a106ab1b3f00e4eeee34ff1c8ac2d234034dc5a17222b4a8b9f3d5d7c1",
+      "matchedTarball": true
+    },
+    {
+      "file": "fesm2022/sdcorejs-angular-i18n-locales-vi.mjs",
+      "installedSHA256": "407781f0b79232ff0666759d0c1dc48f725f05d2f479854325d6858faddab42e",
+      "matchedTarball": true
+    },
+    {
+      "file": "fesm2022/sdcorejs-angular-modules-layout.mjs",
+      "installedSHA256": "57e5a40fe2f39306b518c3d2c6baf68d767b9e5a08da6c55f0fbf04e0c478983",
+      "matchedTarball": true
+    },
+    {
+      "file": "fesm2022/sdcorejs-angular-modules-permission.mjs",
+      "installedSHA256": "393f82e14f7ff95d26baa624b8808fbc968eb0ba8b469270ab1af87d548b4a7f",
+      "matchedTarball": true
+    }
+  ],
+  "previousCheck": {
+    "overlayOn": "9e3da517797a3155238f1d43d1b5f60afca5a345",
+    "sameLock": true,
+    "sameBrowserMain": true
+  },
+  "platform": "win32",
+  "arch": "x64",
+  "os": "10.0.26200",
+  "node": "v24.19.0",
+  "npm": "11.20.0"
+}

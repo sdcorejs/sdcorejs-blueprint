@@ -1,0 +1,2 @@
+[2026-12-29T08:33:04.9902465+07:00] npm --prefix validation/angular-consumer ls --all
+exit=0 elapsed=11s

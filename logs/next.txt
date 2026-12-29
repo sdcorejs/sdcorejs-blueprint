@@ -1,0 +1,10 @@
+[2026-12-29T08:37:21.4651465+07:00] npm --prefix validation/nextjs-consumer run check
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+Running 38 tests using 1 worker
+38 passed (1.2m)
+exit=0 elapsed=126s

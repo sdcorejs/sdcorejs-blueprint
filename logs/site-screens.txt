@@ -1,0 +1,16 @@
+1280 bp-list false
+1280 bp-create-update false
+1280 bp-services false
+1280 bp-testing false
+412 bp-list false
+412 bp-create-update false
+412 bp-services false
+412 bp-testing false
+1440 bp-list false
+1440 bp-create-update false
+1440 bp-services false
+1440 bp-testing false
+390 bp-list false
+390 bp-create-update false
+390 bp-services false
+390 bp-testing false

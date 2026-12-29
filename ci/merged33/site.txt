@@ -1,0 +1,15 @@
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52427258703/job/162177730079
+Ubuntu
+26.04.1
+Image: ubuntu-26.04
+check:sync PASS — 53 trang, 33 thư mục trên sơ đồ, 46 file Markdown, 109 block example.
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+build PASS — 53 trang, 204 file code, data.js 3792 KB → site/dist
+Running 164 tests using 2 workers
+10 skipped
+154 passed (2.0m)
+SHA256 digest of uploaded artifact zip is 8a17595e1b779d716a2e1c668d87f88bfb133154d55e5eab9ab740204eb578ed

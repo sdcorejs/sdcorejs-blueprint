@@ -1,0 +1,5 @@
+[2026-12-29T08:39:27.6199433+07:00] npm --prefix validation/nestjs-consumer run test:e2e
+Running 24 tests using 1 worker
+Angular served 22.1.6 Core 22.3.15 main main-R67BBXHX.js SHA256 0f8a1c7fc4c563a62e19ae0a9091fb7b3fc1fe1b1773e9f56481e27a94b68374 lock SHA256 5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280
+24 passed (1.9m)
+exit=0 elapsed=125s

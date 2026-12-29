@@ -1,0 +1,9 @@
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52425784358/job/162172793898
+Ubuntu
+26.04.1
+Image: ubuntu-26.04
+ℹ tests 11
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0

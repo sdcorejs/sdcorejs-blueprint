@@ -1,0 +1,29 @@
+https://github.com/sdcorejs/sdcorejs-blueprint/actions/runs/52425681448/job/162172449835
+Ubuntu
+26.04.1
+Image: ubuntu-26.04
+ℹ tests 25
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+v24.19.0
+11.17.0
+├── @angular/build@22.1.7
+├── @angular/cdk@22.1.6
+├── @angular/cli@22.1.7
+├── @angular/core@22.1.6
+├── @angular/material@22.1.6
+├── @playwright/test@1.63.0
+├── @sdcorejs/angular@22.3.15
+├── @sdcorejs/utils@1.2.5
+├── typescript@6.0.3
+5b97ae04ac30ec73d61eb394d381c0abd0d0fe8aeaf0c4f0e12d077a66c33280  package-lock.json
+9e7bf784f7b9bfe29e913ddaa7cb5edd0d9e9a90d8eca0d3e8dd504d8c801bdc  package.json
+Test Files  8 passed (8)
+Tests  16 passed (16)
+Checked dist/consumer/stats.json against browser/main-F2LHRU7I.js
+PASS: module excluded from initial static graph; four lazy pages; no test support or Angular JIT compiler in AOT bundle.
+Running 99 tests using 2 workers
+99 passed (1.4m)
+SHA256 digest of uploaded artifact zip is f753035d25d3499d1ea2c18e32defaf61c0bb2e7e24ee77b4a8da96eee5f25b2

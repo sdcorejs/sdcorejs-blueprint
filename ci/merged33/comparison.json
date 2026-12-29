@@ -1,0 +1,37 @@
+{
+  "main": "4e3bb2be17f3604af1bd564f77c2dbaf78684f00",
+  "archiveIds": [
+    18104984567,
+    18106091124,
+    18105906753
+  ],
+  "fields": {
+    "route": "title viewport path writes prompts native and dialog focus",
+    "list": "viewport query focus",
+    "product": "step viewport db form permissionReads retryVisible saveEnabled and ordered HTTP method status ifMatch scope when present"
+  },
+  "checks": {
+    "baseline": {
+      "png": 198,
+      "headerImages": 6,
+      "identicalHeaderImages": 6,
+      "counts": {
+        "route": 112,
+        "list": 22,
+        "product": 12
+      },
+      "differences": []
+    },
+    "stable": {
+      "png": 198,
+      "headerImages": 6,
+      "identicalHeaderImages": 6,
+      "counts": {
+        "route": 112,
+        "list": 22,
+        "product": 12
+      },
+      "differences": []
+    }
+  }
+}

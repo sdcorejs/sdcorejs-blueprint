@@ -1,0 +1,7 @@
+{
+  "width": 412,
+  "height": 839,
+  "step": 5,
+  "guidance": "- paragraph:\n  - strong: \"Mẹo :\"\n  - text: Core 22.3.15 mở hộp thoại trong trang khi rời bản nháp. Tìm “Ở lại” và “Bỏ thay đổi” theo role và tên. Kiểm tra focus, Tab và Enter. Chờ chọn xong mới kiểm tra URL, lịch sử, nháp và số lần ghi. Reload và đóng tab dùng\n  - code: beforeunload\n  - text: .",
+  "overflow": false
+}

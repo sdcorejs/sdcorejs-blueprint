@@ -1,0 +1,278 @@
+[
+  {
+    "dim": "1440x900",
+    "scope": "alpha",
+    "state": "actions",
+    "scrollWidth": 1440,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "1440x900",
+    "scope": "alpha",
+    "state": "list-only",
+    "scrollWidth": 1440,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "1440x900",
+    "scope": "beta",
+    "state": "actions",
+    "scrollWidth": 1440,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "1440x900",
+    "scope": "beta",
+    "state": "list-only",
+    "scrollWidth": 1440,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "1280x720",
+    "scope": "alpha",
+    "state": "actions",
+    "scrollWidth": 1280,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "1280x720",
+    "scope": "alpha",
+    "state": "list-only",
+    "scrollWidth": 1280,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "1280x720",
+    "scope": "beta",
+    "state": "actions",
+    "scrollWidth": 1280,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "1280x720",
+    "scope": "beta",
+    "state": "list-only",
+    "scrollWidth": 1280,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "412x839",
+    "scope": "alpha",
+    "state": "actions",
+    "scrollWidth": 412,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "412x839",
+    "scope": "alpha",
+    "state": "list-only",
+    "scrollWidth": 412,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "412x839",
+    "scope": "beta",
+    "state": "actions",
+    "scrollWidth": 412,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "412x839",
+    "scope": "beta",
+    "state": "list-only",
+    "scrollWidth": 412,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "390x844",
+    "scope": "alpha",
+    "state": "actions",
+    "scrollWidth": 390,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "390x844",
+    "scope": "alpha",
+    "state": "list-only",
+    "scrollWidth": 390,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "390x844",
+    "scope": "beta",
+    "state": "actions",
+    "scrollWidth": 390,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "390x844",
+    "scope": "beta",
+    "state": "list-only",
+    "scrollWidth": 390,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "360x800",
+    "scope": "alpha",
+    "state": "actions",
+    "scrollWidth": 360,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "360x800",
+    "scope": "alpha",
+    "state": "list-only",
+    "scrollWidth": 360,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "360x800",
+    "scope": "beta",
+    "state": "actions",
+    "scrollWidth": 360,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "360x800",
+    "scope": "beta",
+    "state": "list-only",
+    "scrollWidth": 360,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "320x640",
+    "scope": "alpha",
+    "state": "actions",
+    "scrollWidth": 320,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "320x640",
+    "scope": "alpha",
+    "state": "list-only",
+    "scrollWidth": 320,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  },
+  {
+    "dim": "320x640",
+    "scope": "beta",
+    "state": "actions",
+    "scrollWidth": 320,
+    "visible": [
+      "Tài liệu module",
+      "Tạo mới"
+    ],
+    "rightGap": 16,
+    "horizontalGap": 8
+  },
+  {
+    "dim": "320x640",
+    "scope": "beta",
+    "state": "list-only",
+    "scrollWidth": 320,
+    "visible": [
+      "Tài liệu module"
+    ],
+    "rightGap": 16,
+    "horizontalGap": null
+  }
+]

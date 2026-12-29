@@ -1,0 +1,16 @@
+{
+  "title": "create: browser Forward cancellation restores the history position",
+  "viewport": {
+    "width": 412,
+    "height": 839
+  },
+  "path": "/",
+  "dom": "- navigation \"Consumer mounts\":\n  - link \"Home\":\n    - /url: /\n  - link \"Alpha\":\n    - /url: /alpha/product\n  - link \"Đơn hàng\":\n    - /url: /sales/order\n  - link \"Beta\":\n    - /url: /beta/product\n- paragraph: Blueprint Angular consumer\n- status\n- alert",
+  "writes": [],
+  "prompts": 2,
+  "native": [],
+  "focus": {
+    "tag": "BODY",
+    "text": "HomeAlphaĐơn hàngBetaBlueprint Angular consumerdocument.quer"
+  }
+}
