@@ -46,6 +46,18 @@ for (const file of walk(path.join(root, 'src'))) {
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.copyFileSync(file, destination);
 }
+// Compile the actual documentation fragments only in the browser test host.
+const patterns = fs.readFileSync(path.resolve(root, '../../angular/ui-patterns.md'), 'utf8');
+const fragment = (slot, label) => {
+  const matches = [...patterns.matchAll(/<div (headerRight|sdFooterRight)\b[\s\S]*?<\/div>/g)]
+    .filter(([html, name]) => name === slot && html.includes(label));
+  assert.equal(matches.length, 1, 'Expected one action example for ' + label);
+  return matches[0][0];
+};
+fs.writeFileSync(path.join(generated, 'src/action-examples.html'), `
+  <sd-page title="Chi tiết sản phẩm">${fragment('headerRight', 'MDM_PRODUCT_C_UPDATE')}</sd-page>
+  <sd-side-drawer title="Chi tiết đơn hàng">${fragment('sdFooterRight', 'CRM_ORDER_C_UPDATE')}</sd-side-drawer>
+`);
 // Emit one literal so the compiler checks the option, request and restored value against the same key.
 const product = path.join(generated, 'src/modules/mdm/features/product/services');
 fs.writeFileSync(path.join(product, 'table-search-key.ts'), `export const searchKey = '${tableSearchKey}';\n`);

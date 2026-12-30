@@ -22,6 +22,8 @@ import type { OrderEditor } from './order';
     input[type=file], select { max-width: 95%; box-sizing: border-box; }
     fieldset { min-width: 0; } .lines { overflow-x: auto; }
     button, select, input { margin: .3rem; padding: .4rem; }
+    .actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: .6rem; }
+    .actions button { margin: 0; }
     table { width: 100%; } th, td { padding: .3rem; text-align: left; }
     input[type=number] { width: 6rem; } pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   `],
@@ -84,17 +86,21 @@ import type { OrderEditor } from './order';
         </details>
       }
       @if (e.editable) {
-        @if (s.review) {
-          <button type="button" (click)="e.review(false)">Sửa đơn</button>
-          <button type="button" (click)="e.send('submit')">Gửi duyệt</button>
-        } @else {
-          <button type="button" (click)="e.send('save')">Lưu nháp</button>
-          <button type="button" (click)="e.review(true)">Kiểm tra đơn</button>
-        }
+        <div class="actions">
+          @if (s.review) {
+            <button type="button" (click)="e.review(false)">Sửa đơn</button>
+            <button type="button" (click)="e.send('submit')">Gửi duyệt</button>
+          } @else {
+            <button type="button" (click)="e.send('save')">Lưu nháp</button>
+            <button type="button" (click)="e.review(true)">Kiểm tra đơn</button>
+          }
+        </div>
       }
       @if (e.catalog.role === 'approver' && order.status === 'submitted') {
-        <button type="button" (click)="e.send('approve')">Duyệt đơn</button>
-        <button type="button" (click)="e.send('reject')">Trả lại đơn</button>
+        <div class="actions">
+          <button type="button" (click)="e.send('reject')">Trả lại đơn</button>
+          <button type="button" (click)="e.send('approve')">Duyệt đơn</button>
+        </div>
       }
     </fieldset>
     @if (s.error) { <p role="alert">{{ s.error }}</p> }
@@ -128,6 +134,8 @@ export class OrderFormComponent {
 ```
 
 ## Bước xác nhận
+
+Trong nhóm tác vụ cuối mỗi bước, đặt nút chính ở cuối thứ tự Tab và ngoài cùng bên phải, kể cả khi xuống dòng. Lưu nháp đứng trước Kiểm tra đơn, Sửa đơn trước Gửi duyệt và Trả lại đơn trước Duyệt đơn.
 
 Giữ nguyên editor khi quay lại bước nhập. Khóa toàn bộ fieldset trong lúc đọc tệp hoặc lưu. Kiểm tra bản ghi và phiên bản phản hồi trước khi đánh dấu sạch. Chỉ người duyệt có quyền mới thấy thao tác duyệt và trả lại trên đơn đã gửi. Khi giá hoặc tồn đã đổi, người duyệt trả đơn về nháp để người lập sửa. Backend quyết định quyền cuối cùng.
 

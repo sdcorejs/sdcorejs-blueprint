@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { checkProductActions } from '../../primary-action.mjs';
 import fs from 'node:fs';
 import { createServer } from 'node:http';
 import { productFallback } from '../generated/src/gateway/product-fallback.ts';
@@ -15,6 +16,10 @@ const stats = async request => (await request.get(api + '/stats')).json();
 test.beforeEach(async ({ request, context }) => {
   await request.post(api + '/reset');
   await session(context, 'editor');
+});
+
+test('Product keeps the primary action last on desktop and mobile', async ({ page }) => {
+  await checkProductActions(page, expect, { favorite: true });
 });
 
 test('HTML without JavaScript includes list and detail, excluding private fields', async ({ browser, baseURL }) => {

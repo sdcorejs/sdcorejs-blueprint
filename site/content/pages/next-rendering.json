@@ -45,7 +45,7 @@
     {
       "title": "Danh sách theo URL",
       "ref": "react/nextjs/rendering.md#danh-sách-theo-url",
-      "text": "URL giữ điều kiện tìm kiếm và trang. Lấy dữ liệu và phạm vi phiên trong cùng phản hồi. Đối chiếu lại sau hydration.",
+      "text": "URL giữ điều kiện tìm kiếm và trang. Lấy dữ liệu và phạm vi phiên trong cùng phản hồi. Đối chiếu lại sau hydration. Đặt Tạo sản phẩm bên phải dưới tiêu đề.",
       "focus": [
         1
       ],
@@ -56,13 +56,14 @@
         16,
         17,
         21,
-        24
+        24,
+        28
       ]
     },
     {
       "title": "Chi tiết theo ID",
       "ref": "react/nextjs/rendering.md#chi-tiết-theo-id",
-      "text": "Kiểm quyền và tải đúng ID. Truyền URL tương đối và scope công khai cho tra cứu hoặc theo dõi trực tiếp.",
+      "text": "Kiểm quyền và tải đúng ID. Truyền URL tương đối và scope công khai cho tra cứu hoặc theo dõi trực tiếp. Đặt Yêu thích trước Cập nhật để liên kết chính nằm ngoài cùng bên phải.",
       "focus": [
         2
       ],
@@ -72,7 +73,9 @@
         15,
         19,
         21,
-        27
+        22,
+        24,
+        29
       ]
     },
     {
@@ -85,9 +88,8 @@
       "file": "source-2",
       "lines": [
         2,
-        22,
-        24,
-        25
+        26,
+        27
       ]
     },
     {

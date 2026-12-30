@@ -76,12 +76,12 @@
     {
       "title": "Header và action",
       "ref": "angular/ui-patterns.md#header-có-nhiều-action-và-menu",
-      "text": "Dùng một wrapper `headerRight` với utility `d-flex align-items-center gap-8 flex-wrap`. Action chính dùng `type=\"fill\"`, hoặc `mat-flat-button` khi là liên kết, đặt ngoài cùng bên phải; action phụ dùng kiểu nhẹ hơn. Fragment minh họa gom sớm Nhập/Xuất vào `SdButtonItem` khi màn hẹp.",
+      "text": "Dùng một wrapper `headerRight` với utility `d-flex align-items-center justify-content-end gap-8 flex-wrap`. Action chính dùng `type=\"fill\"`, hoặc `mat-flat-button` khi là liên kết, đặt ngoài cùng bên phải; action phụ dùng kiểu nhẹ hơn. Fragment minh họa gom sớm Nhập/Xuất vào `SdButtonItem` khi màn hẹp.",
       "file": "header-menu",
       "lines": [1, 2, 7, 12, 19, 21],
       "focus": [0],
       "must": { "quote": "Khi có hơn ba tác vụ, bắt buộc giữ hai tác vụ ưu tiên và gom từ tác vụ thứ ba bằng SdButtonItem" },
-      "result": "Tối đa ba mục cấp ngoài, action chính ở ngoài cùng bên phải.",
+      "result": "Tối đa ba mục cấp ngoài. Hành động chính đứng cuối thứ tự Tab và sát phải khi xuống dòng.",
       "callouts": [
         {
           "kind": "warn",

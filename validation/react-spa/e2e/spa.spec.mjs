@@ -1,10 +1,15 @@
 import { test, expect } from '@playwright/test';
+import { checkProductActions } from '../../primary-action.mjs';
 import fs from 'node:fs';
 
 const list = '/mdm/product';
 const signIn = (context, url, value) => context.addCookies([{ name: 'session', value, url, httpOnly: true }]);
 
 test.beforeEach(async ({ context, baseURL }) => signIn(context, baseURL, 'spa-editor'));
+
+test('Product keeps the primary action last on desktop and mobile', async ({ page }) => {
+  await checkProductActions(page, expect, { favorite: false });
+});
 
 test('built client bundle, direct links, stock and read permission', async ({ page, context, baseURL, request }) => {
   expect(fs.existsSync('node_modules/next')).toBe(false);

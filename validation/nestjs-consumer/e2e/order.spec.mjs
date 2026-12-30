@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { checkActionRow } from '../../primary-action.mjs';
 import { start } from '../test/fixture.mjs';
 
 const next = 'http://127.0.0.1:4321';
@@ -53,8 +54,12 @@ for (const [creator, checker, tenant] of [[next, angular, 'a'], [angular, next, 
     await expect(stale.getByLabel('Số lượng Táo')).toHaveValue('2');
     await stale.getByLabel('Số lượng Táo').fill('3');
     await expect(stale.getByText('Tổng cộng · 52400 VND')).toBeVisible();
-    await page.getByRole('button', { name: 'Kiểm tra đơn' }).click();
-    await page.getByRole('button', { name: 'Gửi duyệt' }).click();
+    await checkActionRow(page, page.getByRole('button', { name: 'Kiểm tra đơn' }),
+      page.getByRole('button', { name: 'Lưu nháp' }));
+    await page.keyboard.press('Enter');
+    await checkActionRow(page, page.getByRole('button', { name: 'Gửi duyệt' }),
+      page.getByRole('button', { name: 'Sửa đơn' }));
+    await page.keyboard.press('Enter');
     await expect(page.getByText('Đã gửi duyệt.')).toBeVisible();
 
     const conflict = stale.waitForResponse(r => r.request().method() === 'PUT' && r.url().endsWith('/' + id));
@@ -73,7 +78,9 @@ for (const [creator, checker, tenant] of [[next, angular, 'a'], [angular, next, 
       await other.getByText('note.txt').click();
       await expect(other.getByText('Giao sáng')).toBeVisible();
       const response = other.waitForResponse(r => r.request().method() === 'PUT' && r.url().endsWith('/' + id));
-      await other.getByRole('button', { name: 'Duyệt đơn' }).click();
+      await checkActionRow(other, other.getByRole('button', { name: 'Duyệt đơn' }),
+        other.getByRole('button', { name: 'Trả lại đơn' }));
+      await other.keyboard.press('Enter');
       await expect(other.getByText('Đã duyệt và giữ kho.')).toBeVisible();
       const trace = (await response).headers()['x-request-id'];
       expect(trace).toMatch(/^[\da-f-]{36}$/);

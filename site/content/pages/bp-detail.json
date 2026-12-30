@@ -47,9 +47,9 @@
       "ref": "angular/ui-patterns.md#header",
       "text": "Ngoài `Cập nhật <entity>`, detail có thể có Gửi duyệt, Duyệt, Từ chối, Xóa hoặc tác vụ khác, hiển thị theo permission và trạng thái nghiệp vụ. Tối đa ba mục cấp ngoài; khi có hơn ba, giữ hai tác vụ ưu tiên, từ tác vụ thứ ba nằm trong Action Popover của `SdButton`.",
       "file": "detail-header",
-      "lines": [2, 3, 4, 7],
+      "lines": [1, 2, 3, 4, 6, 7],
       "focus": [0],
-      "result": "In/Lưu trữ nằm trong popover; Cập nhật ở ngoài cùng bên phải.",
+      "result": "In và Lưu trữ nằm trong popover. Cập nhật vẫn sát phải khi xuống dòng.",
       "callouts": [
         {
           "kind": "warn",

@@ -244,6 +244,8 @@ export function persistOrder(scope: string): Persist {
 
 Dùng dialog gốc mở bằng showModal để quản lý focus và Escape. Chỉ đưa dòng mới vào đơn sau khi chọn. Giữ cùng editor khi chuyển bước. Gắn data-confirm-leave cho host bảo vệ thao tác điều hướng nội bộ khi draft khác dữ liệu đã lưu. Tệp mẫu là nội dung text được gửi cùng đơn, tối đa 4 KiB. Hiển thị dưới dạng văn bản. File lớn cần vùng tải riêng có xác thực, giới hạn, kiểm tra nội dung và thu hồi file tạm.
 
+Trong nhóm tác vụ cuối mỗi bước, đặt nút chính ở cuối thứ tự Tab và ngoài cùng bên phải, kể cả khi xuống dòng. Lưu nháp đứng trước Kiểm tra đơn, Sửa đơn trước Gửi duyệt và Trả lại đơn trước Duyệt đơn.
+
 <!-- example: src/modules/sales/order-form.tsx -->
 ```tsx
 'use client';
@@ -257,6 +259,7 @@ export function OrderForm({ catalog, initial, persist }: { catalog: Catalog; ini
   const drawer = useRef<HTMLDialogElement>(null);
   const [term, setTerm] = useState('');
   const dirty = editor.dirty;
+  const canDecide = catalog.role === 'approver' && order.status === 'submitted';
   useEffect(() => {
     if (!dirty) return;
     function warn(e: BeforeUnloadEvent) { e.preventDefault(); e.returnValue = true; }
@@ -300,17 +303,18 @@ export function OrderForm({ catalog, initial, persist }: { catalog: Catalog; ini
           <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{order.attachment.text}</pre>
           {!review && <button type="button" onClick={() => editor.change({ attachment: null })}>Xóa tệp</button>}
         </details>}
-        {editor.editable && (review ? <>
-          <button type="button" onClick={() => editor.review(false)}>Sửa đơn</button>
-          <button type="button" onClick={() => editor.send('submit')}>Gửi duyệt</button>
-        </> : <>
-          <button type="button" onClick={() => editor.send('save')}>Lưu nháp</button>
-          <button type="button" onClick={() => editor.review(true)}>Kiểm tra đơn</button>
-        </>)}
-        {catalog.role === 'approver' && order.status === 'submitted' && <>
-          <button type="button" onClick={() => editor.send('approve')}>Duyệt đơn</button>
-          <button type="button" onClick={() => editor.send('reject')}>Trả lại đơn</button>
-        </>}
+        {(editor.editable || canDecide) && <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
+          {canDecide ? <>
+            <button type="button" onClick={() => editor.send('reject')}>Trả lại đơn</button>
+            <button type="button" onClick={() => editor.send('approve')}>Duyệt đơn</button>
+          </> : review ? <>
+            <button type="button" onClick={() => editor.review(false)}>Sửa đơn</button>
+            <button type="button" onClick={() => editor.send('submit')}>Gửi duyệt</button>
+          </> : <>
+            <button type="button" onClick={() => editor.send('save')}>Lưu nháp</button>
+            <button type="button" onClick={() => editor.review(true)}>Kiểm tra đơn</button>
+          </>}
+        </div>}
       </fieldset>
     </form>
     {error && <p role="alert">{error}</p>}

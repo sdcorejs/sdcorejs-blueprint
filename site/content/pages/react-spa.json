@@ -56,13 +56,15 @@
     {
       "title": "Feature",
       "ref": "react/spa/README.md#tái-sử-dụng-feature",
-      "text": "Giữ query trong URL. Dùng lại form và kiểm tra tồn kho từ Foundation. Khi xung đột, vẫn khóa lưu nếu chưa đọc được bản mới.",
+      "text": "Giữ query trong URL. Dùng lại form và kiểm tra tồn kho từ Foundation. Khi xung đột, vẫn khóa lưu nếu chưa đọc được bản mới. Căn phải liên kết Tạo sản phẩm và Cập nhật dưới tiêu đề. Trong form, Lưu đứng cuối nhóm.",
       "file": "source-3",
       "focus": [
         2
       ],
       "lines": [
+        12,
         13,
+        31,
         32,
         39,
         46,

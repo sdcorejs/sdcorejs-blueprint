@@ -857,11 +857,11 @@
       "illustrative": [],
       "locks": {
         "block:angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail[0]": "sha256-72a8a3efa193a856",
-        "block:angular/ui-patterns.md#header[0]": "sha256-75a9a61350998d75",
+        "block:angular/ui-patterns.md#header[0]": "sha256-77004e4325150d0f",
         "section:angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail": "sha256-826a67706359894e",
-        "section:angular/ui-patterns.md#header": "sha256-18eb1de53a02697b",
+        "section:angular/ui-patterns.md#header": "sha256-c9e0c9aeb46ff940",
         "section:angular/ui-patterns.md#header-section-và-hướng-dẫn": "sha256-206d7dbd63b17976",
-        "section:angular/ui-patterns.md#phạm-vi-và-bố-cục": "sha256-f4d11fd213be323d",
+        "section:angular/ui-patterns.md#phạm-vi-và-bố-cục": "sha256-e679e6050257d4af",
         "section:angular/ui-patterns.md#quy-tắc-ui-dùng-chung": "sha256-f37110db89fb11c3"
       }
     },
@@ -903,16 +903,16 @@
       },
       "illustrative": [],
       "locks": {
-        "block:angular/ui-patterns.md#header-có-nhiều-action-và-menu[0]": "sha256-bb614f2860aea902",
+        "block:angular/ui-patterns.md#header-có-nhiều-action-và-menu[0]": "sha256-d1aa884b1429c680",
         "block:angular/ui-patterns.md#list--bố-cục-chuẩn[0]": "sha256-92b45261404bff82",
         "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[1]": "sha256-c73a4ee87516cd37",
-        "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[2]": "sha256-1f4ff8379ebe84f8",
+        "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[2]": "sha256-fc39d9b86de564af",
         "section:angular/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll": "sha256-5f41580a8d6a764b",
         "section:angular/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo": "sha256-c2e33ea2e2c69133",
         "section:angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail": "sha256-826a67706359894e",
-        "section:angular/ui-patterns.md#header-có-nhiều-action-và-menu": "sha256-ef39fbc7a6040407",
-        "section:angular/ui-patterns.md#list--bố-cục-chuẩn": "sha256-4f52165a5cf976d4",
-        "section:angular/ui-patterns.md#list-đơn-giản--ts-và-html": "sha256-6d64b6d1b5c38af6",
+        "section:angular/ui-patterns.md#header-có-nhiều-action-và-menu": "sha256-abae126d8f5e7677",
+        "section:angular/ui-patterns.md#list--bố-cục-chuẩn": "sha256-55aaf34d17ff680c",
+        "section:angular/ui-patterns.md#list-đơn-giản--ts-và-html": "sha256-e7ad4186a272da83",
         "section:angular/ui-patterns.md#search-và-filter": "sha256-c0b065abf5a778ea"
       }
     },
@@ -956,13 +956,13 @@
       "locks": {
         "block:angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core[0]": "sha256-64b9675a715f6e31",
         "block:angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core[1]": "sha256-89211b140f29b9ff",
-        "block:angular/ui-patterns.md#header[0]": "sha256-75a9a61350998d75",
+        "block:angular/ui-patterns.md#header[0]": "sha256-77004e4325150d0f",
         "block:angular/ui-patterns.md#value-thường-gặp[0]": "sha256-589470995a869f9e",
         "section:angular/ui-patterns.md#các-bố-cục-đã-chốt": "sha256-ba503f6588576fd8",
-        "section:angular/ui-patterns.md#detail--bố-cục-header-và-action": "sha256-7aedca35eb638b90",
+        "section:angular/ui-patterns.md#detail--bố-cục-header-và-action": "sha256-19e43bc619d81d6b",
         "section:angular/ui-patterns.md#detail--dữ-liệu-relation-và-giá-trị-rỗng": "sha256-bd18928f74ffb9cf",
         "section:angular/ui-patterns.md#giá-trị-rỗng-dùng-placeholder-của-core": "sha256-099460a7180d4f68",
-        "section:angular/ui-patterns.md#header": "sha256-18eb1de53a02697b",
+        "section:angular/ui-patterns.md#header": "sha256-c9e0c9aeb46ff940",
         "section:angular/ui-patterns.md#relation-dùng-pipe-entitydetail": "sha256-9ab94664f1da6dbb"
       }
     },
@@ -1012,12 +1012,12 @@
       },
       "illustrative": [],
       "locks": {
-        "block:angular/ui-patterns.md#detail-có-duyệttừ-chốicập-nhật[0]": "sha256-26f3a60d83200559",
+        "block:angular/ui-patterns.md#detail-có-duyệttừ-chốicập-nhật[0]": "sha256-eb020cdd739878b8",
         "section:angular/ui-patterns.md#chuẩn-bị-dữ-liệu-trước-khi-mở": "sha256-6922d51763029d51",
-        "section:angular/ui-patterns.md#detail-có-duyệttừ-chốicập-nhật": "sha256-c50c3aa1ed8bae89",
+        "section:angular/ui-patterns.md#detail-có-duyệttừ-chốicập-nhật": "sha256-85411d8e59bb07d1",
         "section:angular/ui-patterns.md#đóng-drawer-dirty-và-kết-quả": "sha256-c59440b0f994c1a1",
-        "section:angular/ui-patterns.md#phạm-vi-và-bố-cục": "sha256-f4d11fd213be323d",
-        "section:angular/ui-patterns.md#side-drawer--detailcreateupdate": "sha256-c99550920a2b4b6b"
+        "section:angular/ui-patterns.md#phạm-vi-và-bố-cục": "sha256-e679e6050257d4af",
+        "section:angular/ui-patterns.md#side-drawer--detailcreateupdate": "sha256-db575d46e36573db"
       }
     },
     "bp-naming": {
@@ -1088,10 +1088,10 @@
         "example:src/modules/mdm/features/order/components/order-line/order-line.component.ts": "sha256-b21b3eed92b0093c",
         "section:angular/conventions/eslint.md#eslint-cho-quy-ước-blueprint": "sha256-3775221115fccca4",
         "section:angular/conventions/naming.md#quy-tắc": "sha256-0d2eb03aa0e67d46",
-        "section:angular/conventions/signals.md": "sha256-88116045c4a59f27",
+        "section:angular/conventions/signals.md": "sha256-c1ad3a8c042e2c58",
         "section:angular/conventions/signals.md#đúng--sai": "sha256-d6c4116bbd7a4e72",
         "section:angular/conventions/signals.md#kiểm-tra-tự-động": "sha256-becc3cd68f0bd7fc",
-        "section:angular/conventions/signals.md#mẫu": "sha256-12e7296e57b75304",
+        "section:angular/conventions/signals.md#mẫu": "sha256-2b21aa10df0e0da9",
         "section:angular/conventions/signals.md#nghiệm-thu": "sha256-6ef6615535756b5f",
         "section:angular/conventions/signals.md#quy-tắc": "sha256-a01145b8a41ff5c0"
       }
@@ -1297,14 +1297,14 @@
       },
       "locks": {
         "example:src/modules/mdm/features/product/client.ts": "sha256-481852a37672bff7",
-        "example:src/modules/mdm/features/product/components/product-form.tsx": "sha256-24f9f743f71330b0",
+        "example:src/modules/mdm/features/product/components/product-form.tsx": "sha256-0cc04ebf3b0a1e83",
         "example:src/modules/mdm/features/product/components/stock-check.tsx": "sha256-53ef65e90be9bc09",
-        "section:react/project-structure/state-management.md": "sha256-a94d65fba24d8ced",
+        "section:react/project-structure/state-management.md": "sha256-a94132cbb0e97fc5",
         "section:react/project-structure/state-management.md#bảo-vệ-bản-nháp": "sha256-1fd97aff416a3b4c",
         "section:react/project-structure/state-management.md#chọn-chủ-sở-hữu": "sha256-d615f0c48f53562a",
         "section:react/project-structure/state-management.md#dữ-liệu-tải-khi-bấm": "sha256-8f255efe60a1fd84",
         "section:react/project-structure/state-management.md#entry-tương-tác": "sha256-d9c095db20989271",
-        "section:react/project-structure/state-management.md#form-dùng-chung": "sha256-5666c267ca5fa1e3",
+        "section:react/project-structure/state-management.md#form-dùng-chung": "sha256-10283c96d9d6039f",
         "section:react/project-structure/state-management.md#nghiệm-thu": "sha256-18edf76e0a17fc48"
       }
     },
@@ -1373,13 +1373,13 @@
         }
       },
       "locks": {
-        "example:src/app/mdm/product/[id]/page.tsx": "sha256-ac5950c2fe34338f",
+        "example:src/app/mdm/product/[id]/page.tsx": "sha256-43b47f08cf60b9a1",
         "example:src/app/mdm/product/archive.tsx": "sha256-63a668e4674f0c39",
-        "example:src/app/mdm/product/page.tsx": "sha256-b734568c270c9279",
-        "section:react/nextjs/rendering.md": "sha256-5e8a1bcbf36ef6dd",
-        "section:react/nextjs/rendering.md#chi-tiết-theo-id": "sha256-5b59ecf163091733",
+        "example:src/app/mdm/product/page.tsx": "sha256-f5a32008807b67b4",
+        "section:react/nextjs/rendering.md": "sha256-fb22f65408e02296",
+        "section:react/nextjs/rendering.md#chi-tiết-theo-id": "sha256-3ff4b89bfe0e10ae",
         "section:react/nextjs/rendering.md#chọn-vị-trí-render": "sha256-0aa7696d09c0482a",
-        "section:react/nextjs/rendering.md#danh-sách-theo-url": "sha256-ed25d2dc21332f25",
+        "section:react/nextjs/rendering.md#danh-sách-theo-url": "sha256-93a4edaaa366be5c",
         "section:react/nextjs/rendering.md#hydration-và-điều-hướng": "sha256-dbdf46d63f32a00d",
         "section:react/nextjs/rendering.md#nghiệm-thu": "sha256-85f64d101b0e2f6b"
       }
@@ -1665,12 +1665,12 @@
       "locks": {
         "example:src/spa/loaders.ts": "sha256-5eaf83abda874f47",
         "example:src/spa/main.tsx": "sha256-deafa67baff5b5b8",
-        "example:src/spa/pages.tsx": "sha256-a1063afbc2b2b723",
-        "section:react/spa/README.md": "sha256-e7030bf2c3dc7088",
+        "example:src/spa/pages.tsx": "sha256-e7a5e0dc01a3911f",
+        "section:react/spa/README.md": "sha256-d9e30b74cba0861b",
         "section:react/spa/README.md#điểm-vào-trình-duyệt": "sha256-800707b2610c9197",
         "section:react/spa/README.md#loader-và-phiên": "sha256-a97a1b41e71ea358",
         "section:react/spa/README.md#nghiệm-thu": "sha256-50a08ffb68c31158",
-        "section:react/spa/README.md#tái-sử-dụng-feature": "sha256-cae87da1c2137771"
+        "section:react/spa/README.md#tái-sử-dụng-feature": "sha256-8f728651c73f04d5"
       }
     },
     "bp-order": {
@@ -1690,11 +1690,11 @@
         }
       },
       "locks": {
-        "example:src/modules/sales/order-form.component.ts": "sha256-a79073e77d836098",
+        "example:src/modules/sales/order-form.component.ts": "sha256-38c59f51d034191c",
         "example:src/modules/sales/order-page.component.ts": "sha256-d914f353873a756e",
-        "section:angular/order-editor.md": "sha256-bb5ff5d597cd07ed",
-        "section:angular/order-editor.md#bảng-và-drawer": "sha256-b92ce6190b9a2f8f",
-        "section:angular/order-editor.md#bước-xác-nhận": "sha256-27cd47dee52ada6c",
+        "section:angular/order-editor.md": "sha256-60ac2789e4d7de40",
+        "section:angular/order-editor.md#bảng-và-drawer": "sha256-fb666a782b1f2042",
+        "section:angular/order-editor.md#bước-xác-nhận": "sha256-ba073b7abc95840c",
         "section:angular/order-editor.md#kiểm-tra-vận-hành": "sha256-c048c46e8fdc133d",
         "section:angular/order-editor.md#mở-đơn-trực-tiếp": "sha256-fb11abce2726295c",
         "section:angular/order-editor.md#nghiệm-thu": "sha256-a4010a60a5ff14c6",
@@ -1727,12 +1727,12 @@
       "locks": {
         "example:src/modules/inventory/index.ts": "sha256-209d5b485a0d3bc1",
         "example:src/modules/mdm/lookups/index.ts": "sha256-6fb5e31551ceded5",
-        "example:src/modules/sales/order-form.tsx": "sha256-7485d516186f07fb",
+        "example:src/modules/sales/order-form.tsx": "sha256-ae685924b9b0b5eb",
         "example:src/modules/sales/order.ts": "sha256-4c864a5be52282ed",
-        "section:react/project-structure/order-editor.md": "sha256-fa1c646eeb9bfff4",
+        "section:react/project-structure/order-editor.md": "sha256-d71a41d13fa337ed",
         "section:react/project-structure/order-editor.md#bản-nháp-và-dòng-hàng": "sha256-8b878237194ba150",
         "section:react/project-structure/order-editor.md#chọn-khách-hàng-và-sản-phẩm": "sha256-191a82eb2a775b89",
-        "section:react/project-structure/order-editor.md#form-và-drawer": "sha256-6568fd43ab3696e1",
+        "section:react/project-structure/order-editor.md#form-và-drawer": "sha256-230fb3a995215ef5",
         "section:react/project-structure/order-editor.md#kiểm-tra-tồn-kho": "sha256-e8ef512557692c36",
         "section:react/project-structure/order-editor.md#nghiệm-thu": "sha256-acc53aea7b999698"
       }
@@ -2317,7 +2317,8 @@
     "assets/img/signals-demo.png": {
       "source": "portal-template · /instruction/modern-angular/signals (gói blueprint-handoff)",
       "capturedAt": "2026-11-05",
-      "stale": false
+      "stale": true,
+      "staleNote": "Ảnh minh họa luồng dữ liệu Signals. Thứ tự cũ đặt Thêm hàng trước Focus số lượng. Khi áp dụng, đặt Thêm hàng cuối nhóm, bên phải."
     },
     "assets/img/spacing-demo.png": {
       "source": "portal-template · /instruction/coding-convention/scss (gói blueprint-handoff)",

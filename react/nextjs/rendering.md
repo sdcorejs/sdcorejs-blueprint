@@ -17,6 +17,8 @@ Chọn theo từng vùng. Nội dung công khai ổn định dùng SSG, thay đ�
 
 Page đọc query, tạo request bằng model và gọi service. Cùng phản hồi trả quyền hiển thị và phạm vi phiên. Sau hydration, đối chiếu phiên riêng để phát hiện đổi tài khoản. Bảng có tiêu đề cột, tổng số dòng và chiều sort. Link giữ sort và tên cần tìm khi đổi trang. [Bộ lọc](interactions.md) giới hạn tên ở 80 ký tự và trả về trang đầu khi áp dụng. Đổi sort bỏ page cũ. HTML dùng danh sách liên kết thật nên vẫn đọc được khi tắt JavaScript. Không tải lại danh sách trong Effect sau hydration. Khi URL vượt phạm vi, chuyển về trang cuối hợp lệ và giữ sort.
 
+Đặt liên kết Tạo sản phẩm bên phải dưới tiêu đề. Tìm kiếm, sắp xếp và phân trang là các điều khiển riêng.
+
 <!-- example: src/app/mdm/product/page.tsx -->
 ```tsx
 import Link from 'next/link';
@@ -46,7 +48,7 @@ export default async function List({ searchParams }: Props) {
   return (
     <PrivateView scope={scope}>
       <h1>Danh sách sản phẩm</h1>
-      {canWrite && <Link href="/mdm/product/create">Tạo sản phẩm</Link>}
+      {canWrite && <div style={{ textAlign: 'right' }}><Link href="/mdm/product/create">Tạo sản phẩm</Link></div>}
       <ProductSearch key={scope + ':' + term} initial={term} sort={sort} scope={scope} />
       <p><Link href={'/mdm/product?sort=' + (sort === 'asc' ? 'desc' : 'asc') + suffix}>
         {sort === 'asc' ? 'Tên giảm dần' : 'Tên tăng dần'}
@@ -77,6 +79,8 @@ export default async function List({ searchParams }: Props) {
 
 Khi truy cập trực tiếp, kiểm quyền trước khi đọc bản ghi. Chỉ render tên đã được ánh xạ từ DTO đúng ID. Truyền URL tương đối đã tạo từ ID hợp lệ và scope công khai xuống component tra cứu. Chỉ bật một trong hai cách tra cứu hoặc theo dõi [tồn kho trực tiếp](operations.md). Không đưa credential hay hàm transport vào props client.
 
+Đặt Yêu thích trước Cập nhật trong cùng nhóm. Liên kết Cập nhật là hành động chính ngoài cùng bên phải. Giữ thao tác tồn kho và xác nhận xóa ở vùng riêng.
+
 <!-- example: src/app/mdm/product/[id]/page.tsx -->
 ```tsx
 import Link from 'next/link';
@@ -99,9 +103,11 @@ export default async function Detail({ params }: { params: Promise<{ id: string 
   return (
     <PrivateView scope={scope}>
       <h1>{product.name}</h1>
-      {canWrite && <Link href={'/mdm/product/' + id + '/update'}>Cập nhật</Link>}
-      {canWrite && <Favorite key={scope + ':' + id} initial={product.starred}
-        save={setFavorite.bind(null, scope, id)} />}
+      {canWrite && <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
+        <Favorite key={scope + ':' + id} initial={product.starred}
+          save={setFavorite.bind(null, scope, id)} />
+        <Link href={'/mdm/product/' + id + '/update'}>Cập nhật</Link>
+      </div>}
       <LiveStock key={scope + ':' + id} id={id} scope={scope}>
         <StockCheck key={id} scope={scope} endpoint={'/api/product/' + id + '/stock'} />
       </LiveStock>
