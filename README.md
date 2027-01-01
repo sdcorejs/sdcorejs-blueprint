@@ -2,6 +2,7 @@
 
 Bộ quy ước, kiến trúc và mẫu triển khai cho các project trong hệ sinh thái SDCoreJS.
 
+- [UI Patterns](ui-patterns/README.md) gồm [Danh sách sản phẩm](ui-patterns/patterns/product-list.md), quy tắc desktop và mobile dùng chung, cùng ví dụ theo framework và design system. Mở `#/ui-patterns/product-list` khi chạy site từ nhánh này.
 - [Angular](angular/README.md): kiến trúc ứng dụng Angular với module/feature tự chứa, public configuration, routes, services, assets và tổ chức test.
 - [React Foundation và Next.js App Router](react/README.md) gồm cấu trúc feature, service, form, SSR, hydration, CSR theo tương tác, phân quyền, Server Actions và cache. [Mở Next.js trên site](https://sdcorejs.github.io/sdcorejs-blueprint/#/nextjs).
 - [NestJS](nestjs/README.md) gồm [module và feature](nestjs/architecture.md), [CRUD Product](nestjs/product.md), TypeORM, PostgreSQL, giao dịch lập duyệt đơn, [outbox](nestjs/operations.md) và [ESLint](nestjs/conventions/eslint.md). [Mở NestJS trên site](https://sdcorejs.github.io/sdcorejs-blueprint/#/nestjs).
@@ -30,7 +31,7 @@ Các mẫu giả định Blueprint ở `docs/blueprint/`. Đổi đường dẫn
 
 ## Phạm vi hiện tại
 
-Đã có [cấu trúc project Angular](angular/project-structure/README.md) và các mẫu code nền tảng. Giao diện nghiệp vụ dùng Core UI thuộc [UI patterns](angular/ui-patterns.md), được phát triển riêng.
+Đã có [cấu trúc project Angular](angular/project-structure/README.md) và các mẫu code nền tảng. Quy tắc trải nghiệm dùng chung nằm trong [UI Patterns](ui-patterns/README.md). [Mẫu Angular Core](angular/ui-patterns.md) mô tả riêng cách dùng component và hợp đồng của Core.
 
 Mẫu React dùng HTML chuẩn. Next.js minh họa [catalog công khai SSG và ISR](react/nextjs/public-catalog.md), portal theo phiên, [bảng và tương tác](react/nextjs/interactions.md), [tenant và tồn kho realtime](react/nextjs/operations.md). [React SPA](react/spa/README.md) chạy độc lập với Next.js. Hai consumer dùng [API HTTP với SQLite](validation/product-api/README.md) cục bộ. Chưa kiểm chứng Core React, backend bên ngoài hay CDN.
 

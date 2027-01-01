@@ -32,7 +32,7 @@ function walk(directory) {
 /** All Markdown under the stack roots, keyed by repo-relative POSIX path. */
 export function loadDocs() {
   const docs = new Map();
-  const files = docsRoots.flatMap(root => walk(path.join(repoDir, root)));
+  const files = [...docsRoots, 'ui-patterns'].flatMap(root => walk(path.join(repoDir, root)));
   for (const file of files.filter(name => name.endsWith('.md')).sort()) {
     const relative = toPosix(path.relative(repoDir, file));
     docs.set(relative, parseMarkdown(fs.readFileSync(file, 'utf8'), relative));

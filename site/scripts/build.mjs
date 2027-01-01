@@ -1,4 +1,5 @@
 // npm run build — xuất site tĩnh vào site/dist/. Code lấy từ block Markdown lúc build, tô màu bằng Shiki.
+import { readPatterns } from './lib/ui-patterns.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHighlighter } from 'shiki';
@@ -309,6 +310,7 @@ for (const [stack, map] of Object.entries(mapData)) {
 
 const images = Object.fromEntries(Object.entries(pageMap.images ?? {}).map(([src, meta]) => [src, meta]));
 const data = {
+  uiPatterns: readPatterns(docs, pageMap.uiPatterns, highlight).catalog,
   generatedFrom: { repo: pageMap.repo, branch: pageMap.branch, comparedAt: pageMap.comparedAt },
   versions: baseline,
   githubBlob,

@@ -44,7 +44,7 @@ Khi phù hợp, ưu tiên `sdcorejs-brainstorming` để khám phá phương án
 
 ## Nguồn sự thật
 
-- Markdown trong `angular/`, `react/` và `nestjs/` là nguồn quy tắc cho AI và developer.
+- Markdown trong `ui-patterns/`, `angular/`, `react/` và `nestjs/` là nguồn quy tắc cho AI và developer.
 - Site HTML trong `site/` là lớp trình bày lại bằng hình, từng bước và code explorer. Site không phải nguồn quy tắc.
 - Code mẫu nằm trong block Markdown có marker `<!-- example: <path> -->`. Không duy trì bản source mẫu thứ hai.
 
@@ -52,7 +52,7 @@ Khi phù hợp, ưu tiên `sdcorejs-brainstorming` để khám phá phương án
 
 Markdown và site phải luôn nói cùng một điều. Mọi PR đều áp dụng các quy tắc sau.
 
-1. **Cùng một PR.** Đổi quy tắc, code mẫu, checklist, tên file hoặc heading trong `angular/**/*.md`, `react/**/*.md` hoặc `nestjs/**/*.md` thì cập nhật trang site tương ứng trong cùng PR. Đổi nội dung trang site thì Markdown phải có sẵn quy tắc đó, hoặc được bổ sung trong cùng PR.
+1. **Cùng một PR.** Đổi quy tắc, code mẫu, checklist, tên file hoặc heading trong `ui-patterns/**/*.md`, `angular/**/*.md`, `react/**/*.md` hoặc `nestjs/**/*.md` thì cập nhật trang site tương ứng trong cùng PR. Đổi nội dung trang site thì Markdown phải có sẵn quy tắc đó, hoặc được bổ sung trong cùng PR.
 2. **Markdown thắng.** Khi site và Markdown khác nhau, sửa site theo Markdown. Nếu cho rằng Markdown sai, nêu trong PR và hỏi maintainer; không tự đổi quy tắc chỉ để khớp UI.
 3. **Không có quy tắc chỉ nằm trên UI.** Tóm tắt, Mẹo, Lưu ý, Tránh và Đúng/Sai trên site diễn đạt lại câu có trong Markdown nguồn. Badge MUST và callout Tránh chỉ dùng khi Markdown có câu MUST hoặc câu cấm tương ứng.
 4. **Bản đồ trang.** `site/page-map.json` ghi mỗi trang → các `file#heading` nguồn. Thêm, xóa hoặc đổi tên heading thì cập nhật map. File Markdown mới phải có trang tương ứng hoặc được khai báo `hidden` kèm lý do.

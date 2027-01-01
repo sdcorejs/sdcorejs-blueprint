@@ -1,10 +1,18 @@
 # Handoff — SDCoreJS Blueprint
 
-Cập nhật ngày 29/12/2026, Asia/Saigon.
+Cập nhật ngày 02/01/2027, Asia/Saigon.
 
-## Trạng thái hiện tại — 29/12/2026
+## Trạng thái hiện tại — 02/01/2027
 
-Đọc mục này trước. Các mục sau là nhật ký từng đợt, giữ lại để tra cứu. Chỗ nào khác nhau thì theo mục này.
+### UI Patterns · Danh sách sản phẩm
+
+- Nhánh `dev` bắt đầu từ `main` tại `88269e8` sau PR #35. Mở `#/ui-patterns/product-list` để review hai giao diện độc lập, `/rules` để thử quy tắc và `/implementation/nextjs/shadcn-ui/mobile` để xem ví dụ theo thiết bị. Pages vẫn triển khai từ `main`.
+- **Đồng bộ Markdown ↔ UI**. [Cấu trúc](ui-patterns/README.md) và [sáu quy tắc](ui-patterns/patterns/product-list.md) nằm ngoài các thư mục framework. Mục `uiPatterns` trong `site/page-map.json` nối mã quy tắc với vai trò, thư viện và block ví dụ. Next.js sử dụng lại các block React và cung cấp ItemLink riêng. Bộ đọc dùng chung cho build và check:sync. Trong trang, Nguồn Markdown hiển thị các file tại thời điểm build.
+- **Phạm vi**. Trang demo dùng HTML và dữ liệu trong bộ nhớ. Các đoạn Angular và TSX chỉ minh họa, chưa chạy với thư viện thật. Không đổi hợp đồng Product, các consumer hay quy ước của Core. Đề xuất cấu hình góc nút được theo dõi riêng ở [sdcorejs-angular#252](https://github.com/sdcorejs/sdcorejs-angular/issues/252).
+- **Kiểm tra**. Đã chạy check:sync, build, 29 unit test, kiểm tra cú pháp 12 block và mở 16 tổ hợp triển khai trên Chromium. Đã thử thêm host và design system bằng dữ liệu kiểm thử, giữ nguyên bộ quy tắc. Sáu ca Playwright mới đạt trên desktop và mobile. Bộ cũ đạt 153 ca lần đầu, 10 ca bỏ qua theo cấu hình. Ba ca Explorer hết giờ khi chạy song song (bàn phím, tràn ngang 960 px và 390 px) đều đạt khi chạy lại với một worker và cùng giới hạn thời gian.
+- **Còn mở**. Chờ review UX, nhất là ưu tiên thông tin, cách mở bộ lọc, vùng thao tác trên mobile và khả năng tra cứu từ quy tắc tới component. Chưa chốt cách chọn giao diện ở runtime.
+
+## Nhật ký — 29/12/2026
 
 [PR #29](https://github.com/sdcorejs/sdcorejs-blueprint/pull/29) đã vào `main` tại [5c60827](https://github.com/sdcorejs/sdcorejs-blueprint/commit/5c6082727887a14bf2c7a6c968dbc5ac0918597c). [#28](https://github.com/sdcorejs/sdcorejs-blueprint/issues/28#issuecomment-8155915322) lưu kết quả đối chiếu bản phát hành trên hai host.
 

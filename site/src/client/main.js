@@ -1,5 +1,6 @@
 // Khởi động site: header (framework, tìm trang), router hash (#/<id>, #/<id>/buoc-<n>), phím ← →.
 // Không có sidebar: trang chủ của mỗi framework là sơ đồ thư mục, mọi trang chi tiết đi từ đó.
+import { mountPatterns, patternRoute, patternSearch } from './patterns/index.js';
 import { homeFor, stacks, stackInfo } from './stacks.js';
 import { bindCodeActions } from './code.js';
 import { mountDoc, renderDoc } from './doc.js';
@@ -115,6 +116,7 @@ function bindSearch() {
 }
 
 function buildSearchIndex(stack) {
+  if (stack === 'ui-patterns') return patternSearch(data.uiPatterns);
   const map = data.maps[stack];
   return data.groups.filter(group => !group.archived && (group.stack ?? 'angular') === stack).flatMap(group => group.pages.map(({ id }) => {
     const page = data.pages[id];
@@ -137,7 +139,7 @@ function bindShell() {
   bindChecklist(main);
 
   document.addEventListener('keydown', event => {
-    if (!controller || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!controller?.goStep || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     if (arrowsBelongToFocus(event.target)) return;
     const next = controller.step + (event.key === 'ArrowRight' ? 1 : -1);
@@ -148,6 +150,8 @@ function bindShell() {
 }
 
 function parseHash() {
+  const pattern = patternRoute(location.hash, data.uiPatterns);
+  if (pattern) return { id: 'ui-patterns', pattern };
   const match = /^#\/([\w-]+)?(?:\/buoc-(\d+))?\/?$/.exec(location.hash || '#/');
   if (!match) return { id: null, step: null, invalid: true };
   return { id: match[1] ?? null, step: match[2] ? Number(match[2]) : null };
@@ -162,16 +166,24 @@ function selectStack(stack) {
   }
   app.querySelector('.brand').href = stackInfo(stack).href;
   searchIndex = buildSearchIndex(stack);
+  searchInput().placeholder = stack === 'ui-patterns' ? 'Tìm quy tắc, framework, thư viện' : 'Tìm trang, ví dụ: phân quyền';
   clearSearch();
 }
 
 function setGithubLink(id) {
+  const link = app.querySelector('.gh-link');
+  if (currentStack === 'ui-patterns') {
+    link.textContent = 'GitHub ↗';
+    link.href = 'https://github.com/' + data.generatedFrom.repo;
+    return;
+  }
+  link.textContent = 'Markdown trên GitHub ↗';
   const page = id ? data.pages[id] : null;
-  app.querySelector('.gh-link').href = page ? page.githubHref : data.githubBlob + currentStack + '/README.md';
+  link.href = page ? page.githubHref : data.githubBlob + currentStack + '/README.md';
 }
 
 function route({ initial = false } = {}) {
-  const { id: targetId, step, invalid } = parseHash();
+  const { id: targetId, step, invalid, pattern } = parseHash();
   const home = homeFor(targetId);
   const id = home ? null : targetId;
   const stack = home ?? data.pages[id]?.stack ?? 'angular';
@@ -190,7 +202,9 @@ function route({ initial = false } = {}) {
   if (searchBox().contains(document.activeElement)) document.activeElement.blur();
   clearSearch();
   setGithubLink(id);
-  if (invalid || (id && !data.pages[id])) {
+  if (pattern) {
+    controller = mountPatterns(main, data.uiPatterns, pattern);
+  } else if (invalid || (id && !data.pages[id])) {
     document.title = 'Không tìm thấy · SDCoreJS Blueprint';
     main.innerHTML = `<div class="notfound"><h1 id="page-title" tabindex="-1">Không tìm thấy trang</h1><p style="margin-top:8px">Đường dẫn <code>${esc(location.hash)}</code> không khớp trang nào. <a href="#/">Về sơ đồ thư mục</a>.</p></div>`;
   } else if (!id) {
@@ -207,7 +221,7 @@ function route({ initial = false } = {}) {
     window.scrollTo(0, 0);
     controller = page.layout === 'explorer' ? mountExplorer(main, data, page, target) : mountDoc(main, data, page, target);
   }
-  if (!controller) window.scrollTo(0, 0);
+  if (pattern || !controller) window.scrollTo(0, 0);
   // Chuyển trang trong site: đưa focus vào tiêu đề để trình đọc màn hình đọc tên trang mới.
   // Lần mở đầu thì không: trang đã ở đầu, và Chrome sẽ vẽ viền focus lên tiêu đề nếu thao tác gần nhất là phím (Enter ở thanh địa chỉ, F5).
   if (!initial) main.querySelector('#page-title')?.focus({ preventScroll: true });

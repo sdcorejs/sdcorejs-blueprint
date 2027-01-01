@@ -1,6 +1,6 @@
 # Blueprint site
 
-Site HTML tĩnh trình bày lại Markdown trong `angular/`, `react/` và `nestjs/` bằng hình, từng bước và code explorer. **Markdown là nguồn quy tắc**; site không thêm quy tắc mới. Quy tắc đồng bộ nằm trong [AGENTS.md](../AGENTS.md#đồng-bộ-markdown--ui-bắt-buộc).
+Site HTML tĩnh trình bày lại Markdown trong `ui-patterns/`, `angular/`, `react/` và `nestjs/` bằng hình, từng bước và code explorer. **Markdown là nguồn quy tắc**; site không thêm quy tắc mới. Quy tắc đồng bộ nằm trong [AGENTS.md](../AGENTS.md#đồng-bộ-markdown--ui-bắt-buộc).
 
 ## Chạy
 
@@ -46,6 +46,12 @@ Nhóm NestJS dùng `stack` bằng `nestjs`. Xem `#/nest-tree` cho cây thư mụ
 Trong `page-map.json`, khai báo `"stack": "react"` trên cả group và page của React và Next.js. Khi không khai báo, mặc định là Angular. Build tra mẫu bằng cặp framework và đường dẫn nên hai nhóm dùng được cùng tên `src/modules/mdm/features/product/services/product.model.ts`. Trong cùng một nhóm mỗi đường dẫn chỉ có một block `example`. Dùng fence `tsx` cho JSX có kiểu. Chạy `node scripts/outline.mjs react/nextjs/rendering.md` để tra heading và block.
 
 Đọc luồng lập và duyệt đơn qua `#/bp-order`, `#/react-order` và `#/next-sales`. Hướng dẫn kiểm tra tranh chấp và đối chiếu audit nằm ở `#/next-operations`. Site tĩnh chỉ trình bày mẫu. Chạy Playwright trong hai consumer để tương tác với các phiên kiểm thử.
+
+## UI Patterns
+
+Mở `#/ui-patterns/product-list`. Tab này lấy dữ liệu từ `page-map.json → uiPatterns` qua `scripts/lib/ui-patterns.mjs`. Trang mặc định hiển thị bản xem thử, `/rules` mở bảng chuyển đổi và `/implementation/nextjs/shadcn-ui/mobile` mở ví dụ cho một tổ hợp cụ thể. Nút Nguồn Markdown cho xem đúng các file trong bản build.
+
+Xem [quy trình thêm framework hoặc DS](../ui-patterns/README.md#thêm-framework-hoặc-design-system). Mỗi bảng Markdown dùng một dòng cho mỗi mã, phân tách vai trò bằng dấu `+`. Bộ đọc kiểm tra khóa duy nhất, mã liên kết, vai trò, block `example` và dấu đồng bộ của từng file. Các ví dụ có nhãn Minh họa. Kiểm thử site chạy trên mô phỏng cục bộ.
 
 ## Cấu trúc
 

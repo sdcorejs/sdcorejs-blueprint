@@ -16,6 +16,7 @@ function copyRepo() {
   fs.cpSync(path.join(repoDir, 'nestjs'), path.join(root, 'nestjs'), { recursive: true });
   fs.cpSync(path.join(repoDir, 'angular'), path.join(root, 'angular'), { recursive: true });
   fs.cpSync(path.join(repoDir, 'react'), path.join(root, 'react'), { recursive: true });
+  fs.cpSync(path.join(repoDir, 'ui-patterns'), path.join(root, 'ui-patterns'), { recursive: true });
   for (const name of ['angular-foundation', 'angular-consumer', 'react-foundation', 'nextjs-consumer', 'react-spa', 'nestjs-consumer']) {
     fs.mkdirSync(path.join(root, 'validation', name), { recursive: true });
     fs.copyFileSync(path.join(repoDir, 'validation', name, 'package.json'), path.join(root, 'validation', name, 'package.json'));
@@ -235,4 +236,30 @@ test('sơ đồ thư mục: đổi cây thư mục hoặc mục nguồn trong Ma
   assert.equal(status, 1);
   assert.match(output, /✗ site\/content\/map\/angular\.json\n {2}- angular\/project-structure\/README\.md:\d+ \(angular\/project-structure\/README\.md#cấu-trúc-tổng-thể\[0\]\): code mẫu đã đổi/u);
   assert.match(output, /✗ site\/content\/map\/nestjs\.json[\s\S]*nestjs\/identity\.md#nguồn-danh-tính: nội dung Markdown đã đổi/u);
+});
+
+test('UI Patterns chặn mã UX trùng và vai trò không có nguồn, kể cả khi chấp nhận dấu mới', () => {
+  const root = copyRepo();
+  const file = 'ui-patterns/patterns/product-list.md';
+  edit(root, file, '| open | Mở chi tiết', '| record | Mở chi tiết');
+  const result = run(root);
+  assert.equal(result.status, 1);
+  assert.match(result.output, /trùng record/u);
+  edit(root, file, '| record | Mở chi tiết', '| open | Mở chi tiết');
+  edit(root, file, '| record | table | card |', '| record | table | missing-card |');
+  const failed = spawnSync(process.execPath, [script, '--accept'], {
+    encoding: 'utf8',
+    env: { ...process.env, BP_REPO_DIR: root, BP_SITE_DIR: path.join(root, 'site') },
+  });
+  assert.equal(failed.status, 1);
+  assert.match(failed.stderr, /vai trò missing-card/u);
+});
+
+test('UI Patterns phát hiện sửa code minh họa khi chưa rà bảng ánh xạ', () => {
+  const root = copyRepo();
+  const file = 'ui-patterns/examples/product-list/ng-zorro.md';
+  edit(root, file, '<nz-card>', '<nz-card class="test">');
+  const { status, output } = run(root);
+  assert.equal(status, 1);
+  assert.match(output, /ng-zorro\.md: nguồn UI Patterns đã đổi/u);
 });

@@ -1,5 +1,6 @@
 // npm run check:sync — kiểm 10 quy tắc "Đồng bộ Markdown ↔ UI" trong AGENTS.md.
 // npm run sync:accept — sau khi đã rà trang site theo Markdown mới, ghi lại dấu (locks) vào page-map.json.
+import { readPatterns } from './lib/ui-patterns.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { normaliseProse, sectionListItems } from './lib/markdown.mjs';
@@ -70,6 +71,19 @@ for (const file of fs.readdirSync(path.join(contentDir, 'pages'))) {
 
 // Quy tắc 4: mọi file Markdown đều có trang hoặc khai báo hidden kèm lý do.
 const mappedFiles = new Set();
+try {
+  const { locks } = readPatterns(docs, pageMap.uiPatterns);
+  for (const file of Object.keys(locks)) mappedFiles.add(file);
+  const stored = pageMap.uiPatterns.locks ?? {};
+  if (accept) pageMap.uiPatterns.locks = locks;
+  else if (!skipLocks) {
+    for (const file of new Set([...Object.keys(locks), ...Object.keys(stored)])) {
+      if (stored[file] !== locks[file]) fail('ui-patterns', file, 'nguồn UI Patterns đã đổi, rà trang rồi chạy npm run sync:accept (quy tắc 1)');
+    }
+  }
+} catch (error) {
+  fail('ui-patterns', 'page-map.uiPatterns', error.message);
+}
 for (const page of Object.values(pageMap.pages)) for (const ref of page.sources ?? []) mappedFiles.add(splitRef(ref).file);
 for (const hidden of pageMap.hidden ?? []) {
   if (!hidden.reason) fail('page-map', `hidden ${hidden.file}`, 'thiếu lý do');

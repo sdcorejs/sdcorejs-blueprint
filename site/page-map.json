@@ -2326,5 +2326,69 @@
       "stale": true,
       "staleNote": "Ảnh cũ: form mẫu còn dùng p-20."
     }
+  },
+  "uiPatterns": {
+    "home": "ui-patterns/README.md#ui-patterns",
+    "frameworks": {
+      "angular": {
+        "source": "ui-patterns/frameworks/angular.md#angular"
+      },
+      "react": {
+        "source": "ui-patterns/frameworks/react.md#react"
+      },
+      "nextjs": {
+        "source": "ui-patterns/frameworks/nextjs.md#nextjs",
+        "runtime": "react"
+      }
+    },
+    "systems": {
+      "material": {
+        "source": "ui-patterns/design-systems/material.md#material",
+        "libraries": {
+          "angular": "angular-material",
+          "react": "material-ui"
+        }
+      },
+      "ant-design": {
+        "source": "ui-patterns/design-systems/ant-design.md#ant-design",
+        "libraries": {
+          "angular": "ng-zorro",
+          "react": "ant-design-react"
+        }
+      },
+      "shadcn-ui": {
+        "source": "ui-patterns/design-systems/shadcn-ui.md#shadcnui",
+        "libraries": {
+          "react": "shadcnui-react"
+        }
+      }
+    },
+    "patterns": {
+      "product-list": {
+        "source": "ui-patterns/patterns/product-list.md#danh-sách-sản-phẩm",
+        "examples": {
+          "angular-material": "ui-patterns/examples/product-list/angular-material.md#angular-material",
+          "material-ui": "ui-patterns/examples/product-list/material-ui.md#material-ui",
+          "ng-zorro": "ui-patterns/examples/product-list/ng-zorro.md#ng-zorro",
+          "ant-design-react": "ui-patterns/examples/product-list/ant-design-react.md#ant-design-react",
+          "shadcnui-react": "ui-patterns/examples/product-list/shadcn-ui.md#shadcnui-react"
+        }
+      }
+    },
+    "locks": {
+      "ui-patterns/README.md": "sha256-b9576d168d5b7602",
+      "ui-patterns/frameworks/angular.md": "sha256-167b7b591454fc35",
+      "ui-patterns/frameworks/react.md": "sha256-ecbf58d0584d1330",
+      "ui-patterns/frameworks/nextjs.md": "sha256-58ac6550a88547d7",
+      "ui-patterns/design-systems/material.md": "sha256-6b2acf235d6f36d0",
+      "ui-patterns/design-systems/ant-design.md": "sha256-f8cc0199a0b56eaa",
+      "ui-patterns/design-systems/shadcn-ui.md": "sha256-e04cd446a3ca3fda",
+      "ui-patterns/patterns/product-list.md": "sha256-d8a2c9a2b8afe831",
+      "ui-patterns/examples/product-list/angular-material.md": "sha256-f113ff932b3c4c46",
+      "ui-patterns/examples/product-list/material-ui.md": "sha256-e9eab620526460e9",
+      "ui-patterns/examples/product-list/ng-zorro.md": "sha256-f45ff939a9b15085",
+      "ui-patterns/examples/product-list/ant-design-react.md": "sha256-b61c639800da6e2d",
+      "ui-patterns/examples/product-list/shadcn-ui.md": "sha256-cd07bef773cf384b"
+    }
   }
 }
