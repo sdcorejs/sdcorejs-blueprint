@@ -88,6 +88,10 @@ export function openSources(catalog, initial) {
   return dialog;
 }
 
+const bullets = (items) => `<ul>${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+const facts = (items) =>
+  `<dl class="u-facts">${items.map(([name, text]) => `<div><dt>${esc(name)}</dt><dd>${esc(text)}</dd></div>`).join('')}</dl>`;
+
 export function rules(pattern, base, implementationUrl, active) {
   return `<section class="u-rules"><div><h2>Quy tắc chuyển đổi</h2><a class="u-guide" href="${base}">${icon('eye')}Xem thử</a></div>
  <p>${esc(pattern.note)}</p>
@@ -100,7 +104,10 @@ export function rules(pattern, base, implementationUrl, active) {
  <a class="u-btn tinted" href="${base}/try/${row.id}">Thử trên mẫu ${icon('right', 15)}</a></div></details>`,
    )
    .join('')}</div>
- <h3>Trạng thái</h3><ul>${pattern.states.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+ <h3>Chọn giao diện</h3>${bullets(pattern.layouts)}
+ <h3>Trạng thái</h3>${bullets(pattern.states)}
+ <h3>Tham số của màn</h3>${facts(pattern.params.map((item) => [item.label, item.value]))}
+ <h3>Yêu cầu của vai trò</h3>${facts(pattern.needs.map((item) => [item.role, item.text]))}
  <footer><a class="u-guide" href="${implementationUrl}">${icon('code')}Implementation</a>
  ${button('source:' + pattern.file, icon('md') + esc(pattern.file.split('/').pop()))}</footer></section>`;
 }

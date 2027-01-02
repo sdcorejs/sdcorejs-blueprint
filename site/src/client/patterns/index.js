@@ -1,6 +1,6 @@
 import { esc, fold, announce, copyText } from '../util.js';
 import { icon, button } from './ui.js';
-import { fresh, devices, changeField, productAction, prepareTrial, highlightTrial } from './product-list.js';
+import { fresh, devices, changeField, productAction, prepareTrial, highlightTrial, total } from './product-list.js';
 import { selection, implementation } from './implementation.js';
 import { rules, trialInfo, openSources } from './sources.js';
 
@@ -93,7 +93,7 @@ export function mountPatterns(main, catalog, route) {
   const session = trial ? { ...current, state: fresh(), mode: null } : current;
   const { choice, state } = session;
   if (route.choice) Object.assign(choice, route.choice, { showLink: false });
-  if (state.sheet === 'filters') state.sheet = '';
+  if (state.sheet !== 'dirty') state.sheet = '';
   if (trial) prepareTrial(state, row.id);
   const base = '#/ui-patterns/' + id;
   const implUrl = () => `${base}/implementation/${choice.framework}/${choice.system}/${choice.device}`;
@@ -112,7 +112,17 @@ export function mountPatterns(main, catalog, route) {
   const opts = { signal: controller.signal };
   let dialog,
     expanded = '',
-    timer;
+    timer,
+    speech;
+  const query = () => [state.view, state.demo, state.q.trim(), state.status].join('|');
+  let spoken = query();
+  // Two frames show the same total, so a single shared live region reads it once typing settles.
+  function speakTotal() {
+    if (spoken === query()) return;
+    spoken = query();
+    clearTimeout(speech);
+    if (state.view === 'list') speech = setTimeout(() => announce(total(state)), 400);
+  }
 
   function expand(view) {
     expanded = view;
@@ -137,8 +147,10 @@ export function mountPatterns(main, catalog, route) {
     }
     root.querySelector('[data-part=implementation]').href = implUrl();
     if (oldScroll) panel.querySelector('.v-editor pre')?.scrollTo(0, oldScroll);
+    speakTotal();
     if (!target) return;
-    const el = (origin && panel.querySelector('.u-glass.' + origin + ' ' + target)) || panel.querySelector(target);
+    const frame = origin && panel.querySelector('.u-glass.' + origin);
+    const el = frame?.querySelector(target) || panel.querySelector(target) || (frame || panel).querySelector('[data-total]');
     if (!el || el.disabled) return;
     const box = el.closest('.u-scroll');
     if (box) {
@@ -195,7 +207,6 @@ export function mountPatterns(main, catalog, route) {
       render(target, origin);
       return;
     }
-    if (state.sheet === 'filters' && ['mode', 'device', 'expand'].includes(key)) state.sheet = '';
     panel.querySelector('.v-editor pre')?.scrollTo(0, 0);
     render(target);
   }
@@ -210,16 +221,19 @@ export function mountPatterns(main, catalog, route) {
     },
     opts,
   );
-  root.addEventListener(
-    'input',
-    (event) => {
-      const el = event.target;
-      if (changeField(panel, state, el))
-        render(`[data-field="${el.dataset.field}"]`, el.closest('[data-dev]')?.dataset.dev);
-      else if (trial) highlightTrial(panel, row.id);
-    },
-    opts,
-  );
+  function edited(event) {
+    const el = event.target;
+    // Wait for the input method to finish the accented letter before searching.
+    if (event.isComposing && el.dataset.field === 'q') return;
+    if (changeField(panel, state, el))
+      render(`[data-field="${el.dataset.field}"]`, el.closest('[data-dev]')?.dataset.dev);
+    else {
+      speakTotal();
+      if (trial) highlightTrial(panel, row.id);
+    }
+  }
+  root.addEventListener('input', edited, opts);
+  root.addEventListener('compositionend', edited, opts);
   root.addEventListener(
     'keydown',
     (event) => {
@@ -241,6 +255,7 @@ export function mountPatterns(main, catalog, route) {
       dialog?.close();
       expand('');
       clearTimeout(timer);
+      clearTimeout(speech);
       state.note = '';
       controller.abort();
     },

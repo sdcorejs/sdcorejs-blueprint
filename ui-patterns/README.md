@@ -31,6 +31,8 @@ ui-patterns/
 | Cần thay đổi | Sửa ở đâu | Phạm vi |
 | --- | --- | --- |
 | Hành vi khi chuyển desktop sang mobile | [patterns/product-list.md](patterns/product-list.md) | Mô tả một lần ở bảng Quy tắc chuyển đổi. Bảng Vai trò giao diện tham chiếu đúng các mã đó. |
+| Trường, sắp xếp mặc định, tác vụ chính | [Tham số của màn](patterns/product-list.md#tham-số-của-màn) | Phần riêng của một màn. Quy tắc chuyển đổi dùng mức ưu tiên và tham số, không gọi tên trường nghiệp vụ. |
+| Hành vi mà component phải có | [Yêu cầu của vai trò](patterns/product-list.md#yêu-cầu-của-vai-trò) | Đối chiếu khi chọn hoặc tự dựng component. Không phụ thuộc thư viện. |
 | Điều hướng hoặc ranh giới runtime | [Angular](frameworks/angular.md), [React](frameworks/react.md), [Next.js](frameworks/nextjs.md) | Cách ứng dụng cung cấp liên kết cho mọi DS. |
 | Component tương ứng với một vai trò | [Ant Design](design-systems/ant-design.md), [Material](design-systems/material.md), [shadcn/ui](design-systems/shadcn-ui.md) | Mỗi thư viện có một bảng dùng lại trên các pattern. |
 | Đoạn mã phụ thuộc API thư viện | [examples/product-list/](examples/product-list/) | Đặt cạnh nhau hai block desktop và mobile của một thư viện. Dùng marker `example` với đường dẫn duy nhất. |
@@ -48,5 +50,9 @@ Dùng [Angular Core](../angular/ui-patterns.md#list--bố-cục-chuẩn) khi c�
 2. **Design system mới** — Thêm `design-systems/<id>.md` với một mục cho mỗi thư viện. Trong `systems.<id>`, nối từng runtime với heading thư viện tương ứng. Tên gói là liên kết đến tài liệu. Mỗi vai trò dùng một dòng. Có thể thêm vai trò mới khi cần.
 3. **Mã minh họa** — Đặt ví dụ trong `examples/<pattern>/<library>.md`, khai báo `patterns.<pattern>.examples.<library>`. Nếu chưa có ví dụ, site hiển thị trạng thái thiếu mẫu. Giữ toàn bộ quy tắc UX và cách kiểm tra trong pattern gốc.
 4. **Kiểm tra** — Chạy `npm --prefix site run check:sync`, rà thay đổi và chạy `npm --prefix site run sync:accept` để cập nhật dấu nguồn. Chạy lại `npm --prefix site run check` và mở `#/ui-patterns/product-list`. Xem [hướng dẫn site](../site/README.md).
+
+## Thêm pattern
+
+Mỗi pattern có đủ các mục Chọn giao diện, Tham số của màn, Quy tắc chuyển đổi, Trạng thái, Vai trò giao diện và Yêu cầu của vai trò. Bộ đọc báo lỗi khi thiếu mục. Khi có danh sách thứ hai, đối chiếu hai pattern rồi mới tách phần giống nhau thành quy tắc List dùng chung.
 
 Trạng thái hiện tại là đề xuất trên nhánh review. Các bản mô phỏng dùng HTML và CSS trong site. Cần tích hợp và kiểm chứng thư viện thật ở consumer trước khi coi ví dụ là mẫu sản xuất.

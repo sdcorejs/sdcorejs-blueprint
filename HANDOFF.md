@@ -7,10 +7,18 @@ Cập nhật ngày 02/01/2027, Asia/Saigon.
 ### UI Patterns · Danh sách sản phẩm
 
 - Nhánh `dev` bắt đầu từ `main` tại `88269e8` sau PR #35. Mở `#/ui-patterns/product-list` để review hai giao diện độc lập, `/rules` để thử quy tắc và `/implementation/nextjs/shadcn-ui/mobile` để xem ví dụ theo thiết bị. Pages vẫn triển khai từ `main`.
-- **Đồng bộ Markdown ↔ UI**. [Cấu trúc](ui-patterns/README.md) và [sáu quy tắc](ui-patterns/patterns/product-list.md) nằm ngoài các thư mục framework. Mục `uiPatterns` trong `site/page-map.json` nối mã quy tắc với vai trò, thư viện và block ví dụ. Next.js sử dụng lại các block React và cung cấp ItemLink riêng. Bộ đọc dùng chung cho build và check:sync. Trong trang, Nguồn Markdown hiển thị các file tại thời điểm build.
+- **Đồng bộ Markdown ↔ UI**. [Cấu trúc](ui-patterns/README.md) và [tám quy tắc](ui-patterns/patterns/product-list.md) nằm ngoài các thư mục framework. Mục `uiPatterns` trong `site/page-map.json` nối mã quy tắc với vai trò, thư viện và block ví dụ. Next.js sử dụng lại các block React và cung cấp ItemLink riêng. Bộ đọc dùng chung cho build và check:sync. Trong trang, Nguồn Markdown hiển thị các file tại thời điểm build.
 - **Phạm vi**. Trang demo dùng HTML và dữ liệu trong bộ nhớ. Các đoạn Angular và TSX chỉ minh họa, chưa chạy với thư viện thật. Không đổi hợp đồng Product, các consumer hay quy ước của Core. Đề xuất cấu hình góc nút được theo dõi riêng ở [sdcorejs-angular#252](https://github.com/sdcorejs/sdcorejs-angular/issues/252).
 - **Kiểm tra**. Đã chạy check:sync, build, 29 unit test, kiểm tra cú pháp 12 block và mở 16 tổ hợp triển khai trên Chromium. Đã thử thêm host và design system bằng dữ liệu kiểm thử, giữ nguyên bộ quy tắc. Sáu ca Playwright mới đạt trên desktop và mobile. Bộ cũ đạt 153 ca lần đầu, 10 ca bỏ qua theo cấu hình. Ba ca Explorer hết giờ khi chạy song song (bàn phím, tràn ngang 960 px và 390 px) đều đạt khi chạy lại với một worker và cùng giới hạn thời gian.
-- **Còn mở**. Chờ review UX, nhất là ưu tiên thông tin, cách mở bộ lọc, vùng thao tác trên mobile và khả năng tra cứu từ quy tắc tới component. Chưa chốt cách chọn giao diện ở runtime.
+- **Còn mở**. Chờ review UX, nhất là ưu tiên thông tin, cách mở bộ lọc, vùng thao tác trên mobile và khả năng tra cứu từ quy tắc tới component.
+
+#### Rà quy tắc Desktop → Mobile · nhánh `feat/ui-patterns-product-list-mobile`
+
+- Tách từ `dev` tại `3285746`. Kết quả review bản đầu: số trên nút Bộ lọc tính cả sắp xếp và không về 0 sau khi xóa lọc, Áp dụng khi không đổi gì vẫn về trang 1, đổi giao diện làm mất lựa chọn chưa áp dụng, focus rơi về `body` khi bản ghi rời danh sách, chưa có quy tắc cho thao tác trên bản ghi và cách chọn giao diện.
+- **Quy tắc**. Thêm `summary` (Tiêu chí đang dùng) và `action` (Thao tác trên bản ghi). Sửa sáu quy tắc cũ theo MUST, SHOULD, MAY. Thêm các mục Chọn giao diện, Tham số của màn và Yêu cầu của vai trò. Trên mobile, Tạo mới chuyển từ đáy lên header. Đặt ở đáy là lựa chọn khi tạo mới là tác vụ chính của màn.
+- **Đồng bộ Markdown ↔ UI**. `ui-patterns/patterns/product-list.md`, `ui-patterns/README.md`, vai trò `checkbox` trong ba file design system và danh sách `ul/li` trong hai ví dụ Angular khớp với tab Xem thử, Quy tắc và Implementation. Bộ đọc báo lỗi khi pattern thiếu một trong các mục mới. Đã rà rồi cập nhật `site/page-map.json`. `angular/ui-patterns.md` và các trang Blueprint khác không đổi vì hợp đồng Core không đổi.
+- **Kiểm tra**. Windows x64, Chromium. Đạt check:sync, build, 31 unit test, 16 ca Playwright của UI Patterns và 156 ca của bộ site cũ, 10 ca bỏ qua theo cấu hình. Ca mới gồm khung 320 px không tràn ngang, vùng chạm từ 44 px và chờ bộ gõ ghép dấu bằng sự kiện giả lập. Chưa thử trên máy thật, bàn phím tiếng Việt thật, trình đọc màn hình hoặc thư viện thật.
+- **Còn mở**. Mẫu không mô phỏng Back của hệ thống và chưa có trường ưu tiên 2. Ngưỡng bề rộng do từng ứng dụng đo. Danh sách Core Angular vẫn theo hướng dẫn cuộn ngang trong bảng. Cần đối chiếu khả năng hiển thị thẻ của Core ở phiên bản đang khóa trước khi áp quy tắc này cho consumer.
 
 ## Nhật ký — 29/12/2026
 

@@ -5,6 +5,7 @@ import { parseMarkdown } from '../lib/markdown.mjs';
 import { readPatterns } from '../lib/ui-patterns.mjs';
 import { patternRoute, patternSearch } from '../../src/client/patterns/index.js';
 import { selection } from '../../src/client/patterns/implementation.js';
+import { fresh, productAction, results } from '../../src/client/patterns/product-list.js';
 
 const docs = loadDocs();
 const registry = loadSite().pageMap.uiPatterns;
@@ -83,4 +84,41 @@ test('Thêm host dùng React và DS mới chỉ bằng Markdown và khai báo, k
   assert.equal(choose(extended).lib.roles.card, 'DemoCard');
   assert.equal(choose(extended).snippet.code, 'export const Mobile = 1');
   assert.ok(patternSearch(extended).some((hit) => hit.id.endsWith('/portal/test/mobile')));
+});
+
+test('Pattern đủ cách chọn giao diện, tham số và yêu cầu vai trò, thiếu mục nào đều báo lỗi', () => {
+  const pattern = catalog.patterns[list];
+  assert.deepEqual(
+    pattern.rows.map((row) => row.id),
+    ['record', 'open', 'filter', 'summary', 'sort', 'create', 'action', 'page'],
+  );
+  assert.ok(pattern.layouts.length && pattern.params.length);
+  assert.ok(pattern.needs.some((need) => need.role === 'sheet'));
+  const file = 'ui-patterns/patterns/product-list.md';
+  const broken = (from, to) => {
+    const text = docs.get(file).text;
+    assert.ok(text.includes(from));
+    const copy = new Map(docs).set(file, parseMarkdown(text.replace(from, to), file));
+    return () => readPatterns(copy, registry);
+  };
+  assert.throws(broken('## Chọn giao diện', '## Khác'), /cách chọn giao diện/u);
+  assert.throws(broken('## Tham số của màn', '## Khác'));
+  assert.throws(broken('| sheet | MUST', '| drawer | MUST'), /vai trò chưa dùng drawer/u);
+});
+
+test('Đổi tiêu chí thật mới về trang đầu, sắp xếp có khóa phụ và xóa lọc giữ thứ tự', () => {
+  const state = fresh();
+  productAction(state, 'sortby', 'status-asc');
+  const order = results(state);
+  for (const [i, item] of order.slice(1).entries())
+    if (order[i].status === item.status) assert.ok(order[i].id < item.id);
+  productAction(state, 'next');
+  productAction(state, 'filters');
+  productAction(state, 'apply');
+  assert.equal(state.page, 1);
+  state.temp.status = 'inactive';
+  productAction(state, 'apply');
+  assert.equal(state.page, 0);
+  productAction(state, 'clear');
+  assert.deepEqual([state.status, state.sort, state.desc], ['all', 'status', false]);
 });

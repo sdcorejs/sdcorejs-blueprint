@@ -102,9 +102,12 @@ export function readPatterns(docs, registry, highlight = null) {
     const rules = table(doc, 'quy-tắc-chuyển-đổi', 'Mã|Thành phần|Desktop|Mobile|Điều cần giữ|Cách kiểm tra');
     const slots = table(doc, 'vai-trò-giao-diện', 'Mã|Desktop|Mobile');
     const states = sectionListItems(doc, 'trạng-thái');
+    const layouts = sectionListItems(doc, 'chọn-giao-diện');
+    const params = table(doc, 'tham-số-của-màn', 'Mã|Tham số|Giá trị').map(([id, label, value]) => ({ id, label, value }));
+    const needs = table(doc, 'yêu-cầu-của-vai-trò', 'Mã|Yêu cầu').map(([role, text]) => ({ role, text }));
     check(
-      states?.length && slots.length === rules.length,
-      ref + ' thiếu trạng thái hoặc sai số dòng Vai trò giao diện',
+      states?.length && layouts?.length && slots.length === rules.length,
+      ref + ' thiếu trạng thái, cách chọn giao diện hoặc sai số dòng Vai trò giao diện',
     );
     const rows = rules.map(([id, label, desktop, mobile, invariant, trial]) => {
       const slot = slots.find((row) => row[0] === id);
@@ -142,7 +145,12 @@ export function readPatterns(docs, registry, highlight = null) {
             );
           }
       }
-    return { ...info, rows, states, samples };
+    for (const { role } of needs)
+      check(
+        rows.some((row) => row.roles.flat().includes(role)),
+        ref + ' yêu cầu cho vai trò chưa dùng ' + role,
+      );
+    return { ...info, rows, states, layouts, params, needs, samples };
   });
   const locks = Object.fromEntries(Object.entries(sources).map(([file, text]) => [file, hash(text)]));
   return { catalog: { home, frameworks, systems, patterns, sources }, locks };
