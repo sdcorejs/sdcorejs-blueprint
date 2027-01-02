@@ -595,7 +595,7 @@
       "illustrative": [],
       "locks": {
         "block:angular/project-structure/services.md#delete-approve-và-reject-cho-một-hoặc-nhiều-bản-ghi[0]": "sha256-74552496aac23bfd",
-        "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[1]": "sha256-c73a4ee87516cd37",
+        "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[1]": "sha256-47ccbb312e42ad9b",
         "example:src/modules/mdm/features/product/services/product.model.ts": "sha256-73aa9cdefc3b3a4e",
         "example:src/modules/mdm/features/product/services/product.service.ts": "sha256-0037b6daa5dc0862",
         "example:src/modules/mdm/services/asset.service.ts": "sha256-96780d47407e4adc",
@@ -870,7 +870,9 @@
       "title": "List",
       "layout": "doc",
       "sources": [
-        "angular/ui-patterns.md#list--bố-cục-chuẩn"
+        "angular/ui-patterns.md#list--bố-cục-chuẩn",
+        "angular/ui-patterns.md#thẻ-sản-phẩm-trên-mobile",
+        "angular/ui-patterns.md#giữ-ngữ-cảnh-khi-đổi-giao-diện"
       ],
       "checklist": null,
       "files": {
@@ -904,16 +906,18 @@
       "illustrative": [],
       "locks": {
         "block:angular/ui-patterns.md#header-có-nhiều-action-và-menu[0]": "sha256-d1aa884b1429c680",
-        "block:angular/ui-patterns.md#list--bố-cục-chuẩn[0]": "sha256-92b45261404bff82",
-        "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[1]": "sha256-c73a4ee87516cd37",
-        "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[2]": "sha256-fc39d9b86de564af",
-        "section:angular/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll": "sha256-5f41580a8d6a764b",
-        "section:angular/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo": "sha256-c2e33ea2e2c69133",
+        "block:angular/ui-patterns.md#list--bố-cục-chuẩn[0]": "sha256-607b495d9c4b5049",
+        "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[1]": "sha256-47ccbb312e42ad9b",
+        "block:angular/ui-patterns.md#list-đơn-giản--ts-và-html[2]": "sha256-9db2c9dadb388417",
+        "section:angular/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll": "sha256-be32a0ae8d8723a2",
+        "section:angular/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo": "sha256-8153ea21af3282b6",
         "section:angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail": "sha256-826a67706359894e",
+        "section:angular/ui-patterns.md#giữ-ngữ-cảnh-khi-đổi-giao-diện": "sha256-657d25d2a10259df",
         "section:angular/ui-patterns.md#header-có-nhiều-action-và-menu": "sha256-abae126d8f5e7677",
-        "section:angular/ui-patterns.md#list--bố-cục-chuẩn": "sha256-55aaf34d17ff680c",
-        "section:angular/ui-patterns.md#list-đơn-giản--ts-và-html": "sha256-e7ad4186a272da83",
-        "section:angular/ui-patterns.md#search-và-filter": "sha256-c0b065abf5a778ea"
+        "section:angular/ui-patterns.md#list--bố-cục-chuẩn": "sha256-b07b367cf7244bc1",
+        "section:angular/ui-patterns.md#list-đơn-giản--ts-và-html": "sha256-202f9609f12b7fe0",
+        "section:angular/ui-patterns.md#search-và-filter": "sha256-4e54d9a1c073225b",
+        "section:angular/ui-patterns.md#thẻ-sản-phẩm-trên-mobile": "sha256-3a341b0c4a72f291"
       }
     },
     "bp-detail": {

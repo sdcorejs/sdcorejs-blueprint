@@ -1,11 +1,11 @@
 {
-  "desc": "sd-page → div.h-full.p-8 → sd-table; search/filter của Core; mã ở cột đầu mở detail.",
-  "minutes": 8,
+  "desc": "Hiển thị sản phẩm bằng bảng hoặc thẻ trong cùng một `sd-table`. Giữ truy vấn và quyền mở chi tiết khi đổi giao diện.",
+  "minutes": 10,
   "movedFrom": null,
   "tldr": [
-    "Không `overflow-hidden`, `host.class` hay SCSS riêng theo mặc định",
-    "Mã/tên ở cột dữ liệu đầu là hyperlink tới detail",
-    "Tabs sát header, padding chỉ ở body"
+    "Đo vùng danh sách trước khi chọn bảng hoặc thẻ",
+    "Mở cùng một sản phẩm từ cột mã hoặc nội dung thẻ",
+    "Khi quay lại, khôi phục truy vấn, vị trí cuộn và focus theo ID"
   ],
   "hero": {
     "type": "shot",
@@ -24,7 +24,7 @@
     {
       "title": "Thứ tự các vùng",
       "ref": "angular/ui-patterns.md#list--bố-cục-chuẩn",
-      "text": "Page header → tabs nếu có → score card nếu có → external filter khi cần → quick search → table với inline filter theo column. Bố cục logic không đòi hỏi mỗi vùng là một component/file riêng; external filter, quick search, inline filter và pagination ưu tiên dùng ngay trong `sd-table`.",
+      "text": "Sau header, tabs và score card nếu có, dùng một `sd-table` cho cả hai giao diện. Giữ ô tìm nhanh. Bộ lọc nằm ở cột khi hiển thị bảng và mở từ đáy khi hiển thị thẻ.",
       "file": "list-layout",
       "lines": [2, 3, 4, 6],
       "focus": [0, 1, 2],
@@ -49,12 +49,12 @@
     {
       "title": "Chiều cao và scroll",
       "ref": "angular/ui-patterns.md#chiều-cao-và-quyền-sở-hữu-scroll",
-      "text": "List đơn giản dùng cấu trúc `sd-page` → `div.h-full.p-8` → `sd-table` như CRM. Truyền ràng buộc qua chuỗi route host → sd-page content → tab group/active panel nếu có → list body → sd-table; vùng co giãn cần `min-height: 0`, `min-width: 0`. Chỉ viewport dữ liệu của table cuộn.",
+      "text": "List đơn giản dùng cấu trúc `sd-page` → `div.h-full.p-8` → `sd-table` như CRM. Truyền ràng buộc từ route host qua sd-page content, tab group và list body tới sd-table. Vùng co giãn cần `min-height: 0`, `min-width: 0`. Khi dùng bảng, chỉ vùng dữ liệu cuộn.",
       "file": "list-html",
-      "lines": [1, 11, 12, 22, 23, 24],
+      "lines": [1, 11, 12, 40, 41, 42],
       "focus": [],
       "must": { "quote": "Application phải cấp chiều cao khả dụng xác định cho vùng route." },
-      "result": "Header, filter và pagination đứng yên; dữ liệu dài cuộn trong table.",
+      "result": "Bảng cuộn trong vùng dữ liệu. Với thẻ, người dùng vẫn cuộn tới bản ghi cuối và phân trang khi thanh thao tác đang mở.",
       "callouts": [
         {
           "kind": "warn",
@@ -98,9 +98,9 @@
     {
       "title": "Search và filter",
       "ref": "angular/ui-patterns.md#search-và-filter",
-      "text": "Kết hợp quick search và bộ lọc cột. Tách truy vấn theo từng mount. Khi quay lại, khôi phục trang, sắp xếp, bộ lọc và đưa focus về dòng đã chọn nếu còn.",
+      "text": "Kết hợp tìm nhanh và bộ lọc cột. Giữ truy vấn riêng cho từng mount. Khi quay lại, khôi phục trang, cỡ trang, thứ tự, bộ lọc và vị trí cuộn. Đưa focus về liên kết theo ID hoặc tổng kết quả nếu bản ghi đã rời trang.",
       "file": "list-ts",
-      "lines": [31, 32, 33, 34, 35],
+      "lines": [38, 39, 40, 41, 42, 43],
       "focus": [1, 2],
       "result": "Filter, sort và trang gửi đúng request.",
       "callouts": [
@@ -122,6 +122,11 @@
         {
           "kind": "info",
           "text": "Với Core {core}, khai báo tìm nhanh ở `filter.search`. Thêm bộ lọc bổ sung vào `filter.search.filters` khi cần."
+        },
+        {
+          "kind": "info",
+          "text": "Mẫu dùng cột `values` để hiện nhãn trạng thái. Bộ lọc chính xác của cột này được tắt vì API Product mẫu chỉ nhận `CONTAIN`. Tìm chuỗi `active` cũng khớp `inactive`.",
+          "ref": "angular/ui-patterns.md#đối-chiếu-core-và-mẫu-tham-khảo"
         }
       ]
     },
@@ -130,7 +135,8 @@
       "ref": "angular/ui-patterns.md#giới-hạn-commandaction-trên-list-và-detail",
       "text": "List không có tác vụ Edit/Cập nhật hoặc Detail/Chi tiết. Mở detail bằng hyperlink ngay trên giá trị mã/tên ở cột dữ liệu đầu tiên (không tính checkbox/STT). Khi thiếu quyền detail, mã/tên vẫn hiển thị dạng text.",
       "file": "list-html",
-      "lines": [13, 14, 15, 16, 17, 18, 19, 20],
+      "range": [13, 21],
+      "lines": [13, 15, 16, 18, 19],
       "focus": [3],
       "result": "Mở detail từ dữ liệu, không cần nút riêng.",
       "callouts": [
@@ -150,6 +156,58 @@
           "ref": "angular/ui-patterns.md#list-đơn-giản--ts-và-html"
         }
       ]
+    },
+    {
+      "title": "Thẻ sản phẩm trên mobile",
+      "ref": "angular/ui-patterns.md#thẻ-sản-phẩm-trên-mobile",
+      "text": "Xem [quy tắc chuyển đổi của Danh sách sản phẩm](../ui-patterns/patterns/product-list.md#quy-tắc-chuyển-đổi). Nếu cần cuộn ngang để phân biệt hai sản phẩm, ưu tiên thẻ. Với màn so sánh số liệu, có thể giữ bảng rút gọn và đặt `minWidth` cho cột cần thiết.",
+      "file": "list-html",
+      "range": [23, 39],
+      "lines": [23, 25, 26, 27, 31, 33, 36],
+      "focus": [],
+      "callouts": [
+        {
+          "kind": "tip",
+          "text": "Truyền `tableOption` vào `sdTableRowMobileDef` để Angular kiểm tra kiểu của `item`. Core đặt ô chọn và nút thao tác ngoài nội dung thẻ."
+        },
+        {
+          "kind": "info",
+          "text": "Core {core} xét directive trước `mobile.template`, sau cùng mới xét `mobile.autoTemplate` trong cấu hình chung. Thẻ tự sinh không kế thừa link cột mã. Đuôi mã dài có thể bị cắt nếu dùng `subtitle`."
+        },
+        {
+          "kind": "info",
+          "text": "Core {core} dựa vào viewport dưới 768 px. Danh sách rộng 374 px trong cửa sổ 1280 px vẫn hiện bảng. Với drawer hẹp, đo vùng chứa và chỉ dựng một giao diện tại một thời điểm."
+        }
+      ],
+      "result": "Người có quyền mở đúng một liên kết trên thẻ. Người thiếu quyền đọc được cùng tên, mã và trạng thái dưới dạng văn bản."
+    },
+    {
+      "title": "Giữ ngữ cảnh khi đổi giao diện",
+      "ref": "angular/ui-patterns.md#giữ-ngữ-cảnh-khi-đổi-giao-diện",
+      "text": "Dùng chung truy vấn đã áp dụng, cỡ trang và thứ tự. Ứng dụng giữ riêng bản nháp vì Core {core} đóng bảng lọc khi chuyển chế độ. Thử tìm khi đang gõ dấu, khi phản hồi cũ về muộn và khi tìm không dấu với API thật.",
+      "file": "list-ts",
+      "range": [34, 45],
+      "lines": [36, 37, 38, 39],
+      "focus": [],
+      "callouts": [
+        {
+          "kind": "tip",
+          "text": "Thử ở trang 2 với tổng đã biết. Chỉ về đầu khi đổi tiêu chí hoặc thứ tự. Core có thể về đầu khi Áp dụng dù không đổi và giữ trang khi đổi sort. Đối chiếu `pageNumber` trong request."
+        },
+        {
+          "kind": "info",
+          "text": "Ứng dụng khởi tạo Mã A→Z khi chưa có truy vấn đã lưu. API Product dùng thêm `p.id ASC` để giữ thứ tự ổn định. Khi chuyển trang, thử focus bản ghi đầu, lùi trang nếu vượt giới hạn và giữ dữ liệu cũ khi lỗi."
+        },
+        {
+          "kind": "info",
+          "text": "Dùng `total()` để hiển thị và thông báo tổng đã biết cho trình đọc màn hình. Chip mở bảng sửa giá trị. Kiểm tra khả năng bỏ từng bộ lọc bằng một chạm mà vẫn giữ từ khóa và thứ tự."
+        },
+        {
+          "kind": "info",
+          "text": "Với `rowKey` và `selector.preserveSelection: true`, Core giữ lựa chọn cả khi đổi bộ lọc. Ứng dụng gọi `onClearSelection()` khi phạm vi kết quả thực sự đổi. Giữ cùng quyền, điều kiện và xác nhận trên hai giao diện."
+        }
+      ],
+      "result": "Đối chiếu ID đã chọn và truy vấn sau mỗi lần đổi giao diện. Ví dụ chỉ minh họa cách hiển thị và mở sản phẩm."
     }
   ],
   "do": {

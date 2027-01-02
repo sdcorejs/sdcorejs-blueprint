@@ -112,6 +112,30 @@ for (const id of data.order) {
   });
 }
 
+test('Angular List liên kết ví dụ thẻ với quy tắc dùng chung', async ({ page }) => {
+  await page.goto('#/bp-list/buoc-6');
+  await expect(page.locator('#buoc-5 .code-lines')).toContainText('sdTableCellDef="code"');
+  const card = page.locator('#buoc-6');
+  const code = card.locator('.code-lines');
+  await expect(code).toContainText('[sdTableRowMobileDef]="tableOption"');
+  await expect(code).toContainText('MDM_PRODUCT_C_DETAIL');
+  await expect(code).toContainText('[routerLink]="[product.id]"');
+  await expect(code).toContainText('@if (!canOpenDetail)');
+  const rules = card.getByRole('link', { name: /quy tắc chuyển đổi/iu });
+  await expect(rules).toHaveAttribute('href', '#/ui-patterns/product-list/rules');
+  await rules.click();
+  await expect(page.locator('.u-matrix [data-rule="record"]')).toBeVisible();
+  await expect(page.locator('.u-matrix [data-rule="open"]')).toBeVisible();
+});
+
+test('Angular Services đánh dấu đúng callback của ví dụ List', async ({ page }) => {
+  await page.goto('#/bp-services/buoc-3');
+  await expect(page.locator('.hl .tok')).toHaveText([
+    "import { firstValueFrom } from 'rxjs';",
+    'items: (_, req) => firstValueFrom(this.#productService.list(req)),',
+  ]);
+});
+
 /** Vị trí tiêu đề trang so với header sticky và khung Explorer. */
 async function titleLayout(page) {
   return page.evaluate(() => {

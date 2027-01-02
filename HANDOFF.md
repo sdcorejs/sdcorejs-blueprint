@@ -4,6 +4,15 @@ Cập nhật ngày 02/01/2027, Asia/Saigon.
 
 ## Trạng thái hiện tại — 02/01/2027
 
+### Angular · Áp dụng Danh sách sản phẩm cho `sd-table`
+
+- Nhánh `docs/angular-product-list-mobile` tách từ `dev` tại `3285746`. Nên đọc cùng [PR #37](https://github.com/sdcorejs/sdcorejs-blueprint/pull/37) và đưa #37 vào trước để liên kết mở đủ tám quy tắc. Trên `3285746`, cùng liên kết mở sáu quy tắc.
+- **Đồng bộ Markdown ↔ UI**. [Hướng dẫn Angular](angular/ui-patterns.md#thẻ-sản-phẩm-trên-mobile) và `#/bp-list/buoc-6` minh họa cột mã và thẻ riêng trong một bảng. Bước 7 ghi rõ việc ứng dụng phải xử lý với Core 22.3.15. `#/bp-services/buoc-3` dùng lại callback từ cùng block TypeScript. Build lấy đường dẫn đến quy tắc từ `uiPatterns` trong `site/page-map.json`.
+- **Phạm vi**. Mẫu tắt bộ lọc chính xác của cột trạng thái vì API Product chỉ nhận `CONTAIN` và `active` khớp cả `inactive`. Không đổi API, consumer, mockup hoặc quy tắc chung. Mẫu chưa triển khai toàn bộ luồng khôi phục ngữ cảnh, chọn nhiều và xử lý lỗi.
+- **Theo dõi ở Core**. [#262](https://github.com/sdcorejs/sdcorejs-angular/issues/262) về vùng chứa và bản nháp, [#263](https://github.com/sdcorejs/sdcorejs-angular/issues/263) về trang, sắp xếp và lỗi tải, [#264](https://github.com/sdcorejs/sdcorejs-angular/issues/264) về chip, tổng kết quả và focus, [#265](https://github.com/sdcorejs/sdcorejs-angular/issues/265) về phạm vi chọn nhiều.
+- **Kiểm tra Angular**. Foundation đạt. Trích TS và HTML từ Markdown để biên dịch AOT trong bản sao consumer dùng Core 22.3.15 và API giả lập. Trên Chromium ở 1280, 390 và 320 px, đã kiểm tra cùng đích liên kết, quyền xem và tạo độc lập, hai mã dài 64 ký tự khác đuôi, trạng thái bằng chữ và giữ truy vấn khi đổi giao diện. Chưa thử trên máy thật, với bộ gõ tiếng Việt thật, trình đọc màn hình hoặc API thật.
+- **Kiểm tra site**. Node 24.22.3, rà List và Services trước khi chấp nhận dấu đồng bộ. Trên nhánh riêng, `check:sync`, 29 unit test và build đạt. Bản sao ghép tạm với #37 tại `c7aa32d` đạt `check:sync`, 31 unit test, build và 24 ca Playwright liên quan đến hai trang Angular và UI Patterns. Xem kết quả Playwright toàn site trong mô tả PR của nhánh.
+
 ### UI Patterns · Danh sách sản phẩm
 
 - Nhánh `dev` bắt đầu từ `main` tại `88269e8` sau PR #35. Mở `#/ui-patterns/product-list` để review hai giao diện độc lập, `/rules` để thử quy tắc và `/implementation/nextjs/shadcn-ui/mobile` để xem ví dụ theo thiết bị. Pages vẫn triển khai từ `main`.
