@@ -10,6 +10,7 @@
 | card | Card |
 | input | Input |
 | select | Select |
+| checkbox | Checkbox |
 | sheet | Sheet (bottom) |
 | button | Button |
 | pagination | Pagination |

@@ -28,12 +28,16 @@ Host cấp columns gồm code, name, statusText và nhãn trong labels. Host c�
 
 <!-- example: examples/product-list/angular-material/mobile.html -->
 ~~~html
-@for (item of items; track item.id) {
-  <a [routerLink]="['/products', item.id]" class="product-link">
-    <mat-card>
-      <strong>{{ item.name }}</strong>
-      <div>{{ item.code }} · {{ item.statusText }}</div>
-    </mat-card>
-  </a>
-}
+<ul>
+  @for (item of items; track item.id) {
+    <li>
+      <a [routerLink]="['/products', item.id]" class="product-link">
+        <mat-card>
+          <strong>{{ item.name }}</strong>
+          <div>{{ item.code }} · {{ item.statusText }}</div>
+        </mat-card>
+      </a>
+    </li>
+  }
+</ul>
 ~~~

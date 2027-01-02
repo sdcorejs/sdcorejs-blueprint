@@ -2376,17 +2376,17 @@
       }
     },
     "locks": {
-      "ui-patterns/README.md": "sha256-b9576d168d5b7602",
+      "ui-patterns/README.md": "sha256-69f00846dc179550",
       "ui-patterns/frameworks/angular.md": "sha256-167b7b591454fc35",
       "ui-patterns/frameworks/react.md": "sha256-ecbf58d0584d1330",
       "ui-patterns/frameworks/nextjs.md": "sha256-58ac6550a88547d7",
-      "ui-patterns/design-systems/material.md": "sha256-6b2acf235d6f36d0",
-      "ui-patterns/design-systems/ant-design.md": "sha256-f8cc0199a0b56eaa",
-      "ui-patterns/design-systems/shadcn-ui.md": "sha256-e04cd446a3ca3fda",
-      "ui-patterns/patterns/product-list.md": "sha256-d8a2c9a2b8afe831",
-      "ui-patterns/examples/product-list/angular-material.md": "sha256-f113ff932b3c4c46",
+      "ui-patterns/design-systems/material.md": "sha256-192cd7b50006d5e9",
+      "ui-patterns/design-systems/ant-design.md": "sha256-821a051babec4edc",
+      "ui-patterns/design-systems/shadcn-ui.md": "sha256-a0efe8b0a5877419",
+      "ui-patterns/patterns/product-list.md": "sha256-21fa57c3d9fc896e",
+      "ui-patterns/examples/product-list/angular-material.md": "sha256-5b224b1de170af3b",
       "ui-patterns/examples/product-list/material-ui.md": "sha256-e9eab620526460e9",
-      "ui-patterns/examples/product-list/ng-zorro.md": "sha256-f45ff939a9b15085",
+      "ui-patterns/examples/product-list/ng-zorro.md": "sha256-6c2e08eeb6a7d38a",
       "ui-patterns/examples/product-list/ant-design-react.md": "sha256-b61c639800da6e2d",
       "ui-patterns/examples/product-list/shadcn-ui.md": "sha256-cd07bef773cf384b"
     }

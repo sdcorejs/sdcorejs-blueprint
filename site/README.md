@@ -49,7 +49,7 @@ Trong `page-map.json`, khai báo `"stack": "react"` trên cả group và page c�
 
 ## UI Patterns
 
-Mở `#/ui-patterns/product-list`. Tab này lấy dữ liệu từ `page-map.json → uiPatterns` qua `scripts/lib/ui-patterns.mjs`. Trang mặc định hiển thị bản xem thử, `/rules` mở bảng chuyển đổi và `/implementation/nextjs/shadcn-ui/mobile` mở ví dụ cho một tổ hợp cụ thể. Nút Nguồn Markdown cho xem đúng các file trong bản build.
+Mở `#/ui-patterns/product-list`. Tab này lấy dữ liệu từ `page-map.json → uiPatterns` qua `scripts/lib/ui-patterns.mjs`. Trang mặc định hiển thị bản xem thử, `/rules` mở bảng chuyển đổi cùng cách chọn giao diện, trạng thái, tham số của màn, yêu cầu của vai trò và `/implementation/nextjs/shadcn-ui/mobile` mở ví dụ cho một tổ hợp cụ thể. Nút Nguồn Markdown cho xem đúng các file trong bản build.
 
 Xem [quy trình thêm framework hoặc DS](../ui-patterns/README.md#thêm-framework-hoặc-design-system). Mỗi bảng Markdown dùng một dòng cho mỗi mã, phân tách vai trò bằng dấu `+`. Bộ đọc kiểm tra khóa duy nhất, mã liên kết, vai trò, block `example` và dấu đồng bộ của từng file. Các ví dụ có nhãn Minh họa. Kiểm thử site chạy trên mô phỏng cục bộ.
 

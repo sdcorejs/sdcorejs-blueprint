@@ -32,6 +32,9 @@ const vectors = {
   audio:
     '<path d="M3 16v-4a9 9 0 1 1 18 0v5"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/>',
   camera: '<path d="M3 7h18v13H3zm5 0 2-4h4l2 4"/><circle cx="12" cy="13.5" r="4"/>',
+  more: '<path d="M5 12h.1M12 12h.1M19 12h.1" stroke-width="3"/>',
+  pause: '<circle cx="12" cy="12" r="9"/><path d="M10 9v6m4-6v6"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5Z"/>',
   save: '<path d="M3 3h14l4 4v14H3zM7 3v6h9V3M7 21v-8h10v8"/>',
 };
 const icon = (name, size = 17) =>

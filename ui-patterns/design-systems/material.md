@@ -10,6 +10,7 @@
 | card | mat-card |
 | input | matInput |
 | select | mat-select |
+| checkbox | mat-checkbox |
 | sheet | MatBottomSheet |
 | button | mat-flat-button |
 | pagination | mat-paginator |
@@ -24,6 +25,7 @@
 | card | Card |
 | input | TextField |
 | select | Select |
+| checkbox | Checkbox |
 | sheet | Drawer (bottom) |
 | button | Button |
 | pagination | TablePagination |

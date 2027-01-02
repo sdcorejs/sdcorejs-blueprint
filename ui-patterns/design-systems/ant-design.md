@@ -10,6 +10,7 @@
 | card | nz-card |
 | input | nz-input |
 | select | nz-select |
+| checkbox | nz-checkbox |
 | sheet | nz-drawer (bottom) |
 | button | nz-button |
 | pagination | nz-pagination |
@@ -24,6 +25,7 @@
 | card | Card |
 | input | Input |
 | select | Select |
+| checkbox | Checkbox |
 | sheet | Drawer (bottom) |
 | button | Button |
 | pagination | Pagination |

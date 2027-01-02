@@ -27,12 +27,16 @@ Host cấp items và RouterLink. Mảng items là dữ liệu của trang hiện
 
 <!-- example: examples/product-list/ng-zorro/mobile.html -->
 ~~~html
-@for (item of items; track item.id) {
-  <a [routerLink]="['/products', item.id]" class="product-link">
-    <nz-card>
-      <strong>{{ item.name }}</strong>
-      <div>{{ item.code }} · {{ item.statusText }}</div>
-    </nz-card>
-  </a>
-}
+<ul>
+  @for (item of items; track item.id) {
+    <li>
+      <a [routerLink]="['/products', item.id]" class="product-link">
+        <nz-card>
+          <strong>{{ item.name }}</strong>
+          <div>{{ item.code }} · {{ item.statusText }}</div>
+        </nz-card>
+      </a>
+    </li>
+  }
+</ul>
 ~~~
