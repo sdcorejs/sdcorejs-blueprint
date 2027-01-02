@@ -118,8 +118,8 @@
       "text": "Với `sd-table` server, callback `items` đã nhận `PagingReq<T>` ở tham số thứ hai. Truyền nguyên request đó vào service; Core đổi quick search, filter và sort thành `PagingReq`.",
       "file": "p-list",
       "lines": [
-        3,
-        31
+        5,
+        38
       ],
       "focus": [
         0,

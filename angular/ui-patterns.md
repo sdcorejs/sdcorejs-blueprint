@@ -90,7 +90,7 @@ Command handler nhận một dòng; selector action nhận các dòng đã chọ
 
 ## List — bố cục chuẩn
 
-Thứ tự các vùng: page header → tabs nếu có → score card nếu có → external filter khi cần → quick search → table với inline filter theo column. Ưu tiên quick search kết hợp inline filter; external filter dành cho điều kiện cần hiển thị riêng theo nghiệp vụ.
+Sau header, tabs và score card (nếu có), đặt vùng tìm kiếm và danh sách trong một `sd-table`. Dùng bộ lọc theo cột khi hiển thị bảng và bảng lọc từ đáy khi hiển thị thẻ. External filter dành cho điều kiện cần hiển thị riêng theo nghiệp vụ.
 
 | Vùng | Quy ước |
 | --- | --- |
@@ -99,7 +99,7 @@ Thứ tự các vùng: page header → tabs nếu có → score card nếu có �
 | Score card, optional | Nằm đầu body; dùng sd-card của Core UI, kết hợp sd-card-group khi các card là lựa chọn lọc. Không tạo vùng trống khi không có score card |
 | External filter | Nằm sau score card và trước quick search; chỉ thêm các điều kiện cần thiết ngoài inline filter, có thể thu gọn khi nhiều điều kiện |
 | Quick search | Ưu tiên thanh tìm kiếm gọn của sd-table, kết hợp bộ lọc tại column; không mặc định dựng thêm form tìm kiếm song song |
-| Table | Nhận toàn bộ chiều cao còn lại của body. Header/inline filter và pagination vẫn hiển thị; dữ liệu dài cuộn trong viewport nội bộ của table |
+| Danh sách | Dùng bảng khi đủ chỗ cho các cột cần đọc. Với Product, ưu tiên thẻ khi phải cuộn ngang để nhận diện sản phẩm. Giữ lối vào bộ lọc và phân trang ở cả hai giao diện |
 
 Bố cục logic dưới đây không đòi hỏi mỗi vùng là một component/file riêng. External filter, quick search, inline filter và pagination ưu tiên dùng ngay trong sd-table:
 
@@ -112,9 +112,9 @@ Page — chiều cao vùng nội dung Application cấp
    └─ sd-table                          chiếm phần chiều cao còn lại
       ├─ External filter (khi cần)
       ├─ Quick search
-      ├─ Column header + inline filter
-      ├─ Data viewport                  vùng cuộn dọc/ngang của bảng
-      └─ Pagination                     giữ trong khung table
+      ├─ Bộ lọc cột hoặc nút Bộ lọc mở bảng từ đáy
+      ├─ Bảng hoặc danh sách thẻ        một giao diện tại một thời điểm
+      └─ Pagination                     khi còn trang khác
 ```
 
 ### Chiều cao và quyền sở hữu scroll
@@ -125,7 +125,8 @@ Các yêu cầu dưới đây thuộc layout chung của Application/Core và l�
 - Layout theo cột: header/thanh tab/score card/filter chiếm chiều cao nội dung; body, active tab body và table dùng phần còn lại bằng flex hoặc grid tương đương. Không đặt body cao 100% rồi cộng thêm header/thanh tab bên ngoài.
 - Truyền ràng buộc qua toàn bộ chuỗi wrapper: route host → sd-page content → tab group/active panel nếu có → list body → sd-table. Vùng co giãn cần min-height: 0, min-width: 0; padding nằm trong box-sizing: border-box.
 - Các vùng co giãn dùng flex: 1 1 0 hoặc grid minmax(0, 1fr); header, toolbar, score card và pagination không bị ép co để nhường chỗ cho toàn bộ các dòng dữ liệu.
-- Trong pattern list, document/Application content/page body/tab body không phát sinh scrollbar do danh sách. Các wrapper giữ overflow phù hợp; chỉ viewport dữ liệu của table cuộn. Scroll ngang do nhiều cột cũng thuộc table, không kéo rộng toàn page.
+- Khi dùng bảng, chỉ viewport dữ liệu của table cuộn. Nếu tác vụ chính cần so sánh các dòng, có thể giữ bảng rút gọn và đặt `minWidth` cho cột cần thiết. Cuộn ngang nằm trong bảng, không kéo rộng cả trang.
+- Khi dùng thẻ, để nội dung xuống dòng. Kiểm tra người dùng cuộn tới thẻ cuối và phân trang được, kể cả khi thanh thao tác hàng loạt đang mở.
 - Không bọc sd-table trong một div overflow: auto tạo thêm scrollbar. Không ấn định chiều cao table bằng số pixel hoặc phép trừ chiều cao header/filter giả định.
 - Không dùng overflow-hidden ở feature để che lỗi tràn nội dung. Khi có scrollbar ngoài table, xác định wrapper gây ra và xử lý đúng owner layout; không cắt mất control hoặc pagination.
 - Loading, empty, error và khi ít dòng vẫn giữ table lấp đầy vùng còn lại; thay đổi số dòng/page size không đẩy pagination ra ngoài màn hình.
@@ -133,7 +134,7 @@ Các yêu cầu dưới đây thuộc layout chung của Application/Core và l�
 
 ### Search và filter
 
-- Khi quay về từ detail, khôi phục trang, kích thước trang, thứ tự, từ khóa và bộ lọc đã áp dụng. Consumer dùng provider ở route Product riêng cho từng mount. Sau khi bảng sẵn sàng, khôi phục một lần rồi đọc lại. Đưa focus và vùng cuộn về dòng đã chọn nếu còn trong kết quả. Chỉ giữ truy vấn trong bộ nhớ tới khi tạo lại phiên. Dùng URL nếu cần chia sẻ và dữ liệu được phép xuất hiện trong lịch sử.
+- Khi quay về từ detail, khôi phục trang, kích thước trang, thứ tự, từ khóa và bộ lọc đã áp dụng. Consumer dùng provider ở route Product riêng cho từng mount. Sau khi bảng sẵn sàng, khôi phục một lần rồi đọc lại. Lưu ID trước khi điều hướng. Khi kết quả đã hiện, khôi phục vị trí cuộn và focus liên kết của đúng ID ở giao diện hiện tại. Nếu ID không còn trên trang, chuyển focus tới tổng kết quả có `tabindex="-1"`. Chỉ giữ truy vấn trong bộ nhớ tới khi tạo lại phiên. Dùng URL nếu cần chia sẻ và dữ liệu được phép xuất hiện trong lịch sử.
 - Dùng quick search để tìm theo các trường đã chọn, ví dụ mã/tên; dùng inline filter để lọc chính xác theo từng column.
 - Khi thêm external filter, tránh tạo hai state độc lập cho cùng một điều kiện. Nếu score card cũng lọc trạng thái, card, filter và request phải phản ánh cùng giá trị đã áp dụng.
 - Tabs, score card, quick search và các filter phối hợp theo contract truy vấn của consumer; không để thao tác ở một vùng vô tình xóa điều kiện còn hiệu lực của vùng khác.
@@ -183,13 +184,15 @@ export const PRODUCT_STATUS_OPTIONS = [
 `pages/list/list.component.ts`:
 
 ```ts
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { SdButton } from '@sdcorejs/angular/components/button';
 import {
   SdTable,
   SdTableCellDefDirective,
+  SdTableRowMobileDefDirective,
   type SdTableOption,
 } from '@sdcorejs/angular/components/table';
 import { SdPageComponent } from '@sdcorejs/angular/modules/layout';
@@ -202,18 +205,24 @@ import { PRODUCT_STATUS_OPTIONS, type ProductDto } from '../../services/product.
   templateUrl: './list.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    RouterLink, SdPageComponent, SdButton, SdTable,
-    SdTableCellDefDirective, SdPermissionDirective,
+    RouterLink, SdPageComponent, MatButtonModule, SdTable, NgTemplateOutlet,
+    SdTableCellDefDirective, SdTableRowMobileDefDirective, SdPermissionDirective,
   ],
 })
 export class ListComponent {
   readonly #productService = inject(ProductService);
   // Route guard đã nạp quyền trước khi tạo page; dùng cho text fallback.
   protected readonly canOpenDetail = inject(SdPermissionService).hasPermission('MDM_PRODUCT_C_DETAIL');
+  protected readonly statusLabels = Object.fromEntries(
+    PRODUCT_STATUS_OPTIONS.map(({ id, name }) => [id, name] as const),
+  );
 
   protected readonly tableOption: SdTableOption<ProductDto> = {
     type: 'server',
+    rowKey: 'id',
+    mobile: { rowLabel: product => product.name + ' · ' + product.code },
     items: (_, req) => firstValueFrom(this.#productService.list(req)),
+    sort: { enable: true },
     filter: {
       search: {
         containFields: ['code', 'name'],
@@ -221,10 +230,11 @@ export class ListComponent {
       },
     },
     columns: [
-      { field: 'code', title: 'Mã sản phẩm', type: 'string', width: '180px' },
-      { field: 'name', title: 'Tên sản phẩm', type: 'string' },
+      { field: 'code', title: 'Mã sản phẩm', type: 'string', width: '180px', sortable: true },
+      { field: 'name', title: 'Tên sản phẩm', type: 'string', sortable: true },
       {
-        field: 'status', title: 'Trạng thái', type: 'values', width: '180px',
+        field: 'status', title: 'Trạng thái', type: 'values', width: '180px', sortable: true,
+        filter: { disabled: true }, // Product chỉ hỗ trợ CONTAIN, cột values dùng EQUAL.
         option: {
           items: PRODUCT_STATUS_OPTIONS,
           valueField: 'id',
@@ -259,6 +269,24 @@ export class ListComponent {
         @if (!canOpenDetail) {
           <span>{{ product.code }}</span>
         }
+      </ng-template>
+
+      <ng-template [sdTableRowMobileDef]="tableOption" let-product="item">
+        <ng-template #summary>
+          <strong>{{ product.name }}</strong><br>
+          <span>{{ product.code }}</span><br>
+          <span>{{ statusLabels[product.status] }}</span>
+        </ng-template>
+        <div style="overflow-wrap: anywhere">
+          <a
+            *sdPermission="'MDM_PRODUCT_C_DETAIL'"
+            class="d-block"
+            [routerLink]="[product.id]"
+          ><ng-container [ngTemplateOutlet]="summary" /></a>
+          @if (!canOpenDetail) {
+            <ng-container [ngTemplateOutlet]="summary" />
+          }
+        </div>
       </ng-template>
     </sd-table>
   </div>
@@ -309,7 +337,7 @@ Fragment thay cho vùng `headerRight`, minh họa gom sớm Nhập/Xuất khi m�
 
 Trong `SdTableOption` của Core 22.3.15, `filter.search` cấu hình tìm kiếm và `filter.hideInlineFilter` điều khiển bộ lọc trong cột. Khi dùng phiên bản khác, đối chiếu kiểu từ `@sdcorejs/angular/components/table` của bản cài.
 
-Consumer AOT/browser đã xác minh `PagingReq.pageNumber` của Core bắt đầu từ **0**. Giữ nguyên `pageNumber`, `pageSize`, `filters`, `orders` và `fields` khi chuyển sang API; transport theo [Services](project-structure/services.md#core-filters--pagingreq--http-request). Chỉ bật filter/sort mà API đích hỗ trợ. Trên mobile, có thể dùng `minWidth` của cột khi nội dung bị ép quá hẹp; giữ cuộn ngang bên trong table, không dùng CSS che overflow.
+Consumer AOT/browser đã xác minh `PagingReq.pageNumber` của Core bắt đầu từ **0**. Giữ nguyên `pageNumber`, `pageSize`, `filters`, `orders` và `fields` khi chuyển sang API theo [Services](project-structure/services.md#core-filters--pagingreq--http-request). Chỉ bật filter/sort mà API đích hỗ trợ. Cột `values` minh họa cách hiển thị nhãn. Nếu API chỉ nhận `CONTAIN` như [Product mẫu](../nestjs/product.md), tắt bộ lọc so khớp chính xác của cột này bằng `filter: { disabled: true }` thay vì gửi `EQUAL` hoặc tìm chuỗi con `active` trong `inactive`.
 
 Để hiện nút sort, cần cả `sort: { enable: true }` trong table option và `sortable: true` trên từng cột được phép sort. Chỉ bật sort cấp table chưa tạo nút sort; consumer có E2E kiểm tra ASC/DESC và giữ orders khi đổi trang.
 
@@ -318,6 +346,24 @@ sd-page hiện có wrapper overflow-y: auto; sd-tab-group bọc các lớp body 
 Source tham khảo trong portal-template: src/modules/page/styles/list-layout.scss, features/list-score-filter và features/list-standard dưới src/modules/page. Mẫu score/filter dùng Core card và external filter; mẫu hiện tại đang đặt hideInlineFilter: true, nên không sao chép giá trị này làm mặc định của Blueprint vừa chốt.
 
 Tham khảo trực tiếp CRM: repo portal-crm, src/libs/masterdata/modules/product/pages/list/list.component.ts và list.component.html. Màn này chỉ có hai file, selector list, private field #, *sdPermission và wrapper h-full p-8; không có host.class, SCSS riêng hoặc overflow-hidden ở feature. CRM đang dùng @sd-angular/core 19.0.0-beta.69; chỉ lấy cách tổ chức/layout làm tham khảo, giữ import/API và convention permission theo Core của consumer hiện tại.
+
+### Thẻ sản phẩm trên mobile
+
+Xem [quy tắc chuyển đổi của Danh sách sản phẩm](../ui-patterns/patterns/product-list.md#quy-tắc-chuyển-đổi). Đo vùng danh sách bằng tên và mã dài thực tế. Nếu cần cuộn ngang để phân biệt hai sản phẩm, ưu tiên thẻ. Với màn so sánh số liệu, cân nhắc giữ bảng rút gọn.
+
+- Trong cùng một `sd-table`, đặt `sdTableCellDef` cho cột mã và `[sdTableRowMobileDef]="tableOption"` cho nội dung thẻ. Binding này giúp Angular kiểm tra kiểu của `let-product="item"`. Core cung cấp danh sách, từng mục, ô chọn và nút thao tác bên ngoài nội dung. Giữ đúng một liên kết phủ nội dung thẻ khi có quyền xem. Nếu thiếu quyền, dùng lại phần tên, mã và trạng thái dưới dạng văn bản.
+- Core 22.3.15 chọn mẫu theo thứ tự `sdTableRowMobileDef` → `mobile.template` → `SD_TABLE_CONFIGURATION.mobile.autoTemplate` (mặc định tắt). Không có mẫu thì vẫn hiện bảng. Với Product, ưu tiên template riêng vì thẻ tự sinh không kế thừa liên kết của cột mã, còn `subtitle` của mẫu dữ liệu có thể cắt mất đuôi mã. Dùng `mobile.template: false` khi muốn giữ bảng dù đã bật tự sinh và không khai báo directive.
+- `SdViewportService` mặc định bật mobile khi viewport dưới 768 px. Vùng danh sách 374 px trong cửa sổ 1280 px vẫn dùng bảng. Không dùng ngưỡng đó để kết luận drawer đủ chỗ. Với vùng hẹp độc lập, ứng dụng cần đo vùng chứa, chọn một giao diện và dùng chung trạng thái nếu muốn chuyển theo bề rộng thực.
+
+### Giữ ngữ cảnh khi đổi giao diện
+
+Các điểm dưới đây cần được kiểm chứng ở ứng dụng. Ví dụ trên chỉ minh họa cách hiển thị và mở sản phẩm.
+
+- Dùng chung truy vấn đã áp dụng, cỡ trang và thứ tự. Core 22.3.15 đóng bảng lọc khi chuyển chế độ và có thể mất bản nháp. Ứng dụng giữ riêng tiêu chí đang nhập để khôi phục sau khi đổi kích thước. Thử tìm khi đang gõ dấu và khi phản hồi cũ về muộn. Kiểm tra tìm không dấu với API thật.
+- `sort.enable` chỉ bật điều khiển sắp xếp. Khi chưa có truy vấn đã lưu, ứng dụng cần khởi tạo thứ tự Mã A→Z cho Product. [Truy vấn Product](../nestjs/product-data.md) dùng thêm `p.id ASC` để giữ thứ tự ổn định khi nhiều sản phẩm trùng giá trị.
+- Thử từ trang 2 với tổng đã biết. Đổi tiêu chí hoặc thứ tự mới về trang đầu. Đối chiếu `pageNumber` thực tế vì Core có thể về trang đầu khi Áp dụng dù không đổi và giữ trang khi đổi sort. Sau khi chuyển trang thành công, đưa focus về bản ghi đầu. Nếu trang vượt giới hạn, lùi về trang cuối còn dữ liệu. Khi tải trang lỗi, giữ trang cũ và cho thử lại.
+- Phân biệt tổng kết quả với số dòng vừa tải. Khi biết tổng, dùng `total()` của bảng để hiển thị và thông báo thay đổi cho trình đọc màn hình. Chạm chip trong bản này mở bảng sửa giá trị. Kiểm tra riêng khả năng bỏ một điều kiện bằng một chạm mà vẫn giữ từ khóa và sort.
+- Với chọn nhiều, dùng `rowKey: 'id'` và `selector.preserveSelection: true` để giữ lựa chọn qua trang. Core cũng giữ ID khi đổi bộ lọc. Gọi `onClearSelection()` khi phạm vi kết quả thực sự đổi, không xóa khi nhập dở, Hủy hoặc chuyển trang. Dùng chung quyền, điều kiện và bước xác nhận cho thao tác dòng và hàng loạt trên hai giao diện.
 
 ### Kiểm chứng khi triển khai list
 

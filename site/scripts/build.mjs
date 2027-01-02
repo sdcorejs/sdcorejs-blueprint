@@ -22,6 +22,10 @@ const anchorToPage = new Map();
 for (const [id, page] of Object.entries(pageMap.pages)) {
   for (const ref of page.sources ?? []) if (!anchorToPage.has(ref)) anchorToPage.set(ref, id);
 }
+for (const [id, pattern] of Object.entries(pageMap.uiPatterns.patterns)) {
+  const { file } = splitRef(pattern.source);
+  anchorToPage.set(file + '#quy-tắc-chuyển-đổi', 'ui-patterns/' + id + '/rules');
+}
 function githubUrl(ref) {
   const { file, slug } = splitRef(ref);
   return githubBlob + file + (slug ? '#' + slug : '');
